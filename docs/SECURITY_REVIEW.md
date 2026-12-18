@@ -41,4 +41,4 @@
 - Replace in-memory rate limiting with Redis or a managed rate-limit service before horizontal scaling.
 - Add malware scanning when real binary uploads are implemented.
 - Add external SIEM integration for audit events.
-- Track current moderate npm advisory chain through Next/PostCSS/better-auth; `npm audit --audit-level=high` passes and npm only offers a breaking force fix at this time.
+- CI and release checks audit both application and development dependencies with `npm audit --audit-level=high`. Review new advisories before updating the lockfile.
