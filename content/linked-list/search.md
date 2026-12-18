@@ -1,49 +1,20 @@
-# Linked List: Search
+# Linked List — Search
 
-## Goal
-Learn Search in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Search is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Linked-list search compares the current node before advancing the pointer.
 
-## Step-by-step example
-Use this trace to understand Linked List: Search before writing code.
+## Worked example
 
-Input: `items = [4, 2, 7, 9], target = 7`
+1. Search for 8 starting at the head. <!--3d chain *6 3 8-->
+2. Six and then 3 fail the comparison. <!--3d chain ~6 *3 8-->
+3. The third node matches. Return its reference. <!--3d chain ~6 ~3 +8-->
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
+## Cost
 
-## Python code
-
-```python
-def linked_list_search(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(linked_list_search([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
-
-For Linked List: Search, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Search example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

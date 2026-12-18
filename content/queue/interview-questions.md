@@ -1,49 +1,28 @@
-# Queue: Interview Questions
+# Queue — Interview Questions
 
-## Goal
-Learn Interview Questions in Queue with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Queue. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Queue: Interview Questions before writing code.
+Two indices let an array queue advance its front and append at its next free position.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty queue: [].
-2. Enqueue 3 first, so 3 becomes the front because it arrived first.
-3. Enqueue 1, 4, 1, and 5 at the rear without moving the front.
-4. After all inserts the queue is [3, 1, 4, 1, 5], front is 3 and rear is 5.
-5. Because queue follows FIFO, dequeue returns 3 first, then 1, 4, 1, and 5.
+1. The head is at 0 and the next insertion index is 2. <!--3d row *2 5 · ·-->
+2. Write 8 at slot 2. Advance the insertion index to 3. <!--3d row 2 5 *8 ·-->
+3. Return 2 by advancing the head. The remaining elements stay in place. <!--3d row ~· +5 8 ·-->
 
-## Python code
+## Cost
 
-```python
-def queue_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) per operation within capacity.
 
-print(queue_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-A queue works like a line of students waiting for service. The first student who enters the line is served first. In this example, 3 enters before every other value, so 3 must leave first. New values are added at the rear, and removal always happens from the front. This is the FIFO rule: first in, first out.
-
-For Queue: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Implementation Array?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Implementation Array example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

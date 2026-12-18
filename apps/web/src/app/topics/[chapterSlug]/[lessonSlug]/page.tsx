@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 
-import { MarkdownContent } from "@/components/content/markdown-content";
+import { LessonStudySections } from "@/components/content/lesson-study-sections";
 import { contentService } from "@/core/content/content-container";
 
 type LessonPageProps = {
@@ -79,19 +79,20 @@ export default async function PublicLessonPage({ params }: LessonPageProps) {
         <span aria-current="page">{lesson.lesson.title}</span>
       </nav>
 
-      <header className="mt-5 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
+      <header id="theory" className="scroll-mt-24 mt-5 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
           <span className="rounded-full bg-accent px-3 py-1 text-primary">{lesson.lesson.difficulty}</span>
-          <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{lesson.lesson.durationMinutes} min read</span>
+          <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{lesson.lesson.durationMinutes} min</span>
+          {lesson.trace && <span>{lesson.trace.frames.length} interactive steps</span>}
         </div>
-        <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{lesson.lesson.title}</h1>
+        <h1 className="mt-4 break-words text-3xl font-black tracking-tight sm:text-4xl">{lesson.lesson.title}</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{lesson.lesson.summary}</p>
         {lesson.lesson.tags.length ? <div className="mt-5 flex flex-wrap gap-2">{lesson.lesson.tags.map((tag) => <span key={tag} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{tag}</span>)}</div> : null}
       </header>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
-        <article className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
-          <MarkdownContent markdown={removeLeadingTitle(lesson.markdown)} />
+        <article className="min-w-0">
+          <LessonStudySections lesson={lesson} />
         </article>
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
@@ -103,7 +104,7 @@ export default async function PublicLessonPage({ params }: LessonPageProps) {
           </section>
           <section className="rounded-2xl border border-primary/30 bg-accent p-5">
             <div className="flex items-center gap-2 font-bold"><Sparkles size={17} aria-hidden="true" className="text-primary" />Practice with AI</div>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Sign in to save progress, take notes, visualize concepts, and ask the AI tutor about this lesson.</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Sign in to save progress, take notes, run code, and ask the AI tutor about this lesson.</p>
             <Link href="/sign-in" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:opacity-90">Open workspace <ArrowRight size={15} aria-hidden="true" /></Link>
           </section>
         </aside>
@@ -115,10 +116,6 @@ export default async function PublicLessonPage({ params }: LessonPageProps) {
       </nav>
     </main>
   );
-}
-
-function removeLeadingTitle(markdown: string) {
-  return markdown.replace(/^#\s+[^\r\n]+\r?\n+/, "").trim();
 }
 
 function toPublicLesson(href: string) {

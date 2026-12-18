@@ -1,49 +1,23 @@
-# Advanced Dynamic Programming: Practice
+# Advanced Dynamic Programming — Practice
 
-## Goal
-Learn Practice in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Advanced Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Advanced Dynamic Programming: Practice before writing code.
+Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+## Worked example
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+1. Count integers from 00 through 25 with digit sum 5. The first digit cannot exceed 2. <!--3d row *2 5-->
+2. Choosing 0 frees the second digit. Five completes 05. <!--3d row *0 +5-->
+3. Choosing 1 also frees the next digit. Four completes 14. <!--3d row *1 +4-->
+4. Choosing 2 keeps the prefix tight. Three is within the limit 5, so 23 is valid. The count is three. <!--3d row *2 +3-->
 
-## Python code
+## Cost
 
-```python
-def advanced_dynamic_programming_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_dynamic_programming_practice([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
-
-For Advanced Dynamic Programming: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(d·10·s) time for d digits and s reachable states per position.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Digit DP example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

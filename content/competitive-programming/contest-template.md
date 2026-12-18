@@ -1,49 +1,20 @@
-# Competitive Programming: Contest Template
+# Competitive Programming — Contest Template
 
-## Goal
-Learn Contest Template in Competitive Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Contest Template is a focused part of Competitive Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Separate parsing, solving and output so each part can be tested independently.
 
-## Step-by-step example
-Use this trace to understand Competitive Programming: Contest Template before writing code.
+## Worked example
 
-Input: `[3, 1, 4]`
+1. Read the case count and exactly one case at a time. <!--3d chain *read solve print-->
+2. Pass only the current case to the solver. Reset state before the next case. <!--3d chain +read *solve print-->
+3. Print one result per case and check for extra whitespace or debugging messages. <!--3d chain +read +solve +print-->
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+## Cost
 
-## Python code
-
-```python
-def competitive_programming_contest_template(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(competitive_programming_contest_template([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Competitive Programming: Contest Template, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) total work for a sum over n input values.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Contest Template example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

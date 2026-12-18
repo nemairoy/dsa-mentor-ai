@@ -1,49 +1,38 @@
-# Hashing: Interview Questions
+# Hashing — Interview Questions
 
-## Goal
-Learn Interview Questions in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Hashing: Interview Questions before writing code.
+A frequency map records how many times each key has appeared.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Record one occurrence of 4. <!--3d row *4 2 4 7-->
+2. Add a new counter for 2. <!--3d row +4 *2 4 7-->
+3. Increment the existing counter for 4 to two. <!--3d row +4 +2 *4 7-->
+4. The final counts are two for 4 and one each for 2 and 7. <!--3d row +4 +2 +4 +7-->
 
-## Python code
+## Python example
 
 ```python
-def hashing_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_interview_questions([3, 1, 4, 1, 5]))
+counts = {}
+for value in [4, 2, 4, 7]:
+    counts[value] = counts.get(value, 0) + 1
+print(counts)  # {4: 2, 2: 1, 7: 1}
 ```
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
+## Cost
 
-For Hashing: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) expected time and O(k) space for k distinct keys.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Frequency Map?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Frequency Map example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,93 +1,44 @@
-import fs from "fs";
-import path from "path";
-
-import { implementedAnimations } from "@/core/visualization/animations/sample-data";
-import { AnimationJsonParser } from "@/core/visualization/engine/animation-json-parser";
-import type { AnimationDefinition } from "@/core/visualization/schema/animation-schema";
+import { contentService } from "@/core/content/content-container";
 
 export type AnimationRegistryEntry = {
   id: string;
-  componentName: string;
   title: string;
-  status: "implemented" | "planned";
   category: string;
-  lessonIds: string[];
+  chapterSlug: string;
+  lessonSlug: string;
+  lessonId: string;
+  summary: string;
+  status: "implemented";
 };
 
-const plannedEntries: AnimationRegistryEntry[] = [
-  ["quick-sort", "QuickSortAnimation", "Quick Sort", "sorting"],
-  ["merge-sort", "MergeSortAnimation", "Merge Sort", "sorting"],
-  ["stack", "StackAnimation", "Stack", "stack"],
-  ["queue", "QueueAnimation", "Queue", "queue"],
-  ["linked-list", "LinkedListAnimation", "Linked List", "linked-list"],
-  ["tree", "TreeAnimation", "Tree", "tree"],
-  ["bst", "BSTAnimation", "Binary Search Tree", "tree"],
-  ["heap", "HeapAnimation", "Heap", "heap"],
-  ["trie", "TrieAnimation", "Trie", "trie"],
-  ["graph", "GraphAnimation", "Graph", "graph"],
-  ["dijkstra", "DijkstraAnimation", "Dijkstra", "graph"],
-  ["bellman-ford", "BellmanFordAnimation", "Bellman-Ford", "graph"],
-  ["union-find", "UnionFindAnimation", "Union Find", "dsu"],
-  ["segment-tree", "SegmentTreeAnimation", "Segment Tree", "tree"],
-  ["fenwick-tree", "FenwickTreeAnimation", "Fenwick Tree", "tree"],
-].map(([id, componentName, title, category]) => ({
-  id,
-  componentName,
-  title,
-  category,
-  status: "planned" as const,
-  lessonIds: [],
-}));
-
-const aliases: Record<string, string> = {
-  ArrayTraversalAnimation: "array-traversal",
-  BinarySearchAnimation: "binary-search",
-  BubbleSortAnimation: "bubble-sort",
-  SelectionSortAnimation: "selection-sort",
-  InsertionSortAnimation: "insertion-sort",
-  StackPushAnimation: "stack-push",
-  StackPopAnimation: "stack-pop",
-  QueueEnqueueAnimation: "queue-enqueue",
-  QueueDequeueAnimation: "queue-dequeue",
-  TreeTraversalAnimation: "tree-traversal",
-  DFSAnimation: "dfs",
-  BFSAnimation: "bfs",
+// Preserve the original gallery URLs while using the lesson ID for new links.
+const legacy: Record<string, string> = {
+  "array-traversal": "arrays.traversal", "linear-search": "searching.linear-search",
+  "binary-search": "searching.binary-search", "bubble-sort": "sorting.bubble-sort",
+  "selection-sort": "sorting.selection-sort", "insertion-sort": "sorting.insertion-sort",
+  "quick-sort": "sorting.quick-sort", "merge-sort": "sorting.merge-sort",
+  "stack-push": "stack.push", "stack-pop": "stack.pop", "queue-enqueue": "queue.enqueue",
+  "queue-dequeue": "queue.dequeue", "linked-list-traversal": "linked-list.traversal",
+  "tree-traversal": "tree.traversals", dfs: "graph.dfs", bfs: "graph.bfs",
+  stack: "stack.lifo-model", queue: "queue.fifo-model", "linked-list": "linked-list.node-structure",
+  tree: "tree.terminology", bst: "binary-search-tree.bst-property", heap: "heap.heap-property",
+  trie: "trie.node-structure", graph: "graph.representation", dijkstra: "advanced-graph-algorithms.dijkstra",
+  "bellman-ford": "advanced-graph-algorithms.bellman-ford", "union-find": "disjoint-set-union.union",
+  "segment-tree": "segment-tree.build", "fenwick-tree": "fenwick-tree.binary-indexed-tree-model",
 };
 
-export class AnimationRegistry {
-  private readonly parser = new AnimationJsonParser();
-  private readonly implemented = new Map(implementedAnimations.map((definition) => [definition.id, definition]));
-
-  list(): AnimationRegistryEntry[] {
-    const implementedEntries = implementedAnimations.map((definition) => ({
-      id: definition.id,
-      componentName: definition.componentName,
-      title: definition.title,
-      status: "implemented" as const,
-      category: definition.category,
-      lessonIds: definition.metadata.lessonIds,
-    }));
-
-    return [...implementedEntries, ...plannedEntries].toSorted((left, right) => left.title.localeCompare(right.title));
-  }
-
-  get(idOrComponent: string): AnimationDefinition | null {
-    const id = aliases[idOrComponent] ?? idOrComponent;
-    const definition = this.implemented.get(id);
-    return definition ? this.parser.parse(definition) : null;
-  }
-
-  getFromAnimationMap(animationId: string): AnimationDefinition | null {
-    const mapPath = path.resolve(process.cwd(), "..", "..", "content", "animation-map.json");
-    if (!fs.existsSync(mapPath)) {
-      return this.get(animationId);
-    }
-
-    const animationMap = JSON.parse(fs.readFileSync(mapPath, "utf-8")) as Record<string, { animationId: string; component: string }>;
-    const entry = Object.values(animationMap).find((item) => item.animationId === animationId || item.component === animationId);
-    return this.get(entry?.component ?? animationId);
-  }
-}
-
-export const animationRegistry = new AnimationRegistry();
-
+export const animationRegistry = {
+  async list(): Promise<AnimationRegistryEntry[]> {
+    const chapters = await contentService.getRoadmap();
+    return chapters.flatMap((chapter) => chapter.lessons.map((part) => ({
+      id: part.animationId, lessonId: part.lessonId, title: part.title, category: chapter.title,
+      chapterSlug: chapter.slug, lessonSlug: part.slug, summary: part.summary, status: "implemented" as const,
+    })));
+  },
+  async get(id: string) {
+    const entries = await this.list();
+    const alias = id.replace(/Animation$/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+    const target = legacy[alias];
+    return entries.find((item) => item.id === id || item.lessonId === id || item.lessonId === target || item.id === alias);
+  },
+};

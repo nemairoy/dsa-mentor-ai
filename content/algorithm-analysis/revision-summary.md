@@ -1,49 +1,30 @@
-# Algorithm Analysis: Revision Summary
+# Algorithm Analysis — Revision Summary
 
-## Goal
-Learn Revision Summary in Algorithm Analysis with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Algorithm Analysis. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Algorithm Analysis: Revision Summary before writing code.
+Counting one repeatable operation gives a machine-independent measure of work.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. Count comparisons during a search for 7. The first comparison fails. <!--3d row *4 2 7-->
+2. The second comparison also fails. <!--3d row ~4 *2 7-->
+3. The third succeeds. A missing key would require all three comparisons as well. <!--3d row ~4 ~2 +7-->
 
-## Python code
+## Cost
 
-```python
-def algorithm_analysis_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time and O(1) extra space.
 
-print(algorithm_analysis_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Algorithm Analysis: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.
+- Counting one repeatable operation gives a machine-independent measure of work.
+- Best, average and worst cases compare inputs of the same size under a chosen cost model.
+- Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.
+- A recurrence adds the cost of recursive calls to the work done within the current call.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Operation Counting example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

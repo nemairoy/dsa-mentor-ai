@@ -1,49 +1,31 @@
-# Fenwick Tree: Point Update
+# Fenwick Tree — Point Update
 
-## Goal
-Learn Point Update in Fenwick Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Point Update is a focused part of Fenwick Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A point increment propagates by repeatedly adding the lowest set bit to the one-based index.
 
-## Step-by-step example
-Use this trace to understand Fenwick Tree: Point Update before writing code.
+## Worked example
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+1. Increase cell 3 by 2, changing 5 to 7. <!--3d row1 2 3 *5 11-->
+2. Add lowbit(3) = 1 to reach the next covering cell, 4. <!--3d row1 2 3 +7 *11-->
+3. Increase its sum to 13. The next cell is 8, outside the tree. <!--3d row1 2 3 +7 +13-->
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
-
-## Python code
+## Python example
 
 ```python
-def fenwick_tree_point_update(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(fenwick_tree_point_update([3, 1, 4, 1, 5]))
+bit = [0, 2, 3, 5, 11]
+i = 3
+while i < len(bit):
+    bit[i] += 2
+    i += i & -i
+print(bit[1:])  # [2, 3, 7, 13]
 ```
 
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
+## Cost
 
-For Fenwick Tree: Point Update, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Point Update example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

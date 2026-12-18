@@ -1,49 +1,36 @@
-# Binary Tree: Postorder
+# Binary Tree — Postorder
 
-## Goal
-Learn Postorder in Binary Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Postorder is a focused part of Binary Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Postorder finishes both child subtrees before processing their parent.
 
-## Step-by-step example
-Use this trace to understand Binary Tree: Postorder before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Begin at the leftmost leaf 1. <!--3d tree 8 3 10 *1 6-->
+2. Process its sibling 6. <!--3d tree 8 3 10 +1 *6-->
+3. Both children are finished. Record 3. <!--3d tree 8 *3 10 +1 +6-->
+4. Process the right subtree, which contains only 10. <!--3d tree 8 +3 *10 +1 +6-->
+5. Record 8 last. The order is [1, 6, 3, 10, 8]. <!--3d tree +8 +3 +10 +1 +6-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
-
-## Python code
+## Python example
 
 ```python
-def binary_tree_postorder(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_tree_postorder([3, 1, 4, 1, 5]))
+tree = {8: (3, 10), 3: (1, 6)}
+def walk(node):
+    if node is None:
+        return
+    left, right = tree.get(node, (None, None))
+    yield from walk(left)
+    yield from walk(right)
+    yield node
+print(*walk(8))  # 1 6 3 10 8
 ```
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
+## Cost
 
-For Binary Tree: Postorder, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(h) stack space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Postorder example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

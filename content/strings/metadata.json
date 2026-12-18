@@ -1,7 +1,7 @@
 {
   "chapterId": "strings",
   "title": "Strings",
-  "description": "Strings topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Character Arrays, Traversal, Frequency Counting and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "strings-introduction",
-      "component": "StringsIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "character-arrays": {
       "animationId": "strings-character-arrays",
-      "component": "StringsCharacterArraysAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "traversal": {
       "animationId": "strings-traversal",
-      "component": "StringsTraversalAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "frequency-counting": {
       "animationId": "strings-frequency-counting",
-      "component": "StringsFrequencyCountingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "two-pointer": {
       "animationId": "strings-two-pointer",
-      "component": "StringsTwoPointerAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sliding-window": {
       "animationId": "strings-sliding-window",
-      "component": "StringsSlidingWindowAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "palindrome": {
       "animationId": "strings-palindrome",
-      "component": "StringsPalindromeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "pattern-matching": {
       "animationId": "strings-pattern-matching",
-      "component": "StringsPatternMatchingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "strings-practice",
-      "component": "StringsPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "strings-interview-questions",
-      "component": "StringsInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "strings-revision-summary",
-      "component": "StringsRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "strings.introduction",
       "chapter": "Strings",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Character Arrays — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Strings: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Character Arrays from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-introduction",
-      "animationComponent": "StringsIntroductionAnimation",
-      "aiContext": "Strings / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Introduction — A character array gives each character its own editable position.",
+      "aiSummary": "A character array gives each character its own editable position.",
+      "aiPromptContext": "Explain the worked example for Character Arrays using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and space to copy n characters",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -139,8 +139,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-introduction.py",
-          "code": "def strings_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_introduction([3, 1, 4, 1, 5]))"
+          "filename": "character-arrays.py",
+          "code": "chars = list(\"cat\")\nchars[0] = \"b\"\nprint(\"\".join(chars))  # bat"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "lessonId": "strings.character-arrays",
       "chapter": "Strings",
       "title": "Character Arrays",
-      "summary": "Learn Character Arrays in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A character array gives each character its own editable position.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +161,15 @@
         "character-arrays"
       ],
       "learningObjectives": [
-        "Explain Strings: Character Arrays clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Character Arrays from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-character-arrays",
-      "animationComponent": "StringsCharacterArraysAnimation",
-      "aiContext": "Strings / Character Arrays: Learn Character Arrays in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Character Arrays lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Character Arrays. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Character Arrays — A character array gives each character its own editable position.",
+      "aiSummary": "A character array gives each character its own editable position.",
+      "aiPromptContext": "Explain the worked example for Character Arrays using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "character-arrays",
@@ -186,8 +186,8 @@
           "character-arrays"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and space to copy n characters",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -215,8 +215,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-character-arrays.py",
-          "code": "def strings_character_arrays(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_character_arrays([3, 1, 4, 1, 5]))"
+          "filename": "character-arrays.py",
+          "code": "chars = list(\"cat\")\nchars[0] = \"b\"\nprint(\"\".join(chars))  # bat"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "lessonId": "strings.traversal",
       "chapter": "Strings",
       "title": "Traversal",
-      "summary": "Learn Traversal in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A traversal can count vowels without building a second string.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +237,15 @@
         "traversal"
       ],
       "learningObjectives": [
-        "Explain Strings: Traversal clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Traversal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-traversal",
-      "animationComponent": "StringsTraversalAnimation",
-      "aiContext": "Strings / Traversal: Learn Traversal in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Traversal lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Traversal. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Traversal — A traversal can count vowels without building a second string.",
+      "aiSummary": "A traversal can count vowels without building a second string.",
+      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "traversal",
@@ -262,8 +262,8 @@
           "traversal"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -291,8 +291,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-traversal.py",
-          "code": "def strings_traversal(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_traversal([3, 1, 4, 1, 5]))"
+          "filename": "traversal.py",
+          "code": "print(sum(ch in \"aeiou\" for ch in \"code\"))  # 2"
         }
       ]
     },
@@ -300,7 +300,7 @@
       "lessonId": "strings.frequency-counting",
       "chapter": "Strings",
       "title": "Frequency Counting",
-      "summary": "Learn Frequency Counting in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Store one counter per distinct character and increment it on every occurrence.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +313,15 @@
         "frequency-counting"
       ],
       "learningObjectives": [
-        "Explain Strings: Frequency Counting clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Frequency Counting from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-frequency-counting",
-      "animationComponent": "StringsFrequencyCountingAnimation",
-      "aiContext": "Strings / Frequency Counting: Learn Frequency Counting in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Frequency Counting lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Frequency Counting. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Frequency Counting — Store one counter per distinct character and increment it on every occurrence.",
+      "aiSummary": "Store one counter per distinct character and increment it on every occurrence.",
+      "aiPromptContext": "Explain the worked example for Frequency Counting using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "frequency-counting",
@@ -338,8 +338,8 @@
           "frequency-counting"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(k) space for k distinct characters",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -367,8 +367,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-frequency-counting.py",
-          "code": "def strings_frequency_counting(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_frequency_counting([3, 1, 4, 1, 5]))"
+          "filename": "frequency-counting.py",
+          "code": "counts = {}\nfor ch in \"abac\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)  # {'a': 2, 'b': 1, 'c': 1}"
         }
       ]
     },
@@ -376,7 +376,7 @@
       "lessonId": "strings.two-pointer",
       "chapter": "Strings",
       "title": "Two Pointer",
-      "summary": "Learn Two Pointer in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Reverse a character array by swapping opposite positions and moving inward.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +389,15 @@
         "two-pointer"
       ],
       "learningObjectives": [
-        "Explain Strings: Two Pointer clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Two Pointer from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-two-pointer",
-      "animationComponent": "StringsTwoPointerAnimation",
-      "aiContext": "Strings / Two Pointer: Learn Two Pointer in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Two Pointer lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Two Pointer. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Two Pointer — Reverse a character array by swapping opposite positions and moving inward.",
+      "aiSummary": "Reverse a character array by swapping opposite positions and moving inward.",
+      "aiPromptContext": "Explain the worked example for Two Pointer using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "two-pointer",
@@ -414,8 +414,8 @@
           "two-pointer"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space for a mutable buffer",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -443,8 +443,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-two-pointer.py",
-          "code": "def strings_two_pointer(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_two_pointer([3, 1, 4, 1, 5]))"
+          "filename": "two-pointer.py",
+          "code": "chars = list(\"code\")\nleft, right = 0, len(chars) - 1\nwhile left < right:\n    chars[left], chars[right] = chars[right], chars[left]\n    left += 1\n    right -= 1\nprint(\"\".join(chars))  # edoc"
         }
       ]
     },
@@ -452,7 +452,7 @@
       "lessonId": "strings.sliding-window",
       "chapter": "Strings",
       "title": "Sliding Window",
-      "summary": "Learn Sliding Window in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +465,15 @@
         "sliding-window"
       ],
       "learningObjectives": [
-        "Explain Strings: Sliding Window clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sliding Window from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-sliding-window",
-      "animationComponent": "StringsSlidingWindowAnimation",
-      "aiContext": "Strings / Sliding Window: Learn Sliding Window in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sliding Window lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Sliding Window. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Sliding Window — For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
+      "aiSummary": "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
+      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "sliding-window",
@@ -490,8 +490,8 @@
           "sliding-window"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(k) space for k distinct characters",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -519,8 +519,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-sliding-window.py",
-          "code": "def strings_sliding_window(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_sliding_window([3, 1, 4, 1, 5]))"
+          "filename": "sliding-window.py",
+          "code": "last = {}\nleft = best = 0\nfor right, ch in enumerate(\"abbcd\"):\n    left = max(left, last.get(ch, -1) + 1)\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)  # 3"
         }
       ]
     },
@@ -528,7 +528,7 @@
       "lessonId": "strings.palindrome",
       "chapter": "Strings",
       "title": "Palindrome",
-      "summary": "Learn Palindrome in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +541,15 @@
         "palindrome"
       ],
       "learningObjectives": [
-        "Explain Strings: Palindrome clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Palindrome from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-palindrome",
-      "animationComponent": "StringsPalindromeAnimation",
-      "aiContext": "Strings / Palindrome: Learn Palindrome in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Palindrome lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Palindrome. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Palindrome — A palindrome reads identically from both ends. A single mismatch disproves it.",
+      "aiSummary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
+      "aiPromptContext": "Explain the worked example for Palindrome using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "palindrome",
@@ -566,8 +566,8 @@
           "palindrome"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -595,8 +595,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-palindrome.py",
-          "code": "def strings_palindrome(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_palindrome([3, 1, 4, 1, 5]))"
+          "filename": "palindrome.py",
+          "code": "def palindrome(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\nprint(palindrome(\"radar\"))  # True"
         }
       ]
     },
@@ -604,7 +604,7 @@
       "lessonId": "strings.pattern-matching",
       "chapter": "Strings",
       "title": "Pattern Matching",
-      "summary": "Learn Pattern Matching in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Direct pattern matching checks each possible alignment until every character agrees.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +617,15 @@
         "pattern-matching"
       ],
       "learningObjectives": [
-        "Explain Strings: Pattern Matching clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pattern Matching from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-pattern-matching",
-      "animationComponent": "StringsPatternMatchingAnimation",
-      "aiContext": "Strings / Pattern Matching: Learn Pattern Matching in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Pattern Matching lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Pattern Matching. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Pattern Matching — Direct pattern matching checks each possible alignment until every character agrees.",
+      "aiSummary": "Direct pattern matching checks each possible alignment until every character agrees.",
+      "aiPromptContext": "Explain the worked example for Pattern Matching using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "pattern-matching",
@@ -642,8 +642,8 @@
           "pattern-matching"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(nm) worst-case time and O(1) extra space for direct matching",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -671,8 +671,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-pattern-matching.py",
-          "code": "def strings_pattern_matching(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_pattern_matching([3, 1, 4, 1, 5]))"
+          "filename": "pattern-matching.py",
+          "code": "def locate(text, pattern):\n    for i in range(len(text) - len(pattern) + 1):\n        if all(text[i+j] == ch for j, ch in enumerate(pattern)):\n            return i\n    return -1\nprint(locate(\"ababc\", \"abc\"))  # 2"
         }
       ]
     },
@@ -680,7 +680,7 @@
       "lessonId": "strings.practice",
       "chapter": "Strings",
       "title": "Practice",
-      "summary": "Learn Practice in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pattern Matching — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +693,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Strings: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pattern Matching from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-practice",
-      "animationComponent": "StringsPracticeAnimation",
-      "aiContext": "Strings / Practice: Learn Practice in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Practice — Direct pattern matching checks each possible alignment until every character agrees.",
+      "aiSummary": "Direct pattern matching checks each possible alignment until every character agrees.",
+      "aiPromptContext": "Explain the worked example for Pattern Matching using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "practice",
@@ -718,8 +718,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(nm) worst-case time and O(1) extra space for direct matching",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -747,8 +747,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-practice.py",
-          "code": "def strings_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_practice([3, 1, 4, 1, 5]))"
+          "filename": "pattern-matching.py",
+          "code": "def locate(text, pattern):\n    for i in range(len(text) - len(pattern) + 1):\n        if all(text[i+j] == ch for j, ch in enumerate(pattern)):\n            return i\n    return -1\nprint(locate(\"ababc\", \"abc\"))  # 2"
         }
       ]
     },
@@ -756,7 +756,7 @@
       "lessonId": "strings.interview-questions",
       "chapter": "Strings",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Palindrome — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +769,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Strings: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Palindrome from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-interview-questions",
-      "animationComponent": "StringsInterviewQuestionsAnimation",
-      "aiContext": "Strings / Interview Questions: Learn Interview Questions in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Interview Questions — A palindrome reads identically from both ends. A single mismatch disproves it.",
+      "aiSummary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
+      "aiPromptContext": "Explain the worked example for Palindrome using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "interview-questions",
@@ -794,8 +794,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -823,8 +823,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-interview-questions.py",
-          "code": "def strings_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "palindrome.py",
+          "code": "def palindrome(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\nprint(palindrome(\"radar\"))  # True"
         }
       ]
     },
@@ -832,7 +832,7 @@
       "lessonId": "strings.revision-summary",
       "chapter": "Strings",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Strings with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Traversal — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +845,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Strings: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Traversal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "strings-revision-summary",
-      "animationComponent": "StringsRevisionSummaryAnimation",
-      "aiContext": "Strings / Revision Summary: Learn Revision Summary in Strings with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Strings, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Strings: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Revision Summary — A traversal can count vowels without building a second string.",
+      "aiSummary": "A traversal can count vowels without building a second string.",
+      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "revision-summary",
@@ -870,8 +870,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "strings/introduction"
       ],
@@ -899,8 +899,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "strings-revision-summary.py",
-          "code": "def strings_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(strings_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "traversal.py",
+          "code": "print(sum(ch in \"aeiou\" for ch in \"code\"))  # 2"
         }
       ]
     }

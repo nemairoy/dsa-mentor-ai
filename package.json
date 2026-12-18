@@ -18,7 +18,7 @@
     "content:generate": "node scripts/generate-dsa-knowledge-base.mjs",
     "content:index": "node scripts/generate-search-index.mjs",
     "practice:seed": "node scripts/seed-practice-problems.mjs",
-    "validate:content": "node scripts/validate-content.mjs",
+    "validate:content": "node scripts/validate-content.mjs && node --test scripts/test-visualizations.mjs",
     "validate:production": "node scripts/validate-production-readiness.mjs"
   }
 }

@@ -1,7 +1,7 @@
 {
   "chapterId": "interview-preparation",
   "title": "Interview Preparation",
-  "description": "Interview Preparation topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Problem Clarification, Brute Force To Optimal, Communication and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "interview-preparation-introduction",
-      "component": "InterviewPreparationIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "problem-clarification": {
       "animationId": "interview-preparation-problem-clarification",
-      "component": "InterviewPreparationProblemClarificationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "brute-force-to-optimal": {
       "animationId": "interview-preparation-brute-force-to-optimal",
-      "component": "InterviewPreparationBruteForceToOptimalAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "communication": {
       "animationId": "interview-preparation-communication",
-      "component": "InterviewPreparationCommunicationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dry-run": {
       "animationId": "interview-preparation-dry-run",
-      "component": "InterviewPreparationDryRunAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "edge-cases": {
       "animationId": "interview-preparation-edge-cases",
-      "component": "InterviewPreparationEdgeCasesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "mock-interview-flow": {
       "animationId": "interview-preparation-mock-interview-flow",
-      "component": "InterviewPreparationMockInterviewFlowAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "interview-preparation-practice",
-      "component": "InterviewPreparationPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "interview-preparation-interview-questions",
-      "component": "InterviewPreparationInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "interview-preparation-revision-summary",
-      "component": "InterviewPreparationRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "interview-preparation.introduction",
       "chapter": "Interview Preparation",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Problem Clarification — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Problem Clarification from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-introduction",
-      "animationComponent": "InterviewPreparationIntroductionAnimation",
-      "aiContext": "Interview Preparation / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Introduction — Ask what the output means before choosing an algorithm, especially when several answers are possible.",
+      "aiSummary": "Ask what the output means before choosing an algorithm, especially when several answers are possible.",
+      "aiPromptContext": "Explain the worked example for Problem Clarification using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a first-match scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-introduction.py",
-          "code": "def interview_preparation_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "problem-clarification": {
       "lessonId": "interview-preparation.problem-clarification",
       "chapter": "Interview Preparation",
       "title": "Problem Clarification",
-      "summary": "Learn Problem Clarification in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Ask what the output means before choosing an algorithm, especially when several answers are possible.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "problem-clarification"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Problem Clarification clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Problem Clarification from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-problem-clarification",
-      "animationComponent": "InterviewPreparationProblemClarificationAnimation",
-      "aiContext": "Interview Preparation / Problem Clarification: Learn Problem Clarification in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Problem Clarification lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Problem Clarification. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Problem Clarification — Ask what the output means before choosing an algorithm, especially when several answers are possible.",
+      "aiSummary": "Ask what the output means before choosing an algorithm, especially when several answers are possible.",
+      "aiPromptContext": "Explain the worked example for Problem Clarification using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "problem-clarification",
@@ -181,8 +175,8 @@
           "problem-clarification"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a first-match scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Problem Clarification on two edge cases.",
         "Explain Problem Clarification complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-problem-clarification.py",
-          "code": "def interview_preparation_problem_clarification(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_problem_clarification([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "brute-force-to-optimal": {
       "lessonId": "interview-preparation.brute-force-to-optimal",
       "chapter": "Interview Preparation",
       "title": "Brute Force To Optimal",
-      "summary": "Learn Brute Force To Optimal in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Improve a brute-force pair search by storing information from earlier elements.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "brute-force-to-optimal"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Brute Force To Optimal clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Brute Force To Optimal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-brute-force-to-optimal",
-      "animationComponent": "InterviewPreparationBruteForceToOptimalAnimation",
-      "aiContext": "Interview Preparation / Brute Force To Optimal: Learn Brute Force To Optimal in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Brute Force To Optimal lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Brute Force To Optimal. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Brute Force To Optimal — Improve a brute-force pair search by storing information from earlier elements.",
+      "aiSummary": "Improve a brute-force pair search by storing information from earlier elements.",
+      "aiPromptContext": "Explain the worked example for Brute Force To Optimal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "brute-force-to-optimal",
@@ -257,8 +245,8 @@
           "brute-force-to-optimal"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(n) space with a hash set",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -283,19 +271,13 @@
         "Dry-run Brute Force To Optimal on two edge cases.",
         "Explain Brute Force To Optimal complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-brute-force-to-optimal.py",
-          "code": "def interview_preparation_brute_force_to_optimal(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_brute_force_to_optimal([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "communication": {
       "lessonId": "interview-preparation.communication",
       "chapter": "Interview Preparation",
       "title": "Communication",
-      "summary": "Learn Communication in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Describe what remains true after each iteration so the reasoning can be checked aloud.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -307,15 +289,15 @@
         "communication"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Communication clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Communication from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-communication",
-      "animationComponent": "InterviewPreparationCommunicationAnimation",
-      "aiContext": "Interview Preparation / Communication: Learn Communication in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Communication lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Communication. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Communication — Describe what remains true after each iteration so the reasoning can be checked aloud.",
+      "aiSummary": "Describe what remains true after each iteration so the reasoning can be checked aloud.",
+      "aiPromptContext": "Explain the worked example for Communication using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "communication",
@@ -331,8 +313,8 @@
           "communication"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space for a running maximum",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -357,19 +339,13 @@
         "Dry-run Communication on two edge cases.",
         "Explain Communication complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-communication.py",
-          "code": "def interview_preparation_communication(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_communication([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "dry-run": {
       "lessonId": "interview-preparation.dry-run",
       "chapter": "Interview Preparation",
       "title": "Dry Run",
-      "summary": "Learn Dry Run in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A dry run records the input and variables after each operation to expose the first incorrect update.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -382,15 +358,15 @@
         "dry-run"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Dry Run clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Dry Run from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-dry-run",
-      "animationComponent": "InterviewPreparationDryRunAnimation",
-      "aiContext": "Interview Preparation / Dry Run: Learn Dry Run in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Dry Run lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Dry Run. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Dry Run — A dry run records the input and variables after each operation to expose the first incorrect update.",
+      "aiSummary": "A dry run records the input and variables after each operation to expose the first incorrect update.",
+      "aiPromptContext": "Explain the worked example for Dry Run using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "dry-run",
@@ -407,8 +383,8 @@
           "dry-run"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for n trace entries",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -433,19 +409,13 @@
         "Dry-run Dry Run on two edge cases.",
         "Explain Dry Run complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-dry-run.py",
-          "code": "def interview_preparation_dry_run(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_dry_run([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "edge-cases": {
       "lessonId": "interview-preparation.edge-cases",
       "chapter": "Interview Preparation",
       "title": "Edge Cases",
-      "summary": "Learn Edge Cases in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Choose tests that force different branches, especially boundaries and repeated values.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -458,15 +428,15 @@
         "edge-cases"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Edge Cases clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Edge Cases from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-edge-cases",
-      "animationComponent": "InterviewPreparationEdgeCasesAnimation",
-      "aiContext": "Interview Preparation / Edge Cases: Learn Edge Cases in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Edge Cases lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Edge Cases. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Edge Cases — Choose tests that force different branches, especially boundaries and repeated values.",
+      "aiSummary": "Choose tests that force different branches, especially boundaries and repeated values.",
+      "aiPromptContext": "Explain the worked example for Edge Cases using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "edge-cases",
@@ -483,8 +453,8 @@
           "edge-cases"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time per linear-search test",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -509,19 +479,13 @@
         "Dry-run Edge Cases on two edge cases.",
         "Explain Edge Cases complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-edge-cases.py",
-          "code": "def interview_preparation_edge_cases(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_edge_cases([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "mock-interview-flow": {
       "lessonId": "interview-preparation.mock-interview-flow",
       "chapter": "Interview Preparation",
       "title": "Mock Interview Flow",
-      "summary": "Learn Mock Interview Flow in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A mock interview should connect the contract, reasoning and tests to one concrete solution.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -534,15 +498,15 @@
         "mock-interview-flow"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Mock Interview Flow clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Mock Interview Flow from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-mock-interview-flow",
-      "animationComponent": "InterviewPreparationMockInterviewFlowAnimation",
-      "aiContext": "Interview Preparation / Mock Interview Flow: Learn Mock Interview Flow in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Mock Interview Flow lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Mock Interview Flow. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Mock Interview Flow — A mock interview should connect the contract, reasoning and tests to one concrete solution.",
+      "aiSummary": "A mock interview should connect the contract, reasoning and tests to one concrete solution.",
+      "aiPromptContext": "Explain the worked example for Mock Interview Flow using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "mock-interview-flow",
@@ -559,8 +523,8 @@
           "mock-interview-flow"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space for the example scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -585,19 +549,13 @@
         "Dry-run Mock Interview Flow on two edge cases.",
         "Explain Mock Interview Flow complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-mock-interview-flow.py",
-          "code": "def interview_preparation_mock_interview_flow(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_mock_interview_flow([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "interview-preparation.practice",
       "chapter": "Interview Preparation",
       "title": "Practice",
-      "summary": "Learn Practice in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Mock Interview Flow — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -610,15 +568,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Mock Interview Flow from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-practice",
-      "animationComponent": "InterviewPreparationPracticeAnimation",
-      "aiContext": "Interview Preparation / Practice: Learn Practice in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Practice — A mock interview should connect the contract, reasoning and tests to one concrete solution.",
+      "aiSummary": "A mock interview should connect the contract, reasoning and tests to one concrete solution.",
+      "aiPromptContext": "Explain the worked example for Mock Interview Flow using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "practice",
@@ -635,8 +593,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space for the example scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -661,19 +619,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-practice.py",
-          "code": "def interview_preparation_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "interview-preparation.interview-questions",
       "chapter": "Interview Preparation",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Edge Cases — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -686,15 +638,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Edge Cases from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-interview-questions",
-      "animationComponent": "InterviewPreparationInterviewQuestionsAnimation",
-      "aiContext": "Interview Preparation / Interview Questions: Learn Interview Questions in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Interview Questions — Choose tests that force different branches, especially boundaries and repeated values.",
+      "aiSummary": "Choose tests that force different branches, especially boundaries and repeated values.",
+      "aiPromptContext": "Explain the worked example for Edge Cases using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "interview-questions",
@@ -711,8 +663,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time per linear-search test",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -737,19 +689,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-interview-questions.py",
-          "code": "def interview_preparation_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "interview-preparation.revision-summary",
       "chapter": "Interview Preparation",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Brute Force To Optimal — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -762,15 +708,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Interview Preparation: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Brute Force To Optimal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "interview-preparation-revision-summary",
-      "animationComponent": "InterviewPreparationRevisionSummaryAnimation",
-      "aiContext": "Interview Preparation / Revision Summary: Learn Revision Summary in Interview Preparation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Interview Preparation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Interview Preparation: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Interview Preparation / Revision Summary — Improve a brute-force pair search by storing information from earlier elements.",
+      "aiSummary": "Improve a brute-force pair search by storing information from earlier elements.",
+      "aiPromptContext": "Explain the worked example for Brute Force To Optimal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "interview-preparation",
         "lessonSlug": "revision-summary",
@@ -787,8 +733,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(n) space with a hash set",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "interview-preparation/introduction"
       ],
@@ -813,13 +759,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "interview-preparation-revision-summary.py",
-          "code": "def interview_preparation_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(interview_preparation_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

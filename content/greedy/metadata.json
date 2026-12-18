@@ -1,7 +1,7 @@
 {
   "chapterId": "greedy",
   "title": "Greedy",
-  "description": "Greedy topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Greedy Choice Property, Activity Selection, Fractional Knapsack and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "greedy-introduction",
-      "component": "GreedyIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "greedy-choice-property": {
       "animationId": "greedy-greedy-choice-property",
-      "component": "GreedyGreedyChoicePropertyAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "activity-selection": {
       "animationId": "greedy-activity-selection",
-      "component": "GreedyActivitySelectionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "fractional-knapsack": {
       "animationId": "greedy-fractional-knapsack",
-      "component": "GreedyFractionalKnapsackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interval-scheduling": {
       "animationId": "greedy-interval-scheduling",
-      "component": "GreedyIntervalSchedulingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "huffman-coding": {
       "animationId": "greedy-huffman-coding",
-      "component": "GreedyHuffmanCodingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "proof-strategy": {
       "animationId": "greedy-proof-strategy",
-      "component": "GreedyProofStrategyAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "greedy-practice",
-      "component": "GreedyPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "greedy-interview-questions",
-      "component": "GreedyInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "greedy-revision-summary",
-      "component": "GreedyRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "greedy.introduction",
       "chapter": "Greedy",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Greedy Choice Property — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Greedy: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Greedy Choice Property from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-introduction",
-      "animationComponent": "GreedyIntroductionAnimation",
-      "aiContext": "Greedy / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Introduction — A greedy rule needs a proof that its local decision preserves an optimal solution.",
+      "aiSummary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
+      "aiPromptContext": "Explain the worked example for Greedy Choice Property using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time to sort and O(n) time to scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-introduction.py",
-          "code": "def greedy_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "greedy-choice-property": {
       "lessonId": "greedy.greedy-choice-property",
       "chapter": "Greedy",
       "title": "Greedy Choice Property",
-      "summary": "Learn Greedy Choice Property in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "greedy-choice-property"
       ],
       "learningObjectives": [
-        "Explain Greedy: Greedy Choice Property clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Greedy Choice Property from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-greedy-choice-property",
-      "animationComponent": "GreedyGreedyChoicePropertyAnimation",
-      "aiContext": "Greedy / Greedy Choice Property: Learn Greedy Choice Property in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Greedy Choice Property lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Greedy Choice Property. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Greedy Choice Property — A greedy rule needs a proof that its local decision preserves an optimal solution.",
+      "aiSummary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
+      "aiPromptContext": "Explain the worked example for Greedy Choice Property using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "greedy-choice-property",
@@ -181,8 +175,8 @@
           "greedy-choice-property"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time to sort and O(n) time to scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Greedy Choice Property on two edge cases.",
         "Explain Greedy Choice Property complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-greedy-choice-property.py",
-          "code": "def greedy_greedy_choice_property(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_greedy_choice_property([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "activity-selection": {
       "lessonId": "greedy.activity-selection",
       "chapter": "Greedy",
       "title": "Activity Selection",
-      "summary": "Learn Activity Selection in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Select the maximum number of non-overlapping activities by increasing finish time.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "activity-selection"
       ],
       "learningObjectives": [
-        "Explain Greedy: Activity Selection clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Activity Selection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-activity-selection",
-      "animationComponent": "GreedyActivitySelectionAnimation",
-      "aiContext": "Greedy / Activity Selection: Learn Activity Selection in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Activity Selection lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Activity Selection. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Activity Selection — Select the maximum number of non-overlapping activities by increasing finish time.",
+      "aiSummary": "Select the maximum number of non-overlapping activities by increasing finish time.",
+      "aiPromptContext": "Explain the worked example for Activity Selection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "activity-selection",
@@ -257,8 +245,8 @@
           "activity-selection"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time including sorting",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -286,8 +274,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "greedy-activity-selection.py",
-          "code": "def greedy_activity_selection(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_activity_selection([3, 1, 4, 1, 5]))"
+          "filename": "activity-selection.py",
+          "code": "activities = [(1, 2), (1, 4), (3, 5), (5, 6)]\nend, count = -float(\"inf\"), 0\nfor start, finish in sorted(activities, key=lambda a: a[1]):\n    if start >= end:\n        count += 1\n        end = finish\nprint(count)  # 3"
         }
       ]
     },
@@ -295,7 +283,7 @@
       "lessonId": "greedy.fractional-knapsack",
       "chapter": "Greedy",
       "title": "Fractional Knapsack",
-      "summary": "Learn Fractional Knapsack in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "When items can be divided, taking the highest value per unit weight first maximizes value.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +296,15 @@
         "fractional-knapsack"
       ],
       "learningObjectives": [
-        "Explain Greedy: Fractional Knapsack clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Fractional Knapsack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-fractional-knapsack",
-      "animationComponent": "GreedyFractionalKnapsackAnimation",
-      "aiContext": "Greedy / Fractional Knapsack: Learn Fractional Knapsack in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Fractional Knapsack lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Fractional Knapsack. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Fractional Knapsack — When items can be divided, taking the highest value per unit weight first maximizes value.",
+      "aiSummary": "When items can be divided, taking the highest value per unit weight first maximizes value.",
+      "aiPromptContext": "Explain the worked example for Fractional Knapsack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "fractional-knapsack",
@@ -333,8 +321,8 @@
           "fractional-knapsack"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -359,19 +347,13 @@
         "Dry-run Fractional Knapsack on two edge cases.",
         "Explain Fractional Knapsack complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-fractional-knapsack.py",
-          "code": "def greedy_fractional_knapsack(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_fractional_knapsack([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interval-scheduling": {
       "lessonId": "greedy.interval-scheduling",
       "chapter": "Greedy",
       "title": "Interval Scheduling",
-      "summary": "Learn Interval Scheduling in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +366,15 @@
         "interval-scheduling"
       ],
       "learningObjectives": [
-        "Explain Greedy: Interval Scheduling clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Interval Scheduling from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-interval-scheduling",
-      "animationComponent": "GreedyIntervalSchedulingAnimation",
-      "aiContext": "Greedy / Interval Scheduling: Learn Interval Scheduling in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interval Scheduling lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Interval Scheduling. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Interval Scheduling — For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
+      "aiSummary": "For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
+      "aiPromptContext": "Explain the worked example for Interval Scheduling using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "interval-scheduling",
@@ -409,8 +391,8 @@
           "interval-scheduling"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -435,19 +417,13 @@
         "Dry-run Interval Scheduling on two edge cases.",
         "Explain Interval Scheduling complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-interval-scheduling.py",
-          "code": "def greedy_interval_scheduling(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_interval_scheduling([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "huffman-coding": {
       "lessonId": "greedy.huffman-coding",
       "chapter": "Greedy",
       "title": "Huffman Coding",
-      "summary": "Learn Huffman Coding in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +436,15 @@
         "huffman-coding"
       ],
       "learningObjectives": [
-        "Explain Greedy: Huffman Coding clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Huffman Coding from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-huffman-coding",
-      "animationComponent": "GreedyHuffmanCodingAnimation",
-      "aiContext": "Greedy / Huffman Coding: Learn Huffman Coding in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Huffman Coding lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Huffman Coding. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Huffman Coding — Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
+      "aiSummary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
+      "aiPromptContext": "Explain the worked example for Huffman Coding using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "huffman-coding",
@@ -485,8 +461,8 @@
           "huffman-coding"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(k log k) time and O(k) space for k symbols",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -514,8 +490,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "greedy-huffman-coding.py",
-          "code": "def greedy_huffman_coding(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_huffman_coding([3, 1, 4, 1, 5]))"
+          "filename": "huffman-coding.py",
+          "code": "from heapq import heapify, heappop, heappush\nweights, cost = [2, 3, 7, 8], 0\nheapify(weights)\nwhile len(weights) > 1:\n    merged = heappop(weights) + heappop(weights)\n    cost += merged\n    heappush(weights, merged)\nprint(cost)  # 37"
         }
       ]
     },
@@ -523,7 +499,7 @@
       "lessonId": "greedy.proof-strategy",
       "chapter": "Greedy",
       "title": "Proof Strategy",
-      "summary": "Learn Proof Strategy in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +512,15 @@
         "proof-strategy"
       ],
       "learningObjectives": [
-        "Explain Greedy: Proof Strategy clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Proof Strategy from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-proof-strategy",
-      "animationComponent": "GreedyProofStrategyAnimation",
-      "aiContext": "Greedy / Proof Strategy: Learn Proof Strategy in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Proof Strategy lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Proof Strategy. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Proof Strategy — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
+      "aiSummary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
+      "aiPromptContext": "Explain the worked example for Proof Strategy using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "proof-strategy",
@@ -561,8 +537,8 @@
           "proof-strategy"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time to check a sorted interval schedule",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -587,19 +563,13 @@
         "Dry-run Proof Strategy on two edge cases.",
         "Explain Proof Strategy complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-proof-strategy.py",
-          "code": "def greedy_proof_strategy(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_proof_strategy([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "greedy.practice",
       "chapter": "Greedy",
       "title": "Practice",
-      "summary": "Learn Practice in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Proof Strategy — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +582,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Greedy: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Proof Strategy from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-practice",
-      "animationComponent": "GreedyPracticeAnimation",
-      "aiContext": "Greedy / Practice: Learn Practice in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Practice — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
+      "aiSummary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
+      "aiPromptContext": "Explain the worked example for Proof Strategy using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "practice",
@@ -637,8 +607,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time to check a sorted interval schedule",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -663,19 +633,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "greedy-practice.py",
-          "code": "def greedy_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "greedy.interview-questions",
       "chapter": "Greedy",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Huffman Coding — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +652,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Greedy: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Huffman Coding from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-interview-questions",
-      "animationComponent": "GreedyInterviewQuestionsAnimation",
-      "aiContext": "Greedy / Interview Questions: Learn Interview Questions in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Interview Questions — Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
+      "aiSummary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
+      "aiPromptContext": "Explain the worked example for Huffman Coding using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "interview-questions",
@@ -713,8 +677,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(k log k) time and O(k) space for k symbols",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -742,8 +706,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "greedy-interview-questions.py",
-          "code": "def greedy_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "huffman-coding.py",
+          "code": "from heapq import heapify, heappop, heappush\nweights, cost = [2, 3, 7, 8], 0\nheapify(weights)\nwhile len(weights) > 1:\n    merged = heappop(weights) + heappop(weights)\n    cost += merged\n    heappush(weights, merged)\nprint(cost)  # 37"
         }
       ]
     },
@@ -751,7 +715,7 @@
       "lessonId": "greedy.revision-summary",
       "chapter": "Greedy",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Greedy with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Activity Selection — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +728,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Greedy: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Activity Selection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "greedy-revision-summary",
-      "animationComponent": "GreedyRevisionSummaryAnimation",
-      "aiContext": "Greedy / Revision Summary: Learn Revision Summary in Greedy with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Greedy, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Greedy: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Greedy / Revision Summary — Select the maximum number of non-overlapping activities by increasing finish time.",
+      "aiSummary": "Select the maximum number of non-overlapping activities by increasing finish time.",
+      "aiPromptContext": "Explain the worked example for Activity Selection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "revision-summary",
@@ -789,8 +753,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time including sorting",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "greedy/introduction"
       ],
@@ -818,8 +782,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "greedy-revision-summary.py",
-          "code": "def greedy_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(greedy_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "activity-selection.py",
+          "code": "activities = [(1, 2), (1, 4), (3, 5), (5, 6)]\nend, count = -float(\"inf\"), 0\nfor start, finish in sorted(activities, key=lambda a: a[1]):\n    if start >= end:\n        count += 1\n        end = finish\nprint(count)  # 3"
         }
       ]
     }

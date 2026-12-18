@@ -123,6 +123,7 @@ export type ChapterSummary = {
 };
 
 export type Lesson = {
+  trace: import("@/core/visualization/trace.mjs").Trace | null;
   chapter: ChapterSummary;
   lesson: LessonSummary;
   markdown: string;

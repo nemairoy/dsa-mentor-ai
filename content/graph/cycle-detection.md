@@ -1,49 +1,20 @@
-# Graph: Cycle Detection
+# Graph — Cycle Detection
 
-## Goal
-Learn Cycle Detection in Graph with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Cycle Detection is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.
 
-## Step-by-step example
-Use this trace to understand Graph: Cycle Detection before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. Begin at A and follow the edge to B. <!--3d graph *A B C D@01,12,20,23-->
+2. Ignore the edge back to parent A and continue to C. <!--3d graph +A *B C D@01,12,20,23-->
+3. C connects to visited A, which is not its parent B. The cycle is A → B → C → A. <!--3d graph +A +B *C D@01,12,20,23-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+## Cost
 
-## Python code
-
-```python
-def graph_cycle_detection(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(graph_cycle_detection([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Graph: Cycle Detection, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V + E) time and O(V) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Cycle Detection example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

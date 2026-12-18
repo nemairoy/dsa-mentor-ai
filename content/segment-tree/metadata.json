@@ -1,7 +1,7 @@
 {
   "chapterId": "segment-tree",
   "title": "Segment Tree",
-  "description": "Segment Tree topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Range Query Model, Build, Range Query and more through worked examples.",
   "difficulty": "Advanced",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "segment-tree-introduction",
-      "component": "SegmentTreeIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "range-query-model": {
       "animationId": "segment-tree-range-query-model",
-      "component": "SegmentTreeRangeQueryModelAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "build": {
       "animationId": "segment-tree-build",
-      "component": "SegmentTreeBuildAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "range-query": {
       "animationId": "segment-tree-range-query",
-      "component": "SegmentTreeRangeQueryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "point-update": {
       "animationId": "segment-tree-point-update",
-      "component": "SegmentTreePointUpdateAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lazy-propagation": {
       "animationId": "segment-tree-lazy-propagation",
-      "component": "SegmentTreeLazyPropagationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "min-max-sum-queries": {
       "animationId": "segment-tree-min-max-sum-queries",
-      "component": "SegmentTreeMinMaxSumQueriesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "segment-tree-practice",
-      "component": "SegmentTreePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "segment-tree-interview-questions",
-      "component": "SegmentTreeInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "segment-tree-revision-summary",
-      "component": "SegmentTreeRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "segment-tree.introduction",
       "chapter": "Segment Tree",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Range Query Model — Trace the first move and identify the rule behind it.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Range Query Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-introduction",
-      "animationComponent": "SegmentTreeIntroductionAnimation",
-      "aiContext": "Segment Tree / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Introduction — An inclusive range query combines the requested positions using an associative operation.",
+      "aiSummary": "An inclusive range query combines the requested positions using an associative operation.",
+      "aiPromptContext": "Explain the worked example for Range Query Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a direct scan or O(log n) per segment-tree query",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-introduction.py",
-          "code": "def segment_tree_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "range-query-model": {
       "lessonId": "segment-tree.range-query-model",
       "chapter": "Segment Tree",
       "title": "Range Query Model",
-      "summary": "Learn Range Query Model in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An inclusive range query combines the requested positions using an associative operation.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "range-query-model"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Range Query Model clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Range Query Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-range-query-model",
-      "animationComponent": "SegmentTreeRangeQueryModelAnimation",
-      "aiContext": "Segment Tree / Range Query Model: Learn Range Query Model in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Range Query Model lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Range Query Model. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Range Query Model — An inclusive range query combines the requested positions using an associative operation.",
+      "aiSummary": "An inclusive range query combines the requested positions using an associative operation.",
+      "aiPromptContext": "Explain the worked example for Range Query Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "range-query-model",
@@ -181,8 +175,8 @@
           "range-query-model"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a direct scan or O(log n) per segment-tree query",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Range Query Model on two edge cases.",
         "Explain Range Query Model complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-range-query-model.py",
-          "code": "def segment_tree_range_query_model(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_range_query_model([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "build": {
       "lessonId": "segment-tree.build",
       "chapter": "Segment Tree",
       "title": "Build",
-      "summary": "Learn Build in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A sum segment tree stores input values in leaves and range sums in parents.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "build"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Build clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Build from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-build",
-      "animationComponent": "SegmentTreeBuildAnimation",
-      "aiContext": "Segment Tree / Build: Learn Build in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Build lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Build. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Build — A sum segment tree stores input values in leaves and range sums in parents.",
+      "aiSummary": "A sum segment tree stores input values in leaves and range sums in parents.",
+      "aiPromptContext": "Explain the worked example for Build using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "build",
@@ -257,8 +245,8 @@
           "build"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -286,8 +274,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "segment-tree-build.py",
-          "code": "def segment_tree_build(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_build([3, 1, 4, 1, 5]))"
+          "filename": "build.py",
+          "code": "values = [2, 1, 5, 3]\nn = len(values)\ntree = [0] * n + values\nfor i in range(n - 1, 0, -1):\n    tree[i] = tree[2*i] + tree[2*i+1]\nprint(tree[1])  # 11"
         }
       ]
     },
@@ -295,7 +283,7 @@
       "lessonId": "segment-tree.range-query",
       "chapter": "Segment Tree",
       "title": "Range Query",
-      "summary": "Learn Range Query in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Use a stored aggregate for a fully covered interval. Descend only through partial overlaps.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -307,15 +295,15 @@
         "tree"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Range Query clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Range Query from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-range-query",
-      "animationComponent": "SegmentTreeRangeQueryAnimation",
-      "aiContext": "Segment Tree / Range Query: Learn Range Query in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Range Query lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Range Query. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Range Query — Use a stored aggregate for a fully covered interval. Descend only through partial overlaps.",
+      "aiSummary": "Use a stored aggregate for a fully covered interval. Descend only through partial overlaps.",
+      "aiPromptContext": "Explain the worked example for Range Query using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "range-query",
@@ -331,8 +319,8 @@
           "tree"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) time per range query",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -357,19 +345,13 @@
         "Dry-run Range Query on two edge cases.",
         "Explain Range Query complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-range-query.py",
-          "code": "def segment_tree_range_query(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_range_query([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "point-update": {
       "lessonId": "segment-tree.point-update",
       "chapter": "Segment Tree",
       "title": "Point Update",
-      "summary": "Learn Point Update in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Changing one value affects only its leaf and ancestors.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -382,15 +364,15 @@
         "point-update"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Point Update clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Point Update from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-point-update",
-      "animationComponent": "SegmentTreePointUpdateAnimation",
-      "aiContext": "Segment Tree / Point Update: Learn Point Update in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Point Update lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Point Update. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Point Update — Changing one value affects only its leaf and ancestors.",
+      "aiSummary": "Changing one value affects only its leaf and ancestors.",
+      "aiPromptContext": "Explain the worked example for Point Update using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "point-update",
@@ -407,8 +389,8 @@
           "point-update"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -433,19 +415,13 @@
         "Dry-run Point Update on two edge cases.",
         "Explain Point Update complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-point-update.py",
-          "code": "def segment_tree_point_update(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_point_update([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "lazy-propagation": {
       "lessonId": "segment-tree.lazy-propagation",
       "chapter": "Segment Tree",
       "title": "Lazy Propagation",
-      "summary": "Learn Lazy Propagation in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Lazy propagation updates a covered aggregate immediately and defers work on descendants until needed.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -458,15 +434,15 @@
         "lazy-propagation"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Lazy Propagation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lazy Propagation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-lazy-propagation",
-      "animationComponent": "SegmentTreeLazyPropagationAnimation",
-      "aiContext": "Segment Tree / Lazy Propagation: Learn Lazy Propagation in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Lazy Propagation lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Lazy Propagation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Lazy Propagation — Lazy propagation updates a covered aggregate immediately and defers work on descendants until needed.",
+      "aiSummary": "Lazy propagation updates a covered aggregate immediately and defers work on descendants until needed.",
+      "aiPromptContext": "Explain the worked example for Lazy Propagation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "lazy-propagation",
@@ -483,8 +459,8 @@
           "lazy-propagation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) time per range add or sum with lazy tags",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -509,19 +485,13 @@
         "Dry-run Lazy Propagation on two edge cases.",
         "Explain Lazy Propagation complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-lazy-propagation.py",
-          "code": "def segment_tree_lazy_propagation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_lazy_propagation([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "min-max-sum-queries": {
       "lessonId": "segment-tree.min-max-sum-queries",
       "chapter": "Segment Tree",
       "title": "Min Max Sum Queries",
-      "summary": "Learn Min Max Sum Queries in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -534,15 +504,15 @@
         "min-max-sum-queries"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Min Max Sum Queries clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Min Max Sum Queries from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-min-max-sum-queries",
-      "animationComponent": "SegmentTreeMinMaxSumQueriesAnimation",
-      "aiContext": "Segment Tree / Min Max Sum Queries: Learn Min Max Sum Queries in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Min Max Sum Queries lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Min Max Sum Queries. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Min Max Sum Queries — The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.",
+      "aiSummary": "The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.",
+      "aiPromptContext": "Explain the worked example for Min Max Sum Queries using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "min-max-sum-queries",
@@ -559,8 +529,8 @@
           "min-max-sum-queries"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) per range query after O(n) construction",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -585,19 +555,13 @@
         "Dry-run Min Max Sum Queries on two edge cases.",
         "Explain Min Max Sum Queries complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-min-max-sum-queries.py",
-          "code": "def segment_tree_min_max_sum_queries(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_min_max_sum_queries([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "segment-tree.practice",
       "chapter": "Segment Tree",
       "title": "Practice",
-      "summary": "Learn Practice in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Min Max Sum Queries — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -610,15 +574,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Min Max Sum Queries from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-practice",
-      "animationComponent": "SegmentTreePracticeAnimation",
-      "aiContext": "Segment Tree / Practice: Learn Practice in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Practice — The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.",
+      "aiSummary": "The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.",
+      "aiPromptContext": "Explain the worked example for Min Max Sum Queries using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "practice",
@@ -635,8 +599,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) per range query after O(n) construction",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -661,19 +625,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-practice.py",
-          "code": "def segment_tree_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "segment-tree.interview-questions",
       "chapter": "Segment Tree",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Lazy Propagation — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -686,15 +644,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lazy Propagation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-interview-questions",
-      "animationComponent": "SegmentTreeInterviewQuestionsAnimation",
-      "aiContext": "Segment Tree / Interview Questions: Learn Interview Questions in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Interview Questions — Lazy propagation updates a covered aggregate immediately and defers work on descendants until needed.",
+      "aiSummary": "Lazy propagation updates a covered aggregate immediately and defers work on descendants until needed.",
+      "aiPromptContext": "Explain the worked example for Lazy Propagation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "interview-questions",
@@ -711,8 +669,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) time per range add or sum with lazy tags",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -737,19 +695,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "segment-tree-interview-questions.py",
-          "code": "def segment_tree_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "segment-tree.revision-summary",
       "chapter": "Segment Tree",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Segment Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Build — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -762,15 +714,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Segment Tree: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Build from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "segment-tree-revision-summary",
-      "animationComponent": "SegmentTreeRevisionSummaryAnimation",
-      "aiContext": "Segment Tree / Revision Summary: Learn Revision Summary in Segment Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Segment Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Segment Tree: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Segment Tree / Revision Summary — A sum segment tree stores input values in leaves and range sums in parents.",
+      "aiSummary": "A sum segment tree stores input values in leaves and range sums in parents.",
+      "aiPromptContext": "Explain the worked example for Build using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "segment-tree",
         "lessonSlug": "revision-summary",
@@ -787,8 +739,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "segment-tree/introduction"
       ],
@@ -816,8 +768,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "segment-tree-revision-summary.py",
-          "code": "def segment_tree_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(segment_tree_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "build.py",
+          "code": "values = [2, 1, 5, 3]\nn = len(values)\ntree = [0] * n + values\nfor i in range(n - 1, 0, -1):\n    tree[i] = tree[2*i] + tree[2*i+1]\nprint(tree[1])  # 11"
         }
       ]
     }

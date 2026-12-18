@@ -1,49 +1,20 @@
-# Big O: Drop Constants
+# Big O — Drop Constants
 
-## Goal
-Learn Drop Constants in Big O with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Drop Constants is a focused part of Big O. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A constant multiplier changes the amount of work but leaves its growth class unchanged.
 
-## Step-by-step example
-Use this trace to understand Big O: Drop Constants before writing code.
+## Worked example
 
-Input: `n = number of items`
+1. At input size 2 a single pass costs 2 visits. <!--3d bars *2 4 6-->
+2. Two passes need 4 visits. <!--3d bars 2 *4 6-->
+3. Three need 6. At any size the cost stays exactly 3n, bounded by a constant times n. <!--3d bars 2 4 +6-->
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+## Cost
 
-## Python code
-
-```python
-def big_o_drop_constants(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(big_o_drop_constants([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big O: Drop Constants, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time for any fixed number of full passes.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Drop Constants example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

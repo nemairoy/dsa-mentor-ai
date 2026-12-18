@@ -1,49 +1,28 @@
-# Stack: Interview Questions
+# Stack — Interview Questions
 
-## Goal
-Learn Interview Questions in Stack with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Stack. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Stack: Interview Questions before writing code.
+A linked stack stores its top at the head, so no tail scan is needed.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty stack: [].
-2. Push 3 first, so the stack becomes [3] and top is 3.
-3. Push 1, then 4, then 1, then 5. Each new value is placed above the previous top.
-4. After all pushes the stack is [3, 1, 4, 1, 5], where 3 is the oldest value and 5 is the top.
-5. Because stack follows LIFO, popping removes values in this order: 5, 1, 4, 1, 3.
+1. Head B points to A. <!--3d chain *B A-->
+2. Create C with its next pointer set to B, then make C the head. <!--3d chain *C B A-->
+3. Pop C by advancing the head to B. The suffix was never copied. <!--3d chain +B A-->
 
-## Python code
+## Cost
 
-```python
-def stack_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) time per push or pop.
 
-print(stack_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-A stack behaves like plates kept one above another. The first inserted value stays at the bottom, and every later value sits on top of it. In the example, 3 enters first, then 1, 4, 1, and finally 5. Since 5 was inserted last, it must be removed first. This is the core LIFO rule: last in, first out. If this trace is still unclear, open the AI Tutor and ask it to dry-run the same stack step by step.
-
-For Stack: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(1) for push, pop, peek, and is-empty.
-- Space: O(n) for n stored items.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Implementation Linked List?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Implementation Linked List example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

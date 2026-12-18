@@ -1,49 +1,30 @@
-# Mathematics: Introduction
+# Mathematics — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Introduction before writing code.
+The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Find the GCD and LCM of 12 and 18. <!--3d row *12 *18-->
+2. Divide 18 by 12 to leave 6. Twelve divides evenly by 6, giving GCD 6. <!--3d row 12 18 *6-->
+3. Compute (12 ÷ 6) × 18 = 36 for the LCM. Dividing first reduces overflow risk. <!--3d row +6 +36-->
 
-## Python code
+## Cost
 
-```python
-def mathematics_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(log min(a, b)) remainder steps for positive integers.
 
-print(mathematics_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Mathematics: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Modular Arithmetic — Modular arithmetic groups integers by their remainder after division by a positive modulus.
+- Prime Checking — A composite number has a factor no larger than its square root, so testing larger candidates is unnecessary.
+- Sieve Of Eratosthenes — The sieve marks multiples of each prime, beginning at its square because smaller multiples were covered earlier.
+- Combinatorics — A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.
+- Fast Exponentiation — Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Gcd Lcm example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

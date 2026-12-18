@@ -45,7 +45,7 @@ export function GoogleSignInButton({ className, compactOnMobile = false }: Googl
         }}
       >
         <LogIn aria-hidden={true} size={18} />
-        {isLoading ? "Opening Google..." : compactOnMobile ? <><span className="hidden sm:inline">Continue with Google</span><span className="sm:hidden">Sign in</span></> : "Continue with Google"}
+        {isLoading ? (compactOnMobile ? "Opening..." : "Opening Google...") : compactOnMobile ? <><span className="hidden sm:inline">Continue with Google</span><span className="sm:hidden">Sign in</span></> : "Continue with Google"}
       </Button>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </div>

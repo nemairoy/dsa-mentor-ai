@@ -1,49 +1,31 @@
-# Fenwick Tree: Revision Summary
+# Fenwick Tree — Revision Summary
 
-## Goal
-Learn Revision Summary in Fenwick Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Fenwick Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Fenwick Tree: Revision Summary before writing code.
+The least significant set bit gives the interval length of a Fenwick cell.
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+## Worked example
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
+1. Index 12 is binary 1100. <!--3d row *1 1 0 0-->
+2. The rightmost one occupies the fours place. <!--3d row 1 *1 ~0 ~0-->
+3. The expression i AND −i isolates 0100, so cell 12 spans four positions. <!--3d row ~0 +1 ~0 ~0-->
 
-## Python code
+## Cost
 
-```python
-def fenwick_tree_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) for a fixed-width index.
 
-print(fenwick_tree_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
-
-For Fenwick Tree: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A Fenwick tree stores sums of overlapping suffixes of prefixes. The structure uses one-based indices.
+- The least significant set bit gives the interval length of a Fenwick cell.
+- Read a one-based Fenwick prefix by repeatedly subtracting the lowest set bit.
+- A point increment propagates by repeatedly adding the lowest set bit to the one-based index.
+- An inclusive range sum equals the prefix ending at the right boundary minus the prefix before the left boundary.
+- Fenwick trees are compact for additive prefixes. Segment trees also support associative queries without inverses.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Lsb example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

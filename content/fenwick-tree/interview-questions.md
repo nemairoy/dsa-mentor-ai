@@ -1,49 +1,28 @@
-# Fenwick Tree: Interview Questions
+# Fenwick Tree — Interview Questions
 
-## Goal
-Learn Interview Questions in Fenwick Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Fenwick Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Fenwick Tree: Interview Questions before writing code.
+An inclusive range sum equals the prefix ending at the right boundary minus the prefix before the left boundary.
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+## Worked example
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
+1. For one-based positions 2 through 4, the full prefix sum is 11. <!--3d row1 2 1 5 *3-->
+2. The prefix before position 2 contains only 2. <!--3d row1 *2 1 5 3-->
+3. Subtract to get 11 − 2 = 9. <!--3d row1 ~2 +1 +5 +3-->
 
-## Python code
+## Cost
 
-```python
-def fenwick_tree_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(log n) time.
 
-print(fenwick_tree_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
-
-For Fenwick Tree: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Range Sum Query?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Range Sum Query example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,30 @@
-# Bit Manipulation: Introduction
+# Bit Manipulation — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Bit Manipulation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Bit Manipulation: Introduction before writing code.
+Binary place values double from right to left.
 
-Input: `x = 10 (binary 1010), k = 1`
+## Worked example
 
-1. Build a mask using 1 << k.
-2. For k = 1, mask is binary 0010.
-3. Use x & mask to check whether bit k is on.
-4. Use x | mask to set, x & ~mask to clear, and x ^ mask to toggle.
-5. Only the selected bit should change unless the operation says otherwise.
+1. The leftmost 1 in 1010 contributes 8. <!--3d row *1 0 1 0-->
+2. The next set bit contributes 2. <!--3d row +1 ~0 *1 0-->
+3. Zero bits contribute nothing. The value is 8 + 2 = 10. <!--3d row +1 ~0 +1 ~0-->
 
-## Python code
+## Cost
 
-```python
-def bit_manipulation_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(log n) digits for a positive integer.
 
-print(bit_manipulation_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Bit manipulation is easier when you name the exact bit position. A mask selects that bit. AND checks, OR sets, XOR toggles, and shift moves bit positions.
-
-For Bit Manipulation: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- And Or Xor — AND requires both bits, OR requires either bit and XOR requires different bits.
+- Shifts — A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.
+- Set Clear Toggle Bit — A one-bit mask isolates the position to change while preserving other bits.
+- Check Power Of Two — A positive power of two contains exactly one set bit.
+- Bitmasking — A bitmask represents membership using one bit per item.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Binary Representation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

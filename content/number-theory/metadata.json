@@ -1,7 +1,7 @@
 {
   "chapterId": "number-theory",
   "title": "Number Theory",
-  "description": "Number Theory topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Divisibility, Gcd Euclid, Sieve and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "number-theory-introduction",
-      "component": "NumberTheoryIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "divisibility": {
       "animationId": "number-theory-divisibility",
-      "component": "NumberTheoryDivisibilityAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "gcd-euclid": {
       "animationId": "number-theory-gcd-euclid",
-      "component": "NumberTheoryGcdEuclidAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sieve": {
       "animationId": "number-theory-sieve",
-      "component": "NumberTheorySieveAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "prime-factorization": {
       "animationId": "number-theory-prime-factorization",
-      "component": "NumberTheoryPrimeFactorizationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "modular-inverse": {
       "animationId": "number-theory-modular-inverse",
-      "component": "NumberTheoryModularInverseAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "chinese-remainder-theorem": {
       "animationId": "number-theory-chinese-remainder-theorem",
-      "component": "NumberTheoryChineseRemainderTheoremAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "number-theory-practice",
-      "component": "NumberTheoryPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "number-theory-interview-questions",
-      "component": "NumberTheoryInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "number-theory-revision-summary",
-      "component": "NumberTheoryRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "number-theory.introduction",
       "chapter": "Number Theory",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Divisibility — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Divisibility from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-introduction",
-      "animationComponent": "NumberTheoryIntroductionAnimation",
-      "aiContext": "Number Theory / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Introduction — An integer d divides n exactly when d is nonzero and the remainder is zero.",
+      "aiSummary": "An integer d divides n exactly when d is nonzero and the remainder is zero.",
+      "aiPromptContext": "Explain the worked example for Divisibility using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) remainder operation on fixed-width integers",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "number-theory-introduction.py",
-          "code": "def number_theory_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "divisibility": {
       "lessonId": "number-theory.divisibility",
       "chapter": "Number Theory",
       "title": "Divisibility",
-      "summary": "Learn Divisibility in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An integer d divides n exactly when d is nonzero and the remainder is zero.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "divisibility"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Divisibility clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Divisibility from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-divisibility",
-      "animationComponent": "NumberTheoryDivisibilityAnimation",
-      "aiContext": "Number Theory / Divisibility: Learn Divisibility in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Divisibility lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Divisibility. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Divisibility — An integer d divides n exactly when d is nonzero and the remainder is zero.",
+      "aiSummary": "An integer d divides n exactly when d is nonzero and the remainder is zero.",
+      "aiPromptContext": "Explain the worked example for Divisibility using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "divisibility",
@@ -181,8 +175,8 @@
           "divisibility"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) remainder operation on fixed-width integers",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Divisibility on two edge cases.",
         "Explain Divisibility complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "number-theory-divisibility.py",
-          "code": "def number_theory_divisibility(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_divisibility([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "gcd-euclid": {
       "lessonId": "number-theory.gcd-euclid",
       "chapter": "Number Theory",
       "title": "Gcd Euclid",
-      "summary": "Learn Gcd Euclid in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "gcd-euclid"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Gcd Euclid clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Gcd Euclid from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-gcd-euclid",
-      "animationComponent": "NumberTheoryGcdEuclidAnimation",
-      "aiContext": "Number Theory / Gcd Euclid: Learn Gcd Euclid in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Gcd Euclid lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Gcd Euclid. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Gcd Euclid — Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).",
+      "aiSummary": "Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).",
+      "aiPromptContext": "Explain the worked example for Gcd Euclid using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "gcd-euclid",
@@ -257,8 +245,8 @@
           "gcd-euclid"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(a, b)) remainder steps for positive inputs",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -286,8 +274,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "number-theory-gcd-euclid.py",
-          "code": "def number_theory_gcd_euclid(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_gcd_euclid([3, 1, 4, 1, 5]))"
+          "filename": "gcd-euclid.py",
+          "code": "a, b = 48, 18\nwhile b:\n    a, b = b, a % b\nprint(a)  # 6"
         }
       ]
     },
@@ -295,7 +283,7 @@
       "lessonId": "number-theory.sieve",
       "chapter": "Number Theory",
       "title": "Sieve",
-      "summary": "Learn Sieve in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Marking multiples once for a whole interval avoids trial division for every query.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +296,15 @@
         "sieve"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Sieve clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sieve from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-sieve",
-      "animationComponent": "NumberTheorySieveAnimation",
-      "aiContext": "Number Theory / Sieve: Learn Sieve in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sieve lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Sieve. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Sieve — Marking multiples once for a whole interval avoids trial division for every query.",
+      "aiSummary": "Marking multiples once for a whole interval avoids trial division for every query.",
+      "aiPromptContext": "Explain the worked example for Sieve using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "sieve",
@@ -333,8 +321,8 @@
           "sieve"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log log n) time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -362,8 +350,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "number-theory-sieve.py",
-          "code": "def number_theory_sieve(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_sieve([3, 1, 4, 1, 5]))"
+          "filename": "sieve.py",
+          "code": "n = 9\nprime = [False, False] + [True] * (n - 1)\nfor p in range(2, int(n ** 0.5) + 1):\n    if prime[p]:\n        for x in range(p*p, n + 1, p):\n            prime[x] = False\nprint([i for i, ok in enumerate(prime) if ok])  # [2, 3, 5, 7]"
         }
       ]
     },
@@ -371,7 +359,7 @@
       "lessonId": "number-theory.prime-factorization",
       "chapter": "Number Theory",
       "title": "Prime Factorization",
-      "summary": "Learn Prime Factorization in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Divide out each candidate completely before advancing to the next possible prime factor.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +372,15 @@
         "prime-factorization"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Prime Factorization clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Prime Factorization from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-prime-factorization",
-      "animationComponent": "NumberTheoryPrimeFactorizationAnimation",
-      "aiContext": "Number Theory / Prime Factorization: Learn Prime Factorization in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Prime Factorization lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Prime Factorization. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Prime Factorization — Divide out each candidate completely before advancing to the next possible prime factor.",
+      "aiSummary": "Divide out each candidate completely before advancing to the next possible prime factor.",
+      "aiPromptContext": "Explain the worked example for Prime Factorization using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "prime-factorization",
@@ -409,8 +397,8 @@
           "prime-factorization"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(√n) trial divisions in the worst case",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -435,19 +423,13 @@
         "Dry-run Prime Factorization on two edge cases.",
         "Explain Prime Factorization complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "number-theory-prime-factorization.py",
-          "code": "def number_theory_prime_factorization(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_prime_factorization([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "modular-inverse": {
       "lessonId": "number-theory.modular-inverse",
       "chapter": "Number Theory",
       "title": "Modular Inverse",
-      "summary": "Learn Modular Inverse in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A modular inverse exists exactly when the number and modulus are coprime.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +442,15 @@
         "modular-inverse"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Modular Inverse clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Modular Inverse from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-modular-inverse",
-      "animationComponent": "NumberTheoryModularInverseAnimation",
-      "aiContext": "Number Theory / Modular Inverse: Learn Modular Inverse in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Modular Inverse lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Modular Inverse. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Modular Inverse — A modular inverse exists exactly when the number and modulus are coprime.",
+      "aiSummary": "A modular inverse exists exactly when the number and modulus are coprime.",
+      "aiPromptContext": "Explain the worked example for Modular Inverse using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "modular-inverse",
@@ -485,8 +467,8 @@
           "modular-inverse"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log m) arithmetic steps with extended Euclid",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -514,8 +496,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "number-theory-modular-inverse.py",
-          "code": "def number_theory_modular_inverse(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_modular_inverse([3, 1, 4, 1, 5]))"
+          "filename": "modular-inverse.py",
+          "code": "print(pow(3, -1, 7))  # 5"
         }
       ]
     },
@@ -523,7 +505,7 @@
       "lessonId": "number-theory.chinese-remainder-theorem",
       "chapter": "Number Theory",
       "title": "Chinese Remainder Theorem",
-      "summary": "Learn Chinese Remainder Theorem in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +518,15 @@
         "chinese-remainder-theorem"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Chinese Remainder Theorem clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Chinese Remainder Theorem from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-chinese-remainder-theorem",
-      "animationComponent": "NumberTheoryChineseRemainderTheoremAnimation",
-      "aiContext": "Number Theory / Chinese Remainder Theorem: Learn Chinese Remainder Theorem in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Chinese Remainder Theorem lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Chinese Remainder Theorem. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Chinese Remainder Theorem — For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.",
+      "aiSummary": "For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.",
+      "aiPromptContext": "Explain the worked example for Chinese Remainder Theorem using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "chinese-remainder-theorem",
@@ -561,8 +543,8 @@
           "chinese-remainder-theorem"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(m, n)) Euclidean steps to combine two coprime moduli",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -587,19 +569,13 @@
         "Dry-run Chinese Remainder Theorem on two edge cases.",
         "Explain Chinese Remainder Theorem complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "number-theory-chinese-remainder-theorem.py",
-          "code": "def number_theory_chinese_remainder_theorem(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_chinese_remainder_theorem([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "number-theory.practice",
       "chapter": "Number Theory",
       "title": "Practice",
-      "summary": "Learn Practice in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Chinese Remainder Theorem — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +588,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Chinese Remainder Theorem from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-practice",
-      "animationComponent": "NumberTheoryPracticeAnimation",
-      "aiContext": "Number Theory / Practice: Learn Practice in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Practice — For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.",
+      "aiSummary": "For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.",
+      "aiPromptContext": "Explain the worked example for Chinese Remainder Theorem using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "practice",
@@ -637,8 +613,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(m, n)) Euclidean steps to combine two coprime moduli",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -663,19 +639,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "number-theory-practice.py",
-          "code": "def number_theory_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "number-theory.interview-questions",
       "chapter": "Number Theory",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Modular Inverse — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +658,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Modular Inverse from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-interview-questions",
-      "animationComponent": "NumberTheoryInterviewQuestionsAnimation",
-      "aiContext": "Number Theory / Interview Questions: Learn Interview Questions in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Interview Questions — A modular inverse exists exactly when the number and modulus are coprime.",
+      "aiSummary": "A modular inverse exists exactly when the number and modulus are coprime.",
+      "aiPromptContext": "Explain the worked example for Modular Inverse using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "interview-questions",
@@ -713,8 +683,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log m) arithmetic steps with extended Euclid",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -742,8 +712,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "number-theory-interview-questions.py",
-          "code": "def number_theory_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "modular-inverse.py",
+          "code": "print(pow(3, -1, 7))  # 5"
         }
       ]
     },
@@ -751,7 +721,7 @@
       "lessonId": "number-theory.revision-summary",
       "chapter": "Number Theory",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Number Theory with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Gcd Euclid — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +734,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Number Theory: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Gcd Euclid from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "number-theory-revision-summary",
-      "animationComponent": "NumberTheoryRevisionSummaryAnimation",
-      "aiContext": "Number Theory / Revision Summary: Learn Revision Summary in Number Theory with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Number Theory, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Number Theory: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Number Theory / Revision Summary — Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).",
+      "aiSummary": "Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).",
+      "aiPromptContext": "Explain the worked example for Gcd Euclid using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "number-theory",
         "lessonSlug": "revision-summary",
@@ -789,8 +759,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(a, b)) remainder steps for positive inputs",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "number-theory/introduction"
       ],
@@ -818,8 +788,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "number-theory-revision-summary.py",
-          "code": "def number_theory_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(number_theory_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "gcd-euclid.py",
+          "code": "a, b = 48, 18\nwhile b:\n    a, b = b, a % b\nprint(a)  # 6"
         }
       ]
     }

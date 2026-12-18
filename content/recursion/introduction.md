@@ -1,49 +1,42 @@
-# Recursion: Introduction
+# Recursion — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Recursion. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Recursion: Introduction before writing code.
+Each unfinished call keeps its arguments and return point on a stack.
 
-Input: `nums = [1, 2]`
+## Worked example
 
-1. At each value, make a choice: include it or skip it.
-2. For value 1, branch into paths with 1 and without 1.
-3. For value 2, again branch into include and skip.
-4. When index reaches the end, store the current path as one answer.
-5. The generated subsets are [], [1], [2], and [1, 2].
+1. To compute factorial of 3, suspend the multiplication by 3. <!--3d stack *f3-->
+2. Factorial of 2 waits for factorial of 1. <!--3d stack f3 *f2-->
+3. The base case returns 1. <!--3d stack f3 f2 *f1-->
+4. Resume the middle call and compute 2 × 1. <!--3d stack f3 +2-->
+5. Resume the first call and compute 3 × 2. <!--3d stack +6-->
 
-## Python code
+## Python example
 
 ```python
-def recursion_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(recursion_introduction([3, 1, 4, 1, 5]))
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+print(factorial(3))  # 6
 ```
 
-## Explanation
-Recursion is a chain of smaller pending calls. Backtracking adds one more idea: after exploring one choice, undo it before trying the next choice. The base case tells when a complete answer is ready.
+## Cost
 
-For Recursion: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) call frames for depth n.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## What comes next
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Base Case — A base case returns a known answer before making another recursive call.
+- Recursive Case — A recursive case reduces the input and explains how to combine the smaller answer.
+- Tree Recursion — Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.
+- Tail Recursion — A tail call returns the next call directly. An accumulator holds the work already done.
+- Recursion Vs Iteration — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Call Stack example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,29 @@
-# Algorithm Analysis: Introduction
+# Algorithm Analysis — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Algorithm Analysis. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Algorithm Analysis: Introduction before writing code.
+Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. This list has three elements, so n = 3. <!--3d row *3 9 42-->
+2. Replace 42 with 999. A scan still makes three visits. <!--3d row 3 9 *999-->
+3. Appending one item changes n to 4. A scan now makes four visits. <!--3d row 3 9 999 +1-->
 
-## Python code
+## Cost
 
-```python
-def algorithm_analysis_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time to scan n entries.
 
-print(algorithm_analysis_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Algorithm Analysis: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Operation Counting — Counting one repeatable operation gives a machine-independent measure of work.
+- Best Average Worst Case — Best, average and worst cases compare inputs of the same size under a chosen cost model.
+- Asymptotic Notation — Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.
+- Recurrence Basics — A recurrence adds the cost of recursive calls to the work done within the current call.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Input Size example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

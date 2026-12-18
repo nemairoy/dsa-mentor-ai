@@ -1,7 +1,7 @@
 {
   "chapterId": "dynamic-programming",
   "title": "Dynamic Programming",
-  "description": "Dynamic Programming topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Overlapping Subproblems, Optimal Substructure, Memoization and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "dynamic-programming-introduction",
-      "component": "DynamicProgrammingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "overlapping-subproblems": {
       "animationId": "dynamic-programming-overlapping-subproblems",
-      "component": "DynamicProgrammingOverlappingSubproblemsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "optimal-substructure": {
       "animationId": "dynamic-programming-optimal-substructure",
-      "component": "DynamicProgrammingOptimalSubstructureAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "memoization": {
       "animationId": "dynamic-programming-memoization",
-      "component": "DynamicProgrammingMemoizationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "tabulation": {
       "animationId": "dynamic-programming-tabulation",
-      "component": "DynamicProgrammingTabulationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "knapsack": {
       "animationId": "dynamic-programming-knapsack",
-      "component": "DynamicProgrammingKnapsackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lcs": {
       "animationId": "dynamic-programming-lcs",
-      "component": "DynamicProgrammingLCSAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lis": {
       "animationId": "dynamic-programming-lis",
-      "component": "DynamicProgrammingLISAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "dynamic-programming-practice",
-      "component": "DynamicProgrammingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "dynamic-programming-interview-questions",
-      "component": "DynamicProgrammingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "dynamic-programming-revision-summary",
-      "component": "DynamicProgrammingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "dynamic-programming.introduction",
       "chapter": "Dynamic Programming",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Overlapping Subproblems — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Overlapping Subproblems from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-introduction",
-      "animationComponent": "DynamicProgrammingIntroductionAnimation",
-      "aiContext": "Dynamic Programming / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Introduction — Overlapping subproblems occur when different branches request the same state.",
+      "aiSummary": "Overlapping subproblems occur when different branches request the same state.",
+      "aiPromptContext": "Explain the worked example for Overlapping Subproblems using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space with memoization",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "dynamic-programming-introduction.py",
-          "code": "def dynamic_programming_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "overlapping-subproblems": {
       "lessonId": "dynamic-programming.overlapping-subproblems",
       "chapter": "Dynamic Programming",
       "title": "Overlapping Subproblems",
-      "summary": "Learn Overlapping Subproblems in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Overlapping subproblems occur when different branches request the same state.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "overlapping-subproblems"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Overlapping Subproblems clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Overlapping Subproblems from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-overlapping-subproblems",
-      "animationComponent": "DynamicProgrammingOverlappingSubproblemsAnimation",
-      "aiContext": "Dynamic Programming / Overlapping Subproblems: Learn Overlapping Subproblems in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Overlapping Subproblems lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Overlapping Subproblems. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Overlapping Subproblems — Overlapping subproblems occur when different branches request the same state.",
+      "aiSummary": "Overlapping subproblems occur when different branches request the same state.",
+      "aiPromptContext": "Explain the worked example for Overlapping Subproblems using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "overlapping-subproblems",
@@ -186,8 +180,8 @@
           "overlapping-subproblems"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space with memoization",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Overlapping Subproblems on two edge cases.",
         "Explain Overlapping Subproblems complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "dynamic-programming-overlapping-subproblems.py",
-          "code": "def dynamic_programming_overlapping_subproblems(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_overlapping_subproblems([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "optimal-substructure": {
       "lessonId": "dynamic-programming.optimal-substructure",
       "chapter": "Dynamic Programming",
       "title": "Optimal Substructure",
-      "summary": "Learn Optimal Substructure in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "optimal-substructure"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Optimal Substructure clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Optimal Substructure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-optimal-substructure",
-      "animationComponent": "DynamicProgrammingOptimalSubstructureAnimation",
-      "aiContext": "Dynamic Programming / Optimal Substructure: Learn Optimal Substructure in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Optimal Substructure lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Optimal Substructure. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Optimal Substructure — Optimal substructure lets the optimum for a prefix be built from smaller optima.",
+      "aiSummary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
+      "aiPromptContext": "Explain the worked example for Optimal Substructure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "optimal-substructure",
@@ -262,8 +250,8 @@
           "optimal-substructure"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) rolling space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-optimal-substructure.py",
-          "code": "def dynamic_programming_optimal_substructure(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_optimal_substructure([3, 1, 4, 1, 5]))"
+          "filename": "optimal-substructure.py",
+          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "dynamic-programming.memoization",
       "chapter": "Dynamic Programming",
       "title": "Memoization",
-      "summary": "Learn Memoization in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Memoization stores each requested result so a later call can return it immediately.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "memoization"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Memoization clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Memoization from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-memoization",
-      "animationComponent": "DynamicProgrammingMemoizationAnimation",
-      "aiContext": "Dynamic Programming / Memoization: Learn Memoization in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Memoization lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Memoization. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Memoization — Memoization stores each requested result so a later call can return it immediately.",
+      "aiSummary": "Memoization stores each requested result so a later call can return it immediately.",
+      "aiPromptContext": "Explain the worked example for Memoization using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "memoization",
@@ -338,8 +326,8 @@
           "memoization"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -367,8 +355,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-memoization.py",
-          "code": "def dynamic_programming_memoization(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_memoization([3, 1, 4, 1, 5]))"
+          "filename": "memoization.py",
+          "code": "from functools import cache\n@cache\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint(fib(4))  # 3"
         }
       ]
     },
@@ -376,7 +364,7 @@
       "lessonId": "dynamic-programming.tabulation",
       "chapter": "Dynamic Programming",
       "title": "Tabulation",
-      "summary": "Learn Tabulation in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Tabulation fills states in dependency order, starting from known base values.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +377,15 @@
         "tabulation"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Tabulation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tabulation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-tabulation",
-      "animationComponent": "DynamicProgrammingTabulationAnimation",
-      "aiContext": "Dynamic Programming / Tabulation: Learn Tabulation in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Tabulation lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Tabulation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Tabulation — Tabulation fills states in dependency order, starting from known base values.",
+      "aiSummary": "Tabulation fills states in dependency order, starting from known base values.",
+      "aiPromptContext": "Explain the worked example for Tabulation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "tabulation",
@@ -414,8 +402,8 @@
           "tabulation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) table space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -443,8 +431,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-tabulation.py",
-          "code": "def dynamic_programming_tabulation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_tabulation([3, 1, 4, 1, 5]))"
+          "filename": "tabulation.py",
+          "code": "ways = [1, 1]\nfor i in range(2, 5):\n    ways.append(ways[i-1] + ways[i-2])\nprint(ways[4])  # 5"
         }
       ]
     },
@@ -452,7 +440,7 @@
       "lessonId": "dynamic-programming.knapsack",
       "chapter": "Dynamic Programming",
       "title": "Knapsack",
-      "summary": "Learn Knapsack in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +453,15 @@
         "knapsack"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Knapsack clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Knapsack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-knapsack",
-      "animationComponent": "DynamicProgrammingKnapsackAnimation",
-      "aiContext": "Dynamic Programming / Knapsack: Learn Knapsack in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Knapsack lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Knapsack. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Knapsack — In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
+      "aiSummary": "In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
+      "aiPromptContext": "Explain the worked example for Knapsack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "knapsack",
@@ -490,8 +478,8 @@
           "knapsack"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(nW) time and O(W) space for integer capacity W",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -519,8 +507,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-knapsack.py",
-          "code": "def dynamic_programming_knapsack(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_knapsack([3, 1, 4, 1, 5]))"
+          "filename": "knapsack.py",
+          "code": "best = [0] * 6\nfor weight, value in [(2, 3), (3, 4)]:\n    for w in range(5, weight - 1, -1):\n        best[w] = max(best[w], value + best[w-weight])\nprint(best[5])  # 7"
         }
       ]
     },
@@ -528,7 +516,7 @@
       "lessonId": "dynamic-programming.lcs",
       "chapter": "Dynamic Programming",
       "title": "LCS",
-      "summary": "Learn LCS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +529,15 @@
         "lcs"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: LCS clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace LCS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-lcs",
-      "animationComponent": "DynamicProgrammingLCSAnimation",
-      "aiContext": "Dynamic Programming / LCS: Learn LCS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "LCS lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: LCS. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / LCS — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
+      "aiSummary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
+      "aiPromptContext": "Explain the worked example for LCS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "lcs",
@@ -566,8 +554,8 @@
           "lcs"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(mn) time and O(n) rolling row space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -595,8 +583,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-lcs.py",
-          "code": "def dynamic_programming_lcs(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_lcs([3, 1, 4, 1, 5]))"
+          "filename": "lcs.py",
+          "code": "a, b = \"ABCD\", \"ACD\"\nprev = [0] * (len(b) + 1)\nfor x in a:\n    row = [0]\n    for j, y in enumerate(b):\n        row.append(prev[j] + 1 if x == y else max(row[-1], prev[j+1]))\n    prev = row\nprint(prev[-1])  # 3"
         }
       ]
     },
@@ -604,7 +592,7 @@
       "lessonId": "dynamic-programming.lis",
       "chapter": "Dynamic Programming",
       "title": "LIS",
-      "summary": "Learn LIS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "For each length keep the smallest possible tail of an increasing subsequence.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +605,15 @@
         "lis"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: LIS clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace LIS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-lis",
-      "animationComponent": "DynamicProgrammingLISAnimation",
-      "aiContext": "Dynamic Programming / LIS: Learn LIS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "LIS lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: LIS. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / LIS — For each length keep the smallest possible tail of an increasing subsequence.",
+      "aiSummary": "For each length keep the smallest possible tail of an increasing subsequence.",
+      "aiPromptContext": "Explain the worked example for LIS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "lis",
@@ -642,8 +630,8 @@
           "lis"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time and O(n) space with binary search",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -671,8 +659,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-lis.py",
-          "code": "def dynamic_programming_lis(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_lis([3, 1, 4, 1, 5]))"
+          "filename": "lis.py",
+          "code": "from bisect import bisect_left\ntails = []\nfor x in [3, 1, 5, 2, 6]:\n    i = bisect_left(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))  # 3"
         }
       ]
     },
@@ -680,7 +668,7 @@
       "lessonId": "dynamic-programming.practice",
       "chapter": "Dynamic Programming",
       "title": "Practice",
-      "summary": "Learn Practice in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "LIS — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +681,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace LIS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-practice",
-      "animationComponent": "DynamicProgrammingPracticeAnimation",
-      "aiContext": "Dynamic Programming / Practice: Learn Practice in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Practice — For each length keep the smallest possible tail of an increasing subsequence.",
+      "aiSummary": "For each length keep the smallest possible tail of an increasing subsequence.",
+      "aiPromptContext": "Explain the worked example for LIS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "practice",
@@ -718,8 +706,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log n) time and O(n) space with binary search",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -747,8 +735,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-practice.py",
-          "code": "def dynamic_programming_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_practice([3, 1, 4, 1, 5]))"
+          "filename": "lis.py",
+          "code": "from bisect import bisect_left\ntails = []\nfor x in [3, 1, 5, 2, 6]:\n    i = bisect_left(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))  # 3"
         }
       ]
     },
@@ -756,7 +744,7 @@
       "lessonId": "dynamic-programming.interview-questions",
       "chapter": "Dynamic Programming",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "LCS — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +757,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace LCS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-interview-questions",
-      "animationComponent": "DynamicProgrammingInterviewQuestionsAnimation",
-      "aiContext": "Dynamic Programming / Interview Questions: Learn Interview Questions in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Interview Questions — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
+      "aiSummary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
+      "aiPromptContext": "Explain the worked example for LCS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "interview-questions",
@@ -794,8 +782,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(mn) time and O(n) rolling row space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -823,8 +811,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-interview-questions.py",
-          "code": "def dynamic_programming_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "lcs.py",
+          "code": "a, b = \"ABCD\", \"ACD\"\nprev = [0] * (len(b) + 1)\nfor x in a:\n    row = [0]\n    for j, y in enumerate(b):\n        row.append(prev[j] + 1 if x == y else max(row[-1], prev[j+1]))\n    prev = row\nprint(prev[-1])  # 3"
         }
       ]
     },
@@ -832,7 +820,7 @@
       "lessonId": "dynamic-programming.revision-summary",
       "chapter": "Dynamic Programming",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Optimal Substructure — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +833,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Dynamic Programming: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Optimal Substructure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "dynamic-programming-revision-summary",
-      "animationComponent": "DynamicProgrammingRevisionSummaryAnimation",
-      "aiContext": "Dynamic Programming / Revision Summary: Learn Revision Summary in Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Dynamic Programming: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Dynamic Programming / Revision Summary — Optimal substructure lets the optimum for a prefix be built from smaller optima.",
+      "aiSummary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
+      "aiPromptContext": "Explain the worked example for Optimal Substructure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "revision-summary",
@@ -870,8 +858,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) rolling space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "dynamic-programming/introduction"
       ],
@@ -899,8 +887,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "dynamic-programming-revision-summary.py",
-          "code": "def dynamic_programming_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(dynamic_programming_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "optimal-substructure.py",
+          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     }

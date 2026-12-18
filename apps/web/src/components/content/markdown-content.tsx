@@ -45,6 +45,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
             <ol className={cn("mt-4 list-decimal space-y-2 pl-6", className)} {...props} />
           ),
           li: ({ className, ...props }) => <li className={cn("leading-7", className)} {...props} />,
+          pre: ({ children }) => <>{children}</>,
           code: ({ className, children, ...props }) => {
             const language = /language-(\w+)/.exec(className ?? "")?.[1];
             const code = String(children).replace(/\n$/, "");

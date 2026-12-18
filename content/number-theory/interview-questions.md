@@ -1,49 +1,34 @@
-# Number Theory: Interview Questions
+# Number Theory — Interview Questions
 
-## Goal
-Learn Interview Questions in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Number Theory: Interview Questions before writing code.
+A modular inverse exists exactly when the number and modulus are coprime.
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Find x with 3x congruent to 1 modulo 7. <!--3d row *3 *7-->
+2. Euclid gives 7 = 2 × 3 + 1, so 1 = 7 − 2 × 3. <!--3d row 7 3 *1-->
+3. The coefficient −2 is 5 modulo 7. Check that 3 × 5 leaves remainder 1. <!--3d row 3 +5 7-->
 
-## Python code
+## Python example
 
 ```python
-def number_theory_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_interview_questions([3, 1, 4, 1, 5]))
+print(pow(3, -1, 7))  # 5
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Number Theory: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(log m) arithmetic steps with extended Euclid.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Modular Inverse?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Modular Inverse example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,33 @@
-# Dynamic Programming: LCS
+# Dynamic Programming — LCS
 
-## Goal
-Learn LCS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-LCS is a focused part of Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.
 
-## Step-by-step example
-Use this trace to understand Dynamic Programming: Lcs before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Compare ABCD with ACD. A matches the first character. <!--3d row *A B C D-->
+2. Skip B. Matching C extends the common subsequence to AC. <!--3d row +A ~B *C D-->
+3. Match D. ACD has length three, equal to the entire shorter string, so it is optimal. <!--3d row +A ~B +C +D-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
-
-## Python code
+## Python example
 
 ```python
-def dynamic_programming_lcs(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(dynamic_programming_lcs([3, 1, 4, 1, 5]))
+a, b = "ABCD", "ACD"
+prev = [0] * (len(b) + 1)
+for x in a:
+    row = [0]
+    for j, y in enumerate(b):
+        row.append(prev[j] + 1 if x == y else max(row[-1], prev[j+1]))
+    prev = row
+print(prev[-1])  # 3
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Dynamic Programming: Lcs, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(mn) time and O(n) rolling row space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the LCS example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,40 @@
-# Searching: Binary Search
+# Searching — Binary Search
 
-## Goal
-Learn Binary Search in Searching with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Binary Search is a focused part of Searching. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.
 
-## Step-by-step example
-Use this trace to understand searching: binary search before writing code.
+## Worked example
 
-Input: `items = [1, 3, 5, 8, 12], target = 8`
+1. Find 8 in the sorted array. The inclusive search interval runs from index 0 to 4. <!--3d row *1 *3 *5 *8 *12-->
+2. Compute the midpoint as 0 + (4 − 0) ÷ 2, rounded down. Index 2 contains 5. <!--3d row 1 3 *5 8 12-->
+3. Five is less than 8. Sorted order rules out indices 0 through 2, so set left to 3. <!--3d row ~1 ~3 ~5 *8 *12-->
+4. The new midpoint is 3. Its value equals 8, so return index 3 after two comparisons. <!--3d row ~1 ~3 ~5 +8 12-->
 
-1. Start with left = 0 and right = 4, so the full sorted array is the candidate range.
-2. Middle index is 2, value is 5. Since 5 is smaller than target 8, indexes 0..2 cannot contain the answer.
-3. Move left to 3. Now the candidate range is indexes 3..4.
-4. Middle index is 3, value is 8. It matches the target, so return index 3.
-5. The skipped left side is safe because sorted order proves every value there is <= 5.
-
-## Python code
+## Python example
 
 ```python
-def searching_binary_search(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+def binary_search(items, target):
+    left, right = 0, len(items) - 1
 
-print(searching_binary_search([3, 1, 4, 1, 5]))
+    while left <= right:
+        middle = left + (right - left) // 2
+        if items[middle] == target:
+            return middle
+        if items[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+
+    return -1
+print(binary_search([1, 3, 5, 8, 12], 8))  # 3
 ```
 
-## Explanation
-Binary search only works when the search space has an order that lets you discard a side safely. In this example, after checking 5, every value on the left is also too small, so that whole side is impossible. The power of binary search is this proof-based discard, not just checking the middle.
+## Cost
 
-For searching: binary search, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Binary Search example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

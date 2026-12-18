@@ -1,49 +1,38 @@
-# Graph: DFS
+# Graph — DFS
 
-## Goal
-Learn DFS in Graph with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-DFS is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.
 
-## Step-by-step example
-Use this trace to understand Graph: Dfs before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. Enter A. Use alphabetical neighbor order. <!--3d graph *A B C D E@01,04,12,43-->
+2. Follow B before E. Remember where to resume at A. <!--3d graph +A *B C D E@01,04,12,43-->
+3. Descend to C. Its only neighbor B is already visited. <!--3d graph +A +B *C D E@01,04,12,43-->
+4. Return through B to A. The E branch is still unexplored. <!--3d graph *A +B +C D E@01,04,12,43-->
+5. Follow A to E, then inspect its unvisited neighbor D. <!--3d graph +A +B +C D *E@01,04,12,43-->
+6. Visit D and unwind. The discovery order is A, B, C, E, D. <!--3d graph +A +B +C +D +E@01,04,12,43-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
-
-## Python code
+## Python example
 
 ```python
-def graph_dfs(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(graph_dfs([3, 1, 4, 1, 5]))
+graph = {"A": "BE", "B": "AC", "C": "B", "D": "E", "E": "AD"}
+seen, order = set(), []
+def visit(node):
+    seen.add(node)
+    order.append(node)
+    for child in graph[node]:
+        if child not in seen:
+            visit(child)
+visit("A")
+print(" ".join(order))  # A B C E D
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Graph: Dfs, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V + E) time and O(V) space for visited vertices and calls.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the DFS example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,46 @@
-# Sorting: Revision Summary
+# Sorting — Revision Summary
 
-## Goal
-Learn Revision Summary in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Sorting: Revision Summary before writing code.
+Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.
 
-Input: `[5, 2, 4, 1]`
+## Worked example
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
+1. Treat 4 as the first candidate. <!--3d bars *4 2 7 3-->
+2. Scan the rest. Two is smaller than 4, 7 and 3. <!--3d bars 4 *2 7 3-->
+3. Swap 2 into position zero. The next minimum is 3. <!--3d bars +2 *4 7 *3-->
+4. Swap 3 with 4. The last pair is reversed. <!--3d bars +2 +3 *7 *4-->
+5. Swap 7 and 4 to complete the sorted prefix. <!--3d bars +2 +3 +4 +7-->
 
-## Python code
+## Python example
 
 ```python
-def sorting_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_revision_summary([3, 1, 4, 1, 5]))
+a = [4, 2, 7, 3]
+for i in range(len(a) - 1):
+    smallest = min(range(i, len(a)), key=a.__getitem__)
+    a[i], a[smallest] = a[smallest], a[i]
+print(a)  # [2, 3, 4, 7]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n²) time and O(1) extra space.
 
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.
+- Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.
+- Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.
+- Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.
+- Quicksort partitions around a pivot before sorting the two resulting sides.
+- Heap sort places the root of a max-heap at the end, then repairs the shortened heap.
+- Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.
+- Least-significant-digit radix sort groups by each digit using stable passes.
+- Stability preserves the order of equal keys. In-place describes memory usage, a separate property.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Selection Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,39 @@
-# Strings: Introduction
+# Strings — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Strings. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Strings: Introduction before writing code.
+A character array gives each character its own editable position.
 
-Input: `s = "racecar"`
+## Worked example
 
-1. Treat the string as characters stored by index.
-2. Compare the leftmost and rightmost characters: r and r match.
-3. Move both pointers inward: a and a match, then c and c match.
-4. The middle character does not need a pair.
-5. All required pairs matched, so the string is a palindrome.
+1. Split the word cat into three characters. <!--3d row *c a t-->
+2. Replace the character at index 0 with b. <!--3d row *b a t-->
+3. Join the characters to obtain bat. The original string can stay unchanged. <!--3d row +b +a +t-->
 
-## Python code
+## Python example
 
 ```python
-def strings_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(strings_introduction([3, 1, 4, 1, 5]))
+chars = list("cat")
+chars[0] = "b"
+print("".join(chars))  # bat
 ```
 
-## Explanation
-String logic is usually pointer or frequency logic. In pointer problems, clearly define what left and right mean. In frequency problems, clearly define what each count means. Without that state, off-by-one mistakes become very common.
+## Cost
 
-For Strings: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and space to copy n characters.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## What comes next
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Traversal — A traversal can count vowels without building a second string.
+- Frequency Counting — Store one counter per distinct character and increment it on every occurrence.
+- Two Pointer — Reverse a character array by swapping opposite positions and moving inward.
+- Sliding Window — For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.
+- Palindrome — A palindrome reads identically from both ends. A single mismatch disproves it.
+- Pattern Matching — Direct pattern matching checks each possible alignment until every character agrees.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Character Arrays example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

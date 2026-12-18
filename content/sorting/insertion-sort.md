@@ -1,49 +1,34 @@
-# Sorting: Insertion Sort
+# Sorting — Insertion Sort
 
-## Goal
-Learn Insertion Sort in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Insertion Sort is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.
 
-## Step-by-step example
-Use this trace to understand Sorting: Insertion Sort before writing code.
+## Worked example
 
-Input: `[5, 2, 4, 1]`
+1. Insert 2 before the larger 4. <!--3d bars +4 *2 7 3-->
+2. Seven is already larger than 4, so leave it in place. <!--3d bars +2 +4 *7 3-->
+3. Save 3. Shift 7 and 4 right because both exceed the key. <!--3d bars +2 +4 +7 *3-->
+4. Insert 3 after 2. All four positions are ordered. <!--3d bars +2 +3 +4 +7-->
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
-
-## Python code
+## Python example
 
 ```python
-def sorting_insertion_sort(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_insertion_sort([3, 1, 4, 1, 5]))
+a = [4, 2, 7, 3]
+for i in range(1, len(a)):
+    key, j = a[i], i
+    while j and a[j - 1] > key:
+        a[j] = a[j - 1]
+        j -= 1
+    a[j] = key
+print(a)  # [2, 3, 4, 7]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Insertion Sort, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n²) worst-case time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insertion Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

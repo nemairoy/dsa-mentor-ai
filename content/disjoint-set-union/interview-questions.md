@@ -1,49 +1,28 @@
-# Disjoint Set Union: Interview Questions
+# Disjoint Set Union — Interview Questions
 
-## Goal
-Learn Interview Questions in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Disjoint Set Union. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Disjoint Set Union: Interview Questions before writing code.
+An undirected edge creates a cycle when its endpoints already share a representative.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Join A and B because their representatives differ. <!--3d graph *A *B C@-->
+2. Join B and C. Now all three share one root. <!--3d graph A *B *C@01-->
+3. The proposed C–A edge joins vertices already connected by a path. It closes a cycle. <!--3d graph +A +B +C@01,12,20-->
 
-## Python code
+## Cost
 
-```python
-def disjoint_set_union_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(E α(V)) amortized time after initialization.
 
-print(disjoint_set_union_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Disjoint Set Union: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Cycle Detection?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Cycle Detection example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

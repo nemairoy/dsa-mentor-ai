@@ -1,49 +1,33 @@
-# Strings: Sliding Window
+# Strings — Sliding Window
 
-## Goal
-Learn Sliding Window in Strings with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Sliding Window is a focused part of Strings. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.
 
-## Step-by-step example
-Use this trace to understand Strings: Sliding Window before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Begin with a one-character window. <!--3d row *a b b c d-->
+2. Extend to ab. Both characters are unique. <!--3d row *a *b b c d-->
+3. The next b repeats. Move the start past the first b. <!--3d row ~a ~b *b c d-->
+4. Append c and d. The longest distinct substring is bcd, of length three. <!--3d row ~a ~b +b +c +d-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def strings_sliding_window(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(strings_sliding_window([3, 1, 4, 1, 5]))
+last = {}
+left = best = 0
+for right, ch in enumerate("abbcd"):
+    left = max(left, last.get(ch, -1) + 1)
+    last[ch] = right
+    best = max(best, right - left + 1)
+print(best)  # 3
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Strings: Sliding Window, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) expected time and O(k) space for k distinct characters.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Sliding Window example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

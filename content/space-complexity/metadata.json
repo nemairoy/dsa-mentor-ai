@@ -1,7 +1,7 @@
 {
   "chapterId": "space-complexity",
   "title": "Space Complexity",
-  "description": "Space Complexity topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Auxiliary Space, Input Space, Recursion Stack and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 4,
   "tags": [
@@ -13,48 +13,48 @@
   "animationMappings": {
     "introduction": {
       "animationId": "space-complexity-introduction",
-      "component": "SpaceComplexityIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "auxiliary-space": {
       "animationId": "space-complexity-auxiliary-space",
-      "component": "SpaceComplexityAuxiliarySpaceAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "input-space": {
       "animationId": "space-complexity-input-space",
-      "component": "SpaceComplexityInputSpaceAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "recursion-stack": {
       "animationId": "space-complexity-recursion-stack",
-      "component": "SpaceComplexityRecursionStackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "in-place-algorithms": {
       "animationId": "space-complexity-in-place-algorithms",
-      "component": "SpaceComplexityInPlaceAlgorithmsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "space-time-tradeoff": {
       "animationId": "space-complexity-space-time-tradeoff",
-      "component": "SpaceComplexitySpaceTimeTradeoffAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "space-complexity-practice",
-      "component": "SpaceComplexityPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "space-complexity-interview-questions",
-      "component": "SpaceComplexityInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "space-complexity-revision-summary",
-      "component": "SpaceComplexityRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -62,7 +62,7 @@
       "lessonId": "space-complexity.introduction",
       "chapter": "Space Complexity",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Auxiliary Space — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -75,15 +75,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Auxiliary Space from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-introduction",
-      "animationComponent": "SpaceComplexityIntroductionAnimation",
-      "aiContext": "Space Complexity / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Introduction — Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
+      "aiSummary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
+      "aiPromptContext": "Explain the worked example for Auxiliary Space using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "introduction",
@@ -100,8 +100,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -126,19 +126,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-introduction.py",
-          "code": "def space_complexity_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "auxiliary-space": {
       "lessonId": "space-complexity.auxiliary-space",
       "chapter": "Space Complexity",
       "title": "Auxiliary Space",
-      "summary": "Learn Auxiliary Space in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -151,15 +145,15 @@
         "auxiliary-space"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Auxiliary Space clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Auxiliary Space from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-auxiliary-space",
-      "animationComponent": "SpaceComplexityAuxiliarySpaceAnimation",
-      "aiContext": "Space Complexity / Auxiliary Space: Learn Auxiliary Space in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Auxiliary Space lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Auxiliary Space. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Auxiliary Space — Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
+      "aiSummary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
+      "aiPromptContext": "Explain the worked example for Auxiliary Space using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "auxiliary-space",
@@ -176,8 +170,8 @@
           "auxiliary-space"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -202,19 +196,13 @@
         "Dry-run Auxiliary Space on two edge cases.",
         "Explain Auxiliary Space complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-auxiliary-space.py",
-          "code": "def space_complexity_auxiliary_space(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_auxiliary_space([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "input-space": {
       "lessonId": "space-complexity.input-space",
       "chapter": "Space Complexity",
       "title": "Input Space",
-      "summary": "Learn Input Space in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Input storage is the memory already occupied by the values the algorithm receives.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -227,15 +215,15 @@
         "input-space"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Input Space clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Input Space from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-input-space",
-      "animationComponent": "SpaceComplexityInputSpaceAnimation",
-      "aiContext": "Space Complexity / Input Space: Learn Input Space in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Input Space lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Input Space. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Input Space — Input storage is the memory already occupied by the values the algorithm receives.",
+      "aiSummary": "Input storage is the memory already occupied by the values the algorithm receives.",
+      "aiPromptContext": "Explain the worked example for Input Space using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "input-space",
@@ -252,8 +240,8 @@
           "input-space"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) input space and O(1) additional space for a scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -278,19 +266,13 @@
         "Dry-run Input Space on two edge cases.",
         "Explain Input Space complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-input-space.py",
-          "code": "def space_complexity_input_space(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_input_space([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "recursion-stack": {
       "lessonId": "space-complexity.recursion-stack",
       "chapter": "Space Complexity",
       "title": "Recursion Stack",
-      "summary": "Learn Recursion Stack in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Count simultaneous unfinished calls to measure recursion memory.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -303,15 +285,15 @@
         "recursion-stack"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Recursion Stack clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Recursion Stack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-recursion-stack",
-      "animationComponent": "SpaceComplexityRecursionStackAnimation",
-      "aiContext": "Space Complexity / Recursion Stack: Learn Recursion Stack in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Recursion Stack lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Recursion Stack. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Recursion Stack — Count simultaneous unfinished calls to measure recursion memory.",
+      "aiSummary": "Count simultaneous unfinished calls to measure recursion memory.",
+      "aiPromptContext": "Explain the worked example for Recursion Stack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "recursion-stack",
@@ -328,8 +310,8 @@
           "recursion-stack"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) stack space for linear recursion",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -354,19 +336,13 @@
         "Dry-run Recursion Stack on two edge cases.",
         "Explain Recursion Stack complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-recursion-stack.py",
-          "code": "def space_complexity_recursion_stack(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_recursion_stack([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "in-place-algorithms": {
       "lessonId": "space-complexity.in-place-algorithms",
       "chapter": "Space Complexity",
       "title": "In Place Algorithms",
-      "summary": "Learn In Place Algorithms in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -379,15 +355,15 @@
         "in-place-algorithms"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: In Place Algorithms clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace In Place Algorithms from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-in-place-algorithms",
-      "animationComponent": "SpaceComplexityInPlaceAlgorithmsAnimation",
-      "aiContext": "Space Complexity / In Place Algorithms: Learn In Place Algorithms in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "In Place Algorithms lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: In Place Algorithms. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / In Place Algorithms — An in-place reversal reuses the input buffer and a constant number of temporary variables.",
+      "aiSummary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
+      "aiPromptContext": "Explain the worked example for In Place Algorithms using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "in-place-algorithms",
@@ -404,8 +380,8 @@
           "in-place-algorithms"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -430,19 +406,13 @@
         "Dry-run In Place Algorithms on two edge cases.",
         "Explain In Place Algorithms complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-in-place-algorithms.py",
-          "code": "def space_complexity_in_place_algorithms(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_in_place_algorithms([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "space-time-tradeoff": {
       "lessonId": "space-complexity.space-time-tradeoff",
       "chapter": "Space Complexity",
       "title": "Space Time Tradeoff",
-      "summary": "Learn Space Time Tradeoff in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A lookup table saves repeated search work by spending memory once.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -455,15 +425,15 @@
         "space-time-tradeoff"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Space Time Tradeoff clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Space Time Tradeoff from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-space-time-tradeoff",
-      "animationComponent": "SpaceComplexitySpaceTimeTradeoffAnimation",
-      "aiContext": "Space Complexity / Space Time Tradeoff: Learn Space Time Tradeoff in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Space Time Tradeoff lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Space Time Tradeoff. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Space Time Tradeoff — A lookup table saves repeated search work by spending memory once.",
+      "aiSummary": "A lookup table saves repeated search work by spending memory once.",
+      "aiPromptContext": "Explain the worked example for Space Time Tradeoff using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "space-time-tradeoff",
@@ -480,8 +450,8 @@
           "space-time-tradeoff"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) extra space for O(1) expected membership checks",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -506,19 +476,13 @@
         "Dry-run Space Time Tradeoff on two edge cases.",
         "Explain Space Time Tradeoff complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-space-time-tradeoff.py",
-          "code": "def space_complexity_space_time_tradeoff(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_space_time_tradeoff([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "space-complexity.practice",
       "chapter": "Space Complexity",
       "title": "Practice",
-      "summary": "Learn Practice in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Space Time Tradeoff — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -531,15 +495,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Space Time Tradeoff from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-practice",
-      "animationComponent": "SpaceComplexityPracticeAnimation",
-      "aiContext": "Space Complexity / Practice: Learn Practice in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Practice — A lookup table saves repeated search work by spending memory once.",
+      "aiSummary": "A lookup table saves repeated search work by spending memory once.",
+      "aiPromptContext": "Explain the worked example for Space Time Tradeoff using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "practice",
@@ -556,8 +520,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) extra space for O(1) expected membership checks",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -582,19 +546,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-practice.py",
-          "code": "def space_complexity_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "space-complexity.interview-questions",
       "chapter": "Space Complexity",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "In Place Algorithms — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -607,15 +565,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace In Place Algorithms from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-interview-questions",
-      "animationComponent": "SpaceComplexityInterviewQuestionsAnimation",
-      "aiContext": "Space Complexity / Interview Questions: Learn Interview Questions in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Interview Questions — An in-place reversal reuses the input buffer and a constant number of temporary variables.",
+      "aiSummary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
+      "aiPromptContext": "Explain the worked example for In Place Algorithms using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "interview-questions",
@@ -632,8 +590,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -658,19 +616,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-interview-questions.py",
-          "code": "def space_complexity_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "space-complexity.revision-summary",
       "chapter": "Space Complexity",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Space Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Input Space — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -683,15 +635,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Space Complexity: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Input Space from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "space-complexity-revision-summary",
-      "animationComponent": "SpaceComplexityRevisionSummaryAnimation",
-      "aiContext": "Space Complexity / Revision Summary: Learn Revision Summary in Space Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Space Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Space Complexity: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space Complexity / Revision Summary — Input storage is the memory already occupied by the values the algorithm receives.",
+      "aiSummary": "Input storage is the memory already occupied by the values the algorithm receives.",
+      "aiPromptContext": "Explain the worked example for Input Space using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "revision-summary",
@@ -708,8 +660,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) input space and O(1) additional space for a scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "space-complexity/introduction"
       ],
@@ -734,13 +686,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "space-complexity-revision-summary.py",
-          "code": "def space_complexity_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(space_complexity_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

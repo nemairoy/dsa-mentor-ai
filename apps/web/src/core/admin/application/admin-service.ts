@@ -61,7 +61,7 @@ export class AdminService {
       {
         chapters: roadmap.length,
         lessons: roadmap.reduce((total, chapter) => total + chapter.lessons.length, 0),
-        animations: animationRegistry.list().length,
+        animations: (await animationRegistry.list()).length,
       },
       ragStats,
     );

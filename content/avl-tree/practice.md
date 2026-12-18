@@ -1,49 +1,22 @@
-# AVL Tree: Practice
+# AVL Tree — Practice
 
-## Goal
-Learn Practice in AVL Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Practice before writing code.
+AVL deletion may reduce a subtree height, so check every ancestor on the return path.
 
-Input: `root with left child and right child`
+## Worked example
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+1. Delete leaf 4 from the right of 3. <!--3d tree 3 2 *4 1-->
+2. The left subtree is now two levels taller than the empty right subtree. <!--3d tree *3 2 · 1-->
+3. Rotate right at 3, update both heights and continue upward if there are more ancestors. <!--3d tree +2 +1 +3-->
 
-## Python code
+## Cost
 
-```python
-def avl_tree_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(avl_tree_practice([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Avl Tree: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Deletion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

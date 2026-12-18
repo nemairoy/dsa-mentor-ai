@@ -1,49 +1,29 @@
-# Arrays: Deletion
+# Arrays — Deletion
 
-## Goal
-Learn Deletion in Arrays with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Deletion is a focused part of Arrays. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Deleting an array element leaves a gap that the following elements must fill.
 
-## Step-by-step example
-Use this trace to understand Arrays: Deletion before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Remove 4 at index 1. <!--3d row 2 *4 6 9-->
+2. Copy 6 left over 4. The next gap is at index 2. <!--3d row 2 *6 ~6 9-->
+3. Copy the last value left and decrease the logical length. <!--3d row 2 +6 *9 ~9-->
+4. Only the first three slots now belong to the array. <!--3d row 2 +6 +9 ~·-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def arrays_deletion(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(arrays_deletion([3, 1, 4, 1, 5]))
+items = [2, 4, 6, 9]
+del items[1]
+print(items)  # [2, 6, 9]
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Arrays: Deletion, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) worst-case time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Deletion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,20 @@
-# Introduction: Pseudocode
+# Introduction — Pseudocode
 
-## Goal
-Learn Pseudocode in Introduction with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Pseudocode is a focused part of Introduction. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pseudocode describes a computation without the syntax of a particular language.
 
-## Step-by-step example
-Use this trace to understand Introduction: Pseudocode before writing code.
+## Worked example
 
-Input: `[3, 1, 4]`
+1. Write “set total to zero” so the starting state is clear. <!--3d chain *init scan emit-->
+2. Write “for each value, add it to total”. On [2, 3] the total changes from 0 to 2 to 5. <!--3d chain +init *scan emit-->
+3. Return the total after the loop. Returning inside the loop would give only 2. <!--3d chain +init +scan +emit-->
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+## Cost
 
-## Python code
-
-```python
-def introduction_pseudocode(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(introduction_pseudocode([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Introduction: Pseudocode, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time for n input values.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Pseudocode example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,26 @@
-# Hashing: Hash Function
+# Hashing — Hash Function
 
-## Goal
-Learn Hash Function in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Hash Function is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A hash function maps a key to a bucket. It need not give every key a unique location.
 
-## Step-by-step example
-Use this trace to understand Hashing: Hash Function before writing code.
+## Worked example
 
-Input: `[4, 2, 7, 2]`
+1. Use five buckets numbered zero through four. <!--3d row 0 1 2 3 4-->
+2. For key 12, the remainder after division by 5 is 2. <!--3d row 0 1 *2 3 4-->
+3. Key 17 also lands in bucket 2. Store the original keys to distinguish them. <!--3d row 0 1 +2 3 4-->
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
-
-## Python code
+## Python example
 
 ```python
-def hashing_hash_function(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_hash_function([3, 1, 4, 1, 5]))
+print(12 % 5, 17 % 5)  # 2 2
 ```
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
+## Cost
 
-For Hashing: Hash Function, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) time for a fixed-width integer key.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Hash Function example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

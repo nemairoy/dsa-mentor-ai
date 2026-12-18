@@ -1,49 +1,51 @@
-# Graph: Revision Summary
+# Graph — Revision Summary
 
-## Goal
-Learn Revision Summary in Graph with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Graph: Revision Summary before writing code.
+Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. Start with A in the queue. Visit adjacent letters alphabetically. <!--3d graph *A B C D E@01,04,12,43-->
+2. Remove A. Enqueue B and E, both one edge away. <!--3d graph +A *B C D *E@01,04,12,43-->
+3. Process B and enqueue C behind E. The queue is [E, C]. <!--3d graph +A +B *C D E@01,04,12,43-->
+4. Process E and append D. C was discovered first, so it remains at the front. <!--3d graph +A +B C *D +E@01,04,12,43-->
+5. Visit C. Its only neighbor B is already marked. <!--3d graph +A +B +C D +E@01,04,12,43-->
+6. Visit D. The queue is empty. The order is A, B, E, C, D. <!--3d graph +A +B +C +D +E@01,04,12,43-->
 
-## Python code
+## Python example
 
 ```python
-def graph_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(graph_revision_summary([3, 1, 4, 1, 5]))
+from collections import deque
+graph = {"A": "BE", "B": "AC", "C": "B", "D": "E", "E": "AD"}
+seen, order, queue = {"A"}, [], deque(["A"])
+while queue:
+    node = queue.popleft()
+    order.append(node)
+    for child in graph[node]:
+        if child not in seen:
+            seen.add(child)
+            queue.append(child)
+print(" ".join(order))  # A B E C D
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Graph: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(V + E) time and O(V) extra space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- An adjacency list keeps only the neighbors of each vertex. These edges are undirected.
+- Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.
+- Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.
+- Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.
+- In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.
+- Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.
+- BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the BFS example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

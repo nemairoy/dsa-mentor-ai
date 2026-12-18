@@ -1,7 +1,7 @@
 {
   "chapterId": "disjoint-set-union",
   "title": "Disjoint Set Union",
-  "description": "Disjoint Set Union topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Make Set, Find, Union and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "disjoint-set-union-introduction",
-      "component": "DisjointSetUnionIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "make-set": {
       "animationId": "disjoint-set-union-make-set",
-      "component": "DisjointSetUnionMakeSetAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "find": {
       "animationId": "disjoint-set-union-find",
-      "component": "DisjointSetUnionFindAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "union": {
       "animationId": "disjoint-set-union-union",
-      "component": "DisjointSetUnionUnionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "path-compression": {
       "animationId": "disjoint-set-union-path-compression",
-      "component": "DisjointSetUnionPathCompressionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "union-by-rank": {
       "animationId": "disjoint-set-union-union-by-rank",
-      "component": "DisjointSetUnionUnionByRankAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "cycle-detection": {
       "animationId": "disjoint-set-union-cycle-detection",
-      "component": "DisjointSetUnionCycleDetectionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "kruskal-algorithm": {
       "animationId": "disjoint-set-union-kruskal-algorithm",
-      "component": "DisjointSetUnionKruskalAlgorithmAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "disjoint-set-union-practice",
-      "component": "DisjointSetUnionPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "disjoint-set-union-interview-questions",
-      "component": "DisjointSetUnionInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "disjoint-set-union-revision-summary",
-      "component": "DisjointSetUnionRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "disjoint-set-union.introduction",
       "chapter": "Disjoint Set Union",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Make Set — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Make Set from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-introduction",
-      "animationComponent": "DisjointSetUnionIntroductionAnimation",
-      "aiContext": "Disjoint Set Union / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Introduction — Make-set starts each item in a separate component with itself as parent.",
+      "aiSummary": "Make-set starts each item in a separate component with itself as parent.",
+      "aiPromptContext": "Explain the worked example for Make Set using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) initialization time and space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-introduction.py",
-          "code": "def disjoint_set_union_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "make-set": {
       "lessonId": "disjoint-set-union.make-set",
       "chapter": "Disjoint Set Union",
       "title": "Make Set",
-      "summary": "Learn Make Set in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Make-set starts each item in a separate component with itself as parent.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "make-set"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Make Set clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Make Set from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-make-set",
-      "animationComponent": "DisjointSetUnionMakeSetAnimation",
-      "aiContext": "Disjoint Set Union / Make Set: Learn Make Set in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Make Set lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Make Set. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Make Set — Make-set starts each item in a separate component with itself as parent.",
+      "aiSummary": "Make-set starts each item in a separate component with itself as parent.",
+      "aiPromptContext": "Explain the worked example for Make Set using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "make-set",
@@ -186,8 +180,8 @@
           "make-set"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) initialization time and space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Make Set on two edge cases.",
         "Explain Make Set complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-make-set.py",
-          "code": "def disjoint_set_union_make_set(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_make_set([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "find": {
       "lessonId": "disjoint-set-union.find",
       "chapter": "Disjoint Set Union",
       "title": "Find",
-      "summary": "Learn Find in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Find follows parent links until a representative points to itself.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "find"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Find clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Find from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-find",
-      "animationComponent": "DisjointSetUnionFindAnimation",
-      "aiContext": "Disjoint Set Union / Find: Learn Find in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Find lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Find. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Find — Find follows parent links until a representative points to itself.",
+      "aiSummary": "Find follows parent links until a representative points to itself.",
+      "aiPromptContext": "Explain the worked example for Find using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "find",
@@ -262,8 +250,8 @@
           "find"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time along a parent chain of height h",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -288,19 +276,13 @@
         "Dry-run Find on two edge cases.",
         "Explain Find complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-find.py",
-          "code": "def disjoint_set_union_find(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_find([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "union": {
       "lessonId": "disjoint-set-union.union",
       "chapter": "Disjoint Set Union",
       "title": "Union",
-      "summary": "Learn Union in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Union connects two different representatives, never arbitrary interior nodes.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +295,15 @@
         "union"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Union clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Union from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-union",
-      "animationComponent": "DisjointSetUnionUnionAnimation",
-      "aiContext": "Disjoint Set Union / Union: Learn Union in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Union lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Union. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Union — Union connects two different representatives, never arbitrary interior nodes.",
+      "aiSummary": "Union connects two different representatives, never arbitrary interior nodes.",
+      "aiPromptContext": "Explain the worked example for Union using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "union",
@@ -338,8 +320,8 @@
           "union"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(α(n)) amortized time with rank and path compression",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -364,19 +346,13 @@
         "Dry-run Union on two edge cases.",
         "Explain Union complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-union.py",
-          "code": "def disjoint_set_union_union(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_union([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "path-compression": {
       "lessonId": "disjoint-set-union.path-compression",
       "chapter": "Disjoint Set Union",
       "title": "Path Compression",
-      "summary": "Learn Path Compression in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Path compression rewires visited nodes to the root found during a lookup.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +365,15 @@
         "path-compression"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Path Compression clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Path Compression from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-path-compression",
-      "animationComponent": "DisjointSetUnionPathCompressionAnimation",
-      "aiContext": "Disjoint Set Union / Path Compression: Learn Path Compression in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Path Compression lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Path Compression. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Path Compression — Path compression rewires visited nodes to the root found during a lookup.",
+      "aiSummary": "Path compression rewires visited nodes to the root found during a lookup.",
+      "aiPromptContext": "Explain the worked example for Path Compression using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "path-compression",
@@ -414,8 +390,8 @@
           "path-compression"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(α(n)) amortized time in combination with rank",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -443,8 +419,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "disjoint-set-union-path-compression.py",
-          "code": "def disjoint_set_union_path_compression(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_path_compression([3, 1, 4, 1, 5]))"
+          "filename": "path-compression.py",
+          "code": "parent = [0, 0, 1, 2]\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\nfind(3)\nprint(parent)  # [0, 0, 0, 0]"
         }
       ]
     },
@@ -452,7 +428,7 @@
       "lessonId": "disjoint-set-union.union-by-rank",
       "chapter": "Disjoint Set Union",
       "title": "Union By Rank",
-      "summary": "Learn Union By Rank in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +441,15 @@
         "union-by-rank"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Union By Rank clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Union By Rank from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-union-by-rank",
-      "animationComponent": "DisjointSetUnionUnionByRankAnimation",
-      "aiContext": "Disjoint Set Union / Union By Rank: Learn Union By Rank in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Union By Rank lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Union By Rank. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Union By Rank — Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
+      "aiSummary": "Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
+      "aiPromptContext": "Explain the worked example for Union By Rank using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "union-by-rank",
@@ -490,8 +466,8 @@
           "union-by-rank"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) maximum height without path compression",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -516,19 +492,13 @@
         "Dry-run Union By Rank on two edge cases.",
         "Explain Union By Rank complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-union-by-rank.py",
-          "code": "def disjoint_set_union_union_by_rank(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_union_by_rank([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "cycle-detection": {
       "lessonId": "disjoint-set-union.cycle-detection",
       "chapter": "Disjoint Set Union",
       "title": "Cycle Detection",
-      "summary": "Learn Cycle Detection in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An undirected edge creates a cycle when its endpoints already share a representative.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +511,15 @@
         "cycle-detection"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Cycle Detection clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Cycle Detection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-cycle-detection",
-      "animationComponent": "DisjointSetUnionCycleDetectionAnimation",
-      "aiContext": "Disjoint Set Union / Cycle Detection: Learn Cycle Detection in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Cycle Detection lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Cycle Detection. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Cycle Detection — An undirected edge creates a cycle when its endpoints already share a representative.",
+      "aiSummary": "An undirected edge creates a cycle when its endpoints already share a representative.",
+      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "cycle-detection",
@@ -566,8 +536,8 @@
           "cycle-detection"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(E α(V)) amortized time after initialization",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -592,19 +562,13 @@
         "Dry-run Cycle Detection on two edge cases.",
         "Explain Cycle Detection complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-cycle-detection.py",
-          "code": "def disjoint_set_union_cycle_detection(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_cycle_detection([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "kruskal-algorithm": {
       "lessonId": "disjoint-set-union.kruskal-algorithm",
       "chapter": "Disjoint Set Union",
       "title": "Kruskal Algorithm",
-      "summary": "Learn Kruskal Algorithm in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +581,15 @@
         "kruskal-algorithm"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Kruskal Algorithm clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Kruskal Algorithm from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-kruskal-algorithm",
-      "animationComponent": "DisjointSetUnionKruskalAlgorithmAnimation",
-      "aiContext": "Disjoint Set Union / Kruskal Algorithm: Learn Kruskal Algorithm in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Kruskal Algorithm lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Kruskal Algorithm. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Kruskal Algorithm — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
+      "aiSummary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
+      "aiPromptContext": "Explain the worked example for Kruskal Algorithm using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "kruskal-algorithm",
@@ -642,8 +606,8 @@
           "kruskal-algorithm"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(E log E) time dominated by sorting",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -668,19 +632,13 @@
         "Dry-run Kruskal Algorithm on two edge cases.",
         "Explain Kruskal Algorithm complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-kruskal-algorithm.py",
-          "code": "def disjoint_set_union_kruskal_algorithm(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_kruskal_algorithm([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "disjoint-set-union.practice",
       "chapter": "Disjoint Set Union",
       "title": "Practice",
-      "summary": "Learn Practice in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Kruskal Algorithm — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +651,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Kruskal Algorithm from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-practice",
-      "animationComponent": "DisjointSetUnionPracticeAnimation",
-      "aiContext": "Disjoint Set Union / Practice: Learn Practice in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Practice — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
+      "aiSummary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
+      "aiPromptContext": "Explain the worked example for Kruskal Algorithm using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "practice",
@@ -718,8 +676,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(E log E) time dominated by sorting",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -744,19 +702,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-practice.py",
-          "code": "def disjoint_set_union_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "disjoint-set-union.interview-questions",
       "chapter": "Disjoint Set Union",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Cycle Detection — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +721,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Cycle Detection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-interview-questions",
-      "animationComponent": "DisjointSetUnionInterviewQuestionsAnimation",
-      "aiContext": "Disjoint Set Union / Interview Questions: Learn Interview Questions in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Interview Questions — An undirected edge creates a cycle when its endpoints already share a representative.",
+      "aiSummary": "An undirected edge creates a cycle when its endpoints already share a representative.",
+      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "interview-questions",
@@ -794,8 +746,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(E α(V)) amortized time after initialization",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -820,19 +772,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-interview-questions.py",
-          "code": "def disjoint_set_union_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "disjoint-set-union.revision-summary",
       "chapter": "Disjoint Set Union",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Find — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +791,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Disjoint Set Union: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Find from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "disjoint-set-union-revision-summary",
-      "animationComponent": "DisjointSetUnionRevisionSummaryAnimation",
-      "aiContext": "Disjoint Set Union / Revision Summary: Learn Revision Summary in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Disjoint Set Union, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Disjoint Set Union: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Disjoint Set Union / Revision Summary — Find follows parent links until a representative points to itself.",
+      "aiSummary": "Find follows parent links until a representative points to itself.",
+      "aiPromptContext": "Explain the worked example for Find using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "revision-summary",
@@ -870,8 +816,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time along a parent chain of height h",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "disjoint-set-union/introduction"
       ],
@@ -896,13 +842,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "disjoint-set-union-revision-summary.py",
-          "code": "def disjoint_set_union_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(disjoint_set_union_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

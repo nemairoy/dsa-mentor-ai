@@ -1,49 +1,20 @@
-# Trie: Word Break
+# Trie — Word Break
 
-## Goal
-Learn Word Break in Trie with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Word Break is a focused part of Trie. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.
 
-## Step-by-step example
-Use this trace to understand Trie: Word Break before writing code.
+## Worked example
 
-Input: `words = ["cat", "car"]`
+1. Try to split catdog using cat and dog. Boundary zero is reachable. <!--3d row *c a t d o g-->
+2. The first trie walk reaches a terminal after cat. Begin another walk at index 3. <!--3d row +c +a +t *d o g-->
+3. Dog ends at the final boundary. The entire string can be segmented. <!--3d row +c +a +t +d +o +g-->
 
-1. Start at the root node with no character selected.
-2. Insert c, then a; both words share this prefix.
-3. For cat, create or follow t and mark word end.
-4. For car, return to c -> a, then create or follow r and mark word end.
-5. The shared path saves space and makes prefix lookup fast.
+## Cost
 
-## Python code
-
-```python
-def trie_word_break(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(trie_word_break([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A trie stores words as character paths. Prefixes are shared, but full words need an end marker. That is why ca can be a prefix even if it is not a complete word.
-
-For Trie: Word Break, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(nL) time with maximum word length L and O(n) extra space besides the trie.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Word Break example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

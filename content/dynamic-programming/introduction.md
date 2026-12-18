@@ -1,49 +1,31 @@
-# Dynamic Programming: Introduction
+# Dynamic Programming — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Dynamic Programming: Introduction before writing code.
+Overlapping subproblems occur when different branches request the same state.
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+## Worked example
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+1. Expand F4 into F3 and F2. <!--3d tree *F4 F3 F2 F2 F1-->
+2. F3 requests F2 again as well as F1. <!--3d tree F4 *F3 F2 *F2 F1-->
+3. Cache F2 = 1 once. Both branches can reuse that result. <!--3d tree F4 F3 +F2 +F2 F1-->
 
-## Python code
+## Cost
 
-```python
-def dynamic_programming_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time and O(n) space with memoization.
 
-print(dynamic_programming_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
-
-For Dynamic Programming: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Optimal Substructure — Optimal substructure lets the optimum for a prefix be built from smaller optima.
+- Memoization — Memoization stores each requested result so a later call can return it immediately.
+- Tabulation — Tabulation fills states in dependency order, starting from known base values.
+- Knapsack — In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.
+- LCS — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.
+- LIS — For each length keep the smallest possible tail of an increasing subsequence.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Overlapping Subproblems example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

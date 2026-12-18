@@ -68,14 +68,14 @@ It includes precomputed facets for topics, tags, and difficulties.
 
 ## Animation Mapping
 
-The current product uses visualization and AI-assisted learning surfaces. Historical Phase 4 metadata still keeps explicit animation IDs so each lesson can resolve to a visual learning route or planned animation component.
+Each active lesson has a stable animation ID and a matching visualization route.
 
 Each lesson defines:
 
 - `animationId`
 - `animationComponent`
 
-The global `content/animation-map.json` maps every lesson ID to its planned animation component.
+The global `content/animation-map.json` maps every lesson ID to the shared [walkthrough player](VISUALIZATIONS.md).
 
 ## AI Metadata
 

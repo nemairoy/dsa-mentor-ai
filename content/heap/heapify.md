@@ -1,49 +1,30 @@
-# Heap: Heapify
+# Heap — Heapify
 
-## Goal
-Learn Heapify in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Heapify is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Build a heap from the last internal node upward. Most nodes are near the leaves and move only a short distance.
 
-## Step-by-step example
-Use this trace to understand Heap: Heapify before writing code.
+## Worked example
 
-Input: `insert 2 into heap [3, 5, 7]`
+1. Sift 7 down by swapping it with 2. <!--3d tree 9 *7 4 *2 6-->
+2. At the root, exchange 9 with the smaller child 2. <!--3d tree *9 *2 4 7 6-->
+3. Continue down the left subtree and exchange 9 with 6. <!--3d tree 2 *9 4 7 *6-->
+4. Every parent is at most its children. The heap is complete. <!--3d tree +2 +6 +4 +7 +9-->
 
-1. Put the new value in the next open position to keep the tree complete.
-2. Compare the new value with its parent.
-3. If heap property is broken, swap upward.
-4. Continue until parent order is correct or the value reaches root.
-5. Now both complete-tree shape and heap property are valid.
-
-## Python code
+## Python example
 
 ```python
-def heap_heapify(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(heap_heapify([3, 1, 4, 1, 5]))
+import heapq
+heap = [9, 7, 4, 2, 6]
+heapq.heapify(heap)
+print(heap)  # [2, 6, 4, 7, 9]
 ```
 
-## Explanation
-A heap has two rules at the same time: shape and priority. The shape says the tree must stay complete. The priority says the smallest or largest value must stay near the root. Insert fixes priority by bubbling the value upward.
+## Cost
 
-For Heap: Heapify, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time for bottom-up heap construction.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Heapify example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

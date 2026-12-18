@@ -1,49 +1,44 @@
-# Advanced Graph Algorithms: Revision Summary
+# Advanced Graph Algorithms — Revision Summary
 
-## Goal
-Learn Revision Summary in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Revision Summary before writing code.
+Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. Start at A. Directed edges A → B, A → C and B → C weigh 4, 5 and −2. <!--3d directed *A B C@01:4,02:5,12:-2-->
+2. After processing edges from A the costs are B = 4 and C = 5. <!--3d directed +A *B *C@01:4,02:5,12:-2-->
+3. Relax B → C to obtain 4 − 2 = 2. A pass with no improvement confirms the result. <!--3d directed +A +B +C@01:4,12:-2-->
 
-## Python code
+## Python example
 
 ```python
-def advanced_graph_algorithms_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_revision_summary([3, 1, 4, 1, 5]))
+edges = [("A", "B", 4), ("A", "C", 5), ("B", "C", -2)]
+dist = {"A": 0, "B": float("inf"), "C": float("inf")}
+for _ in range(len(dist) - 1):
+    for u, v, w in edges:
+        dist[v] = min(dist[v], dist[u] + w)
+if any(dist[u] + w < dist[v] for u, v, w in edges):
+    raise ValueError("Reachable negative cycle")
+print(dist["C"])  # 2
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Advanced Graph Algorithms: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(VE) time and O(V) extra space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.
+- Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.
+- Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.
+- A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.
+- A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.
+- Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Bellman Ford example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

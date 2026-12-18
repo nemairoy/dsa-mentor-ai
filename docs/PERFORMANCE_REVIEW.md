@@ -3,9 +3,9 @@
 ## Frontend
 
 - Dynamic lesson pages are generated from content metadata.
-- Heavy visualization routes are isolated from lesson pages.
+- Each lesson sends only its own walkthrough to the player. The gallery filters lesson summaries without loading the scenes.
 - Service worker provides offline shell fallback.
-- SVG animations use memoized rendering and JSON state updates.
+- The player projects 3D coordinates to SVG and requests animation frames during transitions. Reduced motion skips interpolation.
 
 ## Backend
 

@@ -1,49 +1,20 @@
-# AVL Tree: Ll Rr Cases
+# AVL Tree — Ll Rr Cases
 
-## Goal
-Learn Ll Rr Cases in AVL Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Ll Rr Cases is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+An outer insertion needs a single rotation. Left-left rotates right, and right-right rotates left.
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Ll Rr Cases before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Insertion of 1 creates a left-left chain under 3. <!--3d tree *3 2 · 1-->
+2. Promote the middle key 2, keeping 1 on its left. <!--3d tree 3 *2 · 1-->
+3. Three becomes the right child. The mirror chain 1, 2, 3 requires a left rotation. <!--3d tree +2 +1 +3-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+## Cost
 
-## Python code
-
-```python
-def avl_tree_ll_rr_cases(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(avl_tree_ll_rr_cases([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Avl Tree: Ll Rr Cases, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) time to repair a single outer imbalance.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Ll Rr Cases example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

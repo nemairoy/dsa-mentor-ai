@@ -1,49 +1,41 @@
-# Advanced Graph Algorithms: Dijkstra
+# Advanced Graph Algorithms — Dijkstra
 
-## Goal
-Learn Dijkstra in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Dijkstra is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Dijkstra before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. Start at A with distance zero. Edges AB, AC, BC, CD and BD weigh 1, 5, 2, 1 and 6 respectively. <!--3d directed *A B C D@01:1,02:5,12:2,23:1,13:6-->
+2. Relax the edges from A. The tentative costs are B = 1 and C = 5. Choose B. <!--3d directed +A *B C D@01:1,02:5,12:2,23:1,13:6-->
+3. Going through B lowers C to 1 + 2 = 3 and reaches D for 7. Settle C next. <!--3d directed +A +B *C D@01:1,02:5,12:2,23:1,13:6-->
+4. Relax C–D to improve D from 7 to 3 + 1 = 4. <!--3d directed +A +B +C *D@01:1,02:5,12:2,23:1,13:6-->
+5. The shortest path is A → B → C → D at total cost 4. <!--3d directed +A +B +C +D@01:1,12:2,23:1-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
-
-## Python code
+## Python example
 
 ```python
-def advanced_graph_algorithms_dijkstra(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_dijkstra([3, 1, 4, 1, 5]))
+from heapq import heappop, heappush
+graph = {"A": {"B": 1, "C": 5}, "B": {"C": 2, "D": 6},
+         "C": {"D": 1}, "D": {}}
+dist, queue = {"A": 0}, [(0, "A")]
+while queue:
+    cost, u = heappop(queue)
+    if cost != dist[u]:
+        continue
+    for v, weight in graph[u].items():
+        candidate = cost + weight
+        if candidate < dist.get(v, float("inf")):
+            dist[v] = candidate
+            heappush(queue, (candidate, v))
+print(dist["D"])  # 4
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Advanced Graph Algorithms: Dijkstra, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O((V + E) log V) time with a binary heap on a simple graph.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Dijkstra example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

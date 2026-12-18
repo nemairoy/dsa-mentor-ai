@@ -1,0 +1,224 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import type { Block, Trace } from "@/core/visualization/trace.mjs";
+
+type Point = [number, number, number];
+type Solid = Block & { position: Point; height: number; index: number };
+type Camera = { yaw: number; pitch: number; zoom: number };
+
+export const defaultCamera: Camera = { yaw: -0.29, pitch: 0.43, zoom: 1 };
+const palette = {
+  idle: ["#9dbdfa", "#41679e", "#254673", "#dbeafe"],
+  focus: ["#ffe092", "#e58623", "#a34b12", "#ffdb87"],
+  done: ["#7ef1dc", "#078f84", "#075e61", "#79f2d5"],
+  muted: ["#415476", "#273a57", "#1a2a42", "#91a7c6"],
+};
+
+// Coordinates are in world space. A common scale across frames keeps stationary
+// elements still when an item is inserted, removed, or lifted.
+function positions(trace: Trace, step: number, max: number, peak: number): Solid[] {
+  const { layout } = trace;
+  const frame = trace.frames[step];
+  return frame.nodes.map((node, i) => {
+    let x = (i - (max - 1) / 2) * (layout === "chain" ? 1.62 : 1.24);
+    let y = 0;
+    let z = 0;
+    let height = 0.85;
+    if (layout === "bars") height = 0.48 + Math.max(0, Number(node.label) || 0) * 2.45 / peak;
+    if (layout === "stack") {
+      x = 0;
+      y = i * 1.03;
+    }
+    if (layout === "grid") {
+      const side = Math.ceil(Math.sqrt(max));
+      x = (i % side - (side - 1) / 2) * 1.37;
+      z = (Math.floor(i / side) - (side - 1) / 2) * 1.65;
+      height = 0.32;
+    }
+    if (layout === "tree") {
+      const depth = Math.floor(Math.log2(i + 1));
+      x = ((i + 1) / (2 ** depth) - 1) * 6 - 3 + 3 / (2 ** depth);
+      y = (Math.floor(Math.log2(max)) - depth) * 1.55;
+      z = depth * 0.48;
+      height = 0.74;
+    }
+    if (layout === "graph") {
+      const angle = (i / frame.nodes.length) * 2 * Math.PI;
+      x = -Math.cos(angle) * 3.25;
+      y = (1 + Math.sin(angle)) * 1.25;
+      z = -Math.sin(angle) * 1.1;
+    }
+    if (node.state === "focus" && !["stack", "tree", "grid", "graph"].includes(layout)) y += 0.23;
+    return { ...node, position: [x, y, z], height, index: i };
+  });
+}
+
+function interpolate(from: Solid[], to: Solid[], t: number) {
+  const used = new Set<number>();
+  return to.map((block, i) => {
+    if (t === 1) return block;
+    const oldIndex = from[i]?.label === block.label && !used.has(i)
+      ? i : from.findIndex((b, j) => !used.has(j) && b.label === block.label);
+    const prior = from[oldIndex] ?? from[i];
+    if (!prior) {
+      const [x, y, z] = block.position;
+      return { ...block, position: [x, y + (1 - t) * 0.65, z] as Point };
+    }
+    if (oldIndex >= 0) used.add(oldIndex);
+    const position = block.position.map((v, k) => prior.position[k] + (v - prior.position[k]) * t) as Point;
+    if (oldIndex >= 0 && i !== oldIndex) {
+      position[1] += Math.sin(Math.PI * t) * (i > oldIndex ? 0.7 : 0.14);
+      position[2] += Math.sin(Math.PI * t) * (i > oldIndex ? -0.6 : 0.6);
+    }
+    return { ...block, position, height: prior.height + (block.height - prior.height) * t };
+  });
+}
+
+function vertices({ position: [x, y, z], height }: Solid): Point[] {
+  return [0, height].flatMap((h) =>
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]): Point => [x + a * 0.5, y + h, z + b * 0.5]),
+  );
+}
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function watchMotionPreference(update: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+
+export function Scene({ trace, step, camera }: { trace: Trace; step: number; camera: Camera }) {
+  const id = useId().replace(/:/g, "");
+  const svg = useRef<SVGSVGElement>(null);
+  const [viewWidth, setViewWidth] = useState(840);
+  useEffect(() => {
+    const element = svg.current;
+    if (!element || !window.ResizeObserver) return;
+    // Fit a taller viewing area on phones, including the expanded portrait view.
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (height) setViewWidth(Math.min(840, Math.max(320, Math.round(350 * width / height))));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const reduced = useSyncExternalStore(watchMotionPreference, () => window.matchMedia(motionQuery).matches, () => false);
+  const previous = useRef(step);
+  const [motion, setMotion] = useState({ from: step, to: step, t: 1 });
+  useEffect(() => {
+    const from = previous.current;
+    previous.current = step;
+    if (from === step) return;
+    if (reduced) {
+      const settle = requestAnimationFrame(() => setMotion({ from: step, to: step, t: 1 }));
+      return () => cancelAnimationFrame(settle);
+    }
+    const start = performance.now();
+    let frame: number;
+    function tick(now: number) {
+      const t = Math.min(1, Math.max(0, (now - start) / 460));
+      setMotion({ from, to: step, t: t * t * (3 - 2 * t) });
+      if (t < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [step, reduced]);
+  const max = Math.max(...trace.frames.map((f) => f.nodes.length));
+  const { layout } = trace;
+  const grid = layout === "grid";
+  const pitch = (grid ? 0.96 : camera.pitch) + (grid ? (camera.pitch - 0.43) * 0.55 : 0);
+  const sin = Math.sin(camera.yaw), cos = Math.cos(camera.yaw);
+  const sp = Math.sin(pitch), cp = Math.cos(pitch);
+  const depth = ([x, y, z]: Point) => (z * cos - x * sin) * cp + y * sp;
+  const project = ([x, y, z]: Point) => [x * cos + z * sin, (z * cos - x * sin) * sp - y * cp];
+  const peak = layout === "bars" ? Math.max(1, ...trace.frames.flatMap((f) => f.nodes.map((n) => Number(n.label) || 0))) : 1;
+  const scenes = trace.frames.map((_, i) => positions(trace, i, max, peak));
+  const bounds = scenes.flat().flatMap(vertices).map(project);
+  const xs = bounds.map((p) => p[0]), ys = bounds.map((p) => p[1]);
+  const left = Math.min(...xs), top = Math.min(...ys);
+  const w = Math.max(...xs) - left, h = Math.max(...ys) - top;
+  const scale = Math.min(120, viewWidth * 0.89 / w, 258 / h) * camera.zoom;
+  function screen(point: Point) {
+    const [x, y] = project(point);
+    return [420 + (x - left - w / 2) * scale, 163 + (y - top - h / 2) * scale];
+  }
+  const blocks = reduced ? scenes[step] : motion.to !== step
+    ? interpolate(scenes[motion.to], scenes[step], 0)
+    : interpolate(scenes[motion.from], scenes[step], motion.t);
+  const faces = [[4, 5, 6, 7], [3, 2, 6, 7], sin <= 0 ? [1, 2, 6, 5] : [0, 3, 7, 4]];
+  const center = (b: Solid): Point => [b.position[0], b.position[1] + b.height / 2, b.position[2]];
+  const indexed = ["row", "bars"].includes(layout);
+  return (
+    <svg ref={svg} aria-hidden="true" viewBox={[420 - viewWidth / 2, 0, viewWidth, 350].join(" ")} width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id={id + "shadow"}><stop stopColor="#020713" stopOpacity=".9" /><stop offset="1" stopColor="#020713" stopOpacity="0" /></radialGradient>
+        <radialGradient id={id + "fade"}><stop stopColor="white" /><stop offset="1" stopColor="white" stopOpacity="0" /></radialGradient>
+        <mask id={id + "mask"}><rect width="840" height="350" fill={`url(#${id}fade)`} /></mask>
+        {Object.entries(palette).map(([key, colors]) => (
+          <linearGradient key={key} id={id + key} x1="0" y1="0" x2=".2" y2="1">
+            <stop stopColor={colors[1]} /><stop offset="1" stopColor={colors[2]} />
+          </linearGradient>
+        ))}
+        <marker id={id + "arrow"} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10Z" fill="#92b8de" />
+        </marker>
+      </defs>
+      <g mask={`url(#${id}mask)`} stroke="#739ed4" strokeOpacity=".26" strokeWidth="1">
+        {Array.from({ length: 41 }, (_, i) => (i - 20) * 0.66).map((k) => (
+          <path key={k} d={`M${screen([k,0,-16])} L${screen([k,0,16])} M${screen([-16,0,k])} L${screen([16,0,k])}`} />
+        ))}
+      </g>
+      {blocks.map((b) => {
+        const [x, y] = screen([b.position[0], 0, b.position[2]]);
+        return <ellipse key={b.index} cx={x} cy={y} rx={scale * 0.95} ry={scale * 0.73 * sp} fill={`url(#${id}shadow)`} />;
+      })}
+      {trace.frames[step].edges.map(([a,b,weight]) => {
+        const [x,y] = screen(center(blocks[a]));
+        const [u,v] = screen(center(blocks[b]));
+        const length = Math.max(1, Math.hypot(x-u, y-v));
+        const inset = Math.min(0.48, scale * (layout === "chain" ? 0.62 : 0.76) / length);
+        const bothWays = trace.directed && trace.frames[step].edges.some(([i,j]) => i === b && j === a);
+        if (bothWays && a > b) return null;
+        const start = bothWays ? [x+(u-x)*inset, y+(v-y)*inset] : [x,y];
+        const curve = layout === "chain" && Math.abs(a-b) > 1;
+        const path = curve ? `M${x} ${y} Q${(x+u)/2} ${Math.min(y,v)-130} ${u} ${v-scale*0.65}`
+          : `M${start} L${u+(x-u)*inset} ${v+(y-v)*inset}`;
+        const arrow = "url(#" + id + "arrow)";
+        const fraction = Math.abs(a-b) === 2 ? 0.36 : 0.5;
+        return (
+          <g key={a + "-" + b}>
+            <path d={path} fill="none" stroke={blocks[b].state === "done" ? "#56e4c1" : "#92b8de"}
+              strokeWidth={Math.max(3, scale * 0.052)} strokeLinecap="round"
+              markerStart={bothWays ? arrow : undefined} markerEnd={trace.directed ? arrow : undefined} />
+            {weight !== undefined && (
+              <g transform={"translate(" + (x+(u-x)*fraction) + " " + (y+(v-y)*fraction) + ")"}>
+                <rect x="-17" y="-14" width="34" height="28" rx="9" fill="#09172c" stroke="#8aabcc" />
+                <text fill="white" textAnchor="middle" dominantBaseline="central" fontSize="20" fontWeight="600">{weight}</text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {[...blocks].sort((a,b) => depth(center(a))-depth(center(b))).map((b) => {
+        const color = palette[b.state];
+        const pts = vertices(b).map(screen);
+        const [x,y,z] = b.position;
+        const [tx, ty] = screen(grid ? [x, y+b.height, z] : [x, y+b.height * 0.5, z+0.5]);
+        const [ix, iy] = screen([x, 0, z+0.7]);
+        const font = Math.min(36, Math.max(14, scale * Math.min(grid ? 0.66 : 0.45, 1.35 / b.label.length)));
+        return (
+          <g key={b.index} opacity={b.label === "·" ? 0.32 : 1}>
+            {faces.map((face, j) => (
+              <polygon key={j} points={face.map((v)=>pts[v].join(",")).join(" ")}
+                fill={j===1 ? `url(#${id}${b.state})` : color[j===0?0:2]}
+                stroke={color[3]} strokeWidth={b.state === "focus" ? 2.3 : 1.25} strokeLinejoin="round" strokeOpacity={j===0 ? 1 : 0.75} />
+            ))}
+            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="central" fontSize={font} fontWeight="750" fill={grid ? "#07182f" : "#fff"}>{b.label}</text>
+            {indexed && <text x={ix} y={iy+22} textAnchor="middle" fontFamily="monospace" fontSize="20" fill={b.state === "idle" ? "#a9bdd8" : color[3]}>{b.index + trace.indexBase}</text>}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

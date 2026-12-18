@@ -1,49 +1,28 @@
-# Linked List: Interview Questions
+# Linked List — Interview Questions
 
-## Goal
-Learn Interview Questions in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Linked List: Interview Questions before writing code.
+Two pointers moving at different speeds reveal the midpoint without counting nodes first.
 
-Input: `3 -> 1 -> 4 -> null`
+## Worked example
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
+1. Start both pointers at 1. <!--3d chain *1 2 3 4 5-->
+2. Slow advances to 2 while fast advances twice to 3. <!--3d chain 1 *2 *3 4 5-->
+3. Fast reaches the last node. Slow is on the middle value 3. <!--3d chain 1 2 +3 4 *5-->
 
-## Python code
+## Cost
 
-```python
-def linked_list_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time and O(1) extra space.
 
-print(linked_list_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
-
-For Linked List: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Slow Fast Pointer?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Slow Fast Pointer example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

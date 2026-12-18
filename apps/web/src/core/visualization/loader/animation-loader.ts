@@ -1,10 +1,9 @@
 import { animationRegistry } from "@/core/visualization/registry/animation-registry";
+import { contentService } from "@/core/content/content-container";
 
-export class AnimationLoader {
-  load(id: string) {
-    return animationRegistry.get(id) ?? animationRegistry.getFromAnimationMap(id);
-  }
-}
-
-export const animationLoader = new AnimationLoader();
-
+export const animationLoader = {
+  async load(id: string) {
+    const entry = await animationRegistry.get(id);
+    return entry ? contentService.getLesson(entry.chapterSlug, entry.lessonSlug) : null;
+  },
+};

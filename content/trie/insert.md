@@ -1,49 +1,32 @@
-# Trie: Insert
+# Trie — Insert
 
-## Goal
-Learn Insert in Trie with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Insert is a focused part of Trie. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trie insertion reuses the longest existing prefix before allocating missing nodes.
 
-## Step-by-step example
-Use this trace to understand Trie: Insert before writing code.
+## Worked example
 
-Input: `words = ["cat", "car"]`
+1. Insert cat into a trie with an existing ca path. <!--3d chain *∅ c a-->
+2. Follow both existing edges without creating duplicate nodes. <!--3d chain ∅ +c *a-->
+3. Create the missing t child and mark it terminal. <!--3d chain ∅ +c +a +t-->
 
-1. Start at the root node with no character selected.
-2. Insert c, then a; both words share this prefix.
-3. For cat, create or follow t and mark word end.
-4. For car, return to c -> a, then create or follow r and mark word end.
-5. The shared path saves space and makes prefix lookup fast.
-
-## Python code
+## Python example
 
 ```python
-def trie_insert(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(trie_insert([3, 1, 4, 1, 5]))
+root = {}
+for word in ("car", "cat"):
+    node = root
+    for ch in word:
+        node = node.setdefault(ch, {})
+    node["$"] = True
+print(sorted(root["c"]["a"]))  # ['r', 't']
 ```
 
-## Explanation
-A trie stores words as character paths. Prefixes are shared, but full words need an end marker. That is why ca can be a prefix even if it is not a complete word.
+## Cost
 
-For Trie: Insert, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(L) time and up to O(L) new nodes.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insert example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

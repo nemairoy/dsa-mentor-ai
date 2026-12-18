@@ -1,7 +1,7 @@
 {
   "chapterId": "hashing",
   "title": "Hashing",
-  "description": "Hashing topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Hash Function, Hash Table, Collision Handling and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "hashing-introduction",
-      "component": "HashingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "hash-function": {
       "animationId": "hashing-hash-function",
-      "component": "HashingHashFunctionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "hash-table": {
       "animationId": "hashing-hash-table",
-      "component": "HashingHashTableAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "collision-handling": {
       "animationId": "hashing-collision-handling",
-      "component": "HashingCollisionHandlingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "chaining": {
       "animationId": "hashing-chaining",
-      "component": "HashingChainingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "open-addressing": {
       "animationId": "hashing-open-addressing",
-      "component": "HashingOpenAddressingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "frequency-map": {
       "animationId": "hashing-frequency-map",
-      "component": "HashingFrequencyMapAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "set-usage": {
       "animationId": "hashing-set-usage",
-      "component": "HashingSetUsageAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "hashing-practice",
-      "component": "HashingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "hashing-interview-questions",
-      "component": "HashingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "hashing-revision-summary",
-      "component": "HashingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "hashing.introduction",
       "chapter": "Hashing",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Hash Function — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Hashing: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Hash Function from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-introduction",
-      "animationComponent": "HashingIntroductionAnimation",
-      "aiContext": "Hashing / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Introduction — A hash function maps a key to a bucket. It need not give every key a unique location.",
+      "aiSummary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
+      "aiPromptContext": "Explain the worked example for Hash Function using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time for a fixed-width integer key",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -139,8 +139,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-introduction.py",
-          "code": "def hashing_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_introduction([3, 1, 4, 1, 5]))"
+          "filename": "hash-function.py",
+          "code": "print(12 % 5, 17 % 5)  # 2 2"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "lessonId": "hashing.hash-function",
       "chapter": "Hashing",
       "title": "Hash Function",
-      "summary": "Learn Hash Function in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +161,15 @@
         "hash-function"
       ],
       "learningObjectives": [
-        "Explain Hashing: Hash Function clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Hash Function from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-hash-function",
-      "animationComponent": "HashingHashFunctionAnimation",
-      "aiContext": "Hashing / Hash Function: Learn Hash Function in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Hash Function lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Hash Function. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Hash Function — A hash function maps a key to a bucket. It need not give every key a unique location.",
+      "aiSummary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
+      "aiPromptContext": "Explain the worked example for Hash Function using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "hash-function",
@@ -186,8 +186,8 @@
           "hash-function"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time for a fixed-width integer key",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -215,8 +215,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-hash-function.py",
-          "code": "def hashing_hash_function(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_hash_function([3, 1, 4, 1, 5]))"
+          "filename": "hash-function.py",
+          "code": "print(12 % 5, 17 % 5)  # 2 2"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "lessonId": "hashing.hash-table",
       "chapter": "Hashing",
       "title": "Hash Table",
-      "summary": "Learn Hash Table in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A hash table combines bucket selection with a key equality check.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -236,15 +236,15 @@
         "lookup"
       ],
       "learningObjectives": [
-        "Explain Hashing: Hash Table clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Hash Table from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-hash-table",
-      "animationComponent": "HashingHashTableAnimation",
-      "aiContext": "Hashing / Hash Table: Learn Hash Table in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Hash Table lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Hash Table. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Hash Table — A hash table combines bucket selection with a key equality check.",
+      "aiSummary": "A hash table combines bucket selection with a key equality check.",
+      "aiPromptContext": "Explain the worked example for Hash Table using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "hash-table",
@@ -260,8 +260,8 @@
           "lookup"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) expected lookup and O(n) worst case",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -286,19 +286,13 @@
         "Dry-run Hash Table on two edge cases.",
         "Explain Hash Table complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hashing-hash-table.py",
-          "code": "def hashing_hash_table(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_hash_table([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "collision-handling": {
       "lessonId": "hashing.collision-handling",
       "chapter": "Hashing",
       "title": "Collision Handling",
-      "summary": "Learn Collision Handling in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A collision occurs when different keys choose the same initial bucket.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -311,15 +305,15 @@
         "collision-handling"
       ],
       "learningObjectives": [
-        "Explain Hashing: Collision Handling clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Collision Handling from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-collision-handling",
-      "animationComponent": "HashingCollisionHandlingAnimation",
-      "aiContext": "Hashing / Collision Handling: Learn Collision Handling in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Collision Handling lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Collision Handling. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Collision Handling — A collision occurs when different keys choose the same initial bucket.",
+      "aiSummary": "A collision occurs when different keys choose the same initial bucket.",
+      "aiPromptContext": "Explain the worked example for Collision Handling using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "collision-handling",
@@ -336,8 +330,8 @@
           "collision-handling"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) expected insertion at low load and O(n) worst case",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -362,19 +356,13 @@
         "Dry-run Collision Handling on two edge cases.",
         "Explain Collision Handling complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hashing-collision-handling.py",
-          "code": "def hashing_collision_handling(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_collision_handling([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "chaining": {
       "lessonId": "hashing.chaining",
       "chapter": "Hashing",
       "title": "Chaining",
-      "summary": "Learn Chaining in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Separate chaining keeps colliding entries in a list attached to one bucket.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -387,15 +375,15 @@
         "chaining"
       ],
       "learningObjectives": [
-        "Explain Hashing: Chaining clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Chaining from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-chaining",
-      "animationComponent": "HashingChainingAnimation",
-      "aiContext": "Hashing / Chaining: Learn Chaining in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Chaining lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Chaining. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Chaining — Separate chaining keeps colliding entries in a list attached to one bucket.",
+      "aiSummary": "Separate chaining keeps colliding entries in a list attached to one bucket.",
+      "aiPromptContext": "Explain the worked example for Chaining using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "chaining",
@@ -412,8 +400,8 @@
           "chaining"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1 + α) expected search time at load factor α",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -438,19 +426,13 @@
         "Dry-run Chaining on two edge cases.",
         "Explain Chaining complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hashing-chaining.py",
-          "code": "def hashing_chaining(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_chaining([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "open-addressing": {
       "lessonId": "hashing.open-addressing",
       "chapter": "Hashing",
       "title": "Open Addressing",
-      "summary": "Learn Open Addressing in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -463,15 +445,15 @@
         "open-addressing"
       ],
       "learningObjectives": [
-        "Explain Hashing: Open Addressing clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Open Addressing from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-open-addressing",
-      "animationComponent": "HashingOpenAddressingAnimation",
-      "aiContext": "Hashing / Open Addressing: Learn Open Addressing in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Open Addressing lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Open Addressing. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Open Addressing — Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
+      "aiSummary": "Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
+      "aiPromptContext": "Explain the worked example for Open Addressing using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "open-addressing",
@@ -488,8 +470,8 @@
           "open-addressing"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) worst-case probes and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -514,19 +496,13 @@
         "Dry-run Open Addressing on two edge cases.",
         "Explain Open Addressing complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hashing-open-addressing.py",
-          "code": "def hashing_open_addressing(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_open_addressing([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "frequency-map": {
       "lessonId": "hashing.frequency-map",
       "chapter": "Hashing",
       "title": "Frequency Map",
-      "summary": "Learn Frequency Map in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A frequency map records how many times each key has appeared.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -539,15 +515,15 @@
         "frequency-map"
       ],
       "learningObjectives": [
-        "Explain Hashing: Frequency Map clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Frequency Map from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-frequency-map",
-      "animationComponent": "HashingFrequencyMapAnimation",
-      "aiContext": "Hashing / Frequency Map: Learn Frequency Map in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Frequency Map lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Frequency Map. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Frequency Map — A frequency map records how many times each key has appeared.",
+      "aiSummary": "A frequency map records how many times each key has appeared.",
+      "aiPromptContext": "Explain the worked example for Frequency Map using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "frequency-map",
@@ -564,8 +540,8 @@
           "frequency-map"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(k) space for k distinct keys",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -593,8 +569,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-frequency-map.py",
-          "code": "def hashing_frequency_map(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_frequency_map([3, 1, 4, 1, 5]))"
+          "filename": "frequency-map.py",
+          "code": "counts = {}\nfor value in [4, 2, 4, 7]:\n    counts[value] = counts.get(value, 0) + 1\nprint(counts)  # {4: 2, 2: 1, 7: 1}"
         }
       ]
     },
@@ -602,7 +578,7 @@
       "lessonId": "hashing.set-usage",
       "chapter": "Hashing",
       "title": "Set Usage",
-      "summary": "Learn Set Usage in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A set represents membership. Checking before insertion detects the first repeated item.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -615,15 +591,15 @@
         "set-usage"
       ],
       "learningObjectives": [
-        "Explain Hashing: Set Usage clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Set Usage from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-set-usage",
-      "animationComponent": "HashingSetUsageAnimation",
-      "aiContext": "Hashing / Set Usage: Learn Set Usage in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Set Usage lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Set Usage. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Set Usage — A set represents membership. Checking before insertion detects the first repeated item.",
+      "aiSummary": "A set represents membership. Checking before insertion detects the first repeated item.",
+      "aiPromptContext": "Explain the worked example for Set Usage using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "set-usage",
@@ -640,8 +616,8 @@
           "set-usage"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -669,8 +645,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-set-usage.py",
-          "code": "def hashing_set_usage(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_set_usage([3, 1, 4, 1, 5]))"
+          "filename": "set-usage.py",
+          "code": "seen = set()\nfor x in [4, 2, 7, 2]:\n    if x in seen:\n        break\n    seen.add(x)\nprint(x)  # 2"
         }
       ]
     },
@@ -678,7 +654,7 @@
       "lessonId": "hashing.practice",
       "chapter": "Hashing",
       "title": "Practice",
-      "summary": "Learn Practice in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Set Usage — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -691,15 +667,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Hashing: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Set Usage from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-practice",
-      "animationComponent": "HashingPracticeAnimation",
-      "aiContext": "Hashing / Practice: Learn Practice in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Practice — A set represents membership. Checking before insertion detects the first repeated item.",
+      "aiSummary": "A set represents membership. Checking before insertion detects the first repeated item.",
+      "aiPromptContext": "Explain the worked example for Set Usage using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "practice",
@@ -716,8 +692,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -745,8 +721,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-practice.py",
-          "code": "def hashing_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_practice([3, 1, 4, 1, 5]))"
+          "filename": "set-usage.py",
+          "code": "seen = set()\nfor x in [4, 2, 7, 2]:\n    if x in seen:\n        break\n    seen.add(x)\nprint(x)  # 2"
         }
       ]
     },
@@ -754,7 +730,7 @@
       "lessonId": "hashing.interview-questions",
       "chapter": "Hashing",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Frequency Map — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -767,15 +743,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Hashing: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Frequency Map from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-interview-questions",
-      "animationComponent": "HashingInterviewQuestionsAnimation",
-      "aiContext": "Hashing / Interview Questions: Learn Interview Questions in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Interview Questions — A frequency map records how many times each key has appeared.",
+      "aiSummary": "A frequency map records how many times each key has appeared.",
+      "aiPromptContext": "Explain the worked example for Frequency Map using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "interview-questions",
@@ -792,8 +768,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) expected time and O(k) space for k distinct keys",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -821,8 +797,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "hashing-interview-questions.py",
-          "code": "def hashing_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "frequency-map.py",
+          "code": "counts = {}\nfor value in [4, 2, 4, 7]:\n    counts[value] = counts.get(value, 0) + 1\nprint(counts)  # {4: 2, 2: 1, 7: 1}"
         }
       ]
     },
@@ -830,7 +806,7 @@
       "lessonId": "hashing.revision-summary",
       "chapter": "Hashing",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Hashing with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Hash Table — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -843,15 +819,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Hashing: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Hash Table from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "hashing-revision-summary",
-      "animationComponent": "HashingRevisionSummaryAnimation",
-      "aiContext": "Hashing / Revision Summary: Learn Revision Summary in Hashing with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Hashing, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Hashing: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Hashing / Revision Summary — A hash table combines bucket selection with a key equality check.",
+      "aiSummary": "A hash table combines bucket selection with a key equality check.",
+      "aiPromptContext": "Explain the worked example for Hash Table using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "revision-summary",
@@ -868,8 +844,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) expected lookup and O(n) worst case",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "hashing/introduction"
       ],
@@ -894,13 +870,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hashing-revision-summary.py",
-          "code": "def hashing_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(hashing_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

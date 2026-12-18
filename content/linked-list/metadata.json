@@ -1,7 +1,7 @@
 {
   "chapterId": "linked-list",
   "title": "Linked List",
-  "description": "Linked List topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Node Structure, Traversal, Insertion and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,63 +13,63 @@
   "animationMappings": {
     "introduction": {
       "animationId": "linked-list-introduction",
-      "component": "LinkedListIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "node-structure": {
       "animationId": "linked-list-node-structure",
-      "component": "LinkedListNodeStructureAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "traversal": {
       "animationId": "linked-list-traversal",
-      "component": "LinkedListTraversalAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "insertion": {
       "animationId": "linked-list-insertion",
-      "component": "LinkedListInsertionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "deletion": {
       "animationId": "linked-list-deletion",
-      "component": "LinkedListDeletionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "search": {
       "animationId": "linked-list-search",
-      "component": "LinkedListSearchAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "reverse-list": {
       "animationId": "linked-list-reverse-list",
-      "component": "LinkedListReverseListAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "slow-fast-pointer": {
       "animationId": "linked-list-slow-fast-pointer",
-      "component": "LinkedListSlowFastPointerAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "cycle-detection": {
       "animationId": "linked-list-cycle-detection",
-      "component": "LinkedListCycleDetectionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "linked-list-practice",
-      "component": "LinkedListPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "linked-list-interview-questions",
-      "component": "LinkedListInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "linked-list-revision-summary",
-      "component": "LinkedListRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -77,7 +77,7 @@
       "lessonId": "linked-list.introduction",
       "chapter": "Linked List",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Node Structure — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -90,15 +90,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Linked List: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-introduction",
-      "animationComponent": "LinkedListIntroductionAnimation",
-      "aiContext": "Linked List / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Introduction — A singly linked node holds a value and a reference to its successor.",
+      "aiSummary": "A singly linked node holds a value and a reference to its successor.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "introduction",
@@ -115,8 +115,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per link access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -141,19 +141,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-introduction.py",
-          "code": "def linked_list_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "node-structure": {
       "lessonId": "linked-list.node-structure",
       "chapter": "Linked List",
       "title": "Node Structure",
-      "summary": "Learn Node Structure in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A singly linked node holds a value and a reference to its successor.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -166,15 +160,15 @@
         "node-structure"
       ],
       "learningObjectives": [
-        "Explain Linked List: Node Structure clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-node-structure",
-      "animationComponent": "LinkedListNodeStructureAnimation",
-      "aiContext": "Linked List / Node Structure: Learn Node Structure in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Node Structure lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Node Structure. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Node Structure — A singly linked node holds a value and a reference to its successor.",
+      "aiSummary": "A singly linked node holds a value and a reference to its successor.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "node-structure",
@@ -191,8 +185,8 @@
           "node-structure"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per link access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -217,19 +211,13 @@
         "Dry-run Node Structure on two edge cases.",
         "Explain Node Structure complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-node-structure.py",
-          "code": "def linked_list_node_structure(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_node_structure([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "traversal": {
       "lessonId": "linked-list.traversal",
       "chapter": "Linked List",
       "title": "Traversal",
-      "summary": "Learn Traversal in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Traversal follows one next pointer at a time until it reaches null.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -242,15 +230,15 @@
         "traversal"
       ],
       "learningObjectives": [
-        "Explain Linked List: Traversal clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Traversal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-traversal",
-      "animationComponent": "LinkedListTraversalAnimation",
-      "aiContext": "Linked List / Traversal: Learn Traversal in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Traversal lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Traversal. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Traversal — Traversal follows one next pointer at a time until it reaches null.",
+      "aiSummary": "Traversal follows one next pointer at a time until it reaches null.",
+      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "traversal",
@@ -267,8 +255,8 @@
           "traversal"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -296,8 +284,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "linked-list-traversal.py",
-          "code": "def linked_list_traversal(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_traversal([3, 1, 4, 1, 5]))"
+          "filename": "traversal.py",
+          "code": "links = {3: 1, 1: 4, 4: None}\nnode, order = 3, []\nwhile node is not None:\n    order.append(node)\n    node = links[node]\nprint(order)  # [3, 1, 4]"
         }
       ]
     },
@@ -305,7 +293,7 @@
       "lessonId": "linked-list.insertion",
       "chapter": "Linked List",
       "title": "Insertion",
-      "summary": "Learn Insertion in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Inserting a node requires preserving the old successor before changing the predecessor.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -318,15 +306,15 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Explain Linked List: Insertion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insertion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-insertion",
-      "animationComponent": "LinkedListInsertionAnimation",
-      "aiContext": "Linked List / Insertion: Learn Insertion in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Insertion lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Insertion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Insertion — Inserting a node requires preserving the old successor before changing the predecessor.",
+      "aiSummary": "Inserting a node requires preserving the old successor before changing the predecessor.",
+      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "insertion",
@@ -343,8 +331,8 @@
           "insertion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time after locating the predecessor",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -369,19 +357,13 @@
         "Dry-run Insertion on two edge cases.",
         "Explain Insertion complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-insertion.py",
-          "code": "def linked_list_insertion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_insertion([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "deletion": {
       "lessonId": "linked-list.deletion",
       "chapter": "Linked List",
       "title": "Deletion",
-      "summary": "Learn Deletion in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Remove a node by linking its predecessor directly to its successor.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -394,15 +376,15 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Explain Linked List: Deletion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Deletion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-deletion",
-      "animationComponent": "LinkedListDeletionAnimation",
-      "aiContext": "Linked List / Deletion: Learn Deletion in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Deletion lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Deletion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Deletion — Remove a node by linking its predecessor directly to its successor.",
+      "aiSummary": "Remove a node by linking its predecessor directly to its successor.",
+      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "deletion",
@@ -419,8 +401,8 @@
           "deletion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time given the preceding node",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -445,19 +427,13 @@
         "Dry-run Deletion on two edge cases.",
         "Explain Deletion complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-deletion.py",
-          "code": "def linked_list_deletion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_deletion([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "search": {
       "lessonId": "linked-list.search",
       "chapter": "Linked List",
       "title": "Search",
-      "summary": "Learn Search in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Linked-list search compares the current node before advancing the pointer.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -470,15 +446,15 @@
         "search"
       ],
       "learningObjectives": [
-        "Explain Linked List: Search clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Search from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-search",
-      "animationComponent": "LinkedListSearchAnimation",
-      "aiContext": "Linked List / Search: Learn Search in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Search lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Search. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Search — Linked-list search compares the current node before advancing the pointer.",
+      "aiSummary": "Linked-list search compares the current node before advancing the pointer.",
+      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "search",
@@ -495,8 +471,8 @@
           "search"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -521,19 +497,13 @@
         "Dry-run Search on two edge cases.",
         "Explain Search complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-search.py",
-          "code": "def linked_list_search(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_search([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "reverse-list": {
       "lessonId": "linked-list.reverse-list",
       "chapter": "Linked List",
       "title": "Reverse List",
-      "summary": "Learn Reverse List in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -546,15 +516,15 @@
         "reverse-list"
       ],
       "learningObjectives": [
-        "Explain Linked List: Reverse List clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Reverse List from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-reverse-list",
-      "animationComponent": "LinkedListReverseListAnimation",
-      "aiContext": "Linked List / Reverse List: Learn Reverse List in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Reverse List lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Reverse List. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Reverse List — Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
+      "aiSummary": "Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
+      "aiPromptContext": "Explain the worked example for Reverse List using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "reverse-list",
@@ -571,8 +541,8 @@
           "reverse-list"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -600,8 +570,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "linked-list-reverse-list.py",
-          "code": "def linked_list_reverse_list(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_reverse_list([3, 1, 4, 1, 5]))"
+          "filename": "reverse-list.py",
+          "code": "links = {\"A\": \"B\", \"B\": \"C\", \"C\": None}\nprev, node = None, \"A\"\nwhile node is not None:\n    following = links[node]\n    links[node] = prev\n    prev, node = node, following\nprint(prev, links[prev], links[links[prev]])  # C B A"
         }
       ]
     },
@@ -609,7 +579,7 @@
       "lessonId": "linked-list.slow-fast-pointer",
       "chapter": "Linked List",
       "title": "Slow Fast Pointer",
-      "summary": "Learn Slow Fast Pointer in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -622,15 +592,15 @@
         "slow-fast-pointer"
       ],
       "learningObjectives": [
-        "Explain Linked List: Slow Fast Pointer clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Slow Fast Pointer from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-slow-fast-pointer",
-      "animationComponent": "LinkedListSlowFastPointerAnimation",
-      "aiContext": "Linked List / Slow Fast Pointer: Learn Slow Fast Pointer in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Slow Fast Pointer lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Slow Fast Pointer. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Slow Fast Pointer — Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
+      "aiSummary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
+      "aiPromptContext": "Explain the worked example for Slow Fast Pointer using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "slow-fast-pointer",
@@ -647,8 +617,8 @@
           "slow-fast-pointer"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -673,19 +643,13 @@
         "Dry-run Slow Fast Pointer on two edge cases.",
         "Explain Slow Fast Pointer complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-slow-fast-pointer.py",
-          "code": "def linked_list_slow_fast_pointer(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_slow_fast_pointer([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "cycle-detection": {
       "lessonId": "linked-list.cycle-detection",
       "chapter": "Linked List",
       "title": "Cycle Detection",
-      "summary": "Learn Cycle Detection in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -698,15 +662,15 @@
         "cycle-detection"
       ],
       "learningObjectives": [
-        "Explain Linked List: Cycle Detection clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Cycle Detection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-cycle-detection",
-      "animationComponent": "LinkedListCycleDetectionAnimation",
-      "aiContext": "Linked List / Cycle Detection: Learn Cycle Detection in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Cycle Detection lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Cycle Detection. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Cycle Detection — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
+      "aiSummary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
+      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "cycle-detection",
@@ -723,8 +687,8 @@
           "cycle-detection"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -752,8 +716,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "linked-list-cycle-detection.py",
-          "code": "def linked_list_cycle_detection(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_cycle_detection([3, 1, 4, 1, 5]))"
+          "filename": "cycle-detection.py",
+          "code": "links = {\"A\": \"B\", \"B\": \"C\", \"C\": \"D\", \"D\": \"B\"}\nslow = fast = \"A\"\nwhile fast is not None and links[fast] is not None:\n    slow, fast = links[slow], links[links[fast]]\n    if slow == fast:\n        break\nprint(slow)  # D"
         }
       ]
     },
@@ -761,7 +725,7 @@
       "lessonId": "linked-list.practice",
       "chapter": "Linked List",
       "title": "Practice",
-      "summary": "Learn Practice in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Cycle Detection — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -774,15 +738,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Linked List: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Cycle Detection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-practice",
-      "animationComponent": "LinkedListPracticeAnimation",
-      "aiContext": "Linked List / Practice: Learn Practice in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Practice — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
+      "aiSummary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
+      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "practice",
@@ -799,8 +763,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -828,8 +792,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "linked-list-practice.py",
-          "code": "def linked_list_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_practice([3, 1, 4, 1, 5]))"
+          "filename": "cycle-detection.py",
+          "code": "links = {\"A\": \"B\", \"B\": \"C\", \"C\": \"D\", \"D\": \"B\"}\nslow = fast = \"A\"\nwhile fast is not None and links[fast] is not None:\n    slow, fast = links[slow], links[links[fast]]\n    if slow == fast:\n        break\nprint(slow)  # D"
         }
       ]
     },
@@ -837,7 +801,7 @@
       "lessonId": "linked-list.interview-questions",
       "chapter": "Linked List",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Slow Fast Pointer — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -850,15 +814,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Linked List: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Slow Fast Pointer from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-interview-questions",
-      "animationComponent": "LinkedListInterviewQuestionsAnimation",
-      "aiContext": "Linked List / Interview Questions: Learn Interview Questions in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Interview Questions — Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
+      "aiSummary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
+      "aiPromptContext": "Explain the worked example for Slow Fast Pointer using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "interview-questions",
@@ -875,8 +839,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -901,19 +865,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linked-list-interview-questions.py",
-          "code": "def linked_list_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "linked-list.revision-summary",
       "chapter": "Linked List",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Linked List with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Traversal — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -926,15 +884,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Linked List: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Traversal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "linked-list-revision-summary",
-      "animationComponent": "LinkedListRevisionSummaryAnimation",
-      "aiContext": "Linked List / Revision Summary: Learn Revision Summary in Linked List with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Linked List, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Linked List: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Linked List / Revision Summary — Traversal follows one next pointer at a time until it reaches null.",
+      "aiSummary": "Traversal follows one next pointer at a time until it reaches null.",
+      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "revision-summary",
@@ -951,8 +909,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "linked-list/introduction"
       ],
@@ -980,8 +938,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "linked-list-revision-summary.py",
-          "code": "def linked_list_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(linked_list_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "traversal.py",
+          "code": "links = {3: 1, 1: 4, 4: None}\nnode, order = 3, []\nwhile node is not None:\n    order.append(node)\n    node = links[node]\nprint(order)  # [3, 1, 4]"
         }
       ]
     }

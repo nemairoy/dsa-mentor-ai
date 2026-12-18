@@ -42,7 +42,7 @@
 @media print {
   header.sticky,
   aside.fixed,
-  .lesson-print > div.grid > div:first-child,
+  .lesson-print nav,
   .lesson-print aside,
   .lesson-print button,
   footer {

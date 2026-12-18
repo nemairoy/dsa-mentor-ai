@@ -1,49 +1,32 @@
-# Linked List: Introduction
+# Linked List — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Linked List: Introduction before writing code.
+A singly linked node holds a value and a reference to its successor.
 
-Input: `3 -> 1 -> 4 -> null`
+## Worked example
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
+1. Head points to the node holding 7. <!--3d chain *7 2 9-->
+2. Follow next to the node holding 2. Physical addresses need not be adjacent. <!--3d chain 7 *2 9-->
+3. The final node has a null next pointer. <!--3d chain 7 2 +9-->
 
-## Python code
+## Cost
 
-```python
-def linked_list_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) per link access.
 
-print(linked_list_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
-
-For Linked List: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Traversal — Traversal follows one next pointer at a time until it reaches null.
+- Insertion — Inserting a node requires preserving the old successor before changing the predecessor.
+- Deletion — Remove a node by linking its predecessor directly to its successor.
+- Search — Linked-list search compares the current node before advancing the pointer.
+- Reverse List — Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.
+- Slow Fast Pointer — Two pointers moving at different speeds reveal the midpoint without counting nodes first.
+- Cycle Detection — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Node Structure example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

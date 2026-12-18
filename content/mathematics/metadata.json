@@ -1,7 +1,7 @@
 {
   "chapterId": "mathematics",
   "title": "Mathematics",
-  "description": "Mathematics topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Gcd Lcm, Modular Arithmetic, Prime Checking and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "mathematics-introduction",
-      "component": "MathematicsIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "gcd-lcm": {
       "animationId": "mathematics-gcd-lcm",
-      "component": "MathematicsGcdLcmAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "modular-arithmetic": {
       "animationId": "mathematics-modular-arithmetic",
-      "component": "MathematicsModularArithmeticAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "prime-checking": {
       "animationId": "mathematics-prime-checking",
-      "component": "MathematicsPrimeCheckingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sieve-of-eratosthenes": {
       "animationId": "mathematics-sieve-of-eratosthenes",
-      "component": "MathematicsSieveOfEratosthenesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "combinatorics": {
       "animationId": "mathematics-combinatorics",
-      "component": "MathematicsCombinatoricsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "fast-exponentiation": {
       "animationId": "mathematics-fast-exponentiation",
-      "component": "MathematicsFastExponentiationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "mathematics-practice",
-      "component": "MathematicsPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "mathematics-interview-questions",
-      "component": "MathematicsInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "mathematics-revision-summary",
-      "component": "MathematicsRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "mathematics.introduction",
       "chapter": "Mathematics",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Gcd Lcm — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Gcd Lcm from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-introduction",
-      "animationComponent": "MathematicsIntroductionAnimation",
-      "aiContext": "Mathematics / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Introduction — The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.",
+      "aiSummary": "The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.",
+      "aiPromptContext": "Explain the worked example for Gcd Lcm using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(a, b)) remainder steps for positive integers",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-introduction.py",
-          "code": "def mathematics_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "gcd-lcm": {
       "lessonId": "mathematics.gcd-lcm",
       "chapter": "Mathematics",
       "title": "Gcd Lcm",
-      "summary": "Learn Gcd Lcm in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "gcd-lcm"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Gcd Lcm clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Gcd Lcm from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-gcd-lcm",
-      "animationComponent": "MathematicsGcdLcmAnimation",
-      "aiContext": "Mathematics / Gcd Lcm: Learn Gcd Lcm in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Gcd Lcm lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Gcd Lcm. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Gcd Lcm — The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.",
+      "aiSummary": "The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.",
+      "aiPromptContext": "Explain the worked example for Gcd Lcm using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "gcd-lcm",
@@ -181,8 +175,8 @@
           "gcd-lcm"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log min(a, b)) remainder steps for positive integers",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Gcd Lcm on two edge cases.",
         "Explain Gcd Lcm complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-gcd-lcm.py",
-          "code": "def mathematics_gcd_lcm(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_gcd_lcm([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "modular-arithmetic": {
       "lessonId": "mathematics.modular-arithmetic",
       "chapter": "Mathematics",
       "title": "Modular Arithmetic",
-      "summary": "Learn Modular Arithmetic in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Modular arithmetic groups integers by their remainder after division by a positive modulus.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "modular-arithmetic"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Modular Arithmetic clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Modular Arithmetic from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-modular-arithmetic",
-      "animationComponent": "MathematicsModularArithmeticAnimation",
-      "aiContext": "Mathematics / Modular Arithmetic: Learn Modular Arithmetic in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Modular Arithmetic lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Modular Arithmetic. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Modular Arithmetic — Modular arithmetic groups integers by their remainder after division by a positive modulus.",
+      "aiSummary": "Modular arithmetic groups integers by their remainder after division by a positive modulus.",
+      "aiPromptContext": "Explain the worked example for Modular Arithmetic using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "modular-arithmetic",
@@ -257,8 +245,8 @@
           "modular-arithmetic"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation for fixed-width integers within range",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -283,19 +271,13 @@
         "Dry-run Modular Arithmetic on two edge cases.",
         "Explain Modular Arithmetic complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-modular-arithmetic.py",
-          "code": "def mathematics_modular_arithmetic(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_modular_arithmetic([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "prime-checking": {
       "lessonId": "mathematics.prime-checking",
       "chapter": "Mathematics",
       "title": "Prime Checking",
-      "summary": "Learn Prime Checking in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A composite number has a factor no larger than its square root, so testing larger candidates is unnecessary.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +290,15 @@
         "prime-checking"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Prime Checking clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Prime Checking from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-prime-checking",
-      "animationComponent": "MathematicsPrimeCheckingAnimation",
-      "aiContext": "Mathematics / Prime Checking: Learn Prime Checking in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Prime Checking lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Prime Checking. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Prime Checking — A composite number has a factor no larger than its square root, so testing larger candidates is unnecessary.",
+      "aiSummary": "A composite number has a factor no larger than its square root, so testing larger candidates is unnecessary.",
+      "aiPromptContext": "Explain the worked example for Prime Checking using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "prime-checking",
@@ -333,8 +315,8 @@
           "prime-checking"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(√n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -362,8 +344,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "mathematics-prime-checking.py",
-          "code": "def mathematics_prime_checking(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_prime_checking([3, 1, 4, 1, 5]))"
+          "filename": "prime-checking.py",
+          "code": "from math import isqrt\ndef prime(n):\n    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))\nprint(prime(29))  # True"
         }
       ]
     },
@@ -371,7 +353,7 @@
       "lessonId": "mathematics.sieve-of-eratosthenes",
       "chapter": "Mathematics",
       "title": "Sieve Of Eratosthenes",
-      "summary": "Learn Sieve Of Eratosthenes in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The sieve marks multiples of each prime, beginning at its square because smaller multiples were covered earlier.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +366,15 @@
         "sieve-of-eratosthenes"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Sieve Of Eratosthenes clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sieve Of Eratosthenes from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-sieve-of-eratosthenes",
-      "animationComponent": "MathematicsSieveOfEratosthenesAnimation",
-      "aiContext": "Mathematics / Sieve Of Eratosthenes: Learn Sieve Of Eratosthenes in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sieve Of Eratosthenes lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Sieve Of Eratosthenes. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Sieve Of Eratosthenes — The sieve marks multiples of each prime, beginning at its square because smaller multiples were covered earlier.",
+      "aiSummary": "The sieve marks multiples of each prime, beginning at its square because smaller multiples were covered earlier.",
+      "aiPromptContext": "Explain the worked example for Sieve Of Eratosthenes using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "sieve-of-eratosthenes",
@@ -409,8 +391,8 @@
           "sieve-of-eratosthenes"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n log log n) time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -438,8 +420,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "mathematics-sieve-of-eratosthenes.py",
-          "code": "def mathematics_sieve_of_eratosthenes(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_sieve_of_eratosthenes([3, 1, 4, 1, 5]))"
+          "filename": "sieve-of-eratosthenes.py",
+          "code": "n = 10\nprime = [False, False] + [True] * (n - 1)\nfor p in range(2, int(n ** 0.5) + 1):\n    if prime[p]:\n        for x in range(p*p, n + 1, p):\n            prime[x] = False\nprint([i for i, ok in enumerate(prime) if ok])  # [2, 3, 5, 7]"
         }
       ]
     },
@@ -447,7 +429,7 @@
       "lessonId": "mathematics.combinatorics",
       "chapter": "Mathematics",
       "title": "Combinatorics",
-      "summary": "Learn Combinatorics in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +442,15 @@
         "combinatorics"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Combinatorics clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Combinatorics from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-combinatorics",
-      "animationComponent": "MathematicsCombinatoricsAnimation",
-      "aiContext": "Mathematics / Combinatorics: Learn Combinatorics in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Combinatorics lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Combinatorics. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Combinatorics — A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.",
+      "aiSummary": "A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.",
+      "aiPromptContext": "Explain the worked example for Combinatorics using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "combinatorics",
@@ -485,8 +467,8 @@
           "combinatorics"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(k) arithmetic steps and O(1) working variables",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -511,19 +493,13 @@
         "Dry-run Combinatorics on two edge cases.",
         "Explain Combinatorics complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-combinatorics.py",
-          "code": "def mathematics_combinatorics(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_combinatorics([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "fast-exponentiation": {
       "lessonId": "mathematics.fast-exponentiation",
       "chapter": "Mathematics",
       "title": "Fast Exponentiation",
-      "summary": "Learn Fast Exponentiation in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +512,15 @@
         "fast-exponentiation"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Fast Exponentiation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Fast Exponentiation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-fast-exponentiation",
-      "animationComponent": "MathematicsFastExponentiationAnimation",
-      "aiContext": "Mathematics / Fast Exponentiation: Learn Fast Exponentiation in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Fast Exponentiation lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Fast Exponentiation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Fast Exponentiation — Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.",
+      "aiSummary": "Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.",
+      "aiPromptContext": "Explain the worked example for Fast Exponentiation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "fast-exponentiation",
@@ -561,8 +537,8 @@
           "fast-exponentiation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log e) multiplications and O(1) working variables",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -590,8 +566,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "mathematics-fast-exponentiation.py",
-          "code": "def mathematics_fast_exponentiation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_fast_exponentiation([3, 1, 4, 1, 5]))"
+          "filename": "fast-exponentiation.py",
+          "code": "base, exponent, result = 3, 5, 1\nwhile exponent:\n    if exponent & 1:\n        result *= base\n    base *= base\n    exponent //= 2\nprint(result)  # 243"
         }
       ]
     },
@@ -599,7 +575,7 @@
       "lessonId": "mathematics.practice",
       "chapter": "Mathematics",
       "title": "Practice",
-      "summary": "Learn Practice in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Fast Exponentiation — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +588,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Fast Exponentiation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-practice",
-      "animationComponent": "MathematicsPracticeAnimation",
-      "aiContext": "Mathematics / Practice: Learn Practice in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Practice — Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.",
+      "aiSummary": "Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.",
+      "aiPromptContext": "Explain the worked example for Fast Exponentiation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "practice",
@@ -637,8 +613,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log e) multiplications and O(1) working variables",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -666,8 +642,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "mathematics-practice.py",
-          "code": "def mathematics_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_practice([3, 1, 4, 1, 5]))"
+          "filename": "fast-exponentiation.py",
+          "code": "base, exponent, result = 3, 5, 1\nwhile exponent:\n    if exponent & 1:\n        result *= base\n    base *= base\n    exponent //= 2\nprint(result)  # 243"
         }
       ]
     },
@@ -675,7 +651,7 @@
       "lessonId": "mathematics.interview-questions",
       "chapter": "Mathematics",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Combinatorics — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +664,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Combinatorics from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-interview-questions",
-      "animationComponent": "MathematicsInterviewQuestionsAnimation",
-      "aiContext": "Mathematics / Interview Questions: Learn Interview Questions in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Interview Questions — A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.",
+      "aiSummary": "A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.",
+      "aiPromptContext": "Explain the worked example for Combinatorics using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "interview-questions",
@@ -713,8 +689,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(k) arithmetic steps and O(1) working variables",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -739,19 +715,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-interview-questions.py",
-          "code": "def mathematics_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "mathematics.revision-summary",
       "chapter": "Mathematics",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Mathematics with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Modular Arithmetic — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +734,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Mathematics: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Modular Arithmetic from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "mathematics-revision-summary",
-      "animationComponent": "MathematicsRevisionSummaryAnimation",
-      "aiContext": "Mathematics / Revision Summary: Learn Revision Summary in Mathematics with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Mathematics, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Mathematics: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Mathematics / Revision Summary — Modular arithmetic groups integers by their remainder after division by a positive modulus.",
+      "aiSummary": "Modular arithmetic groups integers by their remainder after division by a positive modulus.",
+      "aiPromptContext": "Explain the worked example for Modular Arithmetic using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "mathematics",
         "lessonSlug": "revision-summary",
@@ -789,8 +759,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation for fixed-width integers within range",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "mathematics/introduction"
       ],
@@ -815,13 +785,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "mathematics-revision-summary.py",
-          "code": "def mathematics_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(mathematics_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

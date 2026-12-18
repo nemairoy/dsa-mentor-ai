@@ -1,49 +1,39 @@
-# Searching: Upper Bound
+# Searching — Upper Bound
 
-## Goal
-Learn Upper Bound in Searching with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Upper Bound is a focused part of Searching. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward.
 
-## Step-by-step example
-Use this trace to understand searching: upper bound before writing code.
+## Worked example
 
-Input: `items = [1, 3, 3, 5, 8], target = 3`
+1. Search for the first value above 3. The middle 3 is equal, so discard through index 2. <!--3d row 1 3 *3 5 8-->
+2. In [3, 5) the midpoint holds 8. Keep 4 as a possible boundary. <!--3d row ~1 ~3 ~3 5 *8-->
+3. Index 3 holds 5. It also qualifies, so move the right boundary to 3. <!--3d row ~1 ~3 ~3 *5 ~8-->
+4. The first value greater than 3 is 5 at index 3. <!--3d row ~1 ~3 ~3 +5 ~8-->
 
-1. Upper bound means the first index where value is strictly greater than target.
-2. If middle value is <= target, discard left side because answer must be after it.
-3. If middle value is > target, keep it as a candidate and search left.
-4. For target 3, both 3 values are skipped.
-5. The first greater value is 5 at index 3.
-
-## Python code
+## Python example
 
 ```python
-def searching_upper_bound(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+def upper_bound(items, target):
+    """First index whose value is strictly greater than target."""
+    left, right = 0, len(items)
 
-print(searching_upper_bound([3, 1, 4, 1, 5]))
+    while left < right:
+        middle = left + (right - left) // 2
+        if items[middle] <= target:
+            left = middle + 1
+        else:
+            right = middle
+
+    return left
+print(upper_bound([1, 3, 3, 5, 8], 3))  # 3
 ```
 
-## Explanation
-Upper bound is different from normal binary search because equality is not enough. You are searching for the first strictly greater value. This is useful for counting duplicates and splitting sorted ranges.
+## Cost
 
-For searching: upper bound, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Upper Bound example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

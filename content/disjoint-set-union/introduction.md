@@ -1,49 +1,31 @@
-# Disjoint Set Union: Introduction
+# Disjoint Set Union — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Disjoint Set Union. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Disjoint Set Union: Introduction before writing code.
+Make-set starts each item in a separate component with itself as parent.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Set parent[0] to 0. <!--3d row *0 · · ·-->
+2. Set the next two parents to their own indices. <!--3d row +0 *1 *2 ·-->
+3. After the last assignment there are four independent sets. <!--3d row +0 +1 +2 +3-->
 
-## Python code
+## Cost
 
-```python
-def disjoint_set_union_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) initialization time and space.
 
-print(disjoint_set_union_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Disjoint Set Union: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Find — Find follows parent links until a representative points to itself.
+- Union — Union connects two different representatives, never arbitrary interior nodes.
+- Path Compression — Path compression rewires visited nodes to the root found during a lookup.
+- Union By Rank — Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.
+- Cycle Detection — An undirected edge creates a cycle when its endpoints already share a representative.
+- Kruskal Algorithm — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Make Set example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

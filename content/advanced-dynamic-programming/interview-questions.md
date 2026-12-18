@@ -1,49 +1,28 @@
-# Advanced Dynamic Programming: Interview Questions
+# Advanced Dynamic Programming — Interview Questions
 
-## Goal
-Learn Interview Questions in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Advanced Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Advanced Dynamic Programming: Interview Questions before writing code.
+Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+## Worked example
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+1. Two workers have job costs [2, 5] and [4, 1]. Mask 00 starts with cost zero. <!--3d row *00 01 10 11-->
+2. Give the first worker job zero for 2 or job one for 5. Store both possibilities. <!--3d row 00 *01 *10 11-->
+3. Finish either assignment. The full mask costs min(2 + 1, 5 + 4) = 3. <!--3d row 00 +01 ~10 +11-->
 
-## Python code
+## Cost
 
-```python
-def advanced_dynamic_programming_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n·2ⁿ) time and O(2ⁿ) space for subset assignment DP.
 
-print(advanced_dynamic_programming_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
-
-For Advanced Dynamic Programming: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying DP On Bitmasks?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the DP On Bitmasks example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

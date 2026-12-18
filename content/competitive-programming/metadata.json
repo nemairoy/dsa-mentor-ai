@@ -1,7 +1,7 @@
 {
   "chapterId": "competitive-programming",
   "title": "Competitive Programming",
-  "description": "Competitive Programming topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Input Output, Constraints Analysis, Common Patterns and more through worked examples.",
   "difficulty": "Advanced",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "competitive-programming-introduction",
-      "component": "CompetitiveProgrammingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "input-output": {
       "animationId": "competitive-programming-input-output",
-      "component": "CompetitiveProgrammingInputOutputAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "constraints-analysis": {
       "animationId": "competitive-programming-constraints-analysis",
-      "component": "CompetitiveProgrammingConstraintsAnalysisAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "common-patterns": {
       "animationId": "competitive-programming-common-patterns",
-      "component": "CompetitiveProgrammingCommonPatternsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "debugging-strategy": {
       "animationId": "competitive-programming-debugging-strategy",
-      "component": "CompetitiveProgrammingDebuggingStrategyAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "contest-template": {
       "animationId": "competitive-programming-contest-template",
-      "component": "CompetitiveProgrammingContestTemplateAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice-plan": {
       "animationId": "competitive-programming-practice-plan",
-      "component": "CompetitiveProgrammingPracticePlanAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "competitive-programming-practice",
-      "component": "CompetitiveProgrammingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "competitive-programming-interview-questions",
-      "component": "CompetitiveProgrammingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "competitive-programming-revision-summary",
-      "component": "CompetitiveProgrammingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "competitive-programming.introduction",
       "chapter": "Competitive Programming",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Input Output — Trace the first move and identify the rule behind it.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Input Output from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-introduction",
-      "animationComponent": "CompetitiveProgrammingIntroductionAnimation",
-      "aiContext": "Competitive Programming / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Introduction — Read the specified number of tokens and print only the required result.",
+      "aiSummary": "Read the specified number of tokens and print only the required result.",
+      "aiPromptContext": "Explain the worked example for Input Output using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time to read n values",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-introduction.py",
-          "code": "def competitive_programming_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "input-output": {
       "lessonId": "competitive-programming.input-output",
       "chapter": "Competitive Programming",
       "title": "Input Output",
-      "summary": "Learn Input Output in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Read the specified number of tokens and print only the required result.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "input-output"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Input Output clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Input Output from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-input-output",
-      "animationComponent": "CompetitiveProgrammingInputOutputAnimation",
-      "aiContext": "Competitive Programming / Input Output: Learn Input Output in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Input Output lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Input Output. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Input Output — Read the specified number of tokens and print only the required result.",
+      "aiSummary": "Read the specified number of tokens and print only the required result.",
+      "aiPromptContext": "Explain the worked example for Input Output using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "input-output",
@@ -181,8 +175,8 @@
           "input-output"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time to read n values",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Input Output on two edge cases.",
         "Explain Input Output complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-input-output.py",
-          "code": "def competitive_programming_input_output(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_input_output([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "constraints-analysis": {
       "lessonId": "competitive-programming.constraints-analysis",
       "chapter": "Competitive Programming",
       "title": "Constraints Analysis",
-      "summary": "Learn Constraints Analysis in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Estimate work at the largest allowed input before selecting an algorithm.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "constraints-analysis"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Constraints Analysis clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Constraints Analysis from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-constraints-analysis",
-      "animationComponent": "CompetitiveProgrammingConstraintsAnalysisAnimation",
-      "aiContext": "Competitive Programming / Constraints Analysis: Learn Constraints Analysis in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Constraints Analysis lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Constraints Analysis. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Constraints Analysis — Estimate work at the largest allowed input before selecting an algorithm.",
+      "aiSummary": "Estimate work at the largest allowed input before selecting an algorithm.",
+      "aiPromptContext": "Explain the worked example for Constraints Analysis using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "constraints-analysis",
@@ -257,8 +245,8 @@
           "constraints-analysis"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Linear work grows as O(n) while pair enumeration grows as O(n²)",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -283,19 +271,13 @@
         "Dry-run Constraints Analysis on two edge cases.",
         "Explain Constraints Analysis complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-constraints-analysis.py",
-          "code": "def competitive_programming_constraints_analysis(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_constraints_analysis([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "common-patterns": {
       "lessonId": "competitive-programming.common-patterns",
       "chapter": "Competitive Programming",
       "title": "Common Patterns",
-      "summary": "Learn Common Patterns in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pick a pattern by identifying which work the queries repeat.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +290,15 @@
         "common-patterns"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Common Patterns clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Common Patterns from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-common-patterns",
-      "animationComponent": "CompetitiveProgrammingCommonPatternsAnimation",
-      "aiContext": "Competitive Programming / Common Patterns: Learn Common Patterns in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Common Patterns lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Common Patterns. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Common Patterns — Pick a pattern by identifying which work the queries repeat.",
+      "aiSummary": "Pick a pattern by identifying which work the queries repeat.",
+      "aiPromptContext": "Explain the worked example for Common Patterns using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "common-patterns",
@@ -333,8 +315,8 @@
           "common-patterns"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) preprocessing and O(1) per static range sum",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -359,19 +341,13 @@
         "Dry-run Common Patterns on two edge cases.",
         "Explain Common Patterns complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-common-patterns.py",
-          "code": "def competitive_programming_common_patterns(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_common_patterns([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "debugging-strategy": {
       "lessonId": "competitive-programming.debugging-strategy",
       "chapter": "Competitive Programming",
       "title": "Debugging Strategy",
-      "summary": "Learn Debugging Strategy in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Reduce a failing test to the smallest example and check the first incorrect state.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +360,15 @@
         "debugging-strategy"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Debugging Strategy clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Debugging Strategy from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-debugging-strategy",
-      "animationComponent": "CompetitiveProgrammingDebuggingStrategyAnimation",
-      "aiContext": "Competitive Programming / Debugging Strategy: Learn Debugging Strategy in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Debugging Strategy lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Debugging Strategy. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Debugging Strategy — Reduce a failing test to the smallest example and check the first incorrect state.",
+      "aiSummary": "Reduce a failing test to the smallest example and check the first incorrect state.",
+      "aiPromptContext": "Explain the worked example for Debugging Strategy using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "debugging-strategy",
@@ -409,8 +385,8 @@
           "debugging-strategy"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time to inspect an n-step trace",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -435,19 +411,13 @@
         "Dry-run Debugging Strategy on two edge cases.",
         "Explain Debugging Strategy complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-debugging-strategy.py",
-          "code": "def competitive_programming_debugging_strategy(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_debugging_strategy([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "contest-template": {
       "lessonId": "competitive-programming.contest-template",
       "chapter": "Competitive Programming",
       "title": "Contest Template",
-      "summary": "Learn Contest Template in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Separate parsing, solving and output so each part can be tested independently.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +430,15 @@
         "contest-template"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Contest Template clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Contest Template from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-contest-template",
-      "animationComponent": "CompetitiveProgrammingContestTemplateAnimation",
-      "aiContext": "Competitive Programming / Contest Template: Learn Contest Template in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Contest Template lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Contest Template. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Contest Template — Separate parsing, solving and output so each part can be tested independently.",
+      "aiSummary": "Separate parsing, solving and output so each part can be tested independently.",
+      "aiPromptContext": "Explain the worked example for Contest Template using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "contest-template",
@@ -485,8 +455,8 @@
           "contest-template"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) total work for a sum over n input values",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -511,19 +481,13 @@
         "Dry-run Contest Template on two edge cases.",
         "Explain Contest Template complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-contest-template.py",
-          "code": "def competitive_programming_contest_template(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_contest_template([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice-plan": {
       "lessonId": "competitive-programming.practice-plan",
       "chapter": "Competitive Programming",
       "title": "Practice Plan",
-      "summary": "Learn Practice Plan in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Target a specific weakness and retest it later without the solution visible.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +500,15 @@
         "practice-plan"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Practice Plan clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Practice Plan from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-practice-plan",
-      "animationComponent": "CompetitiveProgrammingPracticePlanAnimation",
-      "aiContext": "Competitive Programming / Practice Plan: Learn Practice Plan in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice Plan lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Practice Plan. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Practice Plan — Target a specific weakness and retest it later without the solution visible.",
+      "aiSummary": "Target a specific weakness and retest it later without the solution visible.",
+      "aiPromptContext": "Explain the worked example for Practice Plan using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "practice-plan",
@@ -561,8 +525,8 @@
           "practice-plan"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "One review cycle per attempted problem",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -587,19 +551,13 @@
         "Dry-run Practice Plan on two edge cases.",
         "Explain Practice Plan complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-practice-plan.py",
-          "code": "def competitive_programming_practice_plan(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_practice_plan([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "competitive-programming.practice",
       "chapter": "Competitive Programming",
       "title": "Practice",
-      "summary": "Learn Practice in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Practice Plan — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +570,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Practice Plan from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-practice",
-      "animationComponent": "CompetitiveProgrammingPracticeAnimation",
-      "aiContext": "Competitive Programming / Practice: Learn Practice in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Practice — Target a specific weakness and retest it later without the solution visible.",
+      "aiSummary": "Target a specific weakness and retest it later without the solution visible.",
+      "aiPromptContext": "Explain the worked example for Practice Plan using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "practice",
@@ -637,8 +595,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "One review cycle per attempted problem",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -663,19 +621,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-practice.py",
-          "code": "def competitive_programming_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "competitive-programming.interview-questions",
       "chapter": "Competitive Programming",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Contest Template — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +640,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Contest Template from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-interview-questions",
-      "animationComponent": "CompetitiveProgrammingInterviewQuestionsAnimation",
-      "aiContext": "Competitive Programming / Interview Questions: Learn Interview Questions in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Interview Questions — Separate parsing, solving and output so each part can be tested independently.",
+      "aiSummary": "Separate parsing, solving and output so each part can be tested independently.",
+      "aiPromptContext": "Explain the worked example for Contest Template using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "interview-questions",
@@ -713,8 +665,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) total work for a sum over n input values",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -739,19 +691,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-interview-questions.py",
-          "code": "def competitive_programming_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "competitive-programming.revision-summary",
       "chapter": "Competitive Programming",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Constraints Analysis — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +710,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Competitive Programming: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Constraints Analysis from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "competitive-programming-revision-summary",
-      "animationComponent": "CompetitiveProgrammingRevisionSummaryAnimation",
-      "aiContext": "Competitive Programming / Revision Summary: Learn Revision Summary in Competitive Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Competitive Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Competitive Programming: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Competitive Programming / Revision Summary — Estimate work at the largest allowed input before selecting an algorithm.",
+      "aiSummary": "Estimate work at the largest allowed input before selecting an algorithm.",
+      "aiPromptContext": "Explain the worked example for Constraints Analysis using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "competitive-programming",
         "lessonSlug": "revision-summary",
@@ -789,8 +735,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Linear work grows as O(n) while pair enumeration grows as O(n²)",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "competitive-programming/introduction"
       ],
@@ -815,13 +761,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "competitive-programming-revision-summary.py",
-          "code": "def competitive_programming_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(competitive_programming_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

@@ -1,49 +1,38 @@
-# Bit Manipulation: Revision Summary
+# Bit Manipulation — Revision Summary
 
-## Goal
-Learn Revision Summary in Bit Manipulation with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Bit Manipulation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Bit Manipulation: Revision Summary before writing code.
+AND requires both bits, OR requires either bit and XOR requires different bits.
 
-Input: `x = 10 (binary 1010), k = 1`
+## Worked example
 
-1. Build a mask using 1 << k.
-2. For k = 1, mask is binary 0010.
-3. Use x & mask to check whether bit k is on.
-4. Use x | mask to set, x & ~mask to clear, and x ^ mask to toggle.
-5. Only the selected bit should change unless the operation says otherwise.
+1. Combine 1100 and 1010. AND retains only their shared high bit, producing 1000. <!--3d row *1 *0 0 0-->
+2. OR keeps every occupied position, producing 1110. <!--3d row *1 *1 *1 0-->
+3. XOR cancels the shared bit and keeps the two differing positions, producing 0110. <!--3d row ~0 +1 +1 ~0-->
 
-## Python code
+## Python example
 
 ```python
-def bit_manipulation_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(bit_manipulation_revision_summary([3, 1, 4, 1, 5]))
+a, b = 0b1100, 0b1010
+print(a & b, a | b, a ^ b)  # 8 14 6
 ```
 
-## Explanation
-Bit manipulation is easier when you name the exact bit position. A mask selects that bit. AND checks, OR sets, XOR toggles, and shift moves bit positions.
+## Cost
 
-For Bit Manipulation: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(1) per fixed-width word.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Binary place values double from right to left.
+- AND requires both bits, OR requires either bit and XOR requires different bits.
+- A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.
+- A one-bit mask isolates the position to change while preserving other bits.
+- A positive power of two contains exactly one set bit.
+- A bitmask represents membership using one bit per item.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the And Or Xor example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

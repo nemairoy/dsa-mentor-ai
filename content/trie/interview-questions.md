@@ -1,49 +1,28 @@
-# Trie: Interview Questions
+# Trie — Interview Questions
 
-## Goal
-Learn Interview Questions in Trie with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Trie. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Trie: Interview Questions before writing code.
+Autocomplete follows the prefix and enumerates terminal descendants.
 
-Input: `words = ["cat", "car"]`
+## Worked example
 
-1. Start at the root node with no character selected.
-2. Insert c, then a; both words share this prefix.
-3. For cat, create or follow t and mark word end.
-4. For car, return to c -> a, then create or follow r and mark word end.
-5. The shared path saves space and makes prefix lookup fast.
+1. Find completions beginning with c. <!--3d tree *c a · r t-->
+2. Follow a to reach the requested prefix ca. <!--3d tree c *a · r t-->
+3. Visit both terminal children in alphabetical order. Suggest car and cat. <!--3d tree +c +a · +r +t-->
 
-## Python code
+## Cost
 
-```python
-def trie_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(p + v) node visits for prefix length p and v visited descendants.
 
-print(trie_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-A trie stores words as character paths. Prefixes are shared, but full words need an end marker. That is why ca can be a prefix even if it is not a complete word.
-
-For Trie: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Autocomplete?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Autocomplete example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

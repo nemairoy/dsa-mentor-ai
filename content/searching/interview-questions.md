@@ -1,49 +1,54 @@
-# Searching: Interview Questions
+# Searching — Interview Questions
 
-## Goal
-Learn Interview Questions in Searching with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Searching. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Searching: Interview Questions before writing code.
+In a rotated sorted array with distinct values, at least one half of the current interval is sorted.
 
-Input: `items = [4, 2, 7, 9], target = 7`
+## Worked example
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
+1. Search for 7. The middle value is 2, and the right half from 2 to 5 is sorted. <!--3d row 6 7 1 *2 3 4 5-->
+2. Seven cannot lie in that sorted half. Keep indices 0 through 2. <!--3d row *6 *7 *1 ~2 ~3 ~4 ~5-->
+3. The new middle is index 1. Return it because the value is 7. <!--3d row 6 +7 1 ~2 ~3 ~4 ~5-->
 
-## Python code
+## Python example
 
 ```python
-def searching_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+def search_rotated(items, target):
+    left, right = 0, len(items) - 1
 
-print(searching_interview_questions([3, 1, 4, 1, 5]))
+    while left <= right:
+        middle = left + (right - left) // 2
+        if items[middle] == target:
+            return middle
+
+        if items[left] <= items[middle]:  # left half is sorted
+            if items[left] <= target < items[middle]:
+                right = middle - 1
+            else:
+                left = middle + 1
+        else:  # right half is sorted
+            if items[middle] < target <= items[right]:
+                left = middle + 1
+            else:
+                right = middle - 1
+
+    return -1
+print(search_rotated([6, 7, 1, 2, 3, 4, 5], 7))  # 1
 ```
 
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
+## Cost
 
-For Searching: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(log n) time and O(1) extra space for distinct values.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Search In Rotated Array?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Search In Rotated Array example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

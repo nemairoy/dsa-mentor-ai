@@ -1,49 +1,20 @@
-# Greedy: Fractional Knapsack
+# Greedy — Fractional Knapsack
 
-## Goal
-Learn Fractional Knapsack in Greedy with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Fractional Knapsack is a focused part of Greedy. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+When items can be divided, taking the highest value per unit weight first maximizes value.
 
-## Step-by-step example
-Use this trace to understand Greedy: Fractional Knapsack before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Items weigh 10, 20 and 30. Their value densities are 6, 5 and 4. Capacity is 50. <!--3d bars *6 5 4-->
+2. Take all of the first two items for value 60 + 100. Twenty units of capacity remain. <!--3d bars +6 *5 4-->
+3. Take 20 of the last 30 units for another 80. Total value is 240. <!--3d bars +6 +5 +4-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+## Cost
 
-## Python code
-
-```python
-def greedy_fractional_knapsack(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(greedy_fractional_knapsack([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
-
-For Greedy: Fractional Knapsack, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log n) time.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Fractional Knapsack example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

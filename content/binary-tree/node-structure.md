@@ -1,49 +1,20 @@
-# Binary Tree: Node Structure
+# Binary Tree — Node Structure
 
-## Goal
-Learn Node Structure in Binary Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Node Structure is a focused part of Binary Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A binary node stores a value and separate left and right references.
 
-## Step-by-step example
-Use this trace to understand Binary Tree: Node Structure before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Read the root value 8. <!--3d tree *8 3 10-->
+2. Following left reaches 3. <!--3d tree 8 *3 10-->
+3. Following right from the root reaches 10. Both leaves have empty child references. <!--3d tree 8 3 +10-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+## Cost
 
-## Python code
-
-```python
-def binary_tree_node_structure(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_tree_node_structure([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Binary Tree: Node Structure, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) child access.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Node Structure example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

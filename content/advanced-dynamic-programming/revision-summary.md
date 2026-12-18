@@ -1,49 +1,41 @@
-# Advanced Dynamic Programming: Revision Summary
+# Advanced Dynamic Programming — Revision Summary
 
-## Goal
-Learn Revision Summary in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Advanced Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Advanced Dynamic Programming: Revision Summary before writing code.
+A recurrence covers every legal final decision and combines it with a compatible earlier state.
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+## Worked example
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+1. Consider whether the last value 3 should be taken. <!--3d row *2 7 9 3-->
+2. Skipping 3 keeps the best sum through 9, which is 11. <!--3d row +2 ~7 +9 ~3-->
+3. Taking 3 permits the best sum through 7, producing 10. <!--3d row ~2 *7 ~9 *3-->
+4. Choose the larger of the two results. These cases cover all valid solutions. <!--3d row +2 ~7 +9 ~3-->
 
-## Python code
+## Python example
 
 ```python
-def advanced_dynamic_programming_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_dynamic_programming_revision_summary([3, 1, 4, 1, 5]))
+older = previous = 0
+for weight in [2, 7, 9, 3]:
+    older, previous = previous, max(previous, older + weight)
+print(previous)  # 11
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Advanced Dynamic Programming: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time for a constant number of choices per state.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A DP state must contain enough information to make the next choice without looking up the full history.
+- A recurrence covers every legal final decision and combines it with a compatible earlier state.
+- If a recurrence uses only two preceding states, reuse two variables and discard older answers.
+- Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.
+- Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.
+- Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Transition Design example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

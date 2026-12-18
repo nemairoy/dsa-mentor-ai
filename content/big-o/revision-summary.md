@@ -1,49 +1,30 @@
-# Big O: Revision Summary
+# Big O — Revision Summary
 
-## Goal
-Learn Revision Summary in Big O with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Big O. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Big O: Revision Summary before writing code.
+A constant multiplier changes the amount of work but leaves its growth class unchanged.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. At input size 2 a single pass costs 2 visits. <!--3d bars *2 4 6-->
+2. Two passes need 4 visits. <!--3d bars 2 *4 6-->
+3. Three need 6. At any size the cost stays exactly 3n, bounded by a constant times n. <!--3d bars 2 4 +6-->
 
-## Python code
+## Cost
 
-```python
-def big_o_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time for any fixed number of full passes.
 
-print(big_o_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big O: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Big O is an eventual upper bound up to a fixed positive factor.
+- A constant multiplier changes the amount of work but leaves its growth class unchanged.
+- The fastest growing term bounds the sum when the remaining terms grow no faster.
+- Growth classes predict how costs diverge as inputs increase.
+- A search can stop early while still having a linear worst-case upper bound.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Drop Constants example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

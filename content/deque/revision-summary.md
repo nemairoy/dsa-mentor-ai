@@ -1,49 +1,31 @@
-# Deque: Revision Summary
+# Deque — Revision Summary
 
-## Goal
-Learn Revision Summary in Deque with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Deque. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Deque: Revision Summary before writing code.
+Push-front moves the head backward before writing.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty queue: [].
-2. Enqueue 3 first, so 3 becomes the front because it arrived first.
-3. Enqueue 1, 4, 1, and 5 at the rear without moving the front.
-4. After all inserts the queue is [3, 1, 4, 1, 5], front is 3 and rear is 5.
-5. Because queue follows FIFO, dequeue returns 3 first, then 1, 4, 1, and 5.
+1. The head points to B at index 1. <!--3d row · *B C ·-->
+2. Reserve the preceding slot at index 0. <!--3d row *· B C ·-->
+3. Write A. The next removal from the front will return A. <!--3d row +A B C ·-->
 
-## Python code
+## Cost
 
-```python
-def deque_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) time in a ring with free space.
 
-print(deque_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-A queue works like a line of students waiting for service. The first student who enters the line is served first. In this example, 3 enters before every other value, so 3 must leave first. New values are added at the rear, and removal always happens from the front. This is the FIFO rule: first in, first out.
-
-For Deque: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A deque permits insertions and removals at both ends.
+- Push-front moves the head backward before writing.
+- Push-back extends the deque at its rear.
+- Pop-front returns the oldest item when insertions happen at the back.
+- Pop-back removes the rear without moving the other items.
+- Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Push Front example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

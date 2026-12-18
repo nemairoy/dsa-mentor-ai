@@ -1,49 +1,41 @@
-# Sorting: Quick Sort
+# Sorting — Quick Sort
 
-## Goal
-Learn Quick Sort in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Quick Sort is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Quicksort partitions around a pivot before sorting the two resulting sides.
 
-## Step-by-step example
-Use this trace to understand Sorting: Quick Sort before writing code.
+## Worked example
 
-Input: `[5, 2, 4, 1]`
+1. Use the last value, 3, as pivot. Maintain a prefix smaller than 3. <!--3d bars 5 1 4 *3-->
+2. Five stays outside the prefix. One belongs inside, so exchange it with 5. <!--3d bars 5 *1 4 *3-->
+3. Four also exceeds 3. Swap the pivot with the first value outside the prefix. <!--3d bars +1 5 4 *3-->
+4. The pivot is fixed. Partition the right pair using 5. <!--3d bars 1 +3 *4 *5-->
+5. Each remaining part has at most one value. Concatenating them gives sorted order. <!--3d bars +1 +3 +4 +5-->
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
-
-## Python code
+## Python example
 
 ```python
-def sorting_quick_sort(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_quick_sort([3, 1, 4, 1, 5]))
+def quick_sort(a, lo, hi):
+    if lo >= hi:
+        return
+    pivot, cut = a[hi], lo
+    for i in range(lo, hi):
+        if a[i] < pivot:
+            a[i], a[cut] = a[cut], a[i]
+            cut += 1
+    a[hi], a[cut] = a[cut], a[hi]
+    quick_sort(a, lo, cut - 1)
+    quick_sort(a, cut + 1, hi)
+a = [5, 1, 4, 3]
+quick_sort(a, 0, len(a) - 1)
+print(a)  # [1, 3, 4, 5]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Quick Sort, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(n log n) for the main algorithm in normal conditions.
-- Space: O(1) to O(n), depending on the algorithm.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log n) average time and O(n²) worst case, with O(log n) average recursion depth.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Quick Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

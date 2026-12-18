@@ -1,49 +1,29 @@
-# Mathematics: Prime Checking
+# Mathematics — Prime Checking
 
-## Goal
-Learn Prime Checking in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Prime Checking is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A composite number has a factor no larger than its square root, so testing larger candidates is unnecessary.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Prime Checking before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Test 29. It is at least 2 and is not even. <!--3d row *2 3 4 5-->
+2. Neither 3 nor 4 divides 29 evenly. <!--3d row ~2 *3 *4 5-->
+3. Five leaves a remainder too. Since 6² exceeds 29, the number is prime. <!--3d row ~2 ~3 ~4 +5-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
-
-## Python code
+## Python example
 
 ```python
-def mathematics_prime_checking(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(mathematics_prime_checking([3, 1, 4, 1, 5]))
+from math import isqrt
+def prime(n):
+    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+print(prime(29))  # True
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Mathematics: Prime Checking, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(√n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Prime Checking example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

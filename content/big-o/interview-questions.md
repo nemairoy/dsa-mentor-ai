@@ -1,49 +1,28 @@
-# Big O: Interview Questions
+# Big O — Interview Questions
 
-## Goal
-Learn Interview Questions in Big O with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Big O. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Big O: Interview Questions before writing code.
+Growth classes predict how costs diverge as inputs increase.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. At size 8, constant, log₂, linear and square functions yield 1, 3, 8 and 64. <!--3d row *1 3 8 64-->
+2. At size 16 the log increases by one while the linear value doubles. <!--3d row 1 *4 *16 256-->
+3. The square quadruples. This comparison concerns growth, not measured seconds. <!--3d row 1 4 16 +256-->
 
-## Python code
+## Cost
 
-```python
-def big_o_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1), O(log n), O(n) and O(n²) example bounds.
 
-print(big_o_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big O: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Common Classes?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Common Classes example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

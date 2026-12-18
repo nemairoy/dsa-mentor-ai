@@ -1,49 +1,30 @@
-# Space Complexity: Revision Summary
+# Space Complexity — Revision Summary
 
-## Goal
-Learn Revision Summary in Space Complexity with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Space Complexity. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Space Complexity: Revision Summary before writing code.
+Input storage is the memory already occupied by the values the algorithm receives.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. Two fixed-width values occupy two slots. <!--3d row *2 *5-->
+2. Four values occupy twice as many slots. <!--3d row *2 *5 *8 *1-->
+3. A scan still needs only an index and accumulator. Input size and extra memory are different counts. <!--3d row 2 5 8 +1-->
 
-## Python code
+## Cost
 
-```python
-def space_complexity_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+Θ(n) input space and O(1) additional space for a scan.
 
-print(space_complexity_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Space Complexity: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Auxiliary space counts working memory beyond the supplied input and any separately counted output.
+- Input storage is the memory already occupied by the values the algorithm receives.
+- Count simultaneous unfinished calls to measure recursion memory.
+- An in-place reversal reuses the input buffer and a constant number of temporary variables.
+- A lookup table saves repeated search work by spending memory once.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Input Space example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

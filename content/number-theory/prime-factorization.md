@@ -1,49 +1,21 @@
-# Number Theory: Prime Factorization
+# Number Theory — Prime Factorization
 
-## Goal
-Learn Prime Factorization in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Prime Factorization is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Divide out each candidate completely before advancing to the next possible prime factor.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Prime Factorization before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Begin with 60. The smallest divisor is 2. <!--3d row *60-->
+2. Dividing twice by 2 leaves 15. <!--3d row +2 +2 *15-->
+3. Divide by 3 to obtain 5. <!--3d row +2 +2 +3 *5-->
+4. The remaining 5 is prime. The factorization is 2² × 3 × 5. <!--3d row +2 +2 +3 +5-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+## Cost
 
-## Python code
-
-```python
-def number_theory_prime_factorization(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_prime_factorization([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Number Theory: Prime Factorization, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(√n) trial divisions in the worst case.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Prime Factorization example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

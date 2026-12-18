@@ -1,49 +1,48 @@
-# Binary Tree: Revision Summary
+# Binary Tree — Revision Summary
 
-## Goal
-Learn Revision Summary in Binary Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Binary Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Binary Tree: Revision Summary before writing code.
+Preorder processes the root, then the left subtree, then the right subtree.
 
-Input: `root with left child and right child`
+## Worked example
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+1. Record root 8 immediately. <!--3d tree *8 3 10 1 6-->
+2. Enter the left subtree and record 3. <!--3d tree +8 *3 10 1 6-->
+3. Visit its left leaf 1. <!--3d tree +8 +3 10 *1 6-->
+4. Visit its right leaf 6 before returning. <!--3d tree +8 +3 10 +1 *6-->
+5. Finish with 10. Preorder is [8, 3, 1, 6, 10]. <!--3d tree +8 +3 +10 +1 +6-->
 
-## Python code
+## Python example
 
 ```python
-def binary_tree_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_tree_revision_summary([3, 1, 4, 1, 5]))
+tree = {8: (3, 10), 3: (1, 6)}
+def walk(node):
+    if node is None:
+        return
+    left, right = tree.get(node, (None, None))
+    yield node
+    yield from walk(left)
+    yield from walk(right)
+print(*walk(8))  # 8 3 1 6 10
 ```
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
+## Cost
 
-For Binary Tree: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and O(h) stack space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A binary node stores a value and separate left and right references.
+- Preorder processes the root, then the left subtree, then the right subtree.
+- Inorder processes the left subtree, then the node, then the right subtree.
+- Postorder finishes both child subtrees before processing their parent.
+- Level order uses a queue with left children inserted before right children.
+- Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.
+- The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Preorder example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

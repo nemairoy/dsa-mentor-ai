@@ -1,49 +1,20 @@
-# Hashing: Collision Handling
+# Hashing — Collision Handling
 
-## Goal
-Learn Collision Handling in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Collision Handling is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A collision occurs when different keys choose the same initial bucket.
 
-## Step-by-step example
-Use this trace to understand Hashing: Collision Handling before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Place 7 in slot 2 of a five-slot table. <!--3d row · · *7 · ·-->
+2. Key 12 also hashes to 2. Linear probing checks the next slot. <!--3d row · · *7 *· ·-->
+3. Store 12 at index 3. Both keys remain discoverable by the same probe sequence. <!--3d row · · +7 +12 ·-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+## Cost
 
-## Python code
-
-```python
-def hashing_collision_handling(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_collision_handling([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
-
-For Hashing: Collision Handling, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) expected insertion at low load and O(n) worst case.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Collision Handling example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

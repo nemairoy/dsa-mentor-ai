@@ -1,49 +1,28 @@
-# Advanced Graph Algorithms: Interview Questions
+# Advanced Graph Algorithms — Interview Questions
 
-## Goal
-Learn Interview Questions in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Interview Questions before writing code.
+A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. A and B have edges in both directions, as do C and D. Only B → C crosses the groups. <!--3d directed *A *B C D@01,10,12,23,32-->
+2. Starting at A reaches D, but D cannot return across the middle edge. <!--3d directed +A +B *C *D@01,10,12,23,32-->
+3. Group {A, B} and {C, D} separately. Contracting the groups leaves one directed edge. <!--3d directed +AB +CD@01-->
 
-## Python code
+## Cost
 
-```python
-def advanced_graph_algorithms_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(V + E) time and space with Kosaraju’s algorithm.
 
-print(advanced_graph_algorithms_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Advanced Graph Algorithms: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Strongly Connected Components?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Strongly Connected Components example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

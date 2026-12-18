@@ -1,49 +1,29 @@
-# Arrays: Insertion
+# Arrays — Insertion
 
-## Goal
-Learn Insertion in Arrays with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Insertion is a focused part of Arrays. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Insert by moving the suffix right, starting at the far end to protect unread values.
 
-## Step-by-step example
-Use this trace to understand Arrays: Insertion before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Insert 4 at index 1. The last slot is free. <!--3d row 2 *6 9 ·-->
+2. Copy 9 one place to its right first. <!--3d row 2 6 ~9 *9-->
+3. Move 6 into index 2. Its old slot is now safe to overwrite. <!--3d row 2 ~6 *6 +9-->
+4. Write 4 at index 1. The order of the other elements is unchanged. <!--3d row 2 +4 +6 +9-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def arrays_insertion(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(arrays_insertion([3, 1, 4, 1, 5]))
+items = [2, 6, 9]
+items.insert(1, 4)
+print(items)  # [2, 4, 6, 9]
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Arrays: Insertion, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) worst-case time and O(1) extra space with spare capacity.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insertion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

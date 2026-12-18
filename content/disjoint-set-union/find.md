@@ -1,49 +1,20 @@
-# Disjoint Set Union: Find
+# Disjoint Set Union — Find
 
-## Goal
-Learn Find in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Find is a focused part of Disjoint Set Union. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Find follows parent links until a representative points to itself.
 
-## Step-by-step example
-Use this trace to understand Disjoint Set Union: Find before writing code.
+## Worked example
 
-Input: `[4, 2, 7, 2]`
+1. Ask for the representative of 3. <!--3d chain *3 2 0-->
+2. The parent is 2, which has parent 0. <!--3d chain 3 *2 0-->
+3. Zero is its own parent. Return 0 as the representative. <!--3d chain 3 2 +0-->
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+## Cost
 
-## Python code
-
-```python
-def disjoint_set_union_find(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(disjoint_set_union_find([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Disjoint Set Union: Find, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(h) time along a parent chain of height h.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Find example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

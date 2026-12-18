@@ -1,49 +1,31 @@
-# Searching: Linear Search
+# Searching — Linear Search
 
-## Goal
-Learn Linear Search in Searching with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Linear Search is a focused part of Searching. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Linear search checks positions in order, so the first match is also the smallest matching index.
 
-## Step-by-step example
-Use this trace to understand Searching: Linear Search before writing code.
+## Worked example
 
-Input: `items = [4, 2, 7, 9], target = 7`
+1. Look for 9. Compare it with 7 at index zero. <!--3d row *7 3 9 5-->
+2. Three differs from 9. Only the checked positions can be excluded. <!--3d row ~7 *3 9 5-->
+3. Return 2 when 9 matches. If the scan exhausted the array, the result would be −1. <!--3d row ~7 ~3 +9 5-->
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
-
-## Python code
+## Python example
 
 ```python
-def searching_linear_search(items):
-    result = []
+def linear_search(items, target):
     for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(searching_linear_search([3, 1, 4, 1, 5]))
+        if value == target:
+            return index
+    return -1
+print(linear_search([7, 3, 9, 5], 9))  # 2
 ```
 
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
+## Cost
 
-For Searching: Linear Search, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Linear Search example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

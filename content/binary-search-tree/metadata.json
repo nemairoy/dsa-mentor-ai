@@ -1,7 +1,7 @@
 {
   "chapterId": "binary-search-tree",
   "title": "Binary Search Tree",
-  "description": "Binary Search Tree topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore BST Property, Search, Insertion and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "binary-search-tree-introduction",
-      "component": "BinarySearchTreeIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bst-property": {
       "animationId": "binary-search-tree-bst-property",
-      "component": "BinarySearchTreeBSTPropertyAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "search": {
       "animationId": "binary-search-tree-search",
-      "component": "BinarySearchTreeSearchAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "insertion": {
       "animationId": "binary-search-tree-insertion",
-      "component": "BinarySearchTreeInsertionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "deletion": {
       "animationId": "binary-search-tree-deletion",
-      "component": "BinarySearchTreeDeletionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "inorder-sorted-order": {
       "animationId": "binary-search-tree-inorder-sorted-order",
-      "component": "BinarySearchTreeInorderSortedOrderAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "floor-ceil": {
       "animationId": "binary-search-tree-floor-ceil",
-      "component": "BinarySearchTreeFloorCeilAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "validation": {
       "animationId": "binary-search-tree-validation",
-      "component": "BinarySearchTreeValidationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "binary-search-tree-practice",
-      "component": "BinarySearchTreePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "binary-search-tree-interview-questions",
-      "component": "BinarySearchTreeInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "binary-search-tree-revision-summary",
-      "component": "BinarySearchTreeRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "binary-search-tree.introduction",
       "chapter": "Binary Search Tree",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "BST Property — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace BST Property from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-introduction",
-      "animationComponent": "BinarySearchTreeIntroductionAnimation",
-      "aiContext": "Binary Search Tree / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Introduction — In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
+      "aiSummary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
+      "aiPromptContext": "Explain the worked example for BST Property using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time for a search in a tree of height h",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-introduction.py",
-          "code": "def binary_search_tree_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "bst-property": {
       "lessonId": "binary-search-tree.bst-property",
       "chapter": "Binary Search Tree",
       "title": "BST Property",
-      "summary": "Learn BST Property in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "bst-property"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: BST Property clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace BST Property from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-bst-property",
-      "animationComponent": "BinarySearchTreeBSTPropertyAnimation",
-      "aiContext": "Binary Search Tree / BST Property: Learn BST Property in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "BST Property lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: BST Property. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / BST Property — In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
+      "aiSummary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
+      "aiPromptContext": "Explain the worked example for BST Property using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "bst-property",
@@ -186,8 +180,8 @@
           "bst-property"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time for a search in a tree of height h",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run BST Property on two edge cases.",
         "Explain BST Property complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-bst-property.py",
-          "code": "def binary_search_tree_bst_property(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_bst_property([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "search": {
       "lessonId": "binary-search-tree.search",
       "chapter": "Binary Search Tree",
       "title": "Search",
-      "summary": "Learn Search in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Each comparison selects the only BST subtree that could contain the target.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "search"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Search clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Search from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-search",
-      "animationComponent": "BinarySearchTreeSearchAnimation",
-      "aiContext": "Binary Search Tree / Search: Learn Search in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Search lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Search. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Search — Each comparison selects the only BST subtree that could contain the target.",
+      "aiSummary": "Each comparison selects the only BST subtree that could contain the target.",
+      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "search",
@@ -262,8 +250,8 @@
           "search"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time and O(1) iterative space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-search-tree-search.py",
-          "code": "def binary_search_tree_search(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_search([3, 1, 4, 1, 5]))"
+          "filename": "search.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\nnode, target = 8, 6\nwhile node is not None and node != target:\n    left, right = tree.get(node, (None, None))\n    node = left if target < node else right\nprint(node)  # 6"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "binary-search-tree.insertion",
       "chapter": "Binary Search Tree",
       "title": "Insertion",
-      "summary": "Learn Insertion in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Insertion follows a search path until it finds an empty child slot.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Insertion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insertion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-insertion",
-      "animationComponent": "BinarySearchTreeInsertionAnimation",
-      "aiContext": "Binary Search Tree / Insertion: Learn Insertion in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Insertion lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Insertion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Insertion — Insertion follows a search path until it finds an empty child slot.",
+      "aiSummary": "Insertion follows a search path until it finds an empty child slot.",
+      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "insertion",
@@ -338,8 +326,8 @@
           "insertion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time and O(1) iterative space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -364,19 +352,13 @@
         "Dry-run Insertion on two edge cases.",
         "Explain Insertion complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-insertion.py",
-          "code": "def binary_search_tree_insertion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_insertion([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "deletion": {
       "lessonId": "binary-search-tree.deletion",
       "chapter": "Binary Search Tree",
       "title": "Deletion",
-      "summary": "Learn Deletion in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +371,15 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Deletion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Deletion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-deletion",
-      "animationComponent": "BinarySearchTreeDeletionAnimation",
-      "aiContext": "Binary Search Tree / Deletion: Learn Deletion in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Deletion lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Deletion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Deletion — Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
+      "aiSummary": "Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
+      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "deletion",
@@ -414,8 +396,8 @@
           "deletion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -440,19 +422,13 @@
         "Dry-run Deletion on two edge cases.",
         "Explain Deletion complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-deletion.py",
-          "code": "def binary_search_tree_deletion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_deletion([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "inorder-sorted-order": {
       "lessonId": "binary-search-tree.inorder-sorted-order",
       "chapter": "Binary Search Tree",
       "title": "Inorder Sorted Order",
-      "summary": "Learn Inorder Sorted Order in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Inorder yields ascending values because the entire left subtree precedes each root.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +441,15 @@
         "inorder-sorted-order"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Inorder Sorted Order clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Inorder Sorted Order from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-inorder-sorted-order",
-      "animationComponent": "BinarySearchTreeInorderSortedOrderAnimation",
-      "aiContext": "Binary Search Tree / Inorder Sorted Order: Learn Inorder Sorted Order in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Inorder Sorted Order lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Inorder Sorted Order. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Inorder Sorted Order — Inorder yields ascending values because the entire left subtree precedes each root.",
+      "aiSummary": "Inorder yields ascending values because the entire left subtree precedes each root.",
+      "aiPromptContext": "Explain the worked example for Inorder Sorted Order using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "inorder-sorted-order",
@@ -490,8 +466,8 @@
           "inorder-sorted-order"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -519,8 +495,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-search-tree-inorder-sorted-order.py",
-          "code": "def binary_search_tree_inorder_sorted_order(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_inorder_sorted_order([3, 1, 4, 1, 5]))"
+          "filename": "inorder-sorted-order.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield from walk(left)\n    yield node\n    yield from walk(right)\nprint(*walk(8))  # 1 3 6 8 10"
         }
       ]
     },
@@ -528,7 +504,7 @@
       "lessonId": "binary-search-tree.floor-ceil",
       "chapter": "Binary Search Tree",
       "title": "Floor Ceil",
-      "summary": "Learn Floor Ceil in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +517,15 @@
         "floor-ceil"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Floor Ceil clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Floor Ceil from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-floor-ceil",
-      "animationComponent": "BinarySearchTreeFloorCeilAnimation",
-      "aiContext": "Binary Search Tree / Floor Ceil: Learn Floor Ceil in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Floor Ceil lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Floor Ceil. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Floor Ceil — Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
+      "aiSummary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
+      "aiPromptContext": "Explain the worked example for Floor Ceil using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "floor-ceil",
@@ -566,8 +542,8 @@
           "floor-ceil"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -592,19 +568,13 @@
         "Dry-run Floor Ceil on two edge cases.",
         "Explain Floor Ceil complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-floor-ceil.py",
-          "code": "def binary_search_tree_floor_ceil(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_floor_ceil([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "validation": {
       "lessonId": "binary-search-tree.validation",
       "chapter": "Binary Search Tree",
       "title": "Validation",
-      "summary": "Learn Validation in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +587,15 @@
         "validation"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Validation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Validation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-validation",
-      "animationComponent": "BinarySearchTreeValidationAnimation",
-      "aiContext": "Binary Search Tree / Validation: Learn Validation in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Validation lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Validation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Validation — Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
+      "aiSummary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
+      "aiPromptContext": "Explain the worked example for Validation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "validation",
@@ -642,8 +612,8 @@
           "validation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -671,8 +641,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-search-tree-validation.py",
-          "code": "def binary_search_tree_validation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_validation([3, 1, 4, 1, 5]))"
+          "filename": "validation.py",
+          "code": "tree = {8: (3, 10), 3: (1, 9)}\ndef valid(node, low, high):\n    if node is None:\n        return True\n    left, right = tree.get(node, (None, None))\n    return (low < node < high and valid(left, low, node)\n            and valid(right, node, high))\nprint(valid(8, -float(\"inf\"), float(\"inf\")))  # False"
         }
       ]
     },
@@ -680,7 +650,7 @@
       "lessonId": "binary-search-tree.practice",
       "chapter": "Binary Search Tree",
       "title": "Practice",
-      "summary": "Learn Practice in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Validation — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +663,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Validation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-practice",
-      "animationComponent": "BinarySearchTreePracticeAnimation",
-      "aiContext": "Binary Search Tree / Practice: Learn Practice in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Practice — Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
+      "aiSummary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
+      "aiPromptContext": "Explain the worked example for Validation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "practice",
@@ -718,8 +688,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -747,8 +717,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-search-tree-practice.py",
-          "code": "def binary_search_tree_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_practice([3, 1, 4, 1, 5]))"
+          "filename": "validation.py",
+          "code": "tree = {8: (3, 10), 3: (1, 9)}\ndef valid(node, low, high):\n    if node is None:\n        return True\n    left, right = tree.get(node, (None, None))\n    return (low < node < high and valid(left, low, node)\n            and valid(right, node, high))\nprint(valid(8, -float(\"inf\"), float(\"inf\")))  # False"
         }
       ]
     },
@@ -756,7 +726,7 @@
       "lessonId": "binary-search-tree.interview-questions",
       "chapter": "Binary Search Tree",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Floor Ceil — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +739,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Floor Ceil from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-interview-questions",
-      "animationComponent": "BinarySearchTreeInterviewQuestionsAnimation",
-      "aiContext": "Binary Search Tree / Interview Questions: Learn Interview Questions in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Interview Questions — Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
+      "aiSummary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
+      "aiPromptContext": "Explain the worked example for Floor Ceil using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "interview-questions",
@@ -794,8 +764,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -820,19 +790,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-tree-interview-questions.py",
-          "code": "def binary_search_tree_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "binary-search-tree.revision-summary",
       "chapter": "Binary Search Tree",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Search — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +809,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Binary Search Tree: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Search from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-search-tree-revision-summary",
-      "animationComponent": "BinarySearchTreeRevisionSummaryAnimation",
-      "aiContext": "Binary Search Tree / Revision Summary: Learn Revision Summary in Binary Search Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Binary Search Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Search Tree: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Search Tree / Revision Summary — Each comparison selects the only BST subtree that could contain the target.",
+      "aiSummary": "Each comparison selects the only BST subtree that could contain the target.",
+      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "revision-summary",
@@ -870,8 +834,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(h) time and O(1) iterative space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-search-tree/introduction"
       ],
@@ -899,8 +863,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-search-tree-revision-summary.py",
-          "code": "def binary_search_tree_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_search_tree_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "search.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\nnode, target = 8, 6\nwhile node is not None and node != target:\n    left, right = tree.get(node, (None, None))\n    node = left if target < node else right\nprint(node)  # 6"
         }
       ]
     }

@@ -1,49 +1,31 @@
-# Bit Manipulation: Set Clear Toggle Bit
+# Bit Manipulation — Set Clear Toggle Bit
 
-## Goal
-Learn Set Clear Toggle Bit in Bit Manipulation with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Set Clear Toggle Bit is a focused part of Bit Manipulation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A one-bit mask isolates the position to change while preserving other bits.
 
-## Step-by-step example
-Use this trace to understand Bit Manipulation: Set Clear Toggle Bit before writing code.
+## Worked example
 
-Input: `[4, 2, 7, 2]`
+1. Start with 1000. To change bit 1 counting from the right, use mask 0010. <!--3d row 1 0 *0 0-->
+2. OR with 0010 sets the bit, producing 1010. <!--3d row 1 0 +1 0-->
+3. AND with 1101 clears that bit, returning to 1000. <!--3d row 1 0 *0 0-->
+4. XOR with 0010 toggles it back to one. <!--3d row 1 0 +1 0-->
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
-
-## Python code
+## Python example
 
 ```python
-def bit_manipulation_set_clear_toggle_bit(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(bit_manipulation_set_clear_toggle_bit([3, 1, 4, 1, 5]))
+x, mask = 8, 1 << 1
+x |= mask
+x &= ~mask
+x ^= mask
+print(bin(x))  # 0b1010
 ```
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
+## Cost
 
-For Bit Manipulation: Set Clear Toggle Bit, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) for a fixed-width word.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Set Clear Toggle Bit example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

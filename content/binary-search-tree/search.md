@@ -1,49 +1,31 @@
-# Binary Search Tree: Search
+# Binary Search Tree — Search
 
-## Goal
-Learn Search in Binary Search Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Search is a focused part of Binary Search Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Each comparison selects the only BST subtree that could contain the target.
 
-## Step-by-step example
-Use this trace to understand Binary Search Tree: Search before writing code.
+## Worked example
 
-Input: `items = [4, 2, 7, 9], target = 7`
+1. Search for 6. It is below 8, so move left. <!--3d tree *8 3 10 1 6-->
+2. Six exceeds 3, so move right. <!--3d tree 8 *3 ~10 1 6-->
+3. The key matches 6. Stop after three comparisons. <!--3d tree 8 3 ~10 ~1 +6-->
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
-
-## Python code
+## Python example
 
 ```python
-def binary_search_tree_search(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_search_tree_search([3, 1, 4, 1, 5]))
+tree = {8: (3, 10), 3: (1, 6)}
+node, target = 8, 6
+while node is not None and node != target:
+    left, right = tree.get(node, (None, None))
+    node = left if target < node else right
+print(node)  # 6
 ```
 
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
+## Cost
 
-For Binary Search Tree: Search, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(h) time and O(1) iterative space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Search example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -10,6 +10,7 @@ import {
   type Lesson,
   type Roadmap,
 } from "@/core/content/domain/content";
+import { parseTrace, lessonText } from "@/core/visualization/trace.mjs";
 import { logger } from "@/infrastructure/logging/logger";
 
 const contentRoot = path.resolve(process.cwd(), "..", "..", "content");
@@ -85,13 +86,7 @@ export class FileContentRepository implements ContentRepository {
                 futureFlashcardId: lessonMetadata.futureFlashcardId ?? `flashcards-${chapterRef.slug}-${lessonRef.slug}`,
                 futureProjectId: lessonMetadata.futureProjectId ?? `project-${chapterRef.slug}-${lessonRef.slug}`,
                 images: lessonMetadata.images ?? [],
-                codeExamples: lessonMetadata.codeExamples ?? [
-                  {
-                    language: "python",
-                    filename: `${lessonRef.slug}.py`,
-                    code: `def solve(items):\n    \"\"\"Adapt this scaffold to the lesson operation.\"\"\"\n    for index, value in enumerate(items):\n        print(index, value)\n\n\nsolve([1, 2, 3])`,
-                  },
-                ],
+                codeExamples: lessonMetadata.codeExamples ?? [],
                 practiceProblems: lessonMetadata.practiceProblems ?? [
                   "Trace the operation on a small input by hand.",
                   "Write the simplest working implementation.",
@@ -138,7 +133,8 @@ export class FileContentRepository implements ContentRepository {
       return {
         chapter: current.chapter,
         lesson: current.lesson,
-        markdown,
+        markdown: lessonText(markdown),
+        trace: parseTrace(markdown),
         previousLesson: flatLessons[currentIndex - 1]?.lesson ?? null,
         nextLesson: flatLessons[currentIndex + 1]?.lesson ?? null,
       };

@@ -1,49 +1,39 @@
-# Recursion: Interview Questions
+# Recursion — Interview Questions
 
-## Goal
-Learn Interview Questions in Recursion with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Recursion. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Recursion: Interview Questions before writing code.
+A tail call returns the next call directly. An accumulator holds the work already done.
 
-Input: `nums = [1, 2]`
+## Worked example
 
-1. At each value, make a choice: include it or skip it.
-2. For value 1, branch into paths with 1 and without 1.
-3. For value 2, again branch into include and skip.
-4. When index reaches the end, store the current path as one answer.
-5. The generated subsets are [], [1], [2], and [1, 2].
+1. Start factorial with n = 3 and accumulator = 1. <!--3d row *3 1-->
+2. Multiply the accumulator by 3 and decrease n. <!--3d row *2 +3-->
+3. Multiply by 2 and pass 6 forward. <!--3d row *1 +6-->
+4. Return 6. Python still retains the preceding call frames. <!--3d row ~1 +6-->
 
-## Python code
+## Python example
 
 ```python
-def recursion_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(recursion_interview_questions([3, 1, 4, 1, 5]))
+def factorial(n, acc=1):
+    if n <= 1:
+        return acc
+    return factorial(n - 1, n * acc)
+print(factorial(3))  # 6
 ```
 
-## Explanation
-Recursion is a chain of smaller pending calls. Backtracking adds one more idea: after exploring one choice, undo it before trying the next choice. The base case tells when a complete answer is ready.
+## Cost
 
-For Recursion: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and O(n) stack space in Python.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Tail Recursion?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Tail Recursion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

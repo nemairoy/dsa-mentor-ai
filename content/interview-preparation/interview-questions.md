@@ -1,49 +1,28 @@
-# Interview Preparation: Interview Questions
+# Interview Preparation — Interview Questions
 
-## Goal
-Learn Interview Questions in Interview Preparation with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Interview Preparation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Interview Preparation: Interview Questions before writing code.
+Choose tests that force different branches, especially boundaries and repeated values.
 
-Input: `problem statement with constraints`
+## Worked example
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+1. An empty input must return −1 without reading a position. <!--3d row *∅-->
+2. A one-item input containing the target 4 must return index 0. <!--3d row *4-->
+3. For duplicate matches require the first index. Returning the last would fail this case. <!--3d row +4 2 ~4-->
 
-## Python code
+## Cost
 
-```python
-def interview_preparation_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time per linear-search test.
 
-print(interview_preparation_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
-
-For Interview Preparation: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Edge Cases?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Edge Cases example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

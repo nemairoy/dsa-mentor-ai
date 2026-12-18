@@ -1,49 +1,31 @@
-# Competitive Programming: Revision Summary
+# Competitive Programming — Revision Summary
 
-## Goal
-Learn Revision Summary in Competitive Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Competitive Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Competitive Programming: Revision Summary before writing code.
+Estimate work at the largest allowed input before selecting an algorithm.
 
-Input: `[3, 1, 4]`
+## Worked example
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+1. Double an input from 2 to 4 to 8. A scan doubles its work each time. <!--3d bars *2 4 8-->
+2. A pair of full nested loops instead runs 4, 16 and 64 iterations. <!--3d bars *4 *16 *64-->
+3. At n = 100,000 a scan takes 100,000 visits while the nested loops take ten billion. <!--3d bars +8 ~64-->
 
-## Python code
+## Cost
 
-```python
-def competitive_programming_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+Linear work grows as O(n) while pair enumeration grows as O(n²).
 
-print(competitive_programming_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Competitive Programming: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Read the specified number of tokens and print only the required result.
+- Estimate work at the largest allowed input before selecting an algorithm.
+- Pick a pattern by identifying which work the queries repeat.
+- Reduce a failing test to the smallest example and check the first incorrect state.
+- Separate parsing, solving and output so each part can be tested independently.
+- Target a specific weakness and retest it later without the solution visible.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Constraints Analysis example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

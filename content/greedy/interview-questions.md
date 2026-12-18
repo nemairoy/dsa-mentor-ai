@@ -1,49 +1,42 @@
-# Greedy: Interview Questions
+# Greedy — Interview Questions
 
-## Goal
-Learn Interview Questions in Greedy with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Greedy. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Greedy: Interview Questions before writing code.
+Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.
 
-Input: `problem statement with constraints`
+## Worked example
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+1. Combine weights 2 and 3 to form a subtree of weight 5. <!--3d row *2 *3 7 8-->
+2. Combine 5 and 7 to form weight 12. <!--3d row *5 *7 8-->
+3. The final merge produces a root of weight 20. <!--3d row *8 *12-->
+4. The weighted path length equals the sum of merges, 5 + 12 + 20 = 37. <!--3d row +20-->
 
-## Python code
+## Python example
 
 ```python
-def greedy_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(greedy_interview_questions([3, 1, 4, 1, 5]))
+from heapq import heapify, heappop, heappush
+weights, cost = [2, 3, 7, 8], 0
+heapify(weights)
+while len(weights) > 1:
+    merged = heappop(weights) + heappop(weights)
+    cost += merged
+    heappush(weights, merged)
+print(cost)  # 37
 ```
 
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
+## Cost
 
-For Greedy: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(k log k) time and O(k) space for k symbols.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Huffman Coding?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Huffman Coding example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

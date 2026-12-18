@@ -1,49 +1,20 @@
-# Introduction: Complexity Preview
+# Introduction — Complexity Preview
 
-## Goal
-Learn Complexity Preview in Introduction with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Complexity Preview is a focused part of Introduction. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Complexity asks how work grows when the input gets larger.
 
-## Step-by-step example
-Use this trace to understand Introduction: Complexity Preview before writing code.
+## Worked example
 
-Input: `n = number of items`
+1. Reading one known array index requires one access at each size. <!--3d bars *1 2 4-->
+2. Reading every item takes two visits when the size is two. <!--3d bars 1 *2 4-->
+3. At size four the scan needs four visits. Doubling input doubles the scan work. <!--3d bars 1 2 +4-->
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+## Cost
 
-## Python code
-
-```python
-def introduction_complexity_preview(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(introduction_complexity_preview([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Introduction: Complexity Preview, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) indexed read versus O(n) traversal.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Complexity Preview example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

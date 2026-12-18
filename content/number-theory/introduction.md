@@ -1,49 +1,30 @@
-# Number Theory: Introduction
+# Number Theory — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Introduction before writing code.
+An integer d divides n exactly when d is nonzero and the remainder is zero.
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Check whether 6 divides 24. <!--3d row *24 *6-->
+2. Four complete groups of 6 account for 24. <!--3d row 24 6 *4-->
+3. The remainder is zero, so 6 divides 24. <!--3d row 24 6 +0-->
 
-## Python code
+## Cost
 
-```python
-def number_theory_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) remainder operation on fixed-width integers.
 
-print(number_theory_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Number Theory: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Gcd Euclid — Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).
+- Sieve — Marking multiples once for a whole interval avoids trial division for every query.
+- Prime Factorization — Divide out each candidate completely before advancing to the next possible prime factor.
+- Modular Inverse — A modular inverse exists exactly when the number and modulus are coprime.
+- Chinese Remainder Theorem — For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Divisibility example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

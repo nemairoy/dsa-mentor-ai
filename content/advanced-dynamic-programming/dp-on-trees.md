@@ -1,49 +1,21 @@
-# Advanced Dynamic Programming: DP On Trees
+# Advanced Dynamic Programming — DP On Trees
 
-## Goal
-Learn DP On Trees in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-DP On Trees is a focused part of Advanced Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.
 
-## Step-by-step example
-Use this trace to understand Advanced Dynamic Programming: Dp On Trees before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Choose nodes of maximum weight without selecting a parent and child together. <!--3d tree *4 2 3 5 1-->
+2. Each leaf can be taken for its weight or skipped for zero. <!--3d tree 4 2 *3 *5 *1-->
+3. At 2, taking scores 2 and skipping scores 5 + 1 = 6. <!--3d tree 4 *2 3 +5 +1-->
+4. Taking root 4 gives 4 + 6 = 10. Skipping gives 6 + 3 = 9. Choose 10. <!--3d tree +4 ~2 ~3 +5 +1-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+## Cost
 
-## Python code
-
-```python
-def advanced_dynamic_programming_dp_on_trees(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_dynamic_programming_dp_on_trees([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Advanced Dynamic Programming: Dp On Trees, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(n) storage.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the DP On Trees example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

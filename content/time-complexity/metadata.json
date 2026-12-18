@@ -1,7 +1,7 @@
 {
   "chapterId": "time-complexity",
   "title": "Time Complexity",
-  "description": "Time Complexity topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Constant Time, Linear Time, Logarithmic Time and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "time-complexity-introduction",
-      "component": "TimeComplexityIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "constant-time": {
       "animationId": "time-complexity-constant-time",
-      "component": "TimeComplexityConstantTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "linear-time": {
       "animationId": "time-complexity-linear-time",
-      "component": "TimeComplexityLinearTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "logarithmic-time": {
       "animationId": "time-complexity-logarithmic-time",
-      "component": "TimeComplexityLogarithmicTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "quadratic-time": {
       "animationId": "time-complexity-quadratic-time",
-      "component": "TimeComplexityQuadraticTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "n-log-n-time": {
       "animationId": "time-complexity-n-log-n-time",
-      "component": "TimeComplexityNLogNTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "amortized-time": {
       "animationId": "time-complexity-amortized-time",
-      "component": "TimeComplexityAmortizedTimeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "time-complexity-practice",
-      "component": "TimeComplexityPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "time-complexity-interview-questions",
-      "component": "TimeComplexityInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "time-complexity-revision-summary",
-      "component": "TimeComplexityRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "time-complexity.introduction",
       "chapter": "Time Complexity",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Constant Time — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Constant Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-introduction",
-      "animationComponent": "TimeComplexityIntroductionAnimation",
-      "aiContext": "Time Complexity / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Introduction — Constant time means the number of operations stays bounded as input grows.",
+      "aiSummary": "Constant time means the number of operations stays bounded as input grows.",
+      "aiPromptContext": "Explain the worked example for Constant Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-introduction.py",
-          "code": "def time_complexity_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "constant-time": {
       "lessonId": "time-complexity.constant-time",
       "chapter": "Time Complexity",
       "title": "Constant Time",
-      "summary": "Learn Constant Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Constant time means the number of operations stays bounded as input grows.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "constant-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Constant Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Constant Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-constant-time",
-      "animationComponent": "TimeComplexityConstantTimeAnimation",
-      "aiContext": "Time Complexity / Constant Time: Learn Constant Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Constant Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Constant Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Constant Time — Constant time means the number of operations stays bounded as input grows.",
+      "aiSummary": "Constant time means the number of operations stays bounded as input grows.",
+      "aiPromptContext": "Explain the worked example for Constant Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "constant-time",
@@ -181,8 +175,8 @@
           "constant-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Constant Time on two edge cases.",
         "Explain Constant Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-constant-time.py",
-          "code": "def time_complexity_constant_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_constant_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "linear-time": {
       "lessonId": "time-complexity.linear-time",
       "chapter": "Time Complexity",
       "title": "Linear Time",
-      "summary": "Learn Linear Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A full scan performs a bounded amount of work per element.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "linear-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Linear Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Linear Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-linear-time",
-      "animationComponent": "TimeComplexityLinearTimeAnimation",
-      "aiContext": "Time Complexity / Linear Time: Learn Linear Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Linear Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Linear Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Linear Time — A full scan performs a bounded amount of work per element.",
+      "aiSummary": "A full scan performs a bounded amount of work per element.",
+      "aiPromptContext": "Explain the worked example for Linear Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "linear-time",
@@ -257,8 +245,8 @@
           "linear-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) time and Θ(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -283,19 +271,13 @@
         "Dry-run Linear Time on two edge cases.",
         "Explain Linear Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-linear-time.py",
-          "code": "def time_complexity_linear_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_linear_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "logarithmic-time": {
       "lessonId": "time-complexity.logarithmic-time",
       "chapter": "Time Complexity",
       "title": "Logarithmic Time",
-      "summary": "Learn Logarithmic Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +290,15 @@
         "logarithmic-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Logarithmic Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Logarithmic Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-logarithmic-time",
-      "animationComponent": "TimeComplexityLogarithmicTimeAnimation",
-      "aiContext": "Time Complexity / Logarithmic Time: Learn Logarithmic Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Logarithmic Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Logarithmic Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Logarithmic Time — Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
+      "aiSummary": "Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
+      "aiPromptContext": "Explain the worked example for Logarithmic Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "logarithmic-time",
@@ -333,8 +315,8 @@
           "logarithmic-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(log n) time for repeated halving",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -359,19 +341,13 @@
         "Dry-run Logarithmic Time on two edge cases.",
         "Explain Logarithmic Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-logarithmic-time.py",
-          "code": "def time_complexity_logarithmic_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_logarithmic_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "quadratic-time": {
       "lessonId": "time-complexity.quadratic-time",
       "chapter": "Time Complexity",
       "title": "Quadratic Time",
-      "summary": "Learn Quadratic Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +360,15 @@
         "quadratic-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Quadratic Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Quadratic Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-quadratic-time",
-      "animationComponent": "TimeComplexityQuadraticTimeAnimation",
-      "aiContext": "Time Complexity / Quadratic Time: Learn Quadratic Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Quadratic Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Quadratic Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Quadratic Time — A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
+      "aiSummary": "A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
+      "aiPromptContext": "Explain the worked example for Quadratic Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "quadratic-time",
@@ -409,8 +385,8 @@
           "quadratic-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n²) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -435,19 +411,13 @@
         "Dry-run Quadratic Time on two edge cases.",
         "Explain Quadratic Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-quadratic-time.py",
-          "code": "def time_complexity_quadratic_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_quadratic_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "n-log-n-time": {
       "lessonId": "time-complexity.n-log-n-time",
       "chapter": "Time Complexity",
       "title": "N Log N Time",
-      "summary": "Learn N Log N Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Linear work repeated across logarithmically many levels gives n log n growth.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +430,15 @@
         "n-log-n-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: N Log N Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace N Log N Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-n-log-n-time",
-      "animationComponent": "TimeComplexityNLogNTimeAnimation",
-      "aiContext": "Time Complexity / N Log N Time: Learn N Log N Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "N Log N Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: N Log N Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / N Log N Time — Linear work repeated across logarithmically many levels gives n log n growth.",
+      "aiSummary": "Linear work repeated across logarithmically many levels gives n log n growth.",
+      "aiPromptContext": "Explain the worked example for N Log N Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "n-log-n-time",
@@ -485,8 +455,8 @@
           "n-log-n-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n log n) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -511,19 +481,13 @@
         "Dry-run N Log N Time on two edge cases.",
         "Explain N Log N Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-n-log-n-time.py",
-          "code": "def time_complexity_n_log_n_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_n_log_n_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "amortized-time": {
       "lessonId": "time-complexity.amortized-time",
       "chapter": "Time Complexity",
       "title": "Amortized Time",
-      "summary": "Learn Amortized Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +500,15 @@
         "amortized-time"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Amortized Time clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Amortized Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-amortized-time",
-      "animationComponent": "TimeComplexityAmortizedTimeAnimation",
-      "aiContext": "Time Complexity / Amortized Time: Learn Amortized Time in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Amortized Time lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Amortized Time. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Amortized Time — A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
+      "aiSummary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
+      "aiPromptContext": "Explain the worked example for Amortized Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "amortized-time",
@@ -561,8 +525,8 @@
           "amortized-time"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized append and O(n) worst-case append",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -587,19 +551,13 @@
         "Dry-run Amortized Time on two edge cases.",
         "Explain Amortized Time complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-amortized-time.py",
-          "code": "def time_complexity_amortized_time(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_amortized_time([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "time-complexity.practice",
       "chapter": "Time Complexity",
       "title": "Practice",
-      "summary": "Learn Practice in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Amortized Time — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +570,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Amortized Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-practice",
-      "animationComponent": "TimeComplexityPracticeAnimation",
-      "aiContext": "Time Complexity / Practice: Learn Practice in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Practice — A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
+      "aiSummary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
+      "aiPromptContext": "Explain the worked example for Amortized Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "practice",
@@ -637,8 +595,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized append and O(n) worst-case append",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -663,19 +621,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-practice.py",
-          "code": "def time_complexity_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "time-complexity.interview-questions",
       "chapter": "Time Complexity",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "N Log N Time — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +640,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace N Log N Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-interview-questions",
-      "animationComponent": "TimeComplexityInterviewQuestionsAnimation",
-      "aiContext": "Time Complexity / Interview Questions: Learn Interview Questions in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Interview Questions — Linear work repeated across logarithmically many levels gives n log n growth.",
+      "aiSummary": "Linear work repeated across logarithmically many levels gives n log n growth.",
+      "aiPromptContext": "Explain the worked example for N Log N Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "interview-questions",
@@ -713,8 +665,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n log n) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -739,19 +691,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-interview-questions.py",
-          "code": "def time_complexity_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "time-complexity.revision-summary",
       "chapter": "Time Complexity",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Time Complexity with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Linear Time — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +710,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Time Complexity: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Linear Time from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "time-complexity-revision-summary",
-      "animationComponent": "TimeComplexityRevisionSummaryAnimation",
-      "aiContext": "Time Complexity / Revision Summary: Learn Revision Summary in Time Complexity with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Time Complexity, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Time Complexity: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Time Complexity / Revision Summary — A full scan performs a bounded amount of work per element.",
+      "aiSummary": "A full scan performs a bounded amount of work per element.",
+      "aiPromptContext": "Explain the worked example for Linear Time using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "revision-summary",
@@ -789,8 +735,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) time and Θ(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "time-complexity/introduction"
       ],
@@ -815,13 +761,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "time-complexity-revision-summary.py",
-          "code": "def time_complexity_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(time_complexity_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

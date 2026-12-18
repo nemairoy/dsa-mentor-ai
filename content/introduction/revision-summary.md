@@ -1,49 +1,30 @@
-# Introduction: Revision Summary
+# Introduction — Revision Summary
 
-## Goal
-Learn Revision Summary in Introduction with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Introduction. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Introduction: Revision Summary before writing code.
+Turn a problem statement into a precise input, output and rule before writing code.
 
-Input: `[3, 1, 4]`
+## Worked example
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+1. Find the first even number in this list. Return its index, or −1 if absent. <!--3d row *3 1 4-->
+2. Test the values from left to right. Both 3 and 1 are odd. <!--3d row ~3 *1 4-->
+3. Four is even. Its index is 2. Test an all-odd list next to check the missing case. <!--3d row ~3 ~1 +4-->
 
-## Python code
+## Cost
 
-```python
-def introduction_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time and O(1) extra space here.
 
-print(introduction_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Introduction: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.
+- Turn a problem statement into a precise input, output and rule before writing code.
+- Pseudocode describes a computation without the syntax of a particular language.
+- A dry run follows real inputs through each instruction and records the state after the instruction.
+- Complexity asks how work grows when the input gets larger.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Problem Solving Process example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

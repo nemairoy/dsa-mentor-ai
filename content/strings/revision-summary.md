@@ -1,49 +1,39 @@
-# Strings: Revision Summary
+# Strings — Revision Summary
 
-## Goal
-Learn Revision Summary in Strings with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Strings. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Strings: Revision Summary before writing code.
+A traversal can count vowels without building a second string.
 
-Input: `s = "racecar"`
+## Worked example
 
-1. Treat the string as characters stored by index.
-2. Compare the leftmost and rightmost characters: r and r match.
-3. Move both pointers inward: a and a match, then c and c match.
-4. The middle character does not need a pair.
-5. All required pairs matched, so the string is a palindrome.
+1. Start the vowel count at zero. Skip c. <!--3d row *c o d e-->
+2. The letter o is a vowel, so the count becomes one. <!--3d row ~c *o d e-->
+3. Skip the consonant d without resetting the count. <!--3d row ~c +o *d e-->
+4. The last vowel e brings the total to two. <!--3d row ~c +o ~d +e-->
 
-## Python code
+## Python example
 
 ```python
-def strings_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(strings_revision_summary([3, 1, 4, 1, 5]))
+print(sum(ch in "aeiou" for ch in "code"))  # 2
 ```
 
-## Explanation
-String logic is usually pointer or frequency logic. In pointer problems, clearly define what left and right mean. In frequency problems, clearly define what each count means. Without that state, off-by-one mistakes become very common.
+## Cost
 
-For Strings: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and O(1) extra space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A character array gives each character its own editable position.
+- A traversal can count vowels without building a second string.
+- Store one counter per distinct character and increment it on every occurrence.
+- Reverse a character array by swapping opposite positions and moving inward.
+- For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.
+- A palindrome reads identically from both ends. A single mismatch disproves it.
+- Direct pattern matching checks each possible alignment until every character agrees.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Traversal example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

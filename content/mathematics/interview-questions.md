@@ -1,49 +1,28 @@
-# Mathematics: Interview Questions
+# Mathematics — Interview Questions
 
-## Goal
-Learn Interview Questions in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Mathematics: Interview Questions before writing code.
+A combination counts unordered choices. Divide ordered selections by the number of permutations of each selection.
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Choose two of four distinct letters. <!--3d row *A *B C D-->
+2. There are four first choices and three second choices, giving 12 ordered pairs. <!--3d row *4 *3 12-->
+3. Each pair was counted twice, once in each order. Divide by 2 to get six combinations. <!--3d row 12 2 +6-->
 
-## Python code
+## Cost
 
-```python
-def mathematics_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(k) arithmetic steps and O(1) working variables.
 
-print(mathematics_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Mathematics: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Combinatorics?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Combinatorics example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

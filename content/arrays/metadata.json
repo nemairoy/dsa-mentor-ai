@@ -1,7 +1,7 @@
 {
   "chapterId": "arrays",
   "title": "Arrays",
-  "description": "Arrays topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Memory Layout, Indexing, Traversal and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 6,
   "tags": [
@@ -13,68 +13,68 @@
   "animationMappings": {
     "introduction": {
       "animationId": "arrays-introduction",
-      "component": "ArraysIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "memory-layout": {
       "animationId": "arrays-memory-layout",
-      "component": "ArraysMemoryLayoutAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "indexing": {
       "animationId": "arrays-indexing",
-      "component": "ArraysIndexingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "traversal": {
       "animationId": "arrays-traversal",
-      "component": "ArraysTraversalAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "insertion": {
       "animationId": "arrays-insertion",
-      "component": "ArraysInsertionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "deletion": {
       "animationId": "arrays-deletion",
-      "component": "ArraysDeletionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "search": {
       "animationId": "arrays-search",
-      "component": "ArraysSearchAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "two-pointer": {
       "animationId": "arrays-two-pointer",
-      "component": "ArraysTwoPointerAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "prefix-sum": {
       "animationId": "arrays-prefix-sum",
-      "component": "ArraysPrefixSumAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sliding-window": {
       "animationId": "arrays-sliding-window",
-      "component": "ArraysSlidingWindowAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "arrays-practice",
-      "component": "ArraysPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "arrays-interview-questions",
-      "component": "ArraysInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "arrays-revision-summary",
-      "component": "ArraysRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -82,7 +82,7 @@
       "lessonId": "arrays.introduction",
       "chapter": "Arrays",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Memory Layout — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -95,15 +95,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Arrays: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Memory Layout from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-introduction",
-      "animationComponent": "ArraysIntroductionAnimation",
-      "aiContext": "Arrays / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Introduction — A fixed-width array stores consecutive elements at equal byte intervals.",
+      "aiSummary": "A fixed-width array stores consecutive elements at equal byte intervals.",
+      "aiPromptContext": "Explain the worked example for Memory Layout using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "introduction",
@@ -120,8 +120,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) address calculation",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -149,8 +149,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-introduction.py",
-          "code": "def arrays_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_introduction([3, 1, 4, 1, 5]))"
+          "filename": "memory-layout.py",
+          "code": "base, width, index = 100, 4, 2\nprint(base + index * width)  # 108"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "lessonId": "arrays.memory-layout",
       "chapter": "Arrays",
       "title": "Memory Layout",
-      "summary": "Learn Memory Layout in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A fixed-width array stores consecutive elements at equal byte intervals.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -171,15 +171,15 @@
         "memory-layout"
       ],
       "learningObjectives": [
-        "Explain Arrays: Memory Layout clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Memory Layout from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-memory-layout",
-      "animationComponent": "ArraysMemoryLayoutAnimation",
-      "aiContext": "Arrays / Memory Layout: Learn Memory Layout in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Memory Layout lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Memory Layout. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Memory Layout — A fixed-width array stores consecutive elements at equal byte intervals.",
+      "aiSummary": "A fixed-width array stores consecutive elements at equal byte intervals.",
+      "aiPromptContext": "Explain the worked example for Memory Layout using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "memory-layout",
@@ -196,8 +196,8 @@
           "memory-layout"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) address calculation",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -225,8 +225,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-memory-layout.py",
-          "code": "def arrays_memory_layout(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_memory_layout([3, 1, 4, 1, 5]))"
+          "filename": "memory-layout.py",
+          "code": "base, width, index = 100, 4, 2\nprint(base + index * width)  # 108"
         }
       ]
     },
@@ -234,7 +234,7 @@
       "lessonId": "arrays.indexing",
       "chapter": "Arrays",
       "title": "Indexing",
-      "summary": "Learn Indexing in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A zero-based index counts the number of slots before a value.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -246,15 +246,15 @@
         "indexing"
       ],
       "learningObjectives": [
-        "Explain Arrays: Indexing clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Indexing from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-indexing",
-      "animationComponent": "ArraysIndexingAnimation",
-      "aiContext": "Arrays / Indexing: Learn Indexing in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Indexing lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Indexing. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Indexing — A zero-based index counts the number of slots before a value.",
+      "aiSummary": "A zero-based index counts the number of slots before a value.",
+      "aiPromptContext": "Explain the worked example for Indexing using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "indexing",
@@ -270,8 +270,8 @@
           "indexing"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -299,8 +299,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-indexing.py",
-          "code": "def arrays_indexing(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_indexing([3, 1, 4, 1, 5]))"
+          "filename": "indexing.py",
+          "code": "items = [8, 3, 6, 2]\nprint(items[2], items[-1])  # 6 2"
         }
       ]
     },
@@ -308,7 +308,7 @@
       "lessonId": "arrays.traversal",
       "chapter": "Arrays",
       "title": "Traversal",
-      "summary": "Learn Traversal in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -321,15 +321,15 @@
         "traversal"
       ],
       "learningObjectives": [
-        "Explain Arrays: Traversal clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Traversal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-traversal",
-      "animationComponent": "ArraysTraversalAnimation",
-      "aiContext": "Arrays / Traversal: Learn Traversal in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Traversal lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Traversal. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Traversal — Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
+      "aiSummary": "Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
+      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "traversal",
@@ -346,8 +346,8 @@
           "traversal"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -375,8 +375,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-traversal.py",
-          "code": "def arrays_traversal(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_traversal([3, 1, 4, 1, 5]))"
+          "filename": "traversal.py",
+          "code": "total = 0\nfor value in [4, 8, 2, 5]:\n    total += value\nprint(total)  # 19"
         }
       ]
     },
@@ -384,7 +384,7 @@
       "lessonId": "arrays.insertion",
       "chapter": "Arrays",
       "title": "Insertion",
-      "summary": "Learn Insertion in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Insert by moving the suffix right, starting at the far end to protect unread values.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -397,15 +397,15 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Explain Arrays: Insertion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insertion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-insertion",
-      "animationComponent": "ArraysInsertionAnimation",
-      "aiContext": "Arrays / Insertion: Learn Insertion in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Insertion lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Insertion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Insertion — Insert by moving the suffix right, starting at the far end to protect unread values.",
+      "aiSummary": "Insert by moving the suffix right, starting at the far end to protect unread values.",
+      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "insertion",
@@ -422,8 +422,8 @@
           "insertion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) worst-case time and O(1) extra space with spare capacity",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -451,8 +451,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-insertion.py",
-          "code": "def arrays_insertion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_insertion([3, 1, 4, 1, 5]))"
+          "filename": "insertion.py",
+          "code": "items = [2, 6, 9]\nitems.insert(1, 4)\nprint(items)  # [2, 4, 6, 9]"
         }
       ]
     },
@@ -460,7 +460,7 @@
       "lessonId": "arrays.deletion",
       "chapter": "Arrays",
       "title": "Deletion",
-      "summary": "Learn Deletion in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Deleting an array element leaves a gap that the following elements must fill.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -473,15 +473,15 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Explain Arrays: Deletion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Deletion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-deletion",
-      "animationComponent": "ArraysDeletionAnimation",
-      "aiContext": "Arrays / Deletion: Learn Deletion in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Deletion lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Deletion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Deletion — Deleting an array element leaves a gap that the following elements must fill.",
+      "aiSummary": "Deleting an array element leaves a gap that the following elements must fill.",
+      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "deletion",
@@ -498,8 +498,8 @@
           "deletion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) worst-case time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -527,8 +527,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-deletion.py",
-          "code": "def arrays_deletion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_deletion([3, 1, 4, 1, 5]))"
+          "filename": "deletion.py",
+          "code": "items = [2, 4, 6, 9]\ndel items[1]\nprint(items)  # [2, 6, 9]"
         }
       ]
     },
@@ -536,7 +536,7 @@
       "lessonId": "arrays.search",
       "chapter": "Arrays",
       "title": "Search",
-      "summary": "Learn Search in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An unsorted array offers no safe way to skip an unchecked position.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -549,15 +549,15 @@
         "search"
       ],
       "learningObjectives": [
-        "Explain Arrays: Search clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Search from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-search",
-      "animationComponent": "ArraysSearchAnimation",
-      "aiContext": "Arrays / Search: Learn Search in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Search lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Search. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Search — An unsorted array offers no safe way to skip an unchecked position.",
+      "aiSummary": "An unsorted array offers no safe way to skip an unchecked position.",
+      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "search",
@@ -574,8 +574,8 @@
           "search"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -603,8 +603,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-search.py",
-          "code": "def arrays_search(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_search([3, 1, 4, 1, 5]))"
+          "filename": "search.py",
+          "code": "def first_index(items, target):\n    for i, value in enumerate(items):\n        if value == target:\n            return i\n    return -1\nprint(first_index([6, 2, 9, 2], 9))  # 2"
         }
       ]
     },
@@ -612,7 +612,7 @@
       "lessonId": "arrays.two-pointer",
       "chapter": "Arrays",
       "title": "Two Pointer",
-      "summary": "Learn Two Pointer in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "In a sorted array, the two end values tell us which pointer can safely move.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -625,15 +625,15 @@
         "two-pointer"
       ],
       "learningObjectives": [
-        "Explain Arrays: Two Pointer clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Two Pointer from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-two-pointer",
-      "animationComponent": "ArraysTwoPointerAnimation",
-      "aiContext": "Arrays / Two Pointer: Learn Two Pointer in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Two Pointer lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Two Pointer. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Two Pointer — In a sorted array, the two end values tell us which pointer can safely move.",
+      "aiSummary": "In a sorted array, the two end values tell us which pointer can safely move.",
+      "aiPromptContext": "Explain the worked example for Two Pointer using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "two-pointer",
@@ -650,8 +650,8 @@
           "two-pointer"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space on sorted input",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -679,8 +679,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-two-pointer.py",
-          "code": "def arrays_two_pointer(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_two_pointer([3, 1, 4, 1, 5]))"
+          "filename": "two-pointer.py",
+          "code": "def find_pair(items, target):\n    left, right = 0, len(items) - 1\n    while left < right:\n        total = items[left] + items[right]\n        if total == target:\n            return items[left], items[right]\n        if total < target:\n            left += 1\n        else:\n            right -= 1\nprint(find_pair([1, 3, 5, 8, 12], 11))  # (3, 8)"
         }
       ]
     },
@@ -688,7 +688,7 @@
       "lessonId": "arrays.prefix-sum",
       "chapter": "Arrays",
       "title": "Prefix Sum",
-      "summary": "Learn Prefix Sum in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -701,15 +701,15 @@
         "prefix-sum"
       ],
       "learningObjectives": [
-        "Explain Arrays: Prefix Sum clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Prefix Sum from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-prefix-sum",
-      "animationComponent": "ArraysPrefixSumAnimation",
-      "aiContext": "Arrays / Prefix Sum: Learn Prefix Sum in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Prefix Sum lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Prefix Sum. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Prefix Sum — Prefix sums turn a range sum into the difference between two cumulative totals.",
+      "aiSummary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
+      "aiPromptContext": "Explain the worked example for Prefix Sum using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "prefix-sum",
@@ -726,8 +726,8 @@
           "prefix-sum"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) preprocessing and space, then O(1) per query",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -755,8 +755,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-prefix-sum.py",
-          "code": "def arrays_prefix_sum(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_prefix_sum([3, 1, 4, 1, 5]))"
+          "filename": "prefix-sum.py",
+          "code": "prefix = [0]\nfor value in [3, 1, 4, 2]:\n    prefix.append(prefix[-1] + value)\nleft, right = 1, 2\nprint(prefix[right + 1] - prefix[left])  # 5"
         }
       ]
     },
@@ -764,7 +764,7 @@
       "lessonId": "arrays.sliding-window",
       "chapter": "Arrays",
       "title": "Sliding Window",
-      "summary": "Learn Sliding Window in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -777,15 +777,15 @@
         "sliding-window"
       ],
       "learningObjectives": [
-        "Explain Arrays: Sliding Window clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sliding Window from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-sliding-window",
-      "animationComponent": "ArraysSlidingWindowAnimation",
-      "aiContext": "Arrays / Sliding Window: Learn Sliding Window in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sliding Window lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Sliding Window. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Sliding Window — A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
+      "aiSummary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
+      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "sliding-window",
@@ -802,8 +802,8 @@
           "sliding-window"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -831,8 +831,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-sliding-window.py",
-          "code": "def arrays_sliding_window(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_sliding_window([3, 1, 4, 1, 5]))"
+          "filename": "sliding-window.py",
+          "code": "items, k = [2, 1, 5, 3, 4], 3\nwindow = best = sum(items[i] for i in range(k))\nfor i in range(k, len(items)):\n    window += items[i] - items[i - k]\n    best = max(best, window)\nprint(best)  # 12"
         }
       ]
     },
@@ -840,7 +840,7 @@
       "lessonId": "arrays.practice",
       "chapter": "Arrays",
       "title": "Practice",
-      "summary": "Learn Practice in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Sliding Window — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -853,15 +853,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Arrays: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sliding Window from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-practice",
-      "animationComponent": "ArraysPracticeAnimation",
-      "aiContext": "Arrays / Practice: Learn Practice in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Practice — A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
+      "aiSummary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
+      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "practice",
@@ -878,8 +878,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -907,8 +907,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-practice.py",
-          "code": "def arrays_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_practice([3, 1, 4, 1, 5]))"
+          "filename": "sliding-window.py",
+          "code": "items, k = [2, 1, 5, 3, 4], 3\nwindow = best = sum(items[i] for i in range(k))\nfor i in range(k, len(items)):\n    window += items[i] - items[i - k]\n    best = max(best, window)\nprint(best)  # 12"
         }
       ]
     },
@@ -916,7 +916,7 @@
       "lessonId": "arrays.interview-questions",
       "chapter": "Arrays",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Prefix Sum — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -929,15 +929,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Arrays: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Prefix Sum from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-interview-questions",
-      "animationComponent": "ArraysInterviewQuestionsAnimation",
-      "aiContext": "Arrays / Interview Questions: Learn Interview Questions in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Interview Questions — Prefix sums turn a range sum into the difference between two cumulative totals.",
+      "aiSummary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
+      "aiPromptContext": "Explain the worked example for Prefix Sum using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "interview-questions",
@@ -954,8 +954,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) preprocessing and space, then O(1) per query",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -983,8 +983,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-interview-questions.py",
-          "code": "def arrays_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "prefix-sum.py",
+          "code": "prefix = [0]\nfor value in [3, 1, 4, 2]:\n    prefix.append(prefix[-1] + value)\nleft, right = 1, 2\nprint(prefix[right + 1] - prefix[left])  # 5"
         }
       ]
     },
@@ -992,7 +992,7 @@
       "lessonId": "arrays.revision-summary",
       "chapter": "Arrays",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Arrays with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Indexing — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -1005,15 +1005,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Arrays: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Indexing from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "arrays-revision-summary",
-      "animationComponent": "ArraysRevisionSummaryAnimation",
-      "aiContext": "Arrays / Revision Summary: Learn Revision Summary in Arrays with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Arrays, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Arrays: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Arrays / Revision Summary — A zero-based index counts the number of slots before a value.",
+      "aiSummary": "A zero-based index counts the number of slots before a value.",
+      "aiPromptContext": "Explain the worked example for Indexing using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "revision-summary",
@@ -1030,8 +1030,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "arrays/introduction"
       ],
@@ -1059,8 +1059,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "arrays-revision-summary.py",
-          "code": "def arrays_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(arrays_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "indexing.py",
+          "code": "items = [8, 3, 6, 2]\nprint(items[2], items[-1])  # 6 2"
         }
       ]
     }

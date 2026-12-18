@@ -1,49 +1,23 @@
-# Graph: Practice
+# Graph — Practice
 
-## Goal
-Learn Practice in Graph with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Graph: Practice before writing code.
+BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. Set distance to A to zero. Seek D. <!--3d graph *A B C D E@01,04,12,23,43-->
+2. Discover B and E at distance one and save A as parent. <!--3d graph +A *B C D *E@01,04,12,23,43-->
+3. B discovers C and E discovers D at distance two. <!--3d graph +A +B *C *D +E@01,04,12,23,43-->
+4. Follow parents backward from D through E to A. The shortest route A → E → D has two edges. <!--3d graph +A ~B ~C +D +E@01,04,12,23,43-->
 
-## Python code
+## Cost
 
-```python
-def graph_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(graph_practice([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Graph: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V + E) time and O(V) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Shortest Path Unweighted example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,32 @@
-# Number Theory: Sieve
+# Number Theory — Sieve
 
-## Goal
-Learn Sieve in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Sieve is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Marking multiples once for a whole interval avoids trial division for every query.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Sieve before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Initialize candidates through 9. Zero and one are excluded. <!--3d row *2 3 4 5 6 7 8 9-->
+2. Two eliminates 4, 6 and 8. Three is the next prime. <!--3d row +2 *3 ~4 5 ~6 7 ~8 9-->
+3. Three eliminates 9. The remaining entries give constant-time primality checks through 9. <!--3d row +2 +3 ~4 +5 ~6 +7 ~8 ~9-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
-
-## Python code
+## Python example
 
 ```python
-def number_theory_sieve(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_sieve([3, 1, 4, 1, 5]))
+n = 9
+prime = [False, False] + [True] * (n - 1)
+for p in range(2, int(n ** 0.5) + 1):
+    if prime[p]:
+        for x in range(p*p, n + 1, p):
+            prime[x] = False
+print([i for i, ok in enumerate(prime) if ok])  # [2, 3, 5, 7]
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Number Theory: Sieve, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log log n) time and O(n) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Sieve example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

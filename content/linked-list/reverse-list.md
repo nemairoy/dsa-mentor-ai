@@ -1,49 +1,33 @@
-# Linked List: Reverse List
+# Linked List — Reverse List
 
-## Goal
-Learn Reverse List in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Reverse List is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.
 
-## Step-by-step example
-Use this trace to understand Linked List: Reverse List before writing code.
+## Worked example
 
-Input: `3 -> 1 -> 4 -> null`
+1. Start at A with previous set to null. <!--3d chain *A B C@01,12-->
+2. Save B and point A to null. Advance to B. <!--3d chain +A *B C@12-->
+3. Save C and point B back to A. <!--3d chain +A +B *C@10-->
+4. Point C back to B. The new head is C and the order is C, B, A. <!--3d chain +A +B +C@10,21-->
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
-
-## Python code
+## Python example
 
 ```python
-def linked_list_reverse_list(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(linked_list_reverse_list([3, 1, 4, 1, 5]))
+links = {"A": "B", "B": "C", "C": None}
+prev, node = None, "A"
+while node is not None:
+    following = links[node]
+    links[node] = prev
+    prev, node = node, following
+print(prev, links[prev], links[links[prev]])  # C B A
 ```
 
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
+## Cost
 
-For Linked List: Reverse List, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Reverse List example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

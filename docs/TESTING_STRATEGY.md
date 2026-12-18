@@ -3,7 +3,7 @@
 ## Unit Tests
 
 - Content schema validation
-- Animation JSON parser
+- Walkthrough parsing, invalid scene rejection, sorting invariants, graph weights, search boundaries and queen placement
 - Prompt guard
 - Rate limiter
 - Analytics score calculations

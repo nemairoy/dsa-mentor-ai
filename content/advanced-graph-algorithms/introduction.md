@@ -1,49 +1,51 @@
-# Advanced Graph Algorithms: Introduction
+# Advanced Graph Algorithms — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Introduction before writing code.
+Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. Start at A with distance zero. Edges AB, AC, BC, CD and BD weigh 1, 5, 2, 1 and 6 respectively. <!--3d directed *A B C D@01:1,02:5,12:2,23:1,13:6-->
+2. Relax the edges from A. The tentative costs are B = 1 and C = 5. Choose B. <!--3d directed +A *B C D@01:1,02:5,12:2,23:1,13:6-->
+3. Going through B lowers C to 1 + 2 = 3 and reaches D for 7. Settle C next. <!--3d directed +A +B *C D@01:1,02:5,12:2,23:1,13:6-->
+4. Relax C–D to improve D from 7 to 3 + 1 = 4. <!--3d directed +A +B +C *D@01:1,02:5,12:2,23:1,13:6-->
+5. The shortest path is A → B → C → D at total cost 4. <!--3d directed +A +B +C +D@01:1,12:2,23:1-->
 
-## Python code
+## Python example
 
 ```python
-def advanced_graph_algorithms_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_introduction([3, 1, 4, 1, 5]))
+from heapq import heappop, heappush
+graph = {"A": {"B": 1, "C": 5}, "B": {"C": 2, "D": 6},
+         "C": {"D": 1}, "D": {}}
+dist, queue = {"A": 0}, [(0, "A")]
+while queue:
+    cost, u = heappop(queue)
+    if cost != dist[u]:
+        continue
+    for v, weight in graph[u].items():
+        candidate = cost + weight
+        if candidate < dist.get(v, float("inf")):
+            dist[v] = candidate
+            heappush(queue, (candidate, v))
+print(dist["D"])  # 4
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Advanced Graph Algorithms: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O((V + E) log V) time with a binary heap on a simple graph.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## What comes next
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Bellman Ford — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.
+- Floyd Warshall — Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.
+- Minimum Spanning Tree — A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.
+- Strongly Connected Components — A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.
+- Bridges And Articulation Points — Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Dijkstra example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

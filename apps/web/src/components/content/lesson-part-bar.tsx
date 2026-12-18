@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useRef } from "react";
 
 import type { LessonSummary } from "@/core/content/domain/content";
-import { visibleTopicParts } from "@/components/content/lesson-learning-model";
+
 import { announceRouteTransition } from "@/components/loading/route-transition";
 
 type LessonPartBarProps = {
@@ -14,7 +14,11 @@ type LessonPartBarProps = {
 
 export function LessonPartBar({ lessons, currentLessonSlug }: LessonPartBarProps) {
   const router = useRouter();
-  const visibleLessons = useMemo(() => visibleTopicParts(lessons), [lessons]);
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const current = strip.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (strip.current && current) strip.current.scrollLeft = current.offsetLeft - 8;
+  }, [currentLessonSlug]);
 
   function openLesson(lesson: LessonSummary) {
     if (lesson.slug === currentLessonSlug) {
@@ -33,8 +37,8 @@ export function LessonPartBar({ lessons, currentLessonSlug }: LessonPartBarProps
           <p className="mt-1 text-xs leading-5 text-muted-foreground">Choose any part and continue freely.</p>
         </div>
       </div>
-      <div className="flex gap-2 overflow-x-auto pb-1 xl:max-h-[calc(100vh-180px)] xl:flex-col xl:overflow-y-auto xl:overflow-x-hidden xl:pr-1">
-        {visibleLessons.map((lesson) => {
+      <div ref={strip} className="relative flex gap-2 overflow-x-auto pb-1">
+        {lessons.map((lesson) => {
           const active = lesson.slug === currentLessonSlug;
           const title = lesson.title.replace(`${lesson.chapter}: `, "");
 
@@ -45,7 +49,7 @@ export function LessonPartBar({ lessons, currentLessonSlug }: LessonPartBarProps
               onClick={() => openLesson(lesson)}
               disabled={active}
               title={title}
-              className={`min-h-10 shrink-0 rounded-lg border px-3 py-2 text-left text-xs font-semibold leading-5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default xl:w-full ${
+              className={`min-h-10 shrink-0 rounded-lg border px-3 py-2 text-left text-xs font-semibold leading-5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default ${
                 active
                   ? "border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm dark:bg-emerald-400/10 dark:text-emerald-200"
                   : "border-border bg-background text-foreground hover:border-emerald-300 hover:bg-muted"

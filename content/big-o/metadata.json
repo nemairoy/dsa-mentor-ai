@@ -1,7 +1,7 @@
 {
   "chapterId": "big-o",
   "title": "Big O",
-  "description": "Big O topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Definition, Drop Constants, Dominant Term and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 4,
   "tags": [
@@ -13,48 +13,48 @@
   "animationMappings": {
     "introduction": {
       "animationId": "big-o-introduction",
-      "component": "BigOIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "definition": {
       "animationId": "big-o-definition",
-      "component": "BigODefinitionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "drop-constants": {
       "animationId": "big-o-drop-constants",
-      "component": "BigODropConstantsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dominant-term": {
       "animationId": "big-o-dominant-term",
-      "component": "BigODominantTermAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "common-classes": {
       "animationId": "big-o-common-classes",
-      "component": "BigOCommonClassesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "examples": {
       "animationId": "big-o-examples",
-      "component": "BigOExamplesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "big-o-practice",
-      "component": "BigOPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "big-o-interview-questions",
-      "component": "BigOInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "big-o-revision-summary",
-      "component": "BigORevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -62,7 +62,7 @@
       "lessonId": "big-o.introduction",
       "chapter": "Big O",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Definition — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -75,15 +75,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Big O: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-introduction",
-      "animationComponent": "BigOIntroductionAnimation",
-      "aiContext": "Big O / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Introduction — Big O is an eventual upper bound up to a fixed positive factor.",
+      "aiSummary": "Big O is an eventual upper bound up to a fixed positive factor.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "introduction",
@@ -100,8 +100,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) upper bound for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -126,19 +126,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-introduction.py",
-          "code": "def big_o_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "definition": {
       "lessonId": "big-o.definition",
       "chapter": "Big O",
       "title": "Definition",
-      "summary": "Learn Definition in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Big O is an eventual upper bound up to a fixed positive factor.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -151,15 +145,15 @@
         "definition"
       ],
       "learningObjectives": [
-        "Explain Big O: Definition clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-definition",
-      "animationComponent": "BigODefinitionAnimation",
-      "aiContext": "Big O / Definition: Learn Definition in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Definition lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Definition. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Definition — Big O is an eventual upper bound up to a fixed positive factor.",
+      "aiSummary": "Big O is an eventual upper bound up to a fixed positive factor.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "definition",
@@ -176,8 +170,8 @@
           "definition"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) upper bound for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -202,19 +196,13 @@
         "Dry-run Definition on two edge cases.",
         "Explain Definition complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-definition.py",
-          "code": "def big_o_definition(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_definition([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "drop-constants": {
       "lessonId": "big-o.drop-constants",
       "chapter": "Big O",
       "title": "Drop Constants",
-      "summary": "Learn Drop Constants in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A constant multiplier changes the amount of work but leaves its growth class unchanged.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -227,15 +215,15 @@
         "drop-constants"
       ],
       "learningObjectives": [
-        "Explain Big O: Drop Constants clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Drop Constants from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-drop-constants",
-      "animationComponent": "BigODropConstantsAnimation",
-      "aiContext": "Big O / Drop Constants: Learn Drop Constants in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Drop Constants lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Drop Constants. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Drop Constants — A constant multiplier changes the amount of work but leaves its growth class unchanged.",
+      "aiSummary": "A constant multiplier changes the amount of work but leaves its growth class unchanged.",
+      "aiPromptContext": "Explain the worked example for Drop Constants using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "drop-constants",
@@ -252,8 +240,8 @@
           "drop-constants"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for any fixed number of full passes",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -278,19 +266,13 @@
         "Dry-run Drop Constants on two edge cases.",
         "Explain Drop Constants complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-drop-constants.py",
-          "code": "def big_o_drop_constants(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_drop_constants([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "dominant-term": {
       "lessonId": "big-o.dominant-term",
       "chapter": "Big O",
       "title": "Dominant Term",
-      "summary": "Learn Dominant Term in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The fastest growing term bounds the sum when the remaining terms grow no faster.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -303,15 +285,15 @@
         "dominant-term"
       ],
       "learningObjectives": [
-        "Explain Big O: Dominant Term clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Dominant Term from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-dominant-term",
-      "animationComponent": "BigODominantTermAnimation",
-      "aiContext": "Big O / Dominant Term: Learn Dominant Term in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Dominant Term lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Dominant Term. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Dominant Term — The fastest growing term bounds the sum when the remaining terms grow no faster.",
+      "aiSummary": "The fastest growing term bounds the sum when the remaining terms grow no faster.",
+      "aiPromptContext": "Explain the worked example for Dominant Term using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "dominant-term",
@@ -328,8 +310,8 @@
           "dominant-term"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n²) upper bound for n² + n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -354,19 +336,13 @@
         "Dry-run Dominant Term on two edge cases.",
         "Explain Dominant Term complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-dominant-term.py",
-          "code": "def big_o_dominant_term(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_dominant_term([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "common-classes": {
       "lessonId": "big-o.common-classes",
       "chapter": "Big O",
       "title": "Common Classes",
-      "summary": "Learn Common Classes in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Growth classes predict how costs diverge as inputs increase.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -379,15 +355,15 @@
         "common-classes"
       ],
       "learningObjectives": [
-        "Explain Big O: Common Classes clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Common Classes from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-common-classes",
-      "animationComponent": "BigOCommonClassesAnimation",
-      "aiContext": "Big O / Common Classes: Learn Common Classes in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Common Classes lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Common Classes. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Common Classes — Growth classes predict how costs diverge as inputs increase.",
+      "aiSummary": "Growth classes predict how costs diverge as inputs increase.",
+      "aiPromptContext": "Explain the worked example for Common Classes using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "common-classes",
@@ -404,8 +380,8 @@
           "common-classes"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1), O(log n), O(n) and O(n²) example bounds",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -430,19 +406,13 @@
         "Dry-run Common Classes on two edge cases.",
         "Explain Common Classes complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-common-classes.py",
-          "code": "def big_o_common_classes(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_common_classes([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "examples": {
       "lessonId": "big-o.examples",
       "chapter": "Big O",
       "title": "Examples",
-      "summary": "Learn Examples in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A search can stop early while still having a linear worst-case upper bound.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -455,15 +425,15 @@
         "examples"
       ],
       "learningObjectives": [
-        "Explain Big O: Examples clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-examples",
-      "animationComponent": "BigOExamplesAnimation",
-      "aiContext": "Big O / Examples: Learn Examples in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Examples lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Examples. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Examples — A search can stop early while still having a linear worst-case upper bound.",
+      "aiSummary": "A search can stop early while still having a linear worst-case upper bound.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "examples",
@@ -480,8 +450,8 @@
           "examples"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -506,19 +476,13 @@
         "Dry-run Examples on two edge cases.",
         "Explain Examples complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-examples.py",
-          "code": "def big_o_examples(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_examples([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "big-o.practice",
       "chapter": "Big O",
       "title": "Practice",
-      "summary": "Learn Practice in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Examples — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -531,15 +495,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Big O: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-practice",
-      "animationComponent": "BigOPracticeAnimation",
-      "aiContext": "Big O / Practice: Learn Practice in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Practice — A search can stop early while still having a linear worst-case upper bound.",
+      "aiSummary": "A search can stop early while still having a linear worst-case upper bound.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "practice",
@@ -556,8 +520,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -582,19 +546,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-practice.py",
-          "code": "def big_o_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "big-o.interview-questions",
       "chapter": "Big O",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Common Classes — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -607,15 +565,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Big O: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Common Classes from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-interview-questions",
-      "animationComponent": "BigOInterviewQuestionsAnimation",
-      "aiContext": "Big O / Interview Questions: Learn Interview Questions in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Interview Questions — Growth classes predict how costs diverge as inputs increase.",
+      "aiSummary": "Growth classes predict how costs diverge as inputs increase.",
+      "aiPromptContext": "Explain the worked example for Common Classes using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "interview-questions",
@@ -632,8 +590,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1), O(log n), O(n) and O(n²) example bounds",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -658,19 +616,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-interview-questions.py",
-          "code": "def big_o_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "big-o.revision-summary",
       "chapter": "Big O",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Big O with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Drop Constants — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -683,15 +635,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Big O: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Drop Constants from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-o-revision-summary",
-      "animationComponent": "BigORevisionSummaryAnimation",
-      "aiContext": "Big O / Revision Summary: Learn Revision Summary in Big O with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Big O, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big O: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big O / Revision Summary — A constant multiplier changes the amount of work but leaves its growth class unchanged.",
+      "aiSummary": "A constant multiplier changes the amount of work but leaves its growth class unchanged.",
+      "aiPromptContext": "Explain the worked example for Drop Constants using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-o",
         "lessonSlug": "revision-summary",
@@ -708,8 +660,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for any fixed number of full passes",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-o/introduction"
       ],
@@ -734,13 +686,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-o-revision-summary.py",
-          "code": "def big_o_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_o_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

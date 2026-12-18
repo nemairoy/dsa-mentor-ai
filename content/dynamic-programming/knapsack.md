@@ -1,49 +1,31 @@
-# Dynamic Programming: Knapsack
+# Dynamic Programming — Knapsack
 
-## Goal
-Learn Knapsack in Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Knapsack is a focused part of Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.
 
-## Step-by-step example
-Use this trace to understand Dynamic Programming: Knapsack before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Use capacities 0 through 5. The first item weighs 2 and is worth 3. <!--3d row 0 0 *0 0 0 0-->
+2. Capacities at least 2 can now earn 3. Consider a second item of weight 3 and value 4. <!--3d row 0 0 +3 +3 +3 +3-->
+3. At capacity 5 add 4 to the previous value at 2. This beats 3. <!--3d row 0 0 3 3 3 *7-->
+4. Finish downward. Capacity 5 takes both items for value 7. <!--3d row 0 0 3 +4 +4 +7-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
-
-## Python code
+## Python example
 
 ```python
-def dynamic_programming_knapsack(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(dynamic_programming_knapsack([3, 1, 4, 1, 5]))
+best = [0] * 6
+for weight, value in [(2, 3), (3, 4)]:
+    for w in range(5, weight - 1, -1):
+        best[w] = max(best[w], value + best[w-weight])
+print(best[5])  # 7
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Dynamic Programming: Knapsack, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(nW) time and O(W) space for integer capacity W.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Knapsack example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,7 +1,7 @@
 {
   "chapterId": "deque",
   "title": "Deque",
-  "description": "Deque topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Double Ended Model, Push Front, Push Back and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "deque-introduction",
-      "component": "DequeIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "double-ended-model": {
       "animationId": "deque-double-ended-model",
-      "component": "DequeDoubleEndedModelAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "push-front": {
       "animationId": "deque-push-front",
-      "component": "DequePushFrontAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "push-back": {
       "animationId": "deque-push-back",
-      "component": "DequePushBackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "pop-front": {
       "animationId": "deque-pop-front",
-      "component": "DequePopFrontAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "pop-back": {
       "animationId": "deque-pop-back",
-      "component": "DequePopBackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sliding-window-maximum": {
       "animationId": "deque-sliding-window-maximum",
-      "component": "DequeSlidingWindowMaximumAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "deque-practice",
-      "component": "DequePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "deque-interview-questions",
-      "component": "DequeInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "deque-revision-summary",
-      "component": "DequeRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "deque.introduction",
       "chapter": "Deque",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Double Ended Model — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Deque: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Double Ended Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-introduction",
-      "animationComponent": "DequeIntroductionAnimation",
-      "aiContext": "Deque / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Introduction — A deque permits insertions and removals at both ends.",
+      "aiSummary": "A deque permits insertions and removals at both ends.",
+      "aiPromptContext": "Explain the worked example for Double Ended Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized time at either end",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -134,8 +134,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "deque-introduction.py",
-          "code": "def deque_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_introduction([3, 1, 4, 1, 5]))"
+          "filename": "double-ended-model.py",
+          "code": "from collections import deque\nq = deque(\"BC\")\nq.appendleft(\"A\")\nq.append(\"D\")\nq.popleft()\nq.pop()\nprint(list(q))  # ['B', 'C']"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "lessonId": "deque.double-ended-model",
       "chapter": "Deque",
       "title": "Double Ended Model",
-      "summary": "Learn Double Ended Model in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A deque permits insertions and removals at both ends.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +156,15 @@
         "double-ended-model"
       ],
       "learningObjectives": [
-        "Explain Deque: Double Ended Model clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Double Ended Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-double-ended-model",
-      "animationComponent": "DequeDoubleEndedModelAnimation",
-      "aiContext": "Deque / Double Ended Model: Learn Double Ended Model in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Double Ended Model lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Double Ended Model. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Double Ended Model — A deque permits insertions and removals at both ends.",
+      "aiSummary": "A deque permits insertions and removals at both ends.",
+      "aiPromptContext": "Explain the worked example for Double Ended Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "double-ended-model",
@@ -181,8 +181,8 @@
           "double-ended-model"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized time at either end",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -210,8 +210,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "deque-double-ended-model.py",
-          "code": "def deque_double_ended_model(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_double_ended_model([3, 1, 4, 1, 5]))"
+          "filename": "double-ended-model.py",
+          "code": "from collections import deque\nq = deque(\"BC\")\nq.appendleft(\"A\")\nq.append(\"D\")\nq.popleft()\nq.pop()\nprint(list(q))  # ['B', 'C']"
         }
       ]
     },
@@ -219,7 +219,7 @@
       "lessonId": "deque.push-front",
       "chapter": "Deque",
       "title": "Push Front",
-      "summary": "Learn Push Front in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Push-front moves the head backward before writing.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +232,15 @@
         "push-front"
       ],
       "learningObjectives": [
-        "Explain Deque: Push Front clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Push Front from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-push-front",
-      "animationComponent": "DequePushFrontAnimation",
-      "aiContext": "Deque / Push Front: Learn Push Front in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Push Front lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Push Front. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Push Front — Push-front moves the head backward before writing.",
+      "aiSummary": "Push-front moves the head backward before writing.",
+      "aiPromptContext": "Explain the worked example for Push Front using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "push-front",
@@ -257,8 +257,8 @@
           "push-front"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time in a ring with free space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -283,19 +283,13 @@
         "Dry-run Push Front on two edge cases.",
         "Explain Push Front complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-push-front.py",
-          "code": "def deque_push_front(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_push_front([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "push-back": {
       "lessonId": "deque.push-back",
       "chapter": "Deque",
       "title": "Push Back",
-      "summary": "Learn Push Back in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Push-back extends the deque at its rear.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +302,15 @@
         "push-back"
       ],
       "learningObjectives": [
-        "Explain Deque: Push Back clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Push Back from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-push-back",
-      "animationComponent": "DequePushBackAnimation",
-      "aiContext": "Deque / Push Back: Learn Push Back in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Push Back lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Push Back. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Push Back — Push-back extends the deque at its rear.",
+      "aiSummary": "Push-back extends the deque at its rear.",
+      "aiPromptContext": "Explain the worked example for Push Back using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "push-back",
@@ -333,8 +327,8 @@
           "push-back"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -359,19 +353,13 @@
         "Dry-run Push Back on two edge cases.",
         "Explain Push Back complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-push-back.py",
-          "code": "def deque_push_back(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_push_back([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "pop-front": {
       "lessonId": "deque.pop-front",
       "chapter": "Deque",
       "title": "Pop Front",
-      "summary": "Learn Pop Front in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pop-front returns the oldest item when insertions happen at the back.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +372,15 @@
         "pop-front"
       ],
       "learningObjectives": [
-        "Explain Deque: Pop Front clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pop Front from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-pop-front",
-      "animationComponent": "DequePopFrontAnimation",
-      "aiContext": "Deque / Pop Front: Learn Pop Front in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Pop Front lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Pop Front. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Pop Front — Pop-front returns the oldest item when insertions happen at the back.",
+      "aiSummary": "Pop-front returns the oldest item when insertions happen at the back.",
+      "aiPromptContext": "Explain the worked example for Pop Front using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "pop-front",
@@ -409,8 +397,8 @@
           "pop-front"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -435,19 +423,13 @@
         "Dry-run Pop Front on two edge cases.",
         "Explain Pop Front complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-pop-front.py",
-          "code": "def deque_pop_front(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_pop_front([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "pop-back": {
       "lessonId": "deque.pop-back",
       "chapter": "Deque",
       "title": "Pop Back",
-      "summary": "Learn Pop Back in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pop-back removes the rear without moving the other items.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +442,15 @@
         "pop-back"
       ],
       "learningObjectives": [
-        "Explain Deque: Pop Back clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pop Back from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-pop-back",
-      "animationComponent": "DequePopBackAnimation",
-      "aiContext": "Deque / Pop Back: Learn Pop Back in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Pop Back lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Pop Back. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Pop Back — Pop-back removes the rear without moving the other items.",
+      "aiSummary": "Pop-back removes the rear without moving the other items.",
+      "aiPromptContext": "Explain the worked example for Pop Back using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "pop-back",
@@ -485,8 +467,8 @@
           "pop-back"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -511,19 +493,13 @@
         "Dry-run Pop Back on two edge cases.",
         "Explain Pop Back complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-pop-back.py",
-          "code": "def deque_pop_back(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_pop_back([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "sliding-window-maximum": {
       "lessonId": "deque.sliding-window-maximum",
       "chapter": "Deque",
       "title": "Sliding Window Maximum",
-      "summary": "Learn Sliding Window Maximum in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +512,15 @@
         "sliding-window-maximum"
       ],
       "learningObjectives": [
-        "Explain Deque: Sliding Window Maximum clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sliding Window Maximum from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-sliding-window-maximum",
-      "animationComponent": "DequeSlidingWindowMaximumAnimation",
-      "aiContext": "Deque / Sliding Window Maximum: Learn Sliding Window Maximum in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sliding Window Maximum lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Sliding Window Maximum. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Sliding Window Maximum — Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
+      "aiSummary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
+      "aiPromptContext": "Explain the worked example for Sliding Window Maximum using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "sliding-window-maximum",
@@ -561,8 +537,8 @@
           "sliding-window-maximum"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(k) space for window width k",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -590,8 +566,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "deque-sliding-window-maximum.py",
-          "code": "def deque_sliding_window_maximum(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_sliding_window_maximum([3, 1, 4, 1, 5]))"
+          "filename": "sliding-window-maximum.py",
+          "code": "from collections import deque\na, k, q, answer = [4, 2, 3, 1, 5], 3, deque(), []\nfor i, value in enumerate(a):\n    while q and q[0] <= i - k:\n        q.popleft()\n    while q and a[q[-1]] <= value:\n        q.pop()\n    q.append(i)\n    if i >= k - 1:\n        answer.append(a[q[0]])\nprint(answer)  # [4, 3, 5]"
         }
       ]
     },
@@ -599,7 +575,7 @@
       "lessonId": "deque.practice",
       "chapter": "Deque",
       "title": "Practice",
-      "summary": "Learn Practice in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Sliding Window Maximum — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +588,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Deque: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sliding Window Maximum from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-practice",
-      "animationComponent": "DequePracticeAnimation",
-      "aiContext": "Deque / Practice: Learn Practice in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Practice — Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
+      "aiSummary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
+      "aiPromptContext": "Explain the worked example for Sliding Window Maximum using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "practice",
@@ -637,8 +613,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(k) space for window width k",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -666,8 +642,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "deque-practice.py",
-          "code": "def deque_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_practice([3, 1, 4, 1, 5]))"
+          "filename": "sliding-window-maximum.py",
+          "code": "from collections import deque\na, k, q, answer = [4, 2, 3, 1, 5], 3, deque(), []\nfor i, value in enumerate(a):\n    while q and q[0] <= i - k:\n        q.popleft()\n    while q and a[q[-1]] <= value:\n        q.pop()\n    q.append(i)\n    if i >= k - 1:\n        answer.append(a[q[0]])\nprint(answer)  # [4, 3, 5]"
         }
       ]
     },
@@ -675,7 +651,7 @@
       "lessonId": "deque.interview-questions",
       "chapter": "Deque",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pop Back — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +664,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Deque: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pop Back from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-interview-questions",
-      "animationComponent": "DequeInterviewQuestionsAnimation",
-      "aiContext": "Deque / Interview Questions: Learn Interview Questions in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Interview Questions — Pop-back removes the rear without moving the other items.",
+      "aiSummary": "Pop-back removes the rear without moving the other items.",
+      "aiPromptContext": "Explain the worked example for Pop Back using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "interview-questions",
@@ -713,8 +689,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -739,19 +715,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-interview-questions.py",
-          "code": "def deque_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "deque.revision-summary",
       "chapter": "Deque",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Deque with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Push Front — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +734,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Deque: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Push Front from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "deque-revision-summary",
-      "animationComponent": "DequeRevisionSummaryAnimation",
-      "aiContext": "Deque / Revision Summary: Learn Revision Summary in Deque with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Deque, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Deque: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Deque / Revision Summary — Push-front moves the head backward before writing.",
+      "aiSummary": "Push-front moves the head backward before writing.",
+      "aiPromptContext": "Explain the worked example for Push Front using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "revision-summary",
@@ -789,8 +759,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time in a ring with free space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "deque/introduction"
       ],
@@ -815,13 +785,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "deque-revision-summary.py",
-          "code": "def deque_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(deque_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

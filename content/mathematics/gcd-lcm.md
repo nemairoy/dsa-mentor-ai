@@ -1,49 +1,20 @@
-# Mathematics: Gcd Lcm
+# Mathematics — Gcd Lcm
 
-## Goal
-Learn Gcd Lcm in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Gcd Lcm is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+The GCD is the largest common divisor. For positive integers the LCM is their product divided by the GCD.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Gcd Lcm before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Find the GCD and LCM of 12 and 18. <!--3d row *12 *18-->
+2. Divide 18 by 12 to leave 6. Twelve divides evenly by 6, giving GCD 6. <!--3d row 12 18 *6-->
+3. Compute (12 ÷ 6) × 18 = 36 for the LCM. Dividing first reduces overflow risk. <!--3d row +6 +36-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+## Cost
 
-## Python code
-
-```python
-def mathematics_gcd_lcm(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(mathematics_gcd_lcm([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Mathematics: Gcd Lcm, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log min(a, b)) remainder steps for positive integers.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Gcd Lcm example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

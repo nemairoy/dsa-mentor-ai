@@ -1,7 +1,7 @@
 {
   "chapterId": "backtracking",
   "title": "Backtracking",
-  "description": "Backtracking topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Choice Constraint Goal, Subsets, Permutations and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "backtracking-introduction",
-      "component": "BacktrackingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "choice-constraint-goal": {
       "animationId": "backtracking-choice-constraint-goal",
-      "component": "BacktrackingChoiceConstraintGoalAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "subsets": {
       "animationId": "backtracking-subsets",
-      "component": "BacktrackingSubsetsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "permutations": {
       "animationId": "backtracking-permutations",
-      "component": "BacktrackingPermutationsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "combination-sum": {
       "animationId": "backtracking-combination-sum",
-      "component": "BacktrackingCombinationSumAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "n-queens": {
       "animationId": "backtracking-n-queens",
-      "component": "BacktrackingNQueensAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sudoku-solver": {
       "animationId": "backtracking-sudoku-solver",
-      "component": "BacktrackingSudokuSolverAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "pruning": {
       "animationId": "backtracking-pruning",
-      "component": "BacktrackingPruningAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "backtracking-practice",
-      "component": "BacktrackingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "backtracking-interview-questions",
-      "component": "BacktrackingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "backtracking-revision-summary",
-      "component": "BacktrackingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "backtracking.introduction",
       "chapter": "Backtracking",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Choice Constraint Goal — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Choice Constraint Goal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-introduction",
-      "animationComponent": "BacktrackingIntroductionAnimation",
-      "aiContext": "Backtracking / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Introduction — Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
+      "aiSummary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
+      "aiPromptContext": "Explain the worked example for Choice Constraint Goal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(bᵈ) candidate visits in a full tree of branching factor b and depth d",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-introduction.py",
-          "code": "def backtracking_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "choice-constraint-goal": {
       "lessonId": "backtracking.choice-constraint-goal",
       "chapter": "Backtracking",
       "title": "Choice Constraint Goal",
-      "summary": "Learn Choice Constraint Goal in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "choice-constraint-goal"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Choice Constraint Goal clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Choice Constraint Goal from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-choice-constraint-goal",
-      "animationComponent": "BacktrackingChoiceConstraintGoalAnimation",
-      "aiContext": "Backtracking / Choice Constraint Goal: Learn Choice Constraint Goal in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Choice Constraint Goal lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Choice Constraint Goal. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Choice Constraint Goal — Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
+      "aiSummary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
+      "aiPromptContext": "Explain the worked example for Choice Constraint Goal using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "choice-constraint-goal",
@@ -186,8 +180,8 @@
           "choice-constraint-goal"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(bᵈ) candidate visits in a full tree of branching factor b and depth d",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Choice Constraint Goal on two edge cases.",
         "Explain Choice Constraint Goal complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-choice-constraint-goal.py",
-          "code": "def backtracking_choice_constraint_goal(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_choice_constraint_goal([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "subsets": {
       "lessonId": "backtracking.subsets",
       "chapter": "Backtracking",
       "title": "Subsets",
-      "summary": "Learn Subsets in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Each input element has two possible decisions, include it or leave it out.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "subsets"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Subsets clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Subsets from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-subsets",
-      "animationComponent": "BacktrackingSubsetsAnimation",
-      "aiContext": "Backtracking / Subsets: Learn Subsets in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Subsets lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Subsets. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Subsets — Each input element has two possible decisions, include it or leave it out.",
+      "aiSummary": "Each input element has two possible decisions, include it or leave it out.",
+      "aiPromptContext": "Explain the worked example for Subsets using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "subsets",
@@ -262,8 +250,8 @@
           "subsets"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n·2ⁿ) time to copy every subset and O(n) recursion space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "backtracking-subsets.py",
-          "code": "def backtracking_subsets(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_subsets([3, 1, 4, 1, 5]))"
+          "filename": "subsets.py",
+          "code": "def subsets(text, path=\"\"):\n    if not text:\n        yield path\n        return\n    yield from subsets(text[1:], path)\n    yield from subsets(text[1:], path + text[0])\nprint(list(subsets(\"AB\")))  # ['', 'B', 'A', 'AB']"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "backtracking.permutations",
       "chapter": "Backtracking",
       "title": "Permutations",
-      "summary": "Learn Permutations in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A permutation uses every element once. Each level chooses the next unused element.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "permutations"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Permutations clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Permutations from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-permutations",
-      "animationComponent": "BacktrackingPermutationsAnimation",
-      "aiContext": "Backtracking / Permutations: Learn Permutations in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Permutations lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Permutations. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Permutations — A permutation uses every element once. Each level chooses the next unused element.",
+      "aiSummary": "A permutation uses every element once. Each level chooses the next unused element.",
+      "aiPromptContext": "Explain the worked example for Permutations using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "permutations",
@@ -338,8 +326,8 @@
           "permutations"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n·n!) time to copy every permutation and O(n) working space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -367,8 +355,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "backtracking-permutations.py",
-          "code": "def backtracking_permutations(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_permutations([3, 1, 4, 1, 5]))"
+          "filename": "permutations.py",
+          "code": "def orders(chars):\n    if not chars:\n        yield \"\"\n    for i, ch in enumerate(chars):\n        for rest in orders(chars[:i] + chars[i+1:]):\n            yield ch + rest\nprint(list(orders(\"AB\")))  # ['AB', 'BA']"
         }
       ]
     },
@@ -376,7 +364,7 @@
       "lessonId": "backtracking.combination-sum",
       "chapter": "Backtracking",
       "title": "Combination Sum",
-      "summary": "Learn Combination Sum in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +377,15 @@
         "combination-sum"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Combination Sum clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Combination Sum from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-combination-sum",
-      "animationComponent": "BacktrackingCombinationSumAnimation",
-      "aiContext": "Backtracking / Combination Sum: Learn Combination Sum in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Combination Sum lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Combination Sum. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Combination Sum — With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
+      "aiSummary": "With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
+      "aiPromptContext": "Explain the worked example for Combination Sum using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "combination-sum",
@@ -414,8 +402,8 @@
           "combination-sum"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Exponential search in the worst case and depth at most target divided by the smallest positive choice",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -443,8 +431,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "backtracking-combination-sum.py",
-          "code": "def backtracking_combination_sum(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_combination_sum([3, 1, 4, 1, 5]))"
+          "filename": "combination-sum.py",
+          "code": "def combinations(target, choices=(2, 3)):\n    if target == 0:\n        yield []\n    for i, x in enumerate(choices):\n        if x <= target:\n            for rest in combinations(target-x, choices[i:]):\n                yield [x] + rest\nprint(list(combinations(7)))  # [[2, 2, 3]]"
         }
       ]
     },
@@ -452,7 +440,7 @@
       "lessonId": "backtracking.n-queens",
       "chapter": "Backtracking",
       "title": "N Queens",
-      "summary": "Learn N Queens in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Place one queen per row while excluding used columns and both diagonals.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +453,15 @@
         "n-queens"
       ],
       "learningObjectives": [
-        "Explain Backtracking: N Queens clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace N Queens from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-n-queens",
-      "animationComponent": "BacktrackingNQueensAnimation",
-      "aiContext": "Backtracking / N Queens: Learn N Queens in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "N Queens lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: N Queens. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / N Queens — Place one queen per row while excluding used columns and both diagonals.",
+      "aiSummary": "Place one queen per row while excluding used columns and both diagonals.",
+      "aiPromptContext": "Explain the worked example for N Queens using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "n-queens",
@@ -490,8 +478,8 @@
           "n-queens"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n!) upper bound on full placements with column pruning and O(n) auxiliary sets",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -519,8 +507,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "backtracking-n-queens.py",
-          "code": "def backtracking_n_queens(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_n_queens([3, 1, 4, 1, 5]))"
+          "filename": "n-queens.py",
+          "code": "def queens(n, cols=()):\n    r = len(cols)\n    if r == n:\n        yield cols\n    for c in range(1, n + 1):\n        if all(c != prev and abs(c - prev) != r - i\n               for i, prev in enumerate(cols)):\n            yield from queens(n, cols + (c,))\nprint(next(queens(4)))  # (2, 4, 1, 3)"
         }
       ]
     },
@@ -528,7 +516,7 @@
       "lessonId": "backtracking.sudoku-solver",
       "chapter": "Backtracking",
       "title": "Sudoku Solver",
-      "summary": "Learn Sudoku Solver in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +529,15 @@
         "sudoku-solver"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Sudoku Solver clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sudoku Solver from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-sudoku-solver",
-      "animationComponent": "BacktrackingSudokuSolverAnimation",
-      "aiContext": "Backtracking / Sudoku Solver: Learn Sudoku Solver in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sudoku Solver lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Sudoku Solver. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Sudoku Solver — A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
+      "aiSummary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
+      "aiPromptContext": "Explain the worked example for Sudoku Solver using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "sudoku-solver",
@@ -566,8 +554,8 @@
           "sudoku-solver"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "At most O(9ᵉ) search nodes for e blanks on a standard board",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -592,19 +580,13 @@
         "Dry-run Sudoku Solver on two edge cases.",
         "Explain Sudoku Solver complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-sudoku-solver.py",
-          "code": "def backtracking_sudoku_solver(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_sudoku_solver([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "pruning": {
       "lessonId": "backtracking.pruning",
       "chapter": "Backtracking",
       "title": "Pruning",
-      "summary": "Learn Pruning in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +599,15 @@
         "pruning"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Pruning clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pruning from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-pruning",
-      "animationComponent": "BacktrackingPruningAnimation",
-      "aiContext": "Backtracking / Pruning: Learn Pruning in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Pruning lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Pruning. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Pruning — Pruning is safe only when no continuation of a partial choice can meet the goal.",
+      "aiSummary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
+      "aiPromptContext": "Explain the worked example for Pruning using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "pruning",
@@ -642,8 +624,8 @@
           "pruning"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Worst-case exponential time, with fewer branches explored when bounds are strong",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -668,19 +650,13 @@
         "Dry-run Pruning on two edge cases.",
         "Explain Pruning complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-pruning.py",
-          "code": "def backtracking_pruning(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_pruning([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "backtracking.practice",
       "chapter": "Backtracking",
       "title": "Practice",
-      "summary": "Learn Practice in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pruning — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +669,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pruning from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-practice",
-      "animationComponent": "BacktrackingPracticeAnimation",
-      "aiContext": "Backtracking / Practice: Learn Practice in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Practice — Pruning is safe only when no continuation of a partial choice can meet the goal.",
+      "aiSummary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
+      "aiPromptContext": "Explain the worked example for Pruning using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "practice",
@@ -718,8 +694,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Worst-case exponential time, with fewer branches explored when bounds are strong",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -744,19 +720,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-practice.py",
-          "code": "def backtracking_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "backtracking.interview-questions",
       "chapter": "Backtracking",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Sudoku Solver — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +739,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sudoku Solver from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-interview-questions",
-      "animationComponent": "BacktrackingInterviewQuestionsAnimation",
-      "aiContext": "Backtracking / Interview Questions: Learn Interview Questions in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Interview Questions — A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
+      "aiSummary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
+      "aiPromptContext": "Explain the worked example for Sudoku Solver using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "interview-questions",
@@ -794,8 +764,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "At most O(9ᵉ) search nodes for e blanks on a standard board",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -820,19 +790,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "backtracking-interview-questions.py",
-          "code": "def backtracking_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "backtracking.revision-summary",
       "chapter": "Backtracking",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Backtracking with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Subsets — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +809,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Backtracking: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Subsets from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "backtracking-revision-summary",
-      "animationComponent": "BacktrackingRevisionSummaryAnimation",
-      "aiContext": "Backtracking / Revision Summary: Learn Revision Summary in Backtracking with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Backtracking, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Backtracking: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Backtracking / Revision Summary — Each input element has two possible decisions, include it or leave it out.",
+      "aiSummary": "Each input element has two possible decisions, include it or leave it out.",
+      "aiPromptContext": "Explain the worked example for Subsets using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "revision-summary",
@@ -870,8 +834,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n·2ⁿ) time to copy every subset and O(n) recursion space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "backtracking/introduction"
       ],
@@ -899,8 +863,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "backtracking-revision-summary.py",
-          "code": "def backtracking_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(backtracking_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "subsets.py",
+          "code": "def subsets(text, path=\"\"):\n    if not text:\n        yield path\n        return\n    yield from subsets(text[1:], path)\n    yield from subsets(text[1:], path + text[0])\nprint(list(subsets(\"AB\")))  # ['', 'B', 'A', 'AB']"
         }
       ]
     }

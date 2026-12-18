@@ -1,49 +1,32 @@
-# Mathematics: Sieve Of Eratosthenes
+# Mathematics — Sieve Of Eratosthenes
 
-## Goal
-Learn Sieve Of Eratosthenes in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Sieve Of Eratosthenes is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+The sieve marks multiples of each prime, beginning at its square because smaller multiples were covered earlier.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Sieve Of Eratosthenes before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. List candidates from 2 through 10. Begin with 2. <!--3d row *2 3 4 5 6 7 8 9 10-->
+2. Remove even multiples starting at 4. The next unmarked prime is 3. <!--3d row +2 *3 ~4 5 ~6 7 ~8 9 ~10-->
+3. Mark 9 starting at 3². No larger prime square fits. The survivors are 2, 3, 5 and 7. <!--3d row +2 +3 ~4 +5 ~6 +7 ~8 ~9 ~10-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
-
-## Python code
+## Python example
 
 ```python
-def mathematics_sieve_of_eratosthenes(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(mathematics_sieve_of_eratosthenes([3, 1, 4, 1, 5]))
+n = 10
+prime = [False, False] + [True] * (n - 1)
+for p in range(2, int(n ** 0.5) + 1):
+    if prime[p]:
+        for x in range(p*p, n + 1, p):
+            prime[x] = False
+print([i for i, ok in enumerate(prime) if ok])  # [2, 3, 5, 7]
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Mathematics: Sieve Of Eratosthenes, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log log n) time and O(n) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Sieve Of Eratosthenes example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

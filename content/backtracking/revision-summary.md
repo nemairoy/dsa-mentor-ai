@@ -1,49 +1,44 @@
-# Backtracking: Revision Summary
+# Backtracking — Revision Summary
 
-## Goal
-Learn Revision Summary in Backtracking with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Backtracking. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Backtracking: Revision Summary before writing code.
+Each input element has two possible decisions, include it or leave it out.
 
-Input: `nums = [1, 2]`
+## Worked example
 
-1. At each value, make a choice: include it or skip it.
-2. For value 1, branch into paths with 1 and without 1.
-3. For value 2, again branch into include and skip.
-4. When index reaches the end, store the current path as one answer.
-5. The generated subsets are [], [1], [2], and [1, 2].
+1. Enumerate subsets of A and B. First decide whether to include A. <!--3d tree *∅ skip take ∅ B A AB-->
+2. Without A, excluding or including B produces the empty set and {B}. <!--3d tree ∅ *skip take +∅ +B-->
+3. With A, the same two decisions produce {A} and {A, B}. There are four subsets. <!--3d tree ∅ +skip *take +∅ +B +A +AB-->
 
-## Python code
+## Python example
 
 ```python
-def backtracking_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(backtracking_revision_summary([3, 1, 4, 1, 5]))
+def subsets(text, path=""):
+    if not text:
+        yield path
+        return
+    yield from subsets(text[1:], path)
+    yield from subsets(text[1:], path + text[0])
+print(list(subsets("AB")))  # ['', 'B', 'A', 'AB']
 ```
 
-## Explanation
-Recursion is a chain of smaller pending calls. Backtracking adds one more idea: after exploring one choice, undo it before trying the next choice. The base case tells when a complete answer is ready.
+## Cost
 
-For Backtracking: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n·2ⁿ) time to copy every subset and O(n) recursion space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Backtracking makes a choice, checks constraints and undoes it before trying the next option.
+- Each input element has two possible decisions, include it or leave it out.
+- A permutation uses every element once. Each level chooses the next unused element.
+- With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.
+- Place one queen per row while excluding used columns and both diagonals.
+- A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.
+- Pruning is safe only when no continuation of a partial choice can meet the goal.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Subsets example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,59 @@
-# Sorting: Introduction
+# Sorting — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Sorting: Introduction before writing code.
+Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.
 
-Input: `[5, 2, 4, 1]`
+## Worked example
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
+1. Start the first pass. Five exceeds one, so swap the neighbors. <!--3d bars *5 *1 4 2-->
+2. Five has moved right. Compare it with 4 and swap again. <!--3d bars 1 *5 *4 2-->
+3. Five exceeds 2. Swap once more to finish this pass. <!--3d bars 1 4 *5 *2-->
+4. Five is fixed. Begin the next pass with 1 and 4, already in order. <!--3d bars *1 *4 2 +5-->
+5. Four exceeds 2. Exchange them to finish the second pass. <!--3d bars 1 *4 *2 +5-->
+6. Compare 1 and 2 on the last pass. They need no swap. <!--3d bars *1 *2 +4 +5-->
+7. The pass made no swaps. Every neighboring pair is ordered. <!--3d bars +1 +2 +4 +5-->
 
-## Python code
+## Python example
 
 ```python
-def sorting_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+def bubble_sort(items):
+    values = list(items)
+    n = len(values)
 
-print(sorting_introduction([3, 1, 4, 1, 5]))
+    for end in range(n - 1, 0, -1):
+        swapped = False
+
+        for i in range(end):
+            if values[i] > values[i + 1]:
+                values[i], values[i + 1] = values[i + 1], values[i]
+                swapped = True
+
+        if not swapped:
+            break
+
+    return values
+print(bubble_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n²) worst case, O(n) best case with early exit and O(n) space for a copy.
 
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
+## What comes next
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Selection Sort — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.
+- Insertion Sort — Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.
+- Merge Sort — Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.
+- Quick Sort — Quicksort partitions around a pivot before sorting the two resulting sides.
+- Heap Sort — Heap sort places the root of a max-heap at the end, then repairs the shortened heap.
+- Counting Sort — Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.
+- Radix Sort — Least-significant-digit radix sort groups by each digit using stable passes.
+- Stability And In Place — Stability preserves the order of equal keys. In-place describes memory usage, a separate property.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Bubble Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

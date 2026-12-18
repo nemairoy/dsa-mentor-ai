@@ -1,49 +1,20 @@
-# Advanced Graph Algorithms: Bridges And Articulation Points
+# Advanced Graph Algorithms — Bridges And Articulation Points
 
-## Goal
-Learn Bridges And Articulation Points in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Bridges And Articulation Points is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Bridges And Articulation Points before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. Triangle ABC has a single connection C–D to a leaf. <!--3d graph A B *C *D@01,12,20,23-->
+2. Removing C–D isolates D, so this edge is a bridge. <!--3d graph +A +B +C ~D@01,12,20-->
+3. Removing C also separates D from A and B. C is an articulation point. <!--3d graph +A +B ~C +D@01-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+## Cost
 
-## Python code
-
-```python
-def advanced_graph_algorithms_bridges_and_articulation_points(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_bridges_and_articulation_points([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Advanced Graph Algorithms: Bridges And Articulation Points, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V + E) time with DFS discovery times and low links.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Bridges And Articulation Points example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

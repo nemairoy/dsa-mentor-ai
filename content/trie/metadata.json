@@ -1,7 +1,7 @@
 {
   "chapterId": "trie",
   "title": "Trie",
-  "description": "Trie topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Node Structure, Insert, Search and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "trie-introduction",
-      "component": "TrieIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "node-structure": {
       "animationId": "trie-node-structure",
-      "component": "TrieNodeStructureAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "insert": {
       "animationId": "trie-insert",
-      "component": "TrieInsertAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "search": {
       "animationId": "trie-search",
-      "component": "TrieSearchAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "starts-with": {
       "animationId": "trie-starts-with",
-      "component": "TrieStartsWithAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "delete-word": {
       "animationId": "trie-delete-word",
-      "component": "TrieDeleteWordAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "autocomplete": {
       "animationId": "trie-autocomplete",
-      "component": "TrieAutocompleteAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "word-break": {
       "animationId": "trie-word-break",
-      "component": "TrieWordBreakAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "trie-practice",
-      "component": "TriePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "trie-interview-questions",
-      "component": "TrieInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "trie-revision-summary",
-      "component": "TrieRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "trie.introduction",
       "chapter": "Trie",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Node Structure — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Trie: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-introduction",
-      "animationComponent": "TrieIntroductionAnimation",
-      "aiContext": "Trie / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Introduction — Each trie edge consumes a character. A terminal flag marks a complete word.",
+      "aiSummary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) lookup for a word of length L with constant-time transitions",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-introduction.py",
-          "code": "def trie_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "node-structure": {
       "lessonId": "trie.node-structure",
       "chapter": "Trie",
       "title": "Node Structure",
-      "summary": "Learn Node Structure in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "node-structure"
       ],
       "learningObjectives": [
-        "Explain Trie: Node Structure clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-node-structure",
-      "animationComponent": "TrieNodeStructureAnimation",
-      "aiContext": "Trie / Node Structure: Learn Node Structure in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Node Structure lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Node Structure. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Node Structure — Each trie edge consumes a character. A terminal flag marks a complete word.",
+      "aiSummary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "node-structure",
@@ -186,8 +180,8 @@
           "node-structure"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) lookup for a word of length L with constant-time transitions",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Node Structure on two edge cases.",
         "Explain Node Structure complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-node-structure.py",
-          "code": "def trie_node_structure(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_node_structure([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "insert": {
       "lessonId": "trie.insert",
       "chapter": "Trie",
       "title": "Insert",
-      "summary": "Learn Insert in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "insert"
       ],
       "learningObjectives": [
-        "Explain Trie: Insert clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insert from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-insert",
-      "animationComponent": "TrieInsertAnimation",
-      "aiContext": "Trie / Insert: Learn Insert in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Insert lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Insert. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Insert — Trie insertion reuses the longest existing prefix before allocating missing nodes.",
+      "aiSummary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
+      "aiPromptContext": "Explain the worked example for Insert using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "insert",
@@ -262,8 +250,8 @@
           "insert"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) time and up to O(L) new nodes",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "trie-insert.py",
-          "code": "def trie_insert(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_insert([3, 1, 4, 1, 5]))"
+          "filename": "insert.py",
+          "code": "root = {}\nfor word in (\"car\", \"cat\"):\n    node = root\n    for ch in word:\n        node = node.setdefault(ch, {})\n    node[\"$\"] = True\nprint(sorted(root[\"c\"][\"a\"]))  # ['r', 't']"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "trie.search",
       "chapter": "Trie",
       "title": "Search",
-      "summary": "Learn Search in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Exact lookup must reach a terminal node after consuming every character.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "search"
       ],
       "learningObjectives": [
-        "Explain Trie: Search clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Search from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-search",
-      "animationComponent": "TrieSearchAnimation",
-      "aiContext": "Trie / Search: Learn Search in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Search lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Search. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Search — Exact lookup must reach a terminal node after consuming every character.",
+      "aiSummary": "Exact lookup must reach a terminal node after consuming every character.",
+      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "search",
@@ -338,8 +326,8 @@
           "search"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -364,19 +352,13 @@
         "Dry-run Search on two edge cases.",
         "Explain Search complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-search.py",
-          "code": "def trie_search(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_search([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "starts-with": {
       "lessonId": "trie.starts-with",
       "chapter": "Trie",
       "title": "Starts With",
-      "summary": "Learn Starts With in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +371,15 @@
         "starts-with"
       ],
       "learningObjectives": [
-        "Explain Trie: Starts With clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Starts With from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-starts-with",
-      "animationComponent": "TrieStartsWithAnimation",
-      "aiContext": "Trie / Starts With: Learn Starts With in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Starts With lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Starts With. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Starts With — A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
+      "aiSummary": "A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
+      "aiPromptContext": "Explain the worked example for Starts With using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "starts-with",
@@ -414,8 +396,8 @@
           "starts-with"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(p) time for prefix length p",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -440,19 +422,13 @@
         "Dry-run Starts With on two edge cases.",
         "Explain Starts With complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-starts-with.py",
-          "code": "def trie_starts_with(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_starts_with([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "delete-word": {
       "lessonId": "trie.delete-word",
       "chapter": "Trie",
       "title": "Delete Word",
-      "summary": "Learn Delete Word in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Deleting a word clears its terminal flag and removes only unused branches.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +441,15 @@
         "delete-word"
       ],
       "learningObjectives": [
-        "Explain Trie: Delete Word clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Delete Word from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-delete-word",
-      "animationComponent": "TrieDeleteWordAnimation",
-      "aiContext": "Trie / Delete Word: Learn Delete Word in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Delete Word lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Delete Word. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Delete Word — Deleting a word clears its terminal flag and removes only unused branches.",
+      "aiSummary": "Deleting a word clears its terminal flag and removes only unused branches.",
+      "aiPromptContext": "Explain the worked example for Delete Word using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "delete-word",
@@ -490,8 +466,8 @@
           "delete-word"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -516,19 +492,13 @@
         "Dry-run Delete Word on two edge cases.",
         "Explain Delete Word complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-delete-word.py",
-          "code": "def trie_delete_word(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_delete_word([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "autocomplete": {
       "lessonId": "trie.autocomplete",
       "chapter": "Trie",
       "title": "Autocomplete",
-      "summary": "Learn Autocomplete in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Autocomplete follows the prefix and enumerates terminal descendants.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +511,15 @@
         "autocomplete"
       ],
       "learningObjectives": [
-        "Explain Trie: Autocomplete clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Autocomplete from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-autocomplete",
-      "animationComponent": "TrieAutocompleteAnimation",
-      "aiContext": "Trie / Autocomplete: Learn Autocomplete in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Autocomplete lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Autocomplete. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Autocomplete — Autocomplete follows the prefix and enumerates terminal descendants.",
+      "aiSummary": "Autocomplete follows the prefix and enumerates terminal descendants.",
+      "aiPromptContext": "Explain the worked example for Autocomplete using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "autocomplete",
@@ -566,8 +536,8 @@
           "autocomplete"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(p + v) node visits for prefix length p and v visited descendants",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -592,19 +562,13 @@
         "Dry-run Autocomplete on two edge cases.",
         "Explain Autocomplete complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-autocomplete.py",
-          "code": "def trie_autocomplete(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_autocomplete([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "word-break": {
       "lessonId": "trie.word-break",
       "chapter": "Trie",
       "title": "Word Break",
-      "summary": "Learn Word Break in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +581,15 @@
         "word-break"
       ],
       "learningObjectives": [
-        "Explain Trie: Word Break clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Word Break from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-word-break",
-      "animationComponent": "TrieWordBreakAnimation",
-      "aiContext": "Trie / Word Break: Learn Word Break in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Word Break lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Word Break. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Word Break — Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
+      "aiSummary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
+      "aiPromptContext": "Explain the worked example for Word Break using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "word-break",
@@ -642,8 +606,8 @@
           "word-break"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(nL) time with maximum word length L and O(n) extra space besides the trie",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -668,19 +632,13 @@
         "Dry-run Word Break on two edge cases.",
         "Explain Word Break complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-word-break.py",
-          "code": "def trie_word_break(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_word_break([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "trie.practice",
       "chapter": "Trie",
       "title": "Practice",
-      "summary": "Learn Practice in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Word Break — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +651,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Trie: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Word Break from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-practice",
-      "animationComponent": "TriePracticeAnimation",
-      "aiContext": "Trie / Practice: Learn Practice in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Practice — Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
+      "aiSummary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
+      "aiPromptContext": "Explain the worked example for Word Break using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "practice",
@@ -718,8 +676,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(nL) time with maximum word length L and O(n) extra space besides the trie",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -744,19 +702,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-practice.py",
-          "code": "def trie_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "trie.interview-questions",
       "chapter": "Trie",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Autocomplete — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +721,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Trie: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Autocomplete from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-interview-questions",
-      "animationComponent": "TrieInterviewQuestionsAnimation",
-      "aiContext": "Trie / Interview Questions: Learn Interview Questions in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Interview Questions — Autocomplete follows the prefix and enumerates terminal descendants.",
+      "aiSummary": "Autocomplete follows the prefix and enumerates terminal descendants.",
+      "aiPromptContext": "Explain the worked example for Autocomplete using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "interview-questions",
@@ -794,8 +746,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(p + v) node visits for prefix length p and v visited descendants",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -820,19 +772,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "trie-interview-questions.py",
-          "code": "def trie_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "trie.revision-summary",
       "chapter": "Trie",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Trie with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Insert — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +791,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Trie: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insert from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "trie-revision-summary",
-      "animationComponent": "TrieRevisionSummaryAnimation",
-      "aiContext": "Trie / Revision Summary: Learn Revision Summary in Trie with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Trie, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Trie: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Trie / Revision Summary — Trie insertion reuses the longest existing prefix before allocating missing nodes.",
+      "aiSummary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
+      "aiPromptContext": "Explain the worked example for Insert using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "revision-summary",
@@ -870,8 +816,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(L) time and up to O(L) new nodes",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "trie/introduction"
       ],
@@ -899,8 +845,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "trie-revision-summary.py",
-          "code": "def trie_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(trie_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "insert.py",
+          "code": "root = {}\nfor word in (\"car\", \"cat\"):\n    node = root\n    for ch in word:\n        node = node.setdefault(ch, {})\n    node[\"$\"] = True\nprint(sorted(root[\"c\"][\"a\"]))  # ['r', 't']"
         }
       ]
     }

@@ -1,49 +1,33 @@
-# AVL Tree: Rotations
+# AVL Tree — Rotations
 
-## Goal
-Learn Rotations in AVL Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Rotations is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A rotation changes the root of a subtree without changing its inorder sequence.
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Rotations before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Node 8 leans left. Promote its left child 4. <!--3d tree *8 4 · 2 6-->
+2. Save the middle subtree 6. It must stay between 4 and 8. <!--3d tree 8 *4 · 2 *6-->
+3. Make 8 the right child of 4 and attach 6 to the left of 8. Inorder remains 2, 4, 6, 8. <!--3d tree +4 +2 +8 · · +6 ·-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
-
-## Python code
+## Python example
 
 ```python
-def avl_tree_rotations(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(avl_tree_rotations([3, 1, 4, 1, 5]))
+# Nodes are stored as [left child, right child].
+tree = {8: [4, None], 4: [2, 6]}
+def rotate_right(root):
+    pivot = tree[root][0]
+    tree[root][0] = tree[pivot][1]
+    tree[pivot][1] = root
+    return pivot
+print(rotate_right(8), tree[8][0])  # 4 6
 ```
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
+## Cost
 
-For Avl Tree: Rotations, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) time per rotation.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Rotations example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

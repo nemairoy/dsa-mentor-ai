@@ -1,49 +1,35 @@
-# Linked List: Practice
+# Linked List — Practice
 
-## Goal
-Learn Practice in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Linked List: Practice before writing code.
+Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.
 
-Input: `3 -> 1 -> 4 -> null`
+## Worked example
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
+1. Start both pointers at A. The link from D returns to B. <!--3d chain *A B C D@01,12,23,31-->
+2. Slow is on B and fast is on C. <!--3d chain A *B *C D@01,12,23,31-->
+3. Slow reaches C. Fast passes D and wraps to B. <!--3d chain A *B *C D@01,12,23,31-->
+4. Both pointers reach D. The cycle is confirmed. <!--3d chain A B C +D@01,12,23,31-->
 
-## Python code
+## Python example
 
 ```python
-def linked_list_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(linked_list_practice([3, 1, 4, 1, 5]))
+links = {"A": "B", "B": "C", "C": "D", "D": "B"}
+slow = fast = "A"
+while fast is not None and links[fast] is not None:
+    slow, fast = links[slow], links[links[fast]]
+    if slow == fast:
+        break
+print(slow)  # D
 ```
 
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
+## Cost
 
-For Linked List: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Cycle Detection example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

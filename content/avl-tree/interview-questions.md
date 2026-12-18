@@ -1,49 +1,28 @@
-# AVL Tree: Interview Questions
+# AVL Tree — Interview Questions
 
-## Goal
-Learn Interview Questions in AVL Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Interview Questions before writing code.
+Insert as in a BST, update heights on the return path and repair the first unbalanced ancestor.
 
-Input: `root with left child and right child`
+## Worked example
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+1. Start with root 1 and right child 2. <!--3d tree 1 · *2-->
+2. Insert 3 to the right of 2. The balance of 1 becomes −2. <!--3d tree 1 · *2 · · · +3-->
+3. Rotate left at 1. Both leaves now have equal height. <!--3d tree +2 +1 +3-->
 
-## Python code
+## Cost
 
-```python
-def avl_tree_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(log n) time.
 
-print(avl_tree_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Avl Tree: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Insertion?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insertion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

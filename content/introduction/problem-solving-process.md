@@ -1,49 +1,20 @@
-# Introduction: Problem Solving Process
+# Introduction — Problem Solving Process
 
-## Goal
-Learn Problem Solving Process in Introduction with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Problem Solving Process is a focused part of Introduction. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Turn a problem statement into a precise input, output and rule before writing code.
 
-## Step-by-step example
-Use this trace to understand Introduction: Problem Solving Process before writing code.
+## Worked example
 
-Input: `[3, 1, 4]`
+1. Find the first even number in this list. Return its index, or −1 if absent. <!--3d row *3 1 4-->
+2. Test the values from left to right. Both 3 and 1 are odd. <!--3d row ~3 *1 4-->
+3. Four is even. Its index is 2. Test an all-odd list next to check the missing case. <!--3d row ~3 ~1 +4-->
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+## Cost
 
-## Python code
-
-```python
-def introduction_problem_solving_process(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(introduction_problem_solving_process([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Introduction: Problem Solving Process, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space here.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Problem Solving Process example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

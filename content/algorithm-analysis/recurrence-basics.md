@@ -1,49 +1,20 @@
-# Algorithm Analysis: Recurrence Basics
+# Algorithm Analysis — Recurrence Basics
 
-## Goal
-Learn Recurrence Basics in Algorithm Analysis with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Recurrence Basics is a focused part of Algorithm Analysis. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A recurrence adds the cost of recursive calls to the work done within the current call.
 
-## Step-by-step example
-Use this trace to understand Algorithm Analysis: Recurrence Basics before writing code.
+## Worked example
 
-Input: `n = number of items`
+1. Divide a size-four problem into two halves and budget four units to combine them. <!--3d tree *4 2 2 1 1 1 1-->
+2. Both halves split again. Their combination work totals four units as well. <!--3d tree 4 *2 *2 1 1 1 1-->
+3. Single items stop the descent. Each merge level costs n and there are log₂ n merge levels. <!--3d tree 4 2 2 +1 +1 +1 +1-->
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+## Cost
 
-## Python code
-
-```python
-def algorithm_analysis_recurrence_basics(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(algorithm_analysis_recurrence_basics([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Algorithm Analysis: Recurrence Basics, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+Θ(n log n) time for two equal recursive halves and linear merging.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Recurrence Basics example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

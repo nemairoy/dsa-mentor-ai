@@ -1,49 +1,20 @@
-# Fenwick Tree: Lsb
+# Fenwick Tree — Lsb
 
-## Goal
-Learn Lsb in Fenwick Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Lsb is a focused part of Fenwick Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+The least significant set bit gives the interval length of a Fenwick cell.
 
-## Step-by-step example
-Use this trace to understand Fenwick Tree: Lsb before writing code.
+## Worked example
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+1. Index 12 is binary 1100. <!--3d row *1 1 0 0-->
+2. The rightmost one occupies the fours place. <!--3d row 1 *1 ~0 ~0-->
+3. The expression i AND −i isolates 0100, so cell 12 spans four positions. <!--3d row ~0 +1 ~0 ~0-->
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
+## Cost
 
-## Python code
-
-```python
-def fenwick_tree_lsb(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(fenwick_tree_lsb([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
-
-For Fenwick Tree: Lsb, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) for a fixed-width index.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Lsb example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

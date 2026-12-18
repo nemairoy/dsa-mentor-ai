@@ -1,49 +1,32 @@
-# Heap: Revision Summary
+# Heap — Revision Summary
 
-## Goal
-Learn Revision Summary in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Heap: Revision Summary before writing code.
+A zero-based heap stores siblings next to each other in level order.
 
-Input: `insert 2 into heap [3, 5, 7]`
+## Worked example
 
-1. Put the new value in the next open position to keep the tree complete.
-2. Compare the new value with its parent.
-3. If heap property is broken, swap upward.
-4. Continue until parent order is correct or the value reaches root.
-5. Now both complete-tree shape and heap property are valid.
+1. The root occupies slot 0. <!--3d row *2 5 3 9 7-->
+2. Children of slot i are at 2i + 1 and 2i + 2, here 1 and 2. <!--3d row 2 *5 *3 9 7-->
+3. Slot 1 has children at 3 and 4. Their parent is floor((i − 1) / 2). <!--3d row 2 +5 3 *9 *7-->
 
-## Python code
+## Cost
 
-```python
-def heap_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) time per parent or child calculation.
 
-print(heap_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-A heap has two rules at the same time: shape and priority. The shape says the tree must stay complete. The priority says the smallest or largest value must stay near the root. Insert fixes priority by bubbling the value upward.
-
-For Heap: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A min-heap is a complete tree where each parent is no greater than either child.
+- A zero-based heap stores siblings next to each other in level order.
+- Heap insertion fills the next complete-tree slot and sifts the new value toward the root.
+- Extract the root, replace it with the last leaf and sift down toward the better-priority child.
+- Build a heap from the last internal node upward. Most nodes are near the leaves and move only a short distance.
+- A priority queue serves the most urgent entry first. Here smaller numbers are more urgent.
+- A max-heap repeatedly transfers its largest value into a growing sorted suffix.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Array Representation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

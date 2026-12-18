@@ -1,49 +1,20 @@
-# Binary Search Tree: Insertion
+# Binary Search Tree — Insertion
 
-## Goal
-Learn Insertion in Binary Search Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Insertion is a focused part of Binary Search Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Insertion follows a search path until it finds an empty child slot.
 
-## Step-by-step example
-Use this trace to understand Binary Search Tree: Insertion before writing code.
+## Worked example
 
-Input: `items = [4, 2, 7, 9], target = 7`
+1. Insert 6. It is smaller than 8. <!--3d tree *8 3 10 1 ·-->
+2. Six exceeds 3. Its right child is empty. <!--3d tree 8 *3 10 1 ·-->
+3. Attach 6 there. It lies strictly between 3 and 8. <!--3d tree 8 3 10 1 +6-->
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
+## Cost
 
-## Python code
-
-```python
-def binary_search_tree_insertion(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_search_tree_insertion([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
-
-For Binary Search Tree: Insertion, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(h) time and O(1) iterative space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insertion example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

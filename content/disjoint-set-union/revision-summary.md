@@ -1,49 +1,32 @@
-# Disjoint Set Union: Revision Summary
+# Disjoint Set Union — Revision Summary
 
-## Goal
-Learn Revision Summary in Disjoint Set Union with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Disjoint Set Union. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Disjoint Set Union: Revision Summary before writing code.
+Find follows parent links until a representative points to itself.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Ask for the representative of 3. <!--3d chain *3 2 0-->
+2. The parent is 2, which has parent 0. <!--3d chain 3 *2 0-->
+3. Zero is its own parent. Return 0 as the representative. <!--3d chain 3 2 +0-->
 
-## Python code
+## Cost
 
-```python
-def disjoint_set_union_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(h) time along a parent chain of height h.
 
-print(disjoint_set_union_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Disjoint Set Union: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Make-set starts each item in a separate component with itself as parent.
+- Find follows parent links until a representative points to itself.
+- Union connects two different representatives, never arbitrary interior nodes.
+- Path compression rewires visited nodes to the root found during a lookup.
+- Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.
+- An undirected edge creates a cycle when its endpoints already share a representative.
+- Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Find example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

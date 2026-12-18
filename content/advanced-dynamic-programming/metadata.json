@@ -1,7 +1,7 @@
 {
   "chapterId": "advanced-dynamic-programming",
   "title": "Advanced Dynamic Programming",
-  "description": "Advanced Dynamic Programming topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore State Design, Transition Design, Space Optimization and more through worked examples.",
   "difficulty": "Advanced",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "advanced-dynamic-programming-introduction",
-      "component": "AdvancedDynamicProgrammingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "state-design": {
       "animationId": "advanced-dynamic-programming-state-design",
-      "component": "AdvancedDynamicProgrammingStateDesignAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "transition-design": {
       "animationId": "advanced-dynamic-programming-transition-design",
-      "component": "AdvancedDynamicProgrammingTransitionDesignAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "space-optimization": {
       "animationId": "advanced-dynamic-programming-space-optimization",
-      "component": "AdvancedDynamicProgrammingSpaceOptimizationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dp-on-trees": {
       "animationId": "advanced-dynamic-programming-dp-on-trees",
-      "component": "AdvancedDynamicProgrammingDPOnTreesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dp-on-bitmasks": {
       "animationId": "advanced-dynamic-programming-dp-on-bitmasks",
-      "component": "AdvancedDynamicProgrammingDPOnBitmasksAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "digit-dp": {
       "animationId": "advanced-dynamic-programming-digit-dp",
-      "component": "AdvancedDynamicProgrammingDigitDPAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "advanced-dynamic-programming-practice",
-      "component": "AdvancedDynamicProgrammingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "advanced-dynamic-programming-interview-questions",
-      "component": "AdvancedDynamicProgrammingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "advanced-dynamic-programming-revision-summary",
-      "component": "AdvancedDynamicProgrammingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "advanced-dynamic-programming.introduction",
       "chapter": "Advanced Dynamic Programming",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "State Design — Trace the first move and identify the rule behind it.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace State Design from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-introduction",
-      "animationComponent": "AdvancedDynamicProgrammingIntroductionAnimation",
-      "aiContext": "Advanced Dynamic Programming / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Introduction — A DP state must contain enough information to make the next choice without looking up the full history.",
+      "aiSummary": "A DP state must contain enough information to make the next choice without looking up the full history.",
+      "aiPromptContext": "Explain the worked example for State Design using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space for a prefix table",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-introduction.py",
-          "code": "def advanced_dynamic_programming_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "state-design": {
       "lessonId": "advanced-dynamic-programming.state-design",
       "chapter": "Advanced Dynamic Programming",
       "title": "State Design",
-      "summary": "Learn State Design in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A DP state must contain enough information to make the next choice without looking up the full history.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "state-design"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: State Design clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace State Design from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-state-design",
-      "animationComponent": "AdvancedDynamicProgrammingStateDesignAnimation",
-      "aiContext": "Advanced Dynamic Programming / State Design: Learn State Design in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "State Design lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: State Design. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / State Design — A DP state must contain enough information to make the next choice without looking up the full history.",
+      "aiSummary": "A DP state must contain enough information to make the next choice without looking up the full history.",
+      "aiPromptContext": "Explain the worked example for State Design using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "state-design",
@@ -181,8 +175,8 @@
           "state-design"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) space for a prefix table",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run State Design on two edge cases.",
         "Explain State Design complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-state-design.py",
-          "code": "def advanced_dynamic_programming_state_design(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_state_design([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "transition-design": {
       "lessonId": "advanced-dynamic-programming.transition-design",
       "chapter": "Advanced Dynamic Programming",
       "title": "Transition Design",
-      "summary": "Learn Transition Design in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "transition-design"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Transition Design clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Transition Design from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-transition-design",
-      "animationComponent": "AdvancedDynamicProgrammingTransitionDesignAnimation",
-      "aiContext": "Advanced Dynamic Programming / Transition Design: Learn Transition Design in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Transition Design lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Transition Design. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Transition Design — A recurrence covers every legal final decision and combines it with a compatible earlier state.",
+      "aiSummary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
+      "aiPromptContext": "Explain the worked example for Transition Design using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "transition-design",
@@ -257,8 +245,8 @@
           "transition-design"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a constant number of choices per state",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -286,8 +274,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-dynamic-programming-transition-design.py",
-          "code": "def advanced_dynamic_programming_transition_design(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_transition_design([3, 1, 4, 1, 5]))"
+          "filename": "transition-design.py",
+          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     },
@@ -295,7 +283,7 @@
       "lessonId": "advanced-dynamic-programming.space-optimization",
       "chapter": "Advanced Dynamic Programming",
       "title": "Space Optimization",
-      "summary": "Learn Space Optimization in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +296,15 @@
         "space-optimization"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Space Optimization clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Space Optimization from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-space-optimization",
-      "animationComponent": "AdvancedDynamicProgrammingSpaceOptimizationAnimation",
-      "aiContext": "Advanced Dynamic Programming / Space Optimization: Learn Space Optimization in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Space Optimization lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Space Optimization. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Space Optimization — If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
+      "aiSummary": "If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
+      "aiPromptContext": "Explain the worked example for Space Optimization using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "space-optimization",
@@ -333,8 +321,8 @@
           "space-optimization"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(1) auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -362,8 +350,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-dynamic-programming-space-optimization.py",
-          "code": "def advanced_dynamic_programming_space_optimization(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_space_optimization([3, 1, 4, 1, 5]))"
+          "filename": "space-optimization.py",
+          "code": "a, b = 0, 1\nfor _ in range(3):\n    a, b = b, a + b\nprint(b)  # 3"
         }
       ]
     },
@@ -371,7 +359,7 @@
       "lessonId": "advanced-dynamic-programming.dp-on-trees",
       "chapter": "Advanced Dynamic Programming",
       "title": "DP On Trees",
-      "summary": "Learn DP On Trees in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +372,15 @@
         "dp-on-trees"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: DP On Trees clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace DP On Trees from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-dp-on-trees",
-      "animationComponent": "AdvancedDynamicProgrammingDPOnTreesAnimation",
-      "aiContext": "Advanced Dynamic Programming / DP On Trees: Learn DP On Trees in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "DP On Trees lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: DP On Trees. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / DP On Trees — Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
+      "aiSummary": "Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
+      "aiPromptContext": "Explain the worked example for DP On Trees using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "dp-on-trees",
@@ -409,8 +397,8 @@
           "dp-on-trees"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) storage",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -435,19 +423,13 @@
         "Dry-run DP On Trees on two edge cases.",
         "Explain DP On Trees complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-dp-on-trees.py",
-          "code": "def advanced_dynamic_programming_dp_on_trees(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_dp_on_trees([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "dp-on-bitmasks": {
       "lessonId": "advanced-dynamic-programming.dp-on-bitmasks",
       "chapter": "Advanced Dynamic Programming",
       "title": "DP On Bitmasks",
-      "summary": "Learn DP On Bitmasks in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +442,15 @@
         "dp-on-bitmasks"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: DP On Bitmasks clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace DP On Bitmasks from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-dp-on-bitmasks",
-      "animationComponent": "AdvancedDynamicProgrammingDPOnBitmasksAnimation",
-      "aiContext": "Advanced Dynamic Programming / DP On Bitmasks: Learn DP On Bitmasks in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "DP On Bitmasks lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: DP On Bitmasks. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / DP On Bitmasks — Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
+      "aiSummary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
+      "aiPromptContext": "Explain the worked example for DP On Bitmasks using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "dp-on-bitmasks",
@@ -485,8 +467,8 @@
           "dp-on-bitmasks"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n·2ⁿ) time and O(2ⁿ) space for subset assignment DP",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -511,19 +493,13 @@
         "Dry-run DP On Bitmasks on two edge cases.",
         "Explain DP On Bitmasks complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-dp-on-bitmasks.py",
-          "code": "def advanced_dynamic_programming_dp_on_bitmasks(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_dp_on_bitmasks([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "digit-dp": {
       "lessonId": "advanced-dynamic-programming.digit-dp",
       "chapter": "Advanced Dynamic Programming",
       "title": "Digit DP",
-      "summary": "Learn Digit DP in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +512,15 @@
         "digit-dp"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Digit DP clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Digit DP from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-digit-dp",
-      "animationComponent": "AdvancedDynamicProgrammingDigitDPAnimation",
-      "aiContext": "Advanced Dynamic Programming / Digit DP: Learn Digit DP in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Digit DP lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Digit DP. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Digit DP — Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
+      "aiSummary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
+      "aiPromptContext": "Explain the worked example for Digit DP using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "digit-dp",
@@ -561,8 +537,8 @@
           "digit-dp"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(d·10·s) time for d digits and s reachable states per position",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -587,19 +563,13 @@
         "Dry-run Digit DP on two edge cases.",
         "Explain Digit DP complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-digit-dp.py",
-          "code": "def advanced_dynamic_programming_digit_dp(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_digit_dp([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "advanced-dynamic-programming.practice",
       "chapter": "Advanced Dynamic Programming",
       "title": "Practice",
-      "summary": "Learn Practice in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Digit DP — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +582,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Digit DP from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-practice",
-      "animationComponent": "AdvancedDynamicProgrammingPracticeAnimation",
-      "aiContext": "Advanced Dynamic Programming / Practice: Learn Practice in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Practice — Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
+      "aiSummary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
+      "aiPromptContext": "Explain the worked example for Digit DP using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "practice",
@@ -637,8 +607,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(d·10·s) time for d digits and s reachable states per position",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -663,19 +633,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-practice.py",
-          "code": "def advanced_dynamic_programming_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "advanced-dynamic-programming.interview-questions",
       "chapter": "Advanced Dynamic Programming",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "DP On Bitmasks — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +652,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace DP On Bitmasks from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-interview-questions",
-      "animationComponent": "AdvancedDynamicProgrammingInterviewQuestionsAnimation",
-      "aiContext": "Advanced Dynamic Programming / Interview Questions: Learn Interview Questions in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Interview Questions — Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
+      "aiSummary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
+      "aiPromptContext": "Explain the worked example for DP On Bitmasks using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "interview-questions",
@@ -713,8 +677,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n·2ⁿ) time and O(2ⁿ) space for subset assignment DP",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -739,19 +703,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-dynamic-programming-interview-questions.py",
-          "code": "def advanced_dynamic_programming_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "advanced-dynamic-programming.revision-summary",
       "chapter": "Advanced Dynamic Programming",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Transition Design — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +722,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Advanced Dynamic Programming: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Transition Design from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-dynamic-programming-revision-summary",
-      "animationComponent": "AdvancedDynamicProgrammingRevisionSummaryAnimation",
-      "aiContext": "Advanced Dynamic Programming / Revision Summary: Learn Revision Summary in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Advanced Dynamic Programming, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Dynamic Programming: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Dynamic Programming / Revision Summary — A recurrence covers every legal final decision and combines it with a compatible earlier state.",
+      "aiSummary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
+      "aiPromptContext": "Explain the worked example for Transition Design using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "revision-summary",
@@ -789,8 +747,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for a constant number of choices per state",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-dynamic-programming/introduction"
       ],
@@ -818,8 +776,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-dynamic-programming-revision-summary.py",
-          "code": "def advanced_dynamic_programming_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_dynamic_programming_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "transition-design.py",
+          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     }

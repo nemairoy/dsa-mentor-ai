@@ -1,0 +1,96 @@
+.player {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  scroll-margin-top: 90px;
+  box-shadow: 0 10px 24px -19px #0a254b66;
+}
+.player[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  border: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  padding: max(env(safe-area-inset-top), 12px) max(12px, (100vw - 1180px)/2) max(env(safe-area-inset-bottom), 28px);
+}
+.player[data-expanded="true"] .viewport { height: min(55dvh, 660px); }
+.stage {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 45% 62%, #153969 0%, #102544 45%, #09172c 95%);
+  color: #ecf5ff;
+}
+.top, .legend, .tools, .controls, .player button, .top span, .legend span, .caption div {
+  display: flex; align-items: center; gap: 8px;
+}
+.top { padding: 16px 18px 0; justify-content: space-between; }
+.badge { color: #90efdf; font-size: 12px; font-weight: 650; }
+.tools { gap: 3px; }
+.player button, .player select {
+  justify-content: center;
+  border-radius: 10px;
+  min-width: 36px;
+  min-height: 36px;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.player button:disabled { cursor: default; opacity: .34; }
+.player :focus-visible, .player:focus-visible { outline: 3px solid #3198f9; outline-offset: -3px; }
+.tools button { color: #d0e1fd; background: #ffffff0d; border: 1px solid #ffffff14; }
+.tools button:hover { background: #ffffff22; }
+.viewport { height: clamp(176px, 39cqw, 410px); cursor: grab; touch-action: pan-y; user-select: none; }
+.viewport:active { cursor: grabbing; }
+.legend { padding: 0 20px 17px; flex-wrap: wrap; color: #b7cce8; font-size: 12px; gap: 16px; }
+.legend span { gap: 6px; }
+.legend i { width: 8px; height: 8px; background: #ffbc50; border-radius: 3px; }
+.legend span:nth-child(2) i { background: #53dec5; }
+.legend span:nth-child(3) i { background: #657f9e; }
+.legend span:last-child { margin-left: auto; }
+.controls { padding: 14px 18px; font-size: 13px; font-weight: 600; gap: 5px; border-bottom: 1px solid var(--border); }
+.controls input { accent-color: var(--primary); flex: 1 1 auto; min-width: 0; height: 30px; margin: 0 10px; cursor: pointer; }
+.controls select { border: 1px solid var(--border); padding: 0 7px; background: var(--card); }
+.controls button:not(:disabled):hover { background: var(--muted); }
+.controls .play { background: var(--primary); color: var(--primary-foreground); min-width: 94px; }
+.controls .play:not(:disabled):hover { background: var(--primary); filter: brightness(1.08); }
+.caption { padding: 20px 22px 14px; min-height: 128px; }
+.caption div { gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted-foreground); font-weight: 550; }
+.caption strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+.caption p { margin-top: 9px; font-size: 16px; line-height: 1.65; }
+.steps { font-size: 14px; padding: 0 22px 18px; }
+.steps summary { cursor: pointer; color: var(--primary); font-size: 13px; font-weight: 600; width: fit-content; }
+.steps ol { margin-top: 10px; }
+.steps button { width: 100%; justify-content: flex-start; align-items: baseline; text-align: left; padding: 10px; gap: 14px; line-height: 1.6; }
+.steps b { color: var(--primary); font-variant-numeric: tabular-nums; }
+.steps button:hover, .steps button[aria-current] { background: var(--accent); }
+@container (max-width: 520px) {
+  .viewport { height: clamp(210px, 65cqw, 255px); }
+  .top { padding: 10px 10px 0; }
+  .badge { font-size: 11px; }
+  .tools button { min-width: 31px; min-height: 34px; }
+  .legend { gap: 10px; font-size: 11px; padding: 0 12px 12px; }
+  .legend span:last-child { flex-basis: 100%; }
+  .controls { flex-wrap: wrap; padding: 4px 12px 12px; justify-content: space-between; }
+  .controls input { order: -1; flex-basis: 100%; margin: 0; }
+  .controls .play { min-width: 76px; }
+  .caption { padding: 15px 16px 12px; }
+  .caption p { font-size: 15px; }
+  .steps { padding: 0 16px 16px; }
+}
+@container (max-width: 320px) {
+  .controls { gap: 2px; padding-inline: 8px; }
+  .controls .play { min-width: 66px; gap: 4px; }
+  .controls select { padding: 0 3px; }
+  .badge { gap: 4px; }
+}
+.printSteps { display: none; }
+@media print {
+  .controls, .top, .legend { display: none; }
+  .player { box-shadow: none; }
+  .steps, .caption { display: none; }
+  .printSteps { display: block; padding: 1rem 2rem; list-style-type: decimal; }
+}

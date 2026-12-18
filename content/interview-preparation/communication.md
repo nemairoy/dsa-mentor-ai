@@ -1,49 +1,20 @@
-# Interview Preparation: Communication
+# Interview Preparation — Communication
 
-## Goal
-Learn Communication in Interview Preparation with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Communication is a focused part of Interview Preparation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Describe what remains true after each iteration so the reasoning can be checked aloud.
 
-## Step-by-step example
-Use this trace to understand Interview Preparation: Communication before writing code.
+## Worked example
 
-Input: `problem statement with constraints`
+1. State the invariant. The saved maximum is the largest value seen so far. <!--3d row *3 8 5-->
+2. Explain the change. Eight exceeds the current maximum 3, so replace it. <!--3d row 3 *8 5-->
+3. Five cannot improve 8. All inputs have been checked, which proves the answer. <!--3d row 3 +8 ~5-->
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+## Cost
 
-## Python code
-
-```python
-def interview_preparation_communication(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(interview_preparation_communication([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
-
-For Interview Preparation: Communication, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space for a running maximum.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Communication example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

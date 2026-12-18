@@ -1,49 +1,20 @@
-# Segment Tree: Range Query
+# Segment Tree — Range Query
 
-## Goal
-Learn Range Query in Segment Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Range Query is a focused part of Segment Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Use a stored aggregate for a fully covered interval. Descend only through partial overlaps.
 
-## Step-by-step example
-Use this trace to understand Segment Tree: Range Query before writing code.
+## Worked example
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+1. Query indices 1 through 3. The root covers too much. <!--3d tree *11 3 8 2 1 5 3-->
+2. The right half lies entirely inside the range. Take its sum 8. <!--3d tree 11 *3 +8 2 1 5 3-->
+3. From the left half take only index 1. The answer is 1 + 8 = 9. <!--3d tree 11 3 +8 ~2 +1 5 3-->
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
+## Cost
 
-## Python code
-
-```python
-def segment_tree_range_query(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(segment_tree_range_query([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
-
-For Segment Tree: Range Query, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time per range query.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Range Query example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

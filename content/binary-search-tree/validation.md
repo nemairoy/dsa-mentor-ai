@@ -1,49 +1,33 @@
-# Binary Search Tree: Validation
+# Binary Search Tree — Validation
 
-## Goal
-Learn Validation in Binary Search Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Validation is a focused part of Binary Search Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.
 
-## Step-by-step example
-Use this trace to understand Binary Search Tree: Validation before writing code.
+## Worked example
 
-Input: `items = [4, 2, 7, 9], target = 7`
+1. The left subtree must contain only keys below 8. <!--3d tree *8 3 10 1 9-->
+2. The right child of 3 must be above 3 and below 8. <!--3d tree 8 *3 10 1 9-->
+3. Nine exceeds the inherited upper bound. This tree is invalid. <!--3d tree 8 3 10 1 ~9-->
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
-
-## Python code
+## Python example
 
 ```python
-def binary_search_tree_validation(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_search_tree_validation([3, 1, 4, 1, 5]))
+tree = {8: (3, 10), 3: (1, 9)}
+def valid(node, low, high):
+    if node is None:
+        return True
+    left, right = tree.get(node, (None, None))
+    return (low < node < high and valid(left, low, node)
+            and valid(right, node, high))
+print(valid(8, -float("inf"), float("inf")))  # False
 ```
 
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
+## Cost
 
-For Binary Search Tree: Validation, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(h) stack space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Validation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

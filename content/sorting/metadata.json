@@ -1,7 +1,7 @@
 {
   "chapterId": "sorting",
   "title": "Sorting",
-  "description": "Sorting topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Bubble Sort, Selection Sort, Insertion Sort and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 6,
   "tags": [
@@ -13,68 +13,68 @@
   "animationMappings": {
     "introduction": {
       "animationId": "sorting-introduction",
-      "component": "SortingIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bubble-sort": {
       "animationId": "sorting-bubble-sort",
-      "component": "SortingBubbleSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "selection-sort": {
       "animationId": "sorting-selection-sort",
-      "component": "SortingSelectionSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "insertion-sort": {
       "animationId": "sorting-insertion-sort",
-      "component": "SortingInsertionSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "merge-sort": {
       "animationId": "sorting-merge-sort",
-      "component": "SortingMergeSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "quick-sort": {
       "animationId": "sorting-quick-sort",
-      "component": "SortingQuickSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "heap-sort": {
       "animationId": "sorting-heap-sort",
-      "component": "SortingHeapSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "counting-sort": {
       "animationId": "sorting-counting-sort",
-      "component": "SortingCountingSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "radix-sort": {
       "animationId": "sorting-radix-sort",
-      "component": "SortingRadixSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "stability-and-in-place": {
       "animationId": "sorting-stability-and-in-place",
-      "component": "SortingStabilityAndInPlaceAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "sorting-practice",
-      "component": "SortingPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "sorting-interview-questions",
-      "component": "SortingInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "sorting-revision-summary",
-      "component": "SortingRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -82,7 +82,7 @@
       "lessonId": "sorting.introduction",
       "chapter": "Sorting",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Bubble Sort — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -95,15 +95,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Sorting: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bubble Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-introduction",
-      "animationComponent": "SortingIntroductionAnimation",
-      "aiContext": "Sorting / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Introduction — Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
+      "aiSummary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
+      "aiPromptContext": "Explain the worked example for Bubble Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "introduction",
@@ -120,8 +120,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n²) worst case, O(n) best case with early exit and O(n) space for a copy",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -149,8 +149,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-introduction.py",
-          "code": "def sorting_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_introduction([3, 1, 4, 1, 5]))"
+          "filename": "bubble-sort.py",
+          "code": "def bubble_sort(items):\n    values = list(items)\n    n = len(values)\n\n    for end in range(n - 1, 0, -1):\n        swapped = False\n\n        for i in range(end):\n            if values[i] > values[i + 1]:\n                values[i], values[i + 1] = values[i + 1], values[i]\n                swapped = True\n\n        if not swapped:\n            break\n\n    return values\nprint(bubble_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "lessonId": "sorting.bubble-sort",
       "chapter": "Sorting",
       "title": "Bubble Sort",
-      "summary": "Learn Bubble Sort by comparing adjacent pairs, swapping wrong-order values, dry-running each pass, and tracking the sorted boundary.",
+      "summary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -171,15 +171,15 @@
         "bubble-sort"
       ],
       "learningObjectives": [
-        "Explain Bubble Sort as repeated adjacent comparisons and swaps.",
-        "Dry-run every pass on a small array and identify the sorted boundary.",
-        "Write optimized Bubble Sort code and explain O(n^2) time with O(1) extra space."
+        "Trace Bubble Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-bubble-sort",
-      "animationComponent": "SortingBubbleSortAnimation",
-      "aiContext": "Sorting / Bubble Sort: Teach adjacent comparisons, swaps, sorted boundary, full dry run, optimized code, and beginner-friendly complexity.",
-      "aiSummary": "Bubble Sort lesson with beginner explanation, real-world analogy, complete dry run, code reasoning, complexity, mistakes, practice, and revision.",
-      "aiPromptContext": "Act as a patient DSA teacher explaining Bubble Sort to a complete beginner. Use adjacent-pair dry runs, sorted-boundary reasoning, simple analogies, code walkthrough, and clear complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Bubble Sort — Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
+      "aiSummary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
+      "aiPromptContext": "Explain the worked example for Bubble Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "bubble-sort",
@@ -196,8 +196,8 @@
           "bubble-sort"
         ]
       },
-      "timeComplexity": "Best O(n) with no-swap optimization; average and worst O(n^2) because many adjacent pairs are compared repeatedly.",
-      "spaceComplexity": "O(1) extra space for an in-place version because only indexes and a swap flag are needed.",
+      "timeComplexity": "O(n²) worst case, O(n) best case with early exit and O(n) space for a copy",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -230,8 +230,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-bubble-sort.py",
-          "code": "def bubble_sort(items):\n    values = list(items)\n    n = len(values)\n\n    for end in range(n - 1, 0, -1):\n        swapped = False\n        for i in range(end):\n            if values[i] > values[i + 1]:\n                values[i], values[i + 1] = values[i + 1], values[i]\n                swapped = True\n        if not swapped:\n            break\n\n    return values"
+          "filename": "bubble-sort.py",
+          "code": "def bubble_sort(items):\n    values = list(items)\n    n = len(values)\n\n    for end in range(n - 1, 0, -1):\n        swapped = False\n\n        for i in range(end):\n            if values[i] > values[i + 1]:\n                values[i], values[i + 1] = values[i + 1], values[i]\n                swapped = True\n\n        if not swapped:\n            break\n\n    return values\nprint(bubble_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]"
         }
       ]
     },
@@ -239,7 +239,7 @@
       "lessonId": "sorting.selection-sort",
       "chapter": "Sorting",
       "title": "Selection Sort",
-      "summary": "Learn Selection Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -252,15 +252,15 @@
         "selection-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Selection Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Selection Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-selection-sort",
-      "animationComponent": "SortingSelectionSortAnimation",
-      "aiContext": "Sorting / Selection Sort: Learn Selection Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Selection Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Selection Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Selection Sort — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
+      "aiSummary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
+      "aiPromptContext": "Explain the worked example for Selection Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "selection-sort",
@@ -277,8 +277,8 @@
           "selection-sort"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n²) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -306,8 +306,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-selection-sort.py",
-          "code": "def sorting_selection_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_selection_sort([3, 1, 4, 1, 5]))"
+          "filename": "selection-sort.py",
+          "code": "a = [4, 2, 7, 3]\nfor i in range(len(a) - 1):\n    smallest = min(range(i, len(a)), key=a.__getitem__)\n    a[i], a[smallest] = a[smallest], a[i]\nprint(a)  # [2, 3, 4, 7]"
         }
       ]
     },
@@ -315,7 +315,7 @@
       "lessonId": "sorting.insertion-sort",
       "chapter": "Sorting",
       "title": "Insertion Sort",
-      "summary": "Learn Insertion Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -328,15 +328,15 @@
         "insertion-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Insertion Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Insertion Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-insertion-sort",
-      "animationComponent": "SortingInsertionSortAnimation",
-      "aiContext": "Sorting / Insertion Sort: Learn Insertion Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Insertion Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Insertion Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Insertion Sort — Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
+      "aiSummary": "Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
+      "aiPromptContext": "Explain the worked example for Insertion Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "insertion-sort",
@@ -353,8 +353,8 @@
           "insertion-sort"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n²) worst-case time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -382,8 +382,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-insertion-sort.py",
-          "code": "def sorting_insertion_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_insertion_sort([3, 1, 4, 1, 5]))"
+          "filename": "insertion-sort.py",
+          "code": "a = [4, 2, 7, 3]\nfor i in range(1, len(a)):\n    key, j = a[i], i\n    while j and a[j - 1] > key:\n        a[j] = a[j - 1]\n        j -= 1\n    a[j] = key\nprint(a)  # [2, 3, 4, 7]"
         }
       ]
     },
@@ -391,7 +391,7 @@
       "lessonId": "sorting.merge-sort",
       "chapter": "Sorting",
       "title": "Merge Sort",
-      "summary": "Learn Merge Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -404,15 +404,15 @@
         "merge-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Merge Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Merge Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-merge-sort",
-      "animationComponent": "SortingMergeSortAnimation",
-      "aiContext": "Sorting / Merge Sort: Learn Merge Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Merge Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Merge Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Merge Sort — Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
+      "aiSummary": "Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
+      "aiPromptContext": "Explain the worked example for Merge Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "merge-sort",
@@ -429,8 +429,8 @@
           "merge-sort"
         ]
       },
-      "timeComplexity": "O(n log n) for the main algorithm in normal conditions.",
-      "spaceComplexity": "O(1) to O(n), depending on the algorithm.",
+      "timeComplexity": "O(n log n) time and O(n) peak auxiliary space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -458,8 +458,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-merge-sort.py",
-          "code": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left = merge_sort(a[:mid])\n    right = merge_sort(a[mid:])\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i]); i += 1\n        else:\n            result.append(right[j]); j += 1\n    return result + left[i:] + right[j:]\n\nprint(merge_sort([5, 1, 4, 2]))"
+          "filename": "merge-sort.py",
+          "code": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left = merge_sort(a[:mid])\n    right = merge_sort(a[mid:])\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i]); i += 1\n        else:\n            result.append(right[j]); j += 1\n    return result + left[i:] + right[j:]\n\nprint(merge_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]"
         }
       ]
     },
@@ -467,7 +467,7 @@
       "lessonId": "sorting.quick-sort",
       "chapter": "Sorting",
       "title": "Quick Sort",
-      "summary": "Learn Quick Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Quicksort partitions around a pivot before sorting the two resulting sides.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -480,15 +480,15 @@
         "quick-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Quick Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Quick Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-quick-sort",
-      "animationComponent": "SortingQuickSortAnimation",
-      "aiContext": "Sorting / Quick Sort: Learn Quick Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Quick Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Quick Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Quick Sort — Quicksort partitions around a pivot before sorting the two resulting sides.",
+      "aiSummary": "Quicksort partitions around a pivot before sorting the two resulting sides.",
+      "aiPromptContext": "Explain the worked example for Quick Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "quick-sort",
@@ -505,8 +505,8 @@
           "quick-sort"
         ]
       },
-      "timeComplexity": "O(n log n) for the main algorithm in normal conditions.",
-      "spaceComplexity": "O(1) to O(n), depending on the algorithm.",
+      "timeComplexity": "O(n log n) average time and O(n²) worst case, with O(log n) average recursion depth",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -534,8 +534,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-quick-sort.py",
-          "code": "def sorting_quick_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_quick_sort([3, 1, 4, 1, 5]))"
+          "filename": "quick-sort.py",
+          "code": "def quick_sort(a, lo, hi):\n    if lo >= hi:\n        return\n    pivot, cut = a[hi], lo\n    for i in range(lo, hi):\n        if a[i] < pivot:\n            a[i], a[cut] = a[cut], a[i]\n            cut += 1\n    a[hi], a[cut] = a[cut], a[hi]\n    quick_sort(a, lo, cut - 1)\n    quick_sort(a, cut + 1, hi)\na = [5, 1, 4, 3]\nquick_sort(a, 0, len(a) - 1)\nprint(a)  # [1, 3, 4, 5]"
         }
       ]
     },
@@ -543,7 +543,7 @@
       "lessonId": "sorting.heap-sort",
       "chapter": "Sorting",
       "title": "Heap Sort",
-      "summary": "Learn Heap Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -556,15 +556,15 @@
         "heap-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Heap Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Heap Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-heap-sort",
-      "animationComponent": "SortingHeapSortAnimation",
-      "aiContext": "Sorting / Heap Sort: Learn Heap Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Heap Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Heap Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Heap Sort — Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
+      "aiSummary": "Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
+      "aiPromptContext": "Explain the worked example for Heap Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "heap-sort",
@@ -581,8 +581,8 @@
           "heap-sort"
         ]
       },
-      "timeComplexity": "O(n log n) for the main algorithm in normal conditions.",
-      "spaceComplexity": "O(1) to O(n), depending on the algorithm.",
+      "timeComplexity": "O(n log n) time and O(1) auxiliary space with iterative sift-down",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -610,8 +610,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-heap-sort.py",
-          "code": "def sorting_heap_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_heap_sort([3, 1, 4, 1, 5]))"
+          "filename": "heap-sort.py",
+          "code": "def sift(a, i, end):\n    while 2 * i + 1 < end:\n        child = 2 * i + 1\n        if child + 1 < end and a[child + 1] > a[child]:\n            child += 1\n        if a[i] >= a[child]:\n            break\n        a[i], a[child] = a[child], a[i]\n        i = child\na = [9, 5, 7, 2]\nfor i in reversed(range(len(a) // 2)):\n    sift(a, i, len(a))\nfor end in range(len(a) - 1, 0, -1):\n    a[0], a[end] = a[end], a[0]\n    sift(a, 0, end)\nprint(a)  # [2, 5, 7, 9]"
         }
       ]
     },
@@ -619,7 +619,7 @@
       "lessonId": "sorting.counting-sort",
       "chapter": "Sorting",
       "title": "Counting Sort",
-      "summary": "Learn Counting Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -632,15 +632,15 @@
         "counting-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Counting Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Counting Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-counting-sort",
-      "animationComponent": "SortingCountingSortAnimation",
-      "aiContext": "Sorting / Counting Sort: Learn Counting Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Counting Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Counting Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Counting Sort — Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
+      "aiSummary": "Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
+      "aiPromptContext": "Explain the worked example for Counting Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "counting-sort",
@@ -657,8 +657,8 @@
           "counting-sort"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n + k) time and O(k) counter space for k possible keys",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -686,8 +686,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-counting-sort.py",
-          "code": "def sorting_counting_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_counting_sort([3, 1, 4, 1, 5]))"
+          "filename": "counting-sort.py",
+          "code": "a = [2, 0, 2, 1]\ncounts = [0] * (max(a) + 1)\nfor x in a:\n    counts[x] += 1\nprint([x for x, count in enumerate(counts) for _ in range(count)])  # [0, 1, 2, 2]"
         }
       ]
     },
@@ -695,7 +695,7 @@
       "lessonId": "sorting.radix-sort",
       "chapter": "Sorting",
       "title": "Radix Sort",
-      "summary": "Learn Radix Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Least-significant-digit radix sort groups by each digit using stable passes.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -708,15 +708,15 @@
         "radix-sort"
       ],
       "learningObjectives": [
-        "Explain Sorting: Radix Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Radix Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-radix-sort",
-      "animationComponent": "SortingRadixSortAnimation",
-      "aiContext": "Sorting / Radix Sort: Learn Radix Sort in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Radix Sort lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Radix Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Radix Sort — Least-significant-digit radix sort groups by each digit using stable passes.",
+      "aiSummary": "Least-significant-digit radix sort groups by each digit using stable passes.",
+      "aiPromptContext": "Explain the worked example for Radix Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "radix-sort",
@@ -733,8 +733,8 @@
           "radix-sort"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(d(n + b)) time and O(n + b) space for d digits in base b",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -762,8 +762,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-radix-sort.py",
-          "code": "def sorting_radix_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_radix_sort([3, 1, 4, 1, 5]))"
+          "filename": "radix-sort.py",
+          "code": "a = [21, 13, 12, 23]\nplace = 1\nwhile max(a) >= place:\n    buckets = [[] for _ in range(10)]\n    for x in a:\n        buckets[x // place % 10].append(x)\n    a = [x for bucket in buckets for x in bucket]\n    place *= 10\nprint(a)  # [12, 13, 21, 23]"
         }
       ]
     },
@@ -771,7 +771,7 @@
       "lessonId": "sorting.stability-and-in-place",
       "chapter": "Sorting",
       "title": "Stability And In Place",
-      "summary": "Learn Stability And In Place in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -784,15 +784,15 @@
         "stability-and-in-place"
       ],
       "learningObjectives": [
-        "Explain Sorting: Stability And In Place clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Stability And In Place from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-stability-and-in-place",
-      "animationComponent": "SortingStabilityAndInPlaceAnimation",
-      "aiContext": "Sorting / Stability And In Place: Learn Stability And In Place in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Stability And In Place lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Stability And In Place. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Stability And In Place — Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
+      "aiSummary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
+      "aiPromptContext": "Explain the worked example for Stability And In Place using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "stability-and-in-place",
@@ -809,8 +809,8 @@
           "stability-and-in-place"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n) extra space for a typical buffered merge, O(1) for in-place insertion",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -838,8 +838,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-stability-and-in-place.py",
-          "code": "def sorting_stability_and_in_place(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_stability_and_in_place([3, 1, 4, 1, 5]))"
+          "filename": "stability-and-in-place.py",
+          "code": "records = [(2, \"a\"), (1, \"x\"), (2, \"b\")]\nrecords.sort(key=lambda record: record[0])\nprint(records)  # [(1, 'x'), (2, 'a'), (2, 'b')]"
         }
       ]
     },
@@ -847,7 +847,7 @@
       "lessonId": "sorting.practice",
       "chapter": "Sorting",
       "title": "Practice",
-      "summary": "Learn Practice in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Stability And In Place — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -860,15 +860,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Sorting: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Stability And In Place from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-practice",
-      "animationComponent": "SortingPracticeAnimation",
-      "aiContext": "Sorting / Practice: Learn Practice in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Practice — Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
+      "aiSummary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
+      "aiPromptContext": "Explain the worked example for Stability And In Place using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "practice",
@@ -885,8 +885,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n) extra space for a typical buffered merge, O(1) for in-place insertion",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -914,8 +914,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-practice.py",
-          "code": "def sorting_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_practice([3, 1, 4, 1, 5]))"
+          "filename": "stability-and-in-place.py",
+          "code": "records = [(2, \"a\"), (1, \"x\"), (2, \"b\")]\nrecords.sort(key=lambda record: record[0])\nprint(records)  # [(1, 'x'), (2, 'a'), (2, 'b')]"
         }
       ]
     },
@@ -923,7 +923,7 @@
       "lessonId": "sorting.interview-questions",
       "chapter": "Sorting",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Radix Sort — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -936,15 +936,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Sorting: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Radix Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-interview-questions",
-      "animationComponent": "SortingInterviewQuestionsAnimation",
-      "aiContext": "Sorting / Interview Questions: Learn Interview Questions in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Interview Questions — Least-significant-digit radix sort groups by each digit using stable passes.",
+      "aiSummary": "Least-significant-digit radix sort groups by each digit using stable passes.",
+      "aiPromptContext": "Explain the worked example for Radix Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "interview-questions",
@@ -961,8 +961,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(d(n + b)) time and O(n + b) space for d digits in base b",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -990,8 +990,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-interview-questions.py",
-          "code": "def sorting_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "radix-sort.py",
+          "code": "a = [21, 13, 12, 23]\nplace = 1\nwhile max(a) >= place:\n    buckets = [[] for _ in range(10)]\n    for x in a:\n        buckets[x // place % 10].append(x)\n    a = [x for bucket in buckets for x in bucket]\n    place *= 10\nprint(a)  # [12, 13, 21, 23]"
         }
       ]
     },
@@ -999,7 +999,7 @@
       "lessonId": "sorting.revision-summary",
       "chapter": "Sorting",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Sorting with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Selection Sort — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -1012,15 +1012,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Sorting: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Selection Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "sorting-revision-summary",
-      "animationComponent": "SortingRevisionSummaryAnimation",
-      "aiContext": "Sorting / Revision Summary: Learn Revision Summary in Sorting with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Sorting, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Sorting: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Sorting / Revision Summary — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
+      "aiSummary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
+      "aiPromptContext": "Explain the worked example for Selection Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "revision-summary",
@@ -1037,8 +1037,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "O(n^2) for elementary comparison sorts unless noted.",
-      "spaceComplexity": "O(1) auxiliary space for in-place versions.",
+      "timeComplexity": "O(n²) time and O(1) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "sorting/introduction"
       ],
@@ -1066,8 +1066,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "sorting-revision-summary.py",
-          "code": "def sorting_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(sorting_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "selection-sort.py",
+          "code": "a = [4, 2, 7, 3]\nfor i in range(len(a) - 1):\n    smallest = min(range(i, len(a)), key=a.__getitem__)\n    a[i], a[smallest] = a[smallest], a[i]\nprint(a)  # [2, 3, 4, 7]"
         }
       ]
     }

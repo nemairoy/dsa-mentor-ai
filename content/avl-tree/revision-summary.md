@@ -1,49 +1,44 @@
-# AVL Tree: Revision Summary
+# AVL Tree — Revision Summary
 
-## Goal
-Learn Revision Summary in AVL Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Revision Summary before writing code.
+A rotation changes the root of a subtree without changing its inorder sequence.
 
-Input: `root with left child and right child`
+## Worked example
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+1. Node 8 leans left. Promote its left child 4. <!--3d tree *8 4 · 2 6-->
+2. Save the middle subtree 6. It must stay between 4 and 8. <!--3d tree 8 *4 · 2 *6-->
+3. Make 8 the right child of 4 and attach 6 to the left of 8. Inorder remains 2, 4, 6, 8. <!--3d tree +4 +2 +8 · · +6 ·-->
 
-## Python code
+## Python example
 
 ```python
-def avl_tree_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(avl_tree_revision_summary([3, 1, 4, 1, 5]))
+# Nodes are stored as [left child, right child].
+tree = {8: [4, None], 4: [2, 6]}
+def rotate_right(root):
+    pivot = tree[root][0]
+    tree[root][0] = tree[pivot][1]
+    tree[pivot][1] = root
+    return pivot
+print(rotate_right(8), tree[8][0])  # 4 6
 ```
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
+## Cost
 
-For Avl Tree: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(1) time per rotation.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- The AVL balance factor equals left height minus right height. Its absolute value must be at most one.
+- A rotation changes the root of a subtree without changing its inorder sequence.
+- An outer insertion needs a single rotation. Left-left rotates right, and right-right rotates left.
+- An inner imbalance needs two rotations. First straighten the child, then rotate the root.
+- Insert as in a BST, update heights on the return path and repair the first unbalanced ancestor.
+- AVL deletion may reduce a subtree height, so check every ancestor on the return path.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Rotations example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

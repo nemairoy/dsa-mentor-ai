@@ -1,49 +1,39 @@
-# Deque: Practice
+# Deque — Practice
 
-## Goal
-Learn Practice in Deque with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Deque. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Deque: Practice before writing code.
+Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty queue: [].
-2. Enqueue 3 first, so 3 becomes the front because it arrived first.
-3. Enqueue 1, 4, 1, and 5 at the rear without moving the front.
-4. After all inserts the queue is [3, 1, 4, 1, 5], front is 3 and rear is 5.
-5. Because queue follows FIFO, dequeue returns 3 first, then 1, 4, 1, and 5.
+1. Use width three. After reading 4 and 2 the deque holds indices [0, 1]. <!--3d row *4 2 3 1 5-->
+2. Three dominates 2. Keep [0, 2], giving maximum 4. <!--3d row +4 ~2 *3 1 5-->
+3. Index 0 expires. Keep [2, 3], giving maximum 3. <!--3d row ~4 2 +3 *1 5-->
+4. Five dominates both candidates. The three window maxima are [4, 3, 5]. <!--3d row ~4 ~2 ~3 ~1 +5-->
 
-## Python code
+## Python example
 
 ```python
-def deque_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(deque_practice([3, 1, 4, 1, 5]))
+from collections import deque
+a, k, q, answer = [4, 2, 3, 1, 5], 3, deque(), []
+for i, value in enumerate(a):
+    while q and q[0] <= i - k:
+        q.popleft()
+    while q and a[q[-1]] <= value:
+        q.pop()
+    q.append(i)
+    if i >= k - 1:
+        answer.append(a[q[0]])
+print(answer)  # [4, 3, 5]
 ```
 
-## Explanation
-A queue works like a line of students waiting for service. The first student who enters the line is served first. In this example, 3 enters before every other value, so 3 must leave first. New values are added at the rear, and removal always happens from the front. This is the FIFO rule: first in, first out.
+## Cost
 
-For Deque: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(k) space for window width k.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Sliding Window Maximum example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

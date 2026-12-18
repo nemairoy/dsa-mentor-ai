@@ -1,49 +1,49 @@
-# Graph: Interview Questions
+# Graph — Interview Questions
 
-## Goal
-Learn Interview Questions in Graph with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Graph: Interview Questions before writing code.
+Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. A must precede B and D. Both must precede C. Only A has no prerequisite. <!--3d directed *A B C D@01,03,12,32-->
+2. Remove A and its outgoing edges. B and D are now ready. <!--3d directed +A *B C *D@12,32-->
+3. After processing B and D, C has zero incoming edges. One order is A, B, D, C. <!--3d directed +A +B *C +D@-->
 
-## Python code
+## Python example
 
 ```python
-def graph_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(graph_interview_questions([3, 1, 4, 1, 5]))
+from collections import deque
+graph = {"A": "BD", "B": "C", "C": "", "D": "C"}
+degree = {node: 0 for node in graph}
+for edges in graph.values():
+    for v in edges:
+        degree[v] += 1
+q = deque(v for v in graph if not degree[v])
+order = []
+while q:
+    u = q.popleft()
+    order.append(u)
+    for v in graph[u]:
+        degree[v] -= 1
+        if degree[v] == 0:
+            q.append(v)
+print(" ".join(order) if len(order) == len(graph) else "cycle")  # A B D C
 ```
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
+## Cost
 
-For Graph: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(V + E) time and O(V) extra space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Topological Sort?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Topological Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

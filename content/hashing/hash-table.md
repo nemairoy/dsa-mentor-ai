@@ -1,49 +1,20 @@
-# Hashing: Hash Table
+# Hashing — Hash Table
 
-## Goal
-Learn Hash Table in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Hash Table is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A hash table combines bucket selection with a key equality check.
 
-## Step-by-step example
-Use this trace to understand Hashing: Hash Table before writing code.
+## Worked example
 
-Input: `[4, 2, 7, 2]`
+1. Insert key 6 in bucket 1 using modulo 5. <!--3d row · *6 · · ·-->
+2. Insert 8 in bucket 3. <!--3d row · 6 · *8 ·-->
+3. Looking up 6 goes directly to bucket 1, where the key matches. <!--3d row · +6 · 8 ·-->
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+## Cost
 
-## Python code
-
-```python
-def hashing_hash_table(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_hash_table([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Hashing: Hash Table, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) expected lookup and O(n) worst case.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Hash Table example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

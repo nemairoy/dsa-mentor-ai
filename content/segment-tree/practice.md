@@ -1,49 +1,23 @@
-# Segment Tree: Practice
+# Segment Tree — Practice
 
-## Goal
-Learn Practice in Segment Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Segment Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Segment Tree: Practice before writing code.
+The same interval decomposition works for sum, minimum and maximum if the merge operation and neutral element agree.
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+## Worked example
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
+1. Query the last three elements. <!--3d row ~2 *1 *5 *3-->
+2. Minimum selects 1. A missing range contributes positive infinity. <!--3d row ~2 +1 5 3-->
+3. Maximum selects 5. A missing range contributes negative infinity. <!--3d row ~2 1 +5 3-->
+4. Sum adds all three values to get 9. Its neutral element is zero. <!--3d row ~2 +1 +5 +3-->
 
-## Python code
+## Cost
 
-```python
-def segment_tree_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(segment_tree_practice([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
-
-For Segment Tree: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) per range query after O(n) construction.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Min Max Sum Queries example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

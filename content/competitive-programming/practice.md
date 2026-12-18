@@ -1,49 +1,22 @@
-# Competitive Programming: Practice
+# Competitive Programming — Practice
 
-## Goal
-Learn Practice in Competitive Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Competitive Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Competitive Programming: Practice before writing code.
+Target a specific weakness and retest it later without the solution visible.
 
-Input: `[3, 1, 4]`
+## Worked example
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+1. Attempt a timed problem and note where progress stops. <!--3d chain *try log redo-->
+2. Classify the failure. For a window bug, record the incorrect boundary and a failing test. <!--3d chain +try *log redo-->
+3. Solve again from scratch and confirm that the recorded test now passes. <!--3d chain +try +log +redo-->
 
-## Python code
+## Cost
 
-```python
-def competitive_programming_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(competitive_programming_practice([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Competitive Programming: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+One review cycle per attempted problem.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Practice Plan example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

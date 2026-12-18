@@ -1,7 +1,7 @@
 {
   "chapterId": "big-omega",
   "title": "Big Omega",
-  "description": "Big Omega topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Definition, Lower Bound, Best Case Analysis and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 4,
   "tags": [
@@ -13,48 +13,48 @@
   "animationMappings": {
     "introduction": {
       "animationId": "big-omega-introduction",
-      "component": "BigOmegaIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "definition": {
       "animationId": "big-omega-definition",
-      "component": "BigOmegaDefinitionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lower-bound": {
       "animationId": "big-omega-lower-bound",
-      "component": "BigOmegaLowerBoundAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "best-case-analysis": {
       "animationId": "big-omega-best-case-analysis",
-      "component": "BigOmegaBestCaseAnalysisAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "examples": {
       "animationId": "big-omega-examples",
-      "component": "BigOmegaExamplesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "big-o-vs-big-omega": {
       "animationId": "big-omega-big-o-vs-big-omega",
-      "component": "BigOmegaBigOVsBigOmegaAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "big-omega-practice",
-      "component": "BigOmegaPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "big-omega-interview-questions",
-      "component": "BigOmegaInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "big-omega-revision-summary",
-      "component": "BigOmegaRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -62,7 +62,7 @@
       "lessonId": "big-omega.introduction",
       "chapter": "Big Omega",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Definition — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -75,15 +75,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-introduction",
-      "animationComponent": "BigOmegaIntroductionAnimation",
-      "aiContext": "Big Omega / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Introduction — Big Omega is an eventual lower bound up to a positive constant factor.",
+      "aiSummary": "Big Omega is an eventual lower bound up to a positive constant factor.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "introduction",
@@ -100,8 +100,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) lower bound for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -126,19 +126,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-introduction.py",
-          "code": "def big_omega_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "definition": {
       "lessonId": "big-omega.definition",
       "chapter": "Big Omega",
       "title": "Definition",
-      "summary": "Learn Definition in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Big Omega is an eventual lower bound up to a positive constant factor.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -151,15 +145,15 @@
         "definition"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Definition clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-definition",
-      "animationComponent": "BigOmegaDefinitionAnimation",
-      "aiContext": "Big Omega / Definition: Learn Definition in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Definition lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Definition. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Definition — Big Omega is an eventual lower bound up to a positive constant factor.",
+      "aiSummary": "Big Omega is an eventual lower bound up to a positive constant factor.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "definition",
@@ -176,8 +170,8 @@
           "definition"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) lower bound for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -202,19 +196,13 @@
         "Dry-run Definition on two edge cases.",
         "Explain Definition complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-definition.py",
-          "code": "def big_omega_definition(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_definition([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "lower-bound": {
       "lessonId": "big-omega.lower-bound",
       "chapter": "Big Omega",
       "title": "Lower Bound",
-      "summary": "Learn Lower Bound in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A lower bound explains work that every correct algorithm in a model must do.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -226,15 +214,15 @@
         "lower-bound"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Lower Bound clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lower Bound from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-lower-bound",
-      "animationComponent": "BigOmegaLowerBoundAnimation",
-      "aiContext": "Big Omega / Lower Bound: Learn Lower Bound in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Lower Bound lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Lower Bound. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Lower Bound — A lower bound explains work that every correct algorithm in a model must do.",
+      "aiSummary": "A lower bound explains work that every correct algorithm in a model must do.",
+      "aiPromptContext": "Explain the worked example for Lower Bound using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "lower-bound",
@@ -250,8 +238,8 @@
           "lower-bound"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) worst-case comparisons for finding an unsorted maximum",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -276,19 +264,13 @@
         "Dry-run Lower Bound on two edge cases.",
         "Explain Lower Bound complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-lower-bound.py",
-          "code": "def big_omega_lower_bound(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_lower_bound([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "best-case-analysis": {
       "lessonId": "big-omega.best-case-analysis",
       "chapter": "Big Omega",
       "title": "Best Case Analysis",
-      "summary": "Learn Best Case Analysis in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Best-case analysis minimizes work over inputs of a fixed size. Omega can bound any chosen cost function.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -301,15 +283,15 @@
         "best-case-analysis"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Best Case Analysis clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Best Case Analysis from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-best-case-analysis",
-      "animationComponent": "BigOmegaBestCaseAnalysisAnimation",
-      "aiContext": "Big Omega / Best Case Analysis: Learn Best Case Analysis in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Best Case Analysis lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Best Case Analysis. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Best Case Analysis — Best-case analysis minimizes work over inputs of a fixed size. Omega can bound any chosen cost function.",
+      "aiSummary": "Best-case analysis minimizes work over inputs of a fixed size. Omega can bound any chosen cost function.",
+      "aiPromptContext": "Explain the worked example for Best Case Analysis using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "best-case-analysis",
@@ -326,8 +308,8 @@
           "best-case-analysis"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(1) best-case time for a successful linear search",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -352,19 +334,13 @@
         "Dry-run Best Case Analysis on two edge cases.",
         "Explain Best Case Analysis complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-best-case-analysis.py",
-          "code": "def big_omega_best_case_analysis(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_best_case_analysis([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "examples": {
       "lessonId": "big-omega.examples",
       "chapter": "Big Omega",
       "title": "Examples",
-      "summary": "Learn Examples in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Writing every item imposes a lower bound even when computing each value is trivial.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -377,15 +353,15 @@
         "examples"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Examples clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-examples",
-      "animationComponent": "BigOmegaExamplesAnimation",
-      "aiContext": "Big Omega / Examples: Learn Examples in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Examples lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Examples. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Examples — Writing every item imposes a lower bound even when computing each value is trivial.",
+      "aiSummary": "Writing every item imposes a lower bound even when computing each value is trivial.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "examples",
@@ -402,8 +378,8 @@
           "examples"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) time to output n items individually",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -428,19 +404,13 @@
         "Dry-run Examples on two edge cases.",
         "Explain Examples complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-examples.py",
-          "code": "def big_omega_examples(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_examples([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "big-o-vs-big-omega": {
       "lessonId": "big-omega.big-o-vs-big-omega",
       "chapter": "Big Omega",
       "title": "Big O Vs Big Omega",
-      "summary": "Learn Big O Vs Big Omega in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An upper bound limits growth from above and a lower bound limits it from below.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -453,15 +423,15 @@
         "big-o-vs-big-omega"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Big O Vs Big Omega clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Big O Vs Big Omega from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-big-o-vs-big-omega",
-      "animationComponent": "BigOmegaBigOVsBigOmegaAnimation",
-      "aiContext": "Big Omega / Big O Vs Big Omega: Learn Big O Vs Big Omega in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Big O Vs Big Omega lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Big O Vs Big Omega. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Big O Vs Big Omega — An upper bound limits growth from above and a lower bound limits it from below.",
+      "aiSummary": "An upper bound limits growth from above and a lower bound limits it from below.",
+      "aiPromptContext": "Explain the worked example for Big O Vs Big Omega using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "big-o-vs-big-omega",
@@ -478,8 +448,8 @@
           "big-o-vs-big-omega"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) when the same function has linear upper and lower bounds",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -504,19 +474,13 @@
         "Dry-run Big O Vs Big Omega on two edge cases.",
         "Explain Big O Vs Big Omega complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-big-o-vs-big-omega.py",
-          "code": "def big_omega_big_o_vs_big_omega(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_big_o_vs_big_omega([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "big-omega.practice",
       "chapter": "Big Omega",
       "title": "Practice",
-      "summary": "Learn Practice in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Big O Vs Big Omega — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -529,15 +493,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Big O Vs Big Omega from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-practice",
-      "animationComponent": "BigOmegaPracticeAnimation",
-      "aiContext": "Big Omega / Practice: Learn Practice in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Practice — An upper bound limits growth from above and a lower bound limits it from below.",
+      "aiSummary": "An upper bound limits growth from above and a lower bound limits it from below.",
+      "aiPromptContext": "Explain the worked example for Big O Vs Big Omega using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "practice",
@@ -554,8 +518,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) when the same function has linear upper and lower bounds",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -580,19 +544,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-practice.py",
-          "code": "def big_omega_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "big-omega.interview-questions",
       "chapter": "Big Omega",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Examples — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -605,15 +563,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-interview-questions",
-      "animationComponent": "BigOmegaInterviewQuestionsAnimation",
-      "aiContext": "Big Omega / Interview Questions: Learn Interview Questions in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Interview Questions — Writing every item imposes a lower bound even when computing each value is trivial.",
+      "aiSummary": "Writing every item imposes a lower bound even when computing each value is trivial.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "interview-questions",
@@ -630,8 +588,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) time to output n items individually",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -656,19 +614,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-interview-questions.py",
-          "code": "def big_omega_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "big-omega.revision-summary",
       "chapter": "Big Omega",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Big Omega with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Lower Bound — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -681,15 +633,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Big Omega: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lower Bound from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-omega-revision-summary",
-      "animationComponent": "BigOmegaRevisionSummaryAnimation",
-      "aiContext": "Big Omega / Revision Summary: Learn Revision Summary in Big Omega with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Big Omega, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Omega: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Omega / Revision Summary — A lower bound explains work that every correct algorithm in a model must do.",
+      "aiSummary": "A lower bound explains work that every correct algorithm in a model must do.",
+      "aiPromptContext": "Explain the worked example for Lower Bound using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-omega",
         "lessonSlug": "revision-summary",
@@ -706,8 +658,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Ω(n) worst-case comparisons for finding an unsorted maximum",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-omega/introduction"
       ],
@@ -732,13 +684,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-omega-revision-summary.py",
-          "code": "def big_omega_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_omega_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

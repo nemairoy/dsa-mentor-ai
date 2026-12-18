@@ -1,49 +1,31 @@
-# Fenwick Tree: Prefix Sum Query
+# Fenwick Tree — Prefix Sum Query
 
-## Goal
-Learn Prefix Sum Query in Fenwick Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Prefix Sum Query is a focused part of Fenwick Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Read a one-based Fenwick prefix by repeatedly subtracting the lowest set bit.
 
-## Step-by-step example
-Use this trace to understand Fenwick Tree: Prefix Sum Query before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Find the sum through cell 6. Add its stored sum 6 for positions 5 and 6. <!--3d row1 2 3 5 11 4 *6-->
+2. Subtract lowbit(6) = 2 to reach cell 4. Its interval contributes 11. <!--3d row1 2 3 5 *11 4 +6-->
+3. Subtract lowbit(4) = 4 to reach zero. The total is 17. <!--3d row1 2 3 5 +11 4 +6-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def fenwick_tree_prefix_sum_query(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(fenwick_tree_prefix_sum_query([3, 1, 4, 1, 5]))
+bit = [0, 2, 3, 5, 11, 4, 6]
+i, total = 6, 0
+while i > 0:
+    total += bit[i]
+    i -= i & -i
+print(total)  # 17
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Fenwick Tree: Prefix Sum Query, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Prefix Sum Query example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

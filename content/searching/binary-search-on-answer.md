@@ -1,49 +1,40 @@
-# Searching: Binary Search On Answer
+# Searching — Binary Search On Answer
 
-## Goal
-Learn Binary Search On Answer in Searching with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Binary Search On Answer is a focused part of Searching. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+When feasibility changes only once from false to true, binary search can find the smallest feasible answer.
 
-## Step-by-step example
-Use this trace to understand searching: binary search on answer before writing code.
+## Worked example
 
-Input: `possible answer range = 1..10`
+1. Find the smallest daily capacity to ship six identical boxes in two days. Capacity 3 fits six, so remember it. <!--3d row 1 2 *3 4 5 6-->
+2. Search smaller capacities. One per day ships only two boxes. <!--3d row *1 2 +3 ~4 ~5 ~6-->
+3. Two per day moves four boxes and also fails. <!--3d row ~1 *2 +3 ~4 ~5 ~6-->
+4. No smaller capacity works. The saved candidate 3 is optimal. <!--3d row ~1 ~2 +3 ~4 ~5 ~6-->
 
-1. Define a yes/no condition that says whether a candidate answer is feasible.
-2. Check the middle candidate.
-3. If middle is feasible, keep it and try to improve in one direction.
-4. If middle is not feasible, discard the impossible direction.
-5. The final candidate is the best answer that satisfies the condition.
-
-## Python code
+## Python example
 
 ```python
-def searching_binary_search_on_answer(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+def minimum_feasible(low, high, is_feasible):
+    """Return the smallest value in [low, high] that passes is_feasible."""
+    answer = None
 
-print(searching_binary_search_on_answer([3, 1, 4, 1, 5]))
+    while low <= high:
+        middle = low + (high - low) // 2
+        if is_feasible(middle):
+            answer = middle
+            high = middle - 1
+        else:
+            low = middle + 1
+
+    return answer
+print(minimum_feasible(1, 6, lambda x: 2 * x >= 6))  # 3
 ```
 
-## Explanation
-Binary search on answer is used when the answer is not an array index but the answer space is ordered. The key is a monotonic condition: after some point answers are possible, or after some point they become impossible. Without that monotonic rule, binary search is not valid.
+## Cost
 
-For searching: binary search on answer, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log R) feasibility checks over R candidate values.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Binary Search On Answer example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

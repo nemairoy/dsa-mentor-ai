@@ -1,49 +1,28 @@
-# Competitive Programming: Interview Questions
+# Competitive Programming — Interview Questions
 
-## Goal
-Learn Interview Questions in Competitive Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Competitive Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Competitive Programming: Interview Questions before writing code.
+Separate parsing, solving and output so each part can be tested independently.
 
-Input: `problem statement with constraints`
+## Worked example
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+1. Read the case count and exactly one case at a time. <!--3d chain *read solve print-->
+2. Pass only the current case to the solver. Reset state before the next case. <!--3d chain +read *solve print-->
+3. Print one result per case and check for extra whitespace or debugging messages. <!--3d chain +read +solve +print-->
 
-## Python code
+## Cost
 
-```python
-def competitive_programming_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) total work for a sum over n input values.
 
-print(competitive_programming_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
-
-For Competitive Programming: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Contest Template?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Contest Template example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

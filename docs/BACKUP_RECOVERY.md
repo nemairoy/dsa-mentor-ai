@@ -16,9 +16,10 @@ psql "$env:DATABASE_URL" < backup.sql
 
 ## Knowledge Base Rebuild
 
+Restore the roadmap, chapter metadata and Markdown lessons from the same Git revision. Regenerate the derived maps and search index with the following commands.
+
 ```powershell
 npm run content:generate
-npm run content:index
 npm run validate:content
 ```
 

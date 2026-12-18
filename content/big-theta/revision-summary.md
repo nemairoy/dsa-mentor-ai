@@ -1,49 +1,30 @@
-# Big Theta: Revision Summary
+# Big Theta — Revision Summary
 
-## Goal
-Learn Revision Summary in Big Theta with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Big Theta. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Big Theta: Revision Summary before writing code.
+A tight bound grows at the same rate as the measured work.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. Sum every value. Skipping an unread position could change the answer. <!--3d row *3 2 1-->
+2. Each position requires one addition and none is visited twice. <!--3d row +3 *2 1-->
+3. Exactly n additions give matching linear upper and lower bounds. <!--3d row +3 +2 +1-->
 
-## Python code
+## Cost
 
-```python
-def big_theta_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+Θ(n) time for a complete scan.
 
-print(big_theta_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big Theta: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.
+- A tight bound grows at the same rate as the measured work.
+- The sandwich rule requires one threshold beyond which both inequalities hold.
+- Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.
+- Name the cost function first. Use Theta when you can justify both sides for that same function.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Tight Bound example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

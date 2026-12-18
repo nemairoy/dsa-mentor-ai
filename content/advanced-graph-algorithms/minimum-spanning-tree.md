@@ -1,49 +1,20 @@
-# Advanced Graph Algorithms: Minimum Spanning Tree
+# Advanced Graph Algorithms — Minimum Spanning Tree
 
-## Goal
-Learn Minimum Spanning Tree in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Minimum Spanning Tree is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Minimum Spanning Tree before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. Edges AB, BC, CD and DA cost 1, 4, 2 and 7. Select AB first. <!--3d graph *A *B C D@01:1,12:4,23:2,03:7-->
+2. Add CD for 2. Two separate components remain. <!--3d graph +A +B *C *D@01:1,23:2-->
+3. Connect them using BC for 4. The three selected edges cost 7 in total. <!--3d graph +A +B +C +D@01:1,12:4,23:2-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+## Cost
 
-## Python code
-
-```python
-def advanced_graph_algorithms_minimum_spanning_tree(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_minimum_spanning_tree([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Advanced Graph Algorithms: Minimum Spanning Tree, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(E log E) time for Kruskal’s algorithm.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Minimum Spanning Tree example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,23 +1,19 @@
-# Sorting: Merge Sort
+# Sorting — Merge Sort
 
-## Goal
-Learn Merge Sort in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Merge Sort is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.
 
-## Step-by-step example
-Use this trace to understand Sorting: Merge Sort before writing code.
+## Worked example
 
-Input: `[5, 2, 4, 1]`
+1. Split [5, 1, 4, 2] into two halves. Split the left pair into singletons. <!--3d bars *5 *1 4 2-->
+2. Merge 5 and 1 in ascending order. Now split and merge the right pair. <!--3d bars +1 +5 *4 *2-->
+3. Compare the heads of [1, 5] and [2, 4]. Move 1 into the output. <!--3d bars *1 5 *2 4-->
+4. Two is smaller than 5. Move 2 next. <!--3d bars +1 *5 *2 4-->
+5. Choose 4 before 5. The right run is exhausted. <!--3d bars +1 +2 *5 *4-->
+6. Append the remaining 5. Each input has been consumed exactly once. <!--3d bars +1 +2 +4 +5-->
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
-
-## Python code
+## Python example
 
 ```python
 def merge_sort(a):
@@ -35,24 +31,14 @@ def merge_sort(a):
             result.append(right[j]); j += 1
     return result + left[i:] + right[j:]
 
-print(merge_sort([5, 1, 4, 2]))
+print(merge_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Merge Sort, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(n log n) for the main algorithm in normal conditions.
-- Space: O(1) to O(n), depending on the algorithm.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log n) time and O(n) peak auxiliary space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Merge Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

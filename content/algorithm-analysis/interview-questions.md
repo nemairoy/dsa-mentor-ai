@@ -1,49 +1,28 @@
-# Algorithm Analysis: Interview Questions
+# Algorithm Analysis — Interview Questions
 
-## Goal
-Learn Interview Questions in Algorithm Analysis with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Algorithm Analysis. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Algorithm Analysis: Interview Questions before writing code.
+Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. For n = 1 the expression 3n + 2 gives 5 operations. <!--3d bars *1 2 4-->
+2. For n = 2 the cost is 8. The fixed overhead stays at 2. <!--3d bars 1 *2 4-->
+3. For n = 4 the cost is 14. For every n ≥ 1, 3n ≤ 3n + 2 ≤ 5n, proving linear growth. <!--3d bars 1 2 +4-->
 
-## Python code
+## Cost
 
-```python
-def algorithm_analysis_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+Θ(n) growth for 3n + 2 operations.
 
-print(algorithm_analysis_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Algorithm Analysis: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Asymptotic Notation?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Asymptotic Notation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

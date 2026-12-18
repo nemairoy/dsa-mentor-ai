@@ -1,49 +1,27 @@
-# Strings: Traversal
+# Strings — Traversal
 
-## Goal
-Learn Traversal in Strings with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Traversal is a focused part of Strings. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A traversal can count vowels without building a second string.
 
-## Step-by-step example
-Use this trace to understand Strings: Traversal before writing code.
+## Worked example
 
-Input: `s = "racecar"`
+1. Start the vowel count at zero. Skip c. <!--3d row *c o d e-->
+2. The letter o is a vowel, so the count becomes one. <!--3d row ~c *o d e-->
+3. Skip the consonant d without resetting the count. <!--3d row ~c +o *d e-->
+4. The last vowel e brings the total to two. <!--3d row ~c +o ~d +e-->
 
-1. Treat the string as characters stored by index.
-2. Compare the leftmost and rightmost characters: r and r match.
-3. Move both pointers inward: a and a match, then c and c match.
-4. The middle character does not need a pair.
-5. All required pairs matched, so the string is a palindrome.
-
-## Python code
+## Python example
 
 ```python
-def strings_traversal(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(strings_traversal([3, 1, 4, 1, 5]))
+print(sum(ch in "aeiou" for ch in "code"))  # 2
 ```
 
-## Explanation
-String logic is usually pointer or frequency logic. In pointer problems, clearly define what left and right mean. In frequency problems, clearly define what each count means. Without that state, off-by-one mistakes become very common.
+## Cost
 
-For Strings: Traversal, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Traversal example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

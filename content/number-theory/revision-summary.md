@@ -1,49 +1,41 @@
-# Number Theory: Revision Summary
+# Number Theory — Revision Summary
 
-## Goal
-Learn Revision Summary in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Revision Summary before writing code.
+Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Compute the remainder of 48 divided by 18, which is 12. <!--3d row *48 *18-->
+2. Replace the pair. Eighteen divided by 12 leaves 6. <!--3d row *18 *12-->
+3. Twelve divides evenly by 6. <!--3d row *12 *6-->
+4. The second argument is zero. Return the first, 6. <!--3d row +6 ~0-->
 
-## Python code
+## Python example
 
 ```python
-def number_theory_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_revision_summary([3, 1, 4, 1, 5]))
+a, b = 48, 18
+while b:
+    a, b = b, a % b
+print(a)  # 6
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Number Theory: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(log min(a, b)) remainder steps for positive inputs.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- An integer d divides n exactly when d is nonzero and the remainder is zero.
+- Euclid’s algorithm preserves the common divisors when (a, b) becomes (b, a mod b).
+- Marking multiples once for a whole interval avoids trial division for every query.
+- Divide out each candidate completely before advancing to the next possible prime factor.
+- A modular inverse exists exactly when the number and modulus are coprime.
+- For coprime moduli the Chinese remainder theorem gives a unique solution modulo their product.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Gcd Euclid example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

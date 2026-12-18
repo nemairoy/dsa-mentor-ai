@@ -1,24 +1,165 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Box, ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Rotate3D } from "lucide-react";
+import type { Trace } from "@/core/visualization/trace.mjs";
+import { Scene, defaultCamera } from "../scene";
+import styles from "./player.module.css";
 
-import { AnimationSvgRenderer } from "@/components/visualization/svg/animation-svg-renderer";
-import type { AnimationDefinition } from "@/core/visualization/schema/animation-schema";
+type Props = { trace: Trace; title: string; animationId?: string; lessonId?: string };
+const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(n, high));
+const speeds = [0.5, 1, 1.5, 2];
 
-export function AnimationPlayer({ definition }: { definition: AnimationDefinition }) {
-  const finalState = definition.steps[definition.steps.length - 1] ?? definition.steps[0]!;
+export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) {
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [camera, setCamera] = useState(defaultCamera);
+  const [expanded, setExpanded] = useState(false);
+  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
+  const panel = useRef<HTMLElement>(null);
+  const start = useRef(0);
+  const events = useRef(new Set<string>());
+  const last = trace.frames.length - 1;
+  const current = trace.frames[step];
 
   useEffect(() => {
+    if (!animationId) return;
+    if (!start.current) start.current = performance.now();
+    const event = step === last ? "completed" : playing ? "played" : "opened";
+    if (events.current.has(event)) return;
+    events.current.add(event);
     void fetch("/api/visualizations/usage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ animationId: definition.id, event: "opened", durationSeconds: 0 }),
-    });
-  }, [definition.id]);
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ animationId, lessonId, event, durationSeconds: Math.round((performance.now() - start.current) / 1000) }),
+    }).catch(() => undefined);
+  }, [animationId, lessonId, playing, step, last]);
 
+  useEffect(() => {
+    if (!playing || step === last) return;
+    const delay = Math.max(3200, current.explanation.split(/\s+/).length * 310) / speed;
+    const timer = window.setTimeout(() => {
+      if (step + 1 === last) setPlaying(false);
+      setStep(step + 1);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [current, last, playing, speed, step]);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+      if (event.key !== "Tab" || !panel.current) return;
+      const controls = Array.from(panel.current.querySelectorAll<HTMLElement>("button:enabled, select, input, summary"))
+        .filter((control) => control.getClientRects().length);
+      if (event.shiftKey && (document.activeElement === controls[0] || document.activeElement === panel.current)) {
+        event.preventDefault();
+        controls.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+        event.preventDefault();
+        controls[0]?.focus();
+      }
+    };
+    window.addEventListener("keydown", onEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onEscape);
+    };
+  }, [expanded]);
+
+  function seek(index: number) {
+    setPlaying(false);
+    setStep(clamp(index, 0, last));
+  }
+  function toggle() {
+    if (step === last) setStep(0);
+    setPlaying(!playing);
+  }
+  function zoom(delta: number) {
+    setCamera((prev) => ({ ...prev, zoom: clamp(prev.zoom + delta, 0.7, 1.5) }));
+  }
+  const links = current.edges.map(([a, b, weight]) =>
+    current.nodes[a].label + (trace.directed ? " to " : " and ") + current.nodes[b].label
+      + (weight !== undefined ? " weight " + weight : ""),
+  );
+  const state = current.nodes.map((n,i) => `${i + trace.indexBase}: ${n.label} (${n.state})`).join(", ");
+  const playLabel = playing ? "Pause" : step === last ? "Replay" : "Play";
   return (
-    <section className="rounded-2xl border border-border bg-card p-3 shadow-sm">
-      <AnimationSvgRenderer definition={definition} step={finalState} />
+    <section ref={panel} id="visualization" className={styles.player} data-expanded={expanded} role={expanded ? "dialog" : "region"} aria-modal={expanded || undefined}
+      aria-label={title + " interactive 3D walkthrough"} tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "ArrowLeft") seek(step - 1);
+        else if (event.key === "ArrowRight") seek(step + 1);
+        else if (event.key === "Home") seek(0);
+        else if (event.key === "End") seek(last);
+        else if (event.key === " ") toggle();
+        else return;
+        event.preventDefault();
+      }}>
+      <div className={styles.stage}>
+        <div className={styles.top}>
+          <span className={styles.badge}><Box size={16} />3D walkthrough</span>
+          <div className={styles.tools}>
+            <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoom(-0.1)}><Minus size={16} /></button>
+            <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoom(0.1)}><Plus size={16} /></button>
+            <button type="button" aria-label="Reset view" title="Reset view" onClick={() => setCamera(defaultCamera)}><RotateCcw size={15} /></button>
+            <button type="button" aria-label={expanded ? "Exit large view" : "Expand view"} aria-pressed={expanded}
+              onClick={() => setExpanded(!expanded)}>{expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button>
+          </div>
+        </div>
+        <div className={styles.viewport} role="img" aria-label={links.length ? state + ". Connections " + links.join(", ") : state}
+          onPointerDown={(e) => {
+            if (!e.isPrimary) return;
+            drag.current = { x: e.clientX, y: e.clientY, yaw: camera.yaw, pitch: camera.pitch };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const origin = drag.current;
+            if (!origin || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+            const yaw = clamp(origin.yaw + (e.clientX - origin.x) / 180, -0.72, 0.72);
+            const pitch = clamp(origin.pitch + (e.clientY - origin.y) / 220, 0.14, 0.83);
+            setCamera((prev) => ({ ...prev, yaw, pitch }));
+          }}
+          onLostPointerCapture={() => { drag.current = null; }}>
+          <Scene trace={trace} step={step} camera={camera} />
+        </div>
+        <div className={styles.legend}>
+          <span><i />Current</span><span><i />Confirmed</span><span><i />Excluded</span>
+          <span><Rotate3D size={14} />Drag to rotate</span>
+        </div>
+      </div>
+      <div className={styles.controls}>
+        <button type="button" className={styles.play} onClick={toggle} aria-label={playLabel}>
+          {playing ? <Pause size={15} fill="currentColor" /> : step === last ? <RotateCcw size={16} /> : <Play size={15} fill="currentColor" />}
+          {playLabel}
+        </button>
+        <button type="button" disabled={!step} aria-label="Previous step" onClick={() => seek(step - 1)}><ChevronLeft size={19} /></button>
+        <button type="button" disabled={step === last} aria-label="Next step" onClick={() => seek(step + 1)}><ChevronRight size={19} /></button>
+        <input aria-label="Walkthrough timeline" type="range" min={0} max={last} value={step}
+          aria-valuetext={`Step ${step+1} of ${last+1}`} onChange={(e) => seek(Number(e.target.value))} />
+        <button type="button" aria-label="Restart walkthrough" title="Restart" onClick={() => seek(0)}><RotateCcw size={16} /></button>
+        <select aria-label="Playback speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+          {speeds.map((s) => <option key={s} value={s}>{s}×</option>)}
+        </select>
+      </div>
+      <div className={styles.caption} aria-live="polite" aria-atomic="true">
+        <div><strong>Step {step + 1} of {last + 1}</strong><span>{title}</span></div>
+        <p>{current.explanation}</p>
+      </div>
+      <ol className={styles.printSteps}>
+        {trace.frames.map((frame, i) => <li key={i}>{frame.explanation}</li>)}
+      </ol>
+      <details className={styles.steps}>
+        <summary>All steps</summary>
+        <ol>{trace.frames.map((frame, i) => (
+          <li key={i}><button type="button" aria-current={step === i ? "step" : undefined} onClick={() => seek(i)}>
+            <b>{String(i+1).padStart(2,"0")}</b>{frame.explanation}
+          </button></li>
+        ))}</ol>
+      </details>
     </section>
   );
 }

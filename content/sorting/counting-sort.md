@@ -1,49 +1,30 @@
-# Sorting: Counting Sort
+# Sorting — Counting Sort
 
-## Goal
-Learn Counting Sort in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Counting Sort is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.
 
-## Step-by-step example
-Use this trace to understand Sorting: Counting Sort before writing code.
+## Worked example
 
-Input: `[5, 2, 4, 1]`
+1. Count the keys 0, 1 and 2 in [2, 0, 2, 1]. <!--3d row *2 *0 *2 *1-->
+2. Counter indices represent keys. There is one zero, one one and two twos. <!--3d row *1 *1 *2-->
+3. Emit one 0 and one 1, followed by two copies of 2. <!--3d row +0 +1 *2 *2-->
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
-
-## Python code
+## Python example
 
 ```python
-def sorting_counting_sort(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_counting_sort([3, 1, 4, 1, 5]))
+a = [2, 0, 2, 1]
+counts = [0] * (max(a) + 1)
+for x in a:
+    counts[x] += 1
+print([x for x, count in enumerate(counts) for _ in range(count)])  # [0, 1, 2, 2]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Counting Sort, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n + k) time and O(k) counter space for k possible keys.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Counting Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

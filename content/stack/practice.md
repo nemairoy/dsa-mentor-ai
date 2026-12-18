@@ -1,49 +1,35 @@
-# Stack: Practice
+# Stack — Practice
 
-## Goal
-Learn Practice in Stack with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Stack. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Stack: Practice before writing code.
+A decreasing stack keeps unresolved values until a larger value arrives.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty stack: [].
-2. Push 3 first, so the stack becomes [3] and top is 3.
-3. Push 1, then 4, then 1, then 5. Each new value is placed above the previous top.
-4. After all pushes the stack is [3, 1, 4, 1, 5], where 3 is the oldest value and 5 is the top.
-5. Because stack follows LIFO, popping removes values in this order: 5, 1, 4, 1, 3.
+1. Read 5. No larger value has appeared yet. <!--3d stack *5-->
+2. Two is smaller, so push it. <!--3d stack 5 *2-->
+3. Read 4 and pop 2. Its next greater value is 4. <!--3d stack *5-->
+4. Five is larger than 4, so keep it and push 4. <!--3d stack 5 *4-->
+5. Six resolves both 4 and 5. Each value is pushed once and popped at most once. <!--3d stack +6-->
 
-## Python code
+## Python example
 
 ```python
-def stack_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(stack_practice([3, 1, 4, 1, 5]))
+pending, greater = [], {}
+for value in [5, 2, 4, 6]:
+    while pending and pending[-1] < value:
+        greater[pending.pop()] = value
+    pending.append(value)
+print(greater)  # {2: 4, 4: 6, 5: 6}
 ```
 
-## Explanation
-A stack behaves like plates kept one above another. The first inserted value stays at the bottom, and every later value sits on top of it. In the example, 3 enters first, then 1, 4, 1, and finally 5. Since 5 was inserted last, it must be removed first. This is the core LIFO rule: last in, first out. If this trace is still unclear, open the AI Tutor and ask it to dry-run the same stack step by step.
+## Cost
 
-For Stack: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(1) for push, pop, peek, and is-empty.
-- Space: O(n) for n stored items.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) total time and O(n) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Monotonic Stack example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

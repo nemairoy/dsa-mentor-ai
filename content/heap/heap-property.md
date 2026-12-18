@@ -1,49 +1,20 @@
-# Heap: Heap Property
+# Heap — Heap Property
 
-## Goal
-Learn Heap Property in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Heap Property is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A min-heap is a complete tree where each parent is no greater than either child.
 
-## Step-by-step example
-Use this trace to understand Heap: Heap Property before writing code.
+## Worked example
 
-Input: `insert 2 into heap [3, 5, 7]`
+1. Two is at the root and is no larger than 5 or 3. <!--3d tree *2 5 3 9 7-->
+2. Five is no larger than either of its children. <!--3d tree 2 *5 3 *9 *7-->
+3. The minimum is 2. Siblings 5 and 3 need no left-to-right ordering. <!--3d tree +2 +5 +3 +9 +7-->
 
-1. Put the new value in the next open position to keep the tree complete.
-2. Compare the new value with its parent.
-3. If heap property is broken, swap upward.
-4. Continue until parent order is correct or the value reaches root.
-5. Now both complete-tree shape and heap property are valid.
+## Cost
 
-## Python code
-
-```python
-def heap_heap_property(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(heap_heap_property([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A heap has two rules at the same time: shape and priority. The shape says the tree must stay complete. The priority says the smallest or largest value must stay near the root. Insert fixes priority by bubbling the value upward.
-
-For Heap: Heap Property, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) time to inspect the minimum.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Heap Property example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

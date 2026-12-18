@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Box, Play } from "lucide-react";
 
 const authCueEvent = "dsa-mentor-ai:show-auth-cue";
 
@@ -21,14 +22,13 @@ export function LandingPrimaryActions() {
         Start learning
         <ArrowRight aria-hidden={true} size={14} className="transition-transform group-hover:translate-x-0.5" />
       </button>
-      <button
-        type="button"
-        onClick={showAuthCue}
+      <Link
+        href="/topics/searching/binary-search#visualization"
         className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border bg-card/75 px-4 py-2 text-xs font-semibold text-foreground shadow-sm shadow-slate-200/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-muted dark:bg-white/7 dark:shadow-none min-[360px]:w-auto sm:text-sm"
       >
-        <Zap aria-hidden={true} size={14} className="text-amber-500" />
-        Practice with AI
-      </button>
+        <Box aria-hidden={true} size={14} className="text-amber-500" />
+        Try a 3D lesson
+      </Link>
     </div>
   );
 }

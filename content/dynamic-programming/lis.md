@@ -1,49 +1,36 @@
-# Dynamic Programming: LIS
+# Dynamic Programming — LIS
 
-## Goal
-Learn LIS in Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-LIS is a focused part of Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+For each length keep the smallest possible tail of an increasing subsequence.
 
-## Step-by-step example
-Use this trace to understand Dynamic Programming: Lis before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Read 3 from [3, 1, 5, 2, 6]. The first tail is 3. <!--3d row *3-->
+2. Replace 3 by 1, leaving more room for growth. <!--3d row *1-->
+3. Five extends the tail list to length two. <!--3d row 1 *5-->
+4. Two lowers the second tail without changing its length. <!--3d row 1 *2-->
+5. Six extends the list again. The longest strictly increasing length is three. <!--3d row +1 +2 +6-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
-
-## Python code
+## Python example
 
 ```python
-def dynamic_programming_lis(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(dynamic_programming_lis([3, 1, 4, 1, 5]))
+from bisect import bisect_left
+tails = []
+for x in [3, 1, 5, 2, 6]:
+    i = bisect_left(tails, x)
+    if i == len(tails):
+        tails.append(x)
+    else:
+        tails[i] = x
+print(len(tails))  # 3
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Dynamic Programming: Lis, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log n) time and O(n) space with binary search.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the LIS example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

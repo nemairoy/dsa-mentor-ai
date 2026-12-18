@@ -1,49 +1,42 @@
-# Dynamic Programming: Revision Summary
+# Dynamic Programming — Revision Summary
 
-## Goal
-Learn Revision Summary in Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Dynamic Programming: Revision Summary before writing code.
+Optimal substructure lets the optimum for a prefix be built from smaller optima.
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+## Worked example
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
+1. Choose non-adjacent values. The first prefix has best sum 2. <!--3d row *2 7 9 3-->
+2. For two positions the larger of 2 and 7 is 7. <!--3d row 2 *7 9 3-->
+3. Taking 9 adds the best prefix two positions back, giving 11. <!--3d row +2 7 *9 3-->
+4. Taking 3 would give 7 + 3 = 10. Keep 11 by skipping it. <!--3d row +2 ~7 +9 ~3-->
 
-## Python code
+## Python example
 
 ```python
-def dynamic_programming_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(dynamic_programming_revision_summary([3, 1, 4, 1, 5]))
+older = previous = 0
+for weight in [2, 7, 9, 3]:
+    older, previous = previous, max(previous, older + weight)
+print(previous)  # 11
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Dynamic Programming: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and O(1) rolling space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Overlapping subproblems occur when different branches request the same state.
+- Optimal substructure lets the optimum for a prefix be built from smaller optima.
+- Memoization stores each requested result so a later call can return it immediately.
+- Tabulation fills states in dependency order, starting from known base values.
+- In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.
+- Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.
+- For each length keep the smallest possible tail of an increasing subsequence.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Optimal Substructure example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

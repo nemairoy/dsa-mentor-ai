@@ -1,49 +1,20 @@
-# Number Theory: Divisibility
+# Number Theory — Divisibility
 
-## Goal
-Learn Divisibility in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Divisibility is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+An integer d divides n exactly when d is nonzero and the remainder is zero.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Divisibility before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Check whether 6 divides 24. <!--3d row *24 *6-->
+2. Four complete groups of 6 account for 24. <!--3d row 24 6 *4-->
+3. The remainder is zero, so 6 divides 24. <!--3d row 24 6 +0-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+## Cost
 
-## Python code
-
-```python
-def number_theory_divisibility(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_divisibility([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Number Theory: Divisibility, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) remainder operation on fixed-width integers.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Divisibility example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

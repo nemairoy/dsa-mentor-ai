@@ -1,49 +1,27 @@
-# Arrays: Memory Layout
+# Arrays — Memory Layout
 
-## Goal
-Learn Memory Layout in Arrays with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Memory Layout is a focused part of Arrays. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A fixed-width array stores consecutive elements at equal byte intervals.
 
-## Step-by-step example
-Use this trace to understand Arrays: Memory Layout before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Start at byte address 100. Each integer occupies four bytes. <!--3d row *100 104 108 112-->
+2. Moving forward one slot adds four to the address. <!--3d row 100 *104 108 112-->
+3. Index 2 starts at 100 + 2 × 4 = 108. No earlier value needs to be read. <!--3d row 100 104 +108 112-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def arrays_memory_layout(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(arrays_memory_layout([3, 1, 4, 1, 5]))
+base, width, index = 100, 4, 2
+print(base + index * width)  # 108
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Arrays: Memory Layout, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) address calculation.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Memory Layout example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

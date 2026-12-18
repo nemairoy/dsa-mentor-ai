@@ -1,49 +1,20 @@
-# Linked List: Node Structure
+# Linked List — Node Structure
 
-## Goal
-Learn Node Structure in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Node Structure is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A singly linked node holds a value and a reference to its successor.
 
-## Step-by-step example
-Use this trace to understand Linked List: Node Structure before writing code.
+## Worked example
 
-Input: `3 -> 1 -> 4 -> null`
+1. Head points to the node holding 7. <!--3d chain *7 2 9-->
+2. Follow next to the node holding 2. Physical addresses need not be adjacent. <!--3d chain 7 *2 9-->
+3. The final node has a null next pointer. <!--3d chain 7 2 +9-->
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
+## Cost
 
-## Python code
-
-```python
-def linked_list_node_structure(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(linked_list_node_structure([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
-
-For Linked List: Node Structure, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) per link access.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Node Structure example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

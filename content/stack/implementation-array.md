@@ -1,49 +1,20 @@
-# Stack: Implementation Array
+# Stack — Implementation Array
 
-## Goal
-Learn Implementation Array in Stack with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Implementation Array is a focused part of Stack. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+An array-backed stack tracks a boundary between live elements and free slots.
 
-## Step-by-step example
-Use this trace to understand Stack: Implementation Array before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. The first two slots are occupied. The next free index is 2. <!--3d row 4 *7 · ·-->
+2. Write 9 at index 2 and increment the size. <!--3d row 4 7 *9 ·-->
+3. Pop by reducing the size to two. Index 1 is the top again. <!--3d row 4 +7 ~· ·-->
 
-1. Start with an empty stack: [].
-2. Push 3 first, so the stack becomes [3] and top is 3.
-3. Push 1, then 4, then 1, then 5. Each new value is placed above the previous top.
-4. After all pushes the stack is [3, 1, 4, 1, 5], where 3 is the oldest value and 5 is the top.
-5. Because stack follows LIFO, popping removes values in this order: 5, 1, 4, 1, 3.
+## Cost
 
-## Python code
-
-```python
-def stack_implementation_array(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(stack_implementation_array([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A stack behaves like plates kept one above another. The first inserted value stays at the bottom, and every later value sits on top of it. In the example, 3 enters first, then 1, 4, 1, and finally 5. Since 5 was inserted last, it must be removed first. This is the core LIFO rule: last in, first out. If this trace is still unclear, open the AI Tutor and ask it to dry-run the same stack step by step.
-
-For Stack: Implementation Array, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(1) for push, pop, peek, and is-empty.
-- Space: O(n) for n stored items.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) push and pop with available capacity.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Implementation Array example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

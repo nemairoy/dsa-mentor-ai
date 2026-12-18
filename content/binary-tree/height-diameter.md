@@ -1,49 +1,20 @@
-# Binary Tree: Height Diameter
+# Binary Tree — Height Diameter
 
-## Goal
-Learn Height Diameter in Binary Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Height Diameter is a focused part of Binary Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.
 
-## Step-by-step example
-Use this trace to understand Binary Tree: Height Diameter before writing code.
+## Worked example
 
-Input: `root with left child and right child`
+1. Each leaf has height zero. <!--3d tree 8 3 *10 *1 *6-->
+2. Node 3 has height one. The path from 1 to 6 spans two edges. <!--3d tree 8 *3 10 +1 +6-->
+3. The root has height two. The path 1 → 3 → 8 → 10 spans three edges, the diameter. <!--3d tree +8 +3 +10 +1 6-->
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+## Cost
 
-## Python code
-
-```python
-def binary_tree_height_diameter(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_tree_height_diameter([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Binary Tree: Height Diameter, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(h) stack space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Height Diameter example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

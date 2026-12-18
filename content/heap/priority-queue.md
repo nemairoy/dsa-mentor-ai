@@ -1,49 +1,20 @@
-# Heap: Priority Queue
+# Heap — Priority Queue
 
-## Goal
-Learn Priority Queue in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Priority Queue is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A priority queue serves the most urgent entry first. Here smaller numbers are more urgent.
 
-## Step-by-step example
-Use this trace to understand Heap: Priority Queue before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Priority 2 is served before 4 or 5. <!--3d tree *2 5 4-->
+2. A new priority 1 arrives at the next free leaf. <!--3d tree 2 5 4 *1-->
+3. Sift 1 past 5 and 2. It becomes the next item to serve. <!--3d tree +1 +2 4 +5-->
 
-1. Start with an empty queue: [].
-2. Enqueue 3 first, so 3 becomes the front because it arrived first.
-3. Enqueue 1, 4, 1, and 5 at the rear without moving the front.
-4. After all inserts the queue is [3, 1, 4, 1, 5], front is 3 and rear is 5.
-5. Because queue follows FIFO, dequeue returns 3 first, then 1, 4, 1, and 5.
+## Cost
 
-## Python code
-
-```python
-def heap_priority_queue(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(heap_priority_queue([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A queue works like a line of students waiting for service. The first student who enters the line is served first. In this example, 3 enters before every other value, so 3 must leave first. New values are added at the rear, and removal always happens from the front. This is the FIFO rule: first in, first out.
-
-For Heap: Priority Queue, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) insertion and extraction with O(1) peek.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Priority Queue example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

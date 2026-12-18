@@ -1,7 +1,7 @@
 {
   "chapterId": "big-theta",
   "title": "Big Theta",
-  "description": "Big Theta topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Definition, Tight Bound, Sandwich Rule and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 4,
   "tags": [
@@ -13,48 +13,48 @@
   "animationMappings": {
     "introduction": {
       "animationId": "big-theta-introduction",
-      "component": "BigThetaIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "definition": {
       "animationId": "big-theta-definition",
-      "component": "BigThetaDefinitionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "tight-bound": {
       "animationId": "big-theta-tight-bound",
-      "component": "BigThetaTightBoundAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "sandwich-rule": {
       "animationId": "big-theta-sandwich-rule",
-      "component": "BigThetaSandwichRuleAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "examples": {
       "animationId": "big-theta-examples",
-      "component": "BigThetaExamplesAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "choosing-notation": {
       "animationId": "big-theta-choosing-notation",
-      "component": "BigThetaChoosingNotationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "big-theta-practice",
-      "component": "BigThetaPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "big-theta-interview-questions",
-      "component": "BigThetaInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "big-theta-revision-summary",
-      "component": "BigThetaRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -62,7 +62,7 @@
       "lessonId": "big-theta.introduction",
       "chapter": "Big Theta",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Definition — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -75,15 +75,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-introduction",
-      "animationComponent": "BigThetaIntroductionAnimation",
-      "aiContext": "Big Theta / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Introduction — Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.",
+      "aiSummary": "Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "introduction",
@@ -100,8 +100,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -126,19 +126,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-introduction.py",
-          "code": "def big_theta_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "definition": {
       "lessonId": "big-theta.definition",
       "chapter": "Big Theta",
       "title": "Definition",
-      "summary": "Learn Definition in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -151,15 +145,15 @@
         "definition"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Definition clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Definition from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-definition",
-      "animationComponent": "BigThetaDefinitionAnimation",
-      "aiContext": "Big Theta / Definition: Learn Definition in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Definition lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Definition. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Definition — Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.",
+      "aiSummary": "Big Theta pins a cost between positive constant multiples of the same growth function for all sufficiently large inputs.",
+      "aiPromptContext": "Explain the worked example for Definition using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "definition",
@@ -176,8 +170,8 @@
           "definition"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) for 2n + 1",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -202,19 +196,13 @@
         "Dry-run Definition on two edge cases.",
         "Explain Definition complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-definition.py",
-          "code": "def big_theta_definition(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_definition([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "tight-bound": {
       "lessonId": "big-theta.tight-bound",
       "chapter": "Big Theta",
       "title": "Tight Bound",
-      "summary": "Learn Tight Bound in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A tight bound grows at the same rate as the measured work.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -226,15 +214,15 @@
         "tight-bound"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Tight Bound clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tight Bound from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-tight-bound",
-      "animationComponent": "BigThetaTightBoundAnimation",
-      "aiContext": "Big Theta / Tight Bound: Learn Tight Bound in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Tight Bound lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Tight Bound. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Tight Bound — A tight bound grows at the same rate as the measured work.",
+      "aiSummary": "A tight bound grows at the same rate as the measured work.",
+      "aiPromptContext": "Explain the worked example for Tight Bound using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "tight-bound",
@@ -250,8 +238,8 @@
           "tight-bound"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) time for a complete scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -276,19 +264,13 @@
         "Dry-run Tight Bound on two edge cases.",
         "Explain Tight Bound complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-tight-bound.py",
-          "code": "def big_theta_tight_bound(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_tight_bound([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "sandwich-rule": {
       "lessonId": "big-theta.sandwich-rule",
       "chapter": "Big Theta",
       "title": "Sandwich Rule",
-      "summary": "Learn Sandwich Rule in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The sandwich rule requires one threshold beyond which both inequalities hold.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -301,15 +283,15 @@
         "sandwich-rule"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Sandwich Rule clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Sandwich Rule from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-sandwich-rule",
-      "animationComponent": "BigThetaSandwichRuleAnimation",
-      "aiContext": "Big Theta / Sandwich Rule: Learn Sandwich Rule in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Sandwich Rule lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Sandwich Rule. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Sandwich Rule — The sandwich rule requires one threshold beyond which both inequalities hold.",
+      "aiSummary": "The sandwich rule requires one threshold beyond which both inequalities hold.",
+      "aiPromptContext": "Explain the worked example for Sandwich Rule using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "sandwich-rule",
@@ -326,8 +308,8 @@
           "sandwich-rule"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) for 2n + 2 beyond n = 2",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -352,19 +334,13 @@
         "Dry-run Sandwich Rule on two edge cases.",
         "Explain Sandwich Rule complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-sandwich-rule.py",
-          "code": "def big_theta_sandwich_rule(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_sandwich_rule([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "examples": {
       "lessonId": "big-theta.examples",
       "chapter": "Big Theta",
       "title": "Examples",
-      "summary": "Learn Examples in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -377,15 +353,15 @@
         "examples"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Examples clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-examples",
-      "animationComponent": "BigThetaExamplesAnimation",
-      "aiContext": "Big Theta / Examples: Learn Examples in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Examples lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Examples. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Examples — Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.",
+      "aiSummary": "Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "examples",
@@ -402,8 +378,8 @@
           "examples"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n²) time when every pair is processed",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -428,19 +404,13 @@
         "Dry-run Examples on two edge cases.",
         "Explain Examples complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-examples.py",
-          "code": "def big_theta_examples(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_examples([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "choosing-notation": {
       "lessonId": "big-theta.choosing-notation",
       "chapter": "Big Theta",
       "title": "Choosing Notation",
-      "summary": "Learn Choosing Notation in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Name the cost function first. Use Theta when you can justify both sides for that same function.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -453,15 +423,15 @@
         "choosing-notation"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Choosing Notation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Choosing Notation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-choosing-notation",
-      "animationComponent": "BigThetaChoosingNotationAnimation",
-      "aiContext": "Big Theta / Choosing Notation: Learn Choosing Notation in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Choosing Notation lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Choosing Notation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Choosing Notation — Name the cost function first. Use Theta when you can justify both sides for that same function.",
+      "aiSummary": "Name the cost function first. Use Theta when you can justify both sides for that same function.",
+      "aiPromptContext": "Explain the worked example for Choosing Notation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "choosing-notation",
@@ -478,8 +448,8 @@
           "choosing-notation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) for the worst-case cost of linear search",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -504,19 +474,13 @@
         "Dry-run Choosing Notation on two edge cases.",
         "Explain Choosing Notation complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-choosing-notation.py",
-          "code": "def big_theta_choosing_notation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_choosing_notation([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "big-theta.practice",
       "chapter": "Big Theta",
       "title": "Practice",
-      "summary": "Learn Practice in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Choosing Notation — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -529,15 +493,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Choosing Notation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-practice",
-      "animationComponent": "BigThetaPracticeAnimation",
-      "aiContext": "Big Theta / Practice: Learn Practice in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Practice — Name the cost function first. Use Theta when you can justify both sides for that same function.",
+      "aiSummary": "Name the cost function first. Use Theta when you can justify both sides for that same function.",
+      "aiPromptContext": "Explain the worked example for Choosing Notation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "practice",
@@ -554,8 +518,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) for the worst-case cost of linear search",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -580,19 +544,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-practice.py",
-          "code": "def big_theta_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "big-theta.interview-questions",
       "chapter": "Big Theta",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Examples — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -605,15 +563,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Examples from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-interview-questions",
-      "animationComponent": "BigThetaInterviewQuestionsAnimation",
-      "aiContext": "Big Theta / Interview Questions: Learn Interview Questions in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Interview Questions — Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.",
+      "aiSummary": "Visiting a full n-by-n grid gives both a lower and an upper bound of n² cell visits.",
+      "aiPromptContext": "Explain the worked example for Examples using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "interview-questions",
@@ -630,8 +588,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n²) time when every pair is processed",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -656,19 +614,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-interview-questions.py",
-          "code": "def big_theta_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "big-theta.revision-summary",
       "chapter": "Big Theta",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Big Theta with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Tight Bound — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -681,15 +633,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Big Theta: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tight Bound from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "big-theta-revision-summary",
-      "animationComponent": "BigThetaRevisionSummaryAnimation",
-      "aiContext": "Big Theta / Revision Summary: Learn Revision Summary in Big Theta with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Big Theta, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Big Theta: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Big Theta / Revision Summary — A tight bound grows at the same rate as the measured work.",
+      "aiSummary": "A tight bound grows at the same rate as the measured work.",
+      "aiPromptContext": "Explain the worked example for Tight Bound using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "big-theta",
         "lessonSlug": "revision-summary",
@@ -706,8 +658,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "Θ(n) time for a complete scan",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "big-theta/introduction"
       ],
@@ -732,13 +684,7 @@
         "Dry-run Revision Summary on two edge cases.",
         "Explain Revision Summary complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "big-theta-revision-summary.py",
-          "code": "def big_theta_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(big_theta_revision_summary([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     }
   }
 }

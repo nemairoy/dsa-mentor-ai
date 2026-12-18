@@ -1,7 +1,7 @@
 {
   "chapterId": "binary-tree",
   "title": "Binary Tree",
-  "description": "Binary Tree topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Node Structure, Preorder, Inorder and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "binary-tree-introduction",
-      "component": "BinaryTreeIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "node-structure": {
       "animationId": "binary-tree-node-structure",
-      "component": "BinaryTreeNodeStructureAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "preorder": {
       "animationId": "binary-tree-preorder",
-      "component": "BinaryTreePreorderAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "inorder": {
       "animationId": "binary-tree-inorder",
-      "component": "BinaryTreeInorderAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "postorder": {
       "animationId": "binary-tree-postorder",
-      "component": "BinaryTreePostorderAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "level-order": {
       "animationId": "binary-tree-level-order",
-      "component": "BinaryTreeLevelOrderAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "height-diameter": {
       "animationId": "binary-tree-height-diameter",
-      "component": "BinaryTreeHeightDiameterAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lowest-common-ancestor": {
       "animationId": "binary-tree-lowest-common-ancestor",
-      "component": "BinaryTreeLowestCommonAncestorAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "binary-tree-practice",
-      "component": "BinaryTreePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "binary-tree-interview-questions",
-      "component": "BinaryTreeInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "binary-tree-revision-summary",
-      "component": "BinaryTreeRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "binary-tree.introduction",
       "chapter": "Binary Tree",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Node Structure — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-introduction",
-      "animationComponent": "BinaryTreeIntroductionAnimation",
-      "aiContext": "Binary Tree / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Introduction — A binary node stores a value and separate left and right references.",
+      "aiSummary": "A binary node stores a value and separate left and right references.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) child access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-introduction.py",
-          "code": "def binary_tree_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "node-structure": {
       "lessonId": "binary-tree.node-structure",
       "chapter": "Binary Tree",
       "title": "Node Structure",
-      "summary": "Learn Node Structure in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A binary node stores a value and separate left and right references.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "node-structure"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Node Structure clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Node Structure from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-node-structure",
-      "animationComponent": "BinaryTreeNodeStructureAnimation",
-      "aiContext": "Binary Tree / Node Structure: Learn Node Structure in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Node Structure lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Node Structure. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Node Structure — A binary node stores a value and separate left and right references.",
+      "aiSummary": "A binary node stores a value and separate left and right references.",
+      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "node-structure",
@@ -186,8 +180,8 @@
           "node-structure"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) child access",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Node Structure on two edge cases.",
         "Explain Node Structure complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-node-structure.py",
-          "code": "def binary_tree_node_structure(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_node_structure([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "preorder": {
       "lessonId": "binary-tree.preorder",
       "chapter": "Binary Tree",
       "title": "Preorder",
-      "summary": "Learn Preorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Preorder processes the root, then the left subtree, then the right subtree.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "preorder"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Preorder clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Preorder from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-preorder",
-      "animationComponent": "BinaryTreePreorderAnimation",
-      "aiContext": "Binary Tree / Preorder: Learn Preorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Preorder lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Preorder. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Preorder — Preorder processes the root, then the left subtree, then the right subtree.",
+      "aiSummary": "Preorder processes the root, then the left subtree, then the right subtree.",
+      "aiPromptContext": "Explain the worked example for Preorder using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "preorder",
@@ -262,8 +250,8 @@
           "preorder"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-tree-preorder.py",
-          "code": "def binary_tree_preorder(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_preorder([3, 1, 4, 1, 5]))"
+          "filename": "preorder.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield node\n    yield from walk(left)\n    yield from walk(right)\nprint(*walk(8))  # 8 3 1 6 10"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "binary-tree.inorder",
       "chapter": "Binary Tree",
       "title": "Inorder",
-      "summary": "Learn Inorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Inorder processes the left subtree, then the node, then the right subtree.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "inorder"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Inorder clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Inorder from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-inorder",
-      "animationComponent": "BinaryTreeInorderAnimation",
-      "aiContext": "Binary Tree / Inorder: Learn Inorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Inorder lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Inorder. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Inorder — Inorder processes the left subtree, then the node, then the right subtree.",
+      "aiSummary": "Inorder processes the left subtree, then the node, then the right subtree.",
+      "aiPromptContext": "Explain the worked example for Inorder using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "inorder",
@@ -338,8 +326,8 @@
           "inorder"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -367,8 +355,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-tree-inorder.py",
-          "code": "def binary_tree_inorder(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_inorder([3, 1, 4, 1, 5]))"
+          "filename": "inorder.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield from walk(left)\n    yield node\n    yield from walk(right)\nprint(*walk(8))  # 1 3 6 8 10"
         }
       ]
     },
@@ -376,7 +364,7 @@
       "lessonId": "binary-tree.postorder",
       "chapter": "Binary Tree",
       "title": "Postorder",
-      "summary": "Learn Postorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Postorder finishes both child subtrees before processing their parent.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +377,15 @@
         "postorder"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Postorder clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Postorder from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-postorder",
-      "animationComponent": "BinaryTreePostorderAnimation",
-      "aiContext": "Binary Tree / Postorder: Learn Postorder in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Postorder lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Postorder. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Postorder — Postorder finishes both child subtrees before processing their parent.",
+      "aiSummary": "Postorder finishes both child subtrees before processing their parent.",
+      "aiPromptContext": "Explain the worked example for Postorder using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "postorder",
@@ -414,8 +402,8 @@
           "postorder"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -443,8 +431,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-tree-postorder.py",
-          "code": "def binary_tree_postorder(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_postorder([3, 1, 4, 1, 5]))"
+          "filename": "postorder.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield from walk(left)\n    yield from walk(right)\n    yield node\nprint(*walk(8))  # 1 6 3 10 8"
         }
       ]
     },
@@ -452,7 +440,7 @@
       "lessonId": "binary-tree.level-order",
       "chapter": "Binary Tree",
       "title": "Level Order",
-      "summary": "Learn Level Order in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Level order uses a queue with left children inserted before right children.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +453,15 @@
         "level-order"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Level Order clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Level Order from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-level-order",
-      "animationComponent": "BinaryTreeLevelOrderAnimation",
-      "aiContext": "Binary Tree / Level Order: Learn Level Order in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Level Order lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Level Order. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Level Order — Level order uses a queue with left children inserted before right children.",
+      "aiSummary": "Level order uses a queue with left children inserted before right children.",
+      "aiPromptContext": "Explain the worked example for Level Order using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "level-order",
@@ -490,8 +478,8 @@
           "level-order"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(w) queue space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -519,8 +507,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-tree-level-order.py",
-          "code": "def binary_tree_level_order(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_level_order([3, 1, 4, 1, 5]))"
+          "filename": "level-order.py",
+          "code": "from collections import deque\nchildren = {8: [3, 10], 3: [1, 6]}\nq, order = deque([8]), []\nwhile q:\n    node = q.popleft()\n    order.append(node)\n    q.extend(children.get(node, []))\nprint(order)  # [8, 3, 10, 1, 6]"
         }
       ]
     },
@@ -528,7 +516,7 @@
       "lessonId": "binary-tree.height-diameter",
       "chapter": "Binary Tree",
       "title": "Height Diameter",
-      "summary": "Learn Height Diameter in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +529,15 @@
         "height-diameter"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Height Diameter clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Height Diameter from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-height-diameter",
-      "animationComponent": "BinaryTreeHeightDiameterAnimation",
-      "aiContext": "Binary Tree / Height Diameter: Learn Height Diameter in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Height Diameter lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Height Diameter. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Height Diameter — Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.",
+      "aiSummary": "Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.",
+      "aiPromptContext": "Explain the worked example for Height Diameter using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "height-diameter",
@@ -566,8 +554,8 @@
           "height-diameter"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -592,19 +580,13 @@
         "Dry-run Height Diameter on two edge cases.",
         "Explain Height Diameter complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-height-diameter.py",
-          "code": "def binary_tree_height_diameter(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_height_diameter([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "lowest-common-ancestor": {
       "lessonId": "binary-tree.lowest-common-ancestor",
       "chapter": "Binary Tree",
       "title": "Lowest Common Ancestor",
-      "summary": "Learn Lowest Common Ancestor in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +599,15 @@
         "lowest-common-ancestor"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Lowest Common Ancestor clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lowest Common Ancestor from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-lowest-common-ancestor",
-      "animationComponent": "BinaryTreeLowestCommonAncestorAnimation",
-      "aiContext": "Binary Tree / Lowest Common Ancestor: Learn Lowest Common Ancestor in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Lowest Common Ancestor lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Lowest Common Ancestor. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Lowest Common Ancestor — The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.",
+      "aiSummary": "The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.",
+      "aiPromptContext": "Explain the worked example for Lowest Common Ancestor using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "lowest-common-ancestor",
@@ -642,8 +624,8 @@
           "lowest-common-ancestor"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -668,19 +650,13 @@
         "Dry-run Lowest Common Ancestor on two edge cases.",
         "Explain Lowest Common Ancestor complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-lowest-common-ancestor.py",
-          "code": "def binary_tree_lowest_common_ancestor(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_lowest_common_ancestor([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "binary-tree.practice",
       "chapter": "Binary Tree",
       "title": "Practice",
-      "summary": "Learn Practice in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Lowest Common Ancestor — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +669,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lowest Common Ancestor from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-practice",
-      "animationComponent": "BinaryTreePracticeAnimation",
-      "aiContext": "Binary Tree / Practice: Learn Practice in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Practice — The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.",
+      "aiSummary": "The lowest common ancestor is the deepest node containing both targets in its subtree, including itself.",
+      "aiPromptContext": "Explain the worked example for Lowest Common Ancestor using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "practice",
@@ -718,8 +694,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -744,19 +720,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-practice.py",
-          "code": "def binary_tree_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "binary-tree.interview-questions",
       "chapter": "Binary Tree",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Height Diameter — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +739,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Height Diameter from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-interview-questions",
-      "animationComponent": "BinaryTreeInterviewQuestionsAnimation",
-      "aiContext": "Binary Tree / Interview Questions: Learn Interview Questions in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Interview Questions — Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.",
+      "aiSummary": "Height follows one downward path. Diameter is the longest path between any pair of nodes, measured here in edges.",
+      "aiPromptContext": "Explain the worked example for Height Diameter using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "interview-questions",
@@ -794,8 +764,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -820,19 +790,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-tree-interview-questions.py",
-          "code": "def binary_tree_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "binary-tree.revision-summary",
       "chapter": "Binary Tree",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Binary Tree with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Preorder — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +809,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Binary Tree: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Preorder from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "binary-tree-revision-summary",
-      "animationComponent": "BinaryTreeRevisionSummaryAnimation",
-      "aiContext": "Binary Tree / Revision Summary: Learn Revision Summary in Binary Tree with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Binary Tree, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Binary Tree: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Binary Tree / Revision Summary — Preorder processes the root, then the left subtree, then the right subtree.",
+      "aiSummary": "Preorder processes the root, then the left subtree, then the right subtree.",
+      "aiPromptContext": "Explain the worked example for Preorder using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "binary-tree",
         "lessonSlug": "revision-summary",
@@ -870,8 +834,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(h) stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "binary-tree/introduction"
       ],
@@ -899,8 +863,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "binary-tree-revision-summary.py",
-          "code": "def binary_tree_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(binary_tree_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "preorder.py",
+          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield node\n    yield from walk(left)\n    yield from walk(right)\nprint(*walk(8))  # 8 3 1 6 10"
         }
       ]
     }

@@ -1,49 +1,31 @@
-# Backtracking: Introduction
+# Backtracking — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Backtracking. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Backtracking: Introduction before writing code.
+Backtracking makes a choice, checks constraints and undoes it before trying the next option.
 
-Input: `nums = [1, 2]`
+## Worked example
 
-1. At each value, make a choice: include it or skip it.
-2. For value 1, branch into paths with 1 and without 1.
-3. For value 2, again branch into include and skip.
-4. When index reaches the end, store the current path as one answer.
-5. The generated subsets are [], [1], [2], and [1, 2].
+1. Build a two-letter string using A and B without repetition. <!--3d tree *∅ A B AA AB-->
+2. Choose A. A second A violates the constraint, so skip AA. <!--3d tree ∅ *A B ~AA AB-->
+3. Choose B instead. AB meets the goal. Undo both choices to explore the B branch. <!--3d tree ∅ +A B ~AA +AB-->
 
-## Python code
+## Cost
 
-```python
-def backtracking_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(bᵈ) candidate visits in a full tree of branching factor b and depth d.
 
-print(backtracking_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Recursion is a chain of smaller pending calls. Backtracking adds one more idea: after exploring one choice, undo it before trying the next choice. The base case tells when a complete answer is ready.
-
-For Backtracking: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Subsets — Each input element has two possible decisions, include it or leave it out.
+- Permutations — A permutation uses every element once. Each level chooses the next unused element.
+- Combination Sum — With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.
+- N Queens — Place one queen per row while excluding used columns and both diagonals.
+- Sudoku Solver — A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.
+- Pruning — Pruning is safe only when no continuation of a partial choice can meet the goal.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Choice Constraint Goal example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

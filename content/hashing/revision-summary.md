@@ -1,49 +1,32 @@
-# Hashing: Revision Summary
+# Hashing — Revision Summary
 
-## Goal
-Learn Revision Summary in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Hashing: Revision Summary before writing code.
+A hash table combines bucket selection with a key equality check.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Insert key 6 in bucket 1 using modulo 5. <!--3d row · *6 · · ·-->
+2. Insert 8 in bucket 3. <!--3d row · 6 · *8 ·-->
+3. Looking up 6 goes directly to bucket 1, where the key matches. <!--3d row · +6 · 8 ·-->
 
-## Python code
+## Cost
 
-```python
-def hashing_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) expected lookup and O(n) worst case.
 
-print(hashing_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Hashing: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A hash function maps a key to a bucket. It need not give every key a unique location.
+- A hash table combines bucket selection with a key equality check.
+- A collision occurs when different keys choose the same initial bucket.
+- Separate chaining keeps colliding entries in a list attached to one bucket.
+- Open addressing keeps keys in the table itself and follows a repeatable probe sequence.
+- A frequency map records how many times each key has appeared.
+- A set represents membership. Checking before insertion detects the first repeated item.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Hash Table example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

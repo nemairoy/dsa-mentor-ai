@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const parsed = await parseJsonRequest(request, bodySchema);
   if (!parsed.success) return parsed.response;
   const body = parsed.data;
-  const animation = animationIntentResolver.resolve(body.query);
+  const animation = await animationIntentResolver.resolve(body.query);
 
   if (!animation) {
     return NextResponse.json({ animation: null });

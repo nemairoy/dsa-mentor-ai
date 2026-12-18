@@ -1,49 +1,43 @@
-# Binary Search Tree: Revision Summary
+# Binary Search Tree — Revision Summary
 
-## Goal
-Learn Revision Summary in Binary Search Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Binary Search Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Binary Search Tree: Revision Summary before writing code.
+Each comparison selects the only BST subtree that could contain the target.
 
-Input: `items = [4, 2, 7, 9], target = 7`
+## Worked example
 
-1. Start at the first valid candidate position.
-2. Check 4: it is not equal to target 7, so continue searching.
-3. Check 2: it is also not equal to 7, so continue.
-4. Check 7: it matches the target, so the search can stop successfully.
-5. The answer is the position or value where the target was found, depending on the problem statement.
+1. Search for 6. It is below 8, so move left. <!--3d tree *8 3 10 1 6-->
+2. Six exceeds 3, so move right. <!--3d tree 8 *3 ~10 1 6-->
+3. The key matches 6. Stop after three comparisons. <!--3d tree 8 3 ~10 ~1 +6-->
 
-## Python code
+## Python example
 
 ```python
-def binary_search_tree_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(binary_search_tree_revision_summary([3, 1, 4, 1, 5]))
+tree = {8: (3, 10), 3: (1, 6)}
+node, target = 8, 6
+while node is not None and node != target:
+    left, right = tree.get(node, (None, None))
+    node = left if target < node else right
+print(node)  # 6
 ```
 
-## Explanation
-Search problems are about proving one of two things: either the target exists at a valid position, or every possible position has been checked or safely discarded. In linear search, we check one value after another. In binary search, we can discard half only because sorted order proves the target cannot be there. Never skip a candidate unless the rule proves it is impossible.
+## Cost
 
-For Binary Search Tree: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(h) time and O(1) iterative space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.
+- Each comparison selects the only BST subtree that could contain the target.
+- Insertion follows a search path until it finds an empty child slot.
+- Delete a two-child node by replacing it with its inorder successor and removing the original successor.
+- Inorder yields ascending values because the entire left subtree precedes each root.
+- Floor is the largest key at most the target. Ceiling is the smallest key at least the target.
+- Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Search example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

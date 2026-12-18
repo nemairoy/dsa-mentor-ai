@@ -1,49 +1,30 @@
-# Greedy: Introduction
+# Greedy — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Greedy. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Greedy: Introduction before writing code.
+A greedy rule needs a proof that its local decision preserves an optimal solution.
 
-Input: `[3, 1, 4]`
+## Worked example
 
-1. Read the problem and identify the expected output.
-2. Write the state you need to track before coding.
-3. Process one value at a time using the lesson rule.
-4. Update the state after every step.
-5. Compare the final state with the expected answer and test edge cases.
+1. Choose the interval finishing first, [1, 3). <!--3d row *1–3 2–6 3–5-->
+2. The long interval overlaps it. The interval starting at 3 remains compatible. <!--3d row +1–3 ~2–6 *3–5-->
+3. Two intervals fit. Replacing a later first finish by an earlier one cannot reduce future options. <!--3d row +1–3 ~2–6 +3–5-->
 
-## Python code
+## Cost
 
-```python
-def greedy_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n log n) time to sort and O(n) time to scan.
 
-print(greedy_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Every DSA lesson should be learned by dry-running a small input. The final answer matters, but the reason behind each state update matters more. If you can explain the state before and after every step, you are ready to code it.
-
-For Greedy: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Activity Selection — Select the maximum number of non-overlapping activities by increasing finish time.
+- Fractional Knapsack — When items can be divided, taking the highest value per unit weight first maximizes value.
+- Interval Scheduling — For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.
+- Huffman Coding — Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.
+- Proof Strategy — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Greedy Choice Property example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

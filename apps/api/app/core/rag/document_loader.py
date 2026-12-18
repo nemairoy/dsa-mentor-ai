@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -43,7 +44,7 @@ class ContentDocumentLoader:
             for lesson_ref in chapter_ref["lessons"]:
                 lesson = metadata["lessons"][lesson_ref["slug"]]
                 markdown_path = chapter_dir / f"{lesson_ref['slug']}.md"
-                markdown = markdown_path.read_text(encoding="utf-8")
+                markdown = re.sub(r" *<!--3d [^<>]+-->", "", markdown_path.read_text(encoding="utf-8"))
 
                 documents.append(
                     LessonDocument(

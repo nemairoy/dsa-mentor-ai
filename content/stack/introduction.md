@@ -1,49 +1,41 @@
-# Stack: Introduction
+# Stack — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Stack. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Stack: Introduction before writing code.
+A stack removes the most recently inserted item first.
 
-Input: `[3, 1, 4, 1, 5]`
+## Worked example
 
-1. Start with an empty stack: [].
-2. Push 3 first, so the stack becomes [3] and top is 3.
-3. Push 1, then 4, then 1, then 5. Each new value is placed above the previous top.
-4. After all pushes the stack is [3, 1, 4, 1, 5], where 3 is the oldest value and 5 is the top.
-5. Because stack follows LIFO, popping removes values in this order: 5, 1, 4, 1, 3.
+1. Push A onto the empty stack. <!--3d stack *A-->
+2. Push B above A. B is now accessible first. <!--3d stack A *B-->
+3. Push C to cover B. <!--3d stack A B *C-->
+4. Pop C. B becomes the top again. <!--3d stack A +B-->
 
-## Python code
+## Python example
 
 ```python
-def stack_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(stack_introduction([3, 1, 4, 1, 5]))
+stack = ["A", "B"]
+stack.append("C")
+print(stack.pop(), stack[-1])  # C B
 ```
 
-## Explanation
-A stack behaves like plates kept one above another. The first inserted value stays at the bottom, and every later value sits on top of it. In the example, 3 enters first, then 1, 4, 1, and finally 5. Since 5 was inserted last, it must be removed first. This is the core LIFO rule: last in, first out. If this trace is still unclear, open the AI Tutor and ask it to dry-run the same stack step by step.
+## Cost
 
-For Stack: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(1) per linked-stack operation.
 
-## Complexity
-- Time: O(1) for push, pop, peek, and is-empty.
-- Space: O(n) for n stored items.
+## What comes next
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Push — Push writes one item above the current top.
+- Pop — Pop returns the current top and decreases the size. Check for an empty stack first.
+- Peek — Peek reads the top without removing anything.
+- Is Empty — An empty stack has size zero. The value zero itself is a valid element.
+- Implementation Array — An array-backed stack tracks a boundary between live elements and free slots.
+- Implementation Linked List — A linked stack stores its top at the head, so no tail scan is needed.
+- Monotonic Stack — A decreasing stack keeps unresolved values until a larger value arrives.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Lifo Model example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

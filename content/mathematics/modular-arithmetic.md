@@ -1,49 +1,20 @@
-# Mathematics: Modular Arithmetic
+# Mathematics — Modular Arithmetic
 
-## Goal
-Learn Modular Arithmetic in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Modular Arithmetic is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Modular arithmetic groups integers by their remainder after division by a positive modulus.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Modular Arithmetic before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Compute (8 + 9) mod 5. <!--3d row *8 *9 5-->
+2. Reduce both operands first to get 3 and 4. <!--3d row *3 *4 5-->
+3. Seven leaves remainder 2, the same as 17 modulo 5. <!--3d row 7 +2-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+## Cost
 
-## Python code
-
-```python
-def mathematics_modular_arithmetic(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(mathematics_modular_arithmetic([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
-
-For Mathematics: Modular Arithmetic, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(1) per operation for fixed-width integers within range.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Modular Arithmetic example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

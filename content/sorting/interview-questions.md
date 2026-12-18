@@ -1,49 +1,42 @@
-# Sorting: Interview Questions
+# Sorting — Interview Questions
 
-## Goal
-Learn Interview Questions in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Sorting: Interview Questions before writing code.
+Least-significant-digit radix sort groups by each digit using stable passes.
 
-Input: `[5, 2, 4, 1]`
+## Worked example
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
+1. Inspect the units digits 1, 3, 2 and 3. <!--3d row *21 *13 *12 *23-->
+2. Order by units. The tie between 13 and 23 keeps their input order. <!--3d row +21 +12 *13 *23-->
+3. Order by tens, keeping each group stable. The earlier units ordering breaks ties. <!--3d row +12 +13 +21 +23-->
 
-## Python code
+## Python example
 
 ```python
-def sorting_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_interview_questions([3, 1, 4, 1, 5]))
+a = [21, 13, 12, 23]
+place = 1
+while max(a) >= place:
+    buckets = [[] for _ in range(10)]
+    for x in a:
+        buckets[x // place % 10].append(x)
+    a = [x for bucket in buckets for x in bucket]
+    place *= 10
+print(a)  # [12, 13, 21, 23]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(d(n + b)) time and O(n + b) space for d digits in base b.
 
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
+## Interview prompts
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Radix Sort?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Radix Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,24 @@
-# Sorting: Bubble Sort
+# Sorting — Bubble Sort
 
-## Goal
-Understand Bubble Sort from the ground up: what it compares, why it swaps, how one pass fixes one value, how to dry-run it, and why the algorithm is simple but slow for large inputs.
+## Key idea
 
-## Theory
 Bubble Sort is a sorting algorithm that repeatedly compares two neighboring values. If the left value is greater than the right value, the two values are swapped. This small local rule is repeated from left to right.
 
 Think of lining students up by height. You are only allowed to compare two students standing next to each other. If the taller student is standing before the shorter student, they swap positions. After enough neighbor swaps, the tallest student reaches the far right. Bubble Sort does the same thing with numbers.
 
 The important idea is the sorted boundary. After the first full pass, the largest value is fixed at the end. After the second pass, the two largest values are fixed at the end. The algorithm keeps shrinking the unsorted part until the whole list is sorted.
 
-## Step-by-step dry run
-Sort `[5, 1, 4, 2]` in ascending order.
+## Worked example
 
-### Pass 1
-The unsorted part is `[5, 1, 4, 2]`.
+1. Start the first pass. Five exceeds one, so swap the neighbors. <!--3d bars *5 *1 4 2-->
+2. Five has moved right. Compare it with 4 and swap again. <!--3d bars 1 *5 *4 2-->
+3. Five exceeds 2. Swap once more to finish this pass. <!--3d bars 1 4 *5 *2-->
+4. Five is fixed. Begin the next pass with 1 and 4, already in order. <!--3d bars *1 *4 2 +5-->
+5. Four exceeds 2. Exchange them to finish the second pass. <!--3d bars 1 *4 *2 +5-->
+6. Compare 1 and 2 on the last pass. They need no swap. <!--3d bars *1 *2 +4 +5-->
+7. The pass made no swaps. Every neighboring pair is ordered. <!--3d bars +1 +2 +4 +5-->
 
-1. Compare `5` and `1`. Since `5 > 1`, swap them.
-   Result: `[1, 5, 4, 2]`
-2. Compare `5` and `4`. Since `5 > 4`, swap them.
-   Result: `[1, 4, 5, 2]`
-3. Compare `5` and `2`. Since `5 > 2`, swap them.
-   Result: `[1, 4, 2, 5]`
-
-Now `5` is fixed at the last position.
-
-### Pass 2
-The sorted part is `[5]`, so we only work on `[1, 4, 2]`.
-
-1. Compare `1` and `4`. They are already in correct order, so no swap.
-   Result: `[1, 4, 2, 5]`
-2. Compare `4` and `2`. Since `4 > 2`, swap them.
-   Result: `[1, 2, 4, 5]`
-
-Now `4` is fixed before `5`.
-
-### Pass 3
-Only `[1, 2]` is left to check.
-
-1. Compare `1` and `2`. They are already in correct order.
-   Result: `[1, 2, 4, 5]`
-
-The array is sorted because every neighboring pair is in ascending order.
-
-## Python code
+## Python example
 
 ```python
 def bubble_sort(items):
@@ -62,6 +37,7 @@ def bubble_sort(items):
             break
 
     return values
+print(bubble_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]
 ```
 
 ## Explanation
@@ -75,7 +51,7 @@ The `swapped` flag is an optimization. If one full pass makes no swap, the list 
 - Best time: `O(n)` when the list is already sorted and the no-swap optimization stops after one pass.
 - Average time: `O(n^2)` because many neighboring pairs may need to be checked again and again.
 - Worst time: `O(n^2)` when the list is reversed.
-- Space: `O(1)` extra space for an in-place version because only a few variables are needed.
+- Space: `O(n)` for the copy shown here. Sorting the original list instead takes `O(1)` auxiliary space.
 
 ## Common mistakes
 - Comparing non-adjacent values instead of neighboring values.

@@ -1,49 +1,36 @@
-# Arrays: Two Pointer
+# Arrays — Two Pointer
 
-## Goal
-Learn Two Pointer in Arrays with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Two Pointer is a focused part of Arrays. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+In a sorted array, the two end values tell us which pointer can safely move.
 
-## Step-by-step example
-Use this trace to understand Arrays: Two Pointer before writing code.
+## Worked example
 
-Input: `[3, 1, 4, 1, 5]`
+1. Find a pair summing to 11. The endpoints sum to 13. <!--3d row *1 3 5 8 *12-->
+2. Even the smallest partner was too large for 12. Drop 12. Now 1 + 8 = 9. <!--3d row *1 3 5 *8 ~12-->
+3. Drop 1 because its largest remaining partner falls short. Three and eight reach 11. <!--3d row ~1 +3 5 +8 ~12-->
 
-1. Start from index 0 and read the value 3.
-2. Keep a running answer. For maximum, current max starts as 3.
-3. Read 1: max stays 3. Read 4: max becomes 4.
-4. Read 1: max stays 4. Read 5: max becomes 5.
-5. After the last index, the running answer is final because every value was checked once.
-
-## Python code
+## Python example
 
 ```python
-def arrays_two_pointer(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(arrays_two_pointer([3, 1, 4, 1, 5]))
+def find_pair(items, target):
+    left, right = 0, len(items) - 1
+    while left < right:
+        total = items[left] + items[right]
+        if total == target:
+            return items[left], items[right]
+        if total < target:
+            left += 1
+        else:
+            right -= 1
+print(find_pair([1, 3, 5, 8, 12], 11))  # (3, 8)
 ```
 
-## Explanation
-Array problems usually become simple when you write both index and value. The index tells where you are, and the running answer tells what you have learned so far. For [3, 1, 4, 1, 5], the maximum changes only when a larger value appears: 3 to 4 to 5.
+## Cost
 
-For Arrays: Two Pointer, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) extra space on sorted input.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Two Pointer example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

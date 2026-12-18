@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 const actions: Array<{ feature: AiFeature; label: string; prompt: string }> = [
   { feature: "explain_lesson", label: "Explain again", prompt: "Explain this topic again in simple words." },
   { feature: "summary", label: "Simplify", prompt: "Simplify this topic for a beginner." },
-  { feature: "revision_notes", label: "Real example", prompt: "Give me a real-world example for this topic." },
+  { feature: "follow_up", label: "Real example", prompt: "Give me a real-world example for this topic." },
   { feature: "mcq_quiz", label: "Quiz", prompt: "Generate a short quiz for this topic." },
   { feature: "flashcards", label: "Flashcards", prompt: "Generate flashcards for this topic." },
-  { feature: "interview_questions", label: "Compare", prompt: "Compare this topic with related algorithms or patterns." },
+  { feature: "follow_up", label: "Compare", prompt: "Compare this topic with related algorithms or patterns." },
 ];
 
 type ChatMessage = {

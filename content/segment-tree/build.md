@@ -1,49 +1,31 @@
-# Segment Tree: Build
+# Segment Tree — Build
 
-## Goal
-Learn Build in Segment Tree with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Build is a focused part of Segment Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A sum segment tree stores input values in leaves and range sums in parents.
 
-## Step-by-step example
-Use this trace to understand Segment Tree: Build before writing code.
+## Worked example
 
-Input: `nums = [2, 1, 5, 3], query sum [1, 3]`
+1. Initialize the four leaves from the array. <!--3d tree · · · *2 *1 *5 *3-->
+2. Add adjacent pairs to get 3 and 8. <!--3d tree · *3 *8 +2 +1 +5 +3-->
+3. Combine both halves to obtain 11 for the entire interval. <!--3d tree +11 +3 +8 2 1 5 3-->
 
-1. Each tree node represents a range of indexes.
-2. Build leaves from individual array values.
-3. Build parent nodes by combining child range answers.
-4. For query [1, 3], collect only ranges fully inside the query.
-5. Combine collected range answers to get the final result.
-
-## Python code
+## Python example
 
 ```python
-def segment_tree_build(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(segment_tree_build([3, 1, 4, 1, 5]))
+values = [2, 1, 5, 3]
+n = len(values)
+tree = [0] * n + values
+for i in range(n - 1, 0, -1):
+    tree[i] = tree[2*i] + tree[2*i+1]
+print(tree[1])  # 11
 ```
 
-## Explanation
-Segment tree and Fenwick tree problems become clear when every stored value has a range meaning. Query is fast because large precomputed ranges can be reused instead of scanning every element again.
+## Cost
 
-For Segment Tree: Build, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(n) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Build example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

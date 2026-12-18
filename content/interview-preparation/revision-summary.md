@@ -1,49 +1,31 @@
-# Interview Preparation: Revision Summary
+# Interview Preparation — Revision Summary
 
-## Goal
-Learn Revision Summary in Interview Preparation with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Interview Preparation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Interview Preparation: Revision Summary before writing code.
+Improve a brute-force pair search by storing information from earlier elements.
 
-Input: `problem statement with constraints`
+## Worked example
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+1. To find a sum of 9, a nested loop would try each possible pair. <!--3d row *2 7 11 15-->
+2. Store 2. On reaching 7, look up the complement 9 − 7. <!--3d row +2 *7 11 15-->
+3. The earlier 2 completes the pair. A set avoids rescanning the prefix. <!--3d row +2 +7 ~11 ~15-->
 
-## Python code
+## Cost
 
-```python
-def interview_preparation_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) expected time and O(n) space with a hash set.
 
-print(interview_preparation_revision_summary([3, 1, 4, 1, 5]))
-```
+## Review the chapter
 
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
-
-For Interview Preparation: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Ask what the output means before choosing an algorithm, especially when several answers are possible.
+- Improve a brute-force pair search by storing information from earlier elements.
+- Describe what remains true after each iteration so the reasoning can be checked aloud.
+- A dry run records the input and variables after each operation to expose the first incorrect update.
+- Choose tests that force different branches, especially boundaries and repeated values.
+- A mock interview should connect the contract, reasoning and tests to one concrete solution.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Brute Force To Optimal example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -17,10 +17,10 @@ export default async function VisualizationsPage() {
   return (
     <>
       <PageHeader
-        title="Visualizations"
-        description="Static DSA concept pictures for quickly understanding each topic before practice."
+        title="3D visualizations"
+        description="Rotate each 3D example, predict the next move and check your reasoning step by step."
       />
-      <AnimationCardGrid animations={animationRegistry.list()} />
+      <AnimationCardGrid animations={await animationRegistry.list()} />
     </>
   );
 }

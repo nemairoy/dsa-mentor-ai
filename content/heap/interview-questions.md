@@ -1,49 +1,28 @@
-# Heap: Interview Questions
+# Heap — Interview Questions
 
-## Goal
-Learn Interview Questions in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Interview Questions is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Explain your choice aloud. What condition makes each move safe, and when would it fail?
 
-## Step-by-step example
-Use this trace to understand Heap: Interview Questions before writing code.
+A priority queue serves the most urgent entry first. Here smaller numbers are more urgent.
 
-Input: `insert 2 into heap [3, 5, 7]`
+## Worked example
 
-1. Put the new value in the next open position to keep the tree complete.
-2. Compare the new value with its parent.
-3. If heap property is broken, swap upward.
-4. Continue until parent order is correct or the value reaches root.
-5. Now both complete-tree shape and heap property are valid.
+1. Priority 2 is served before 4 or 5. <!--3d tree *2 5 4-->
+2. A new priority 1 arrives at the next free leaf. <!--3d tree 2 5 4 *1-->
+3. Sift 1 past 5 and 2. It becomes the next item to serve. <!--3d tree +1 +2 4 +5-->
 
-## Python code
+## Cost
 
-```python
-def heap_interview_questions(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(log n) insertion and extraction with O(1) peek.
 
-print(heap_interview_questions([3, 1, 4, 1, 5]))
-```
+## Interview prompts
 
-## Explanation
-A heap has two rules at the same time: shape and priority. The shape says the tree must stay complete. The priority says the smallest or largest value must stay near the root. Insert fixes priority by bubbling the value upward.
-
-For Heap: Interview Questions, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- What would you check before applying Priority Queue?
+- What changes if the input doubles?
+- Which assumption would you test first?
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Priority Queue example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

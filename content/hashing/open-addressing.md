@@ -1,49 +1,21 @@
-# Hashing: Open Addressing
+# Hashing — Open Addressing
 
-## Goal
-Learn Open Addressing in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Open Addressing is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Open addressing keeps keys in the table itself and follows a repeatable probe sequence.
 
-## Step-by-step example
-Use this trace to understand Hashing: Open Addressing before writing code.
+## Worked example
 
-Input: `[4, 2, 7, 2]`
+1. Key 9 occupies slot 4 in a five-slot table. <!--3d row · · · · *9-->
+2. Key 14 collides at 4 and wraps to slot 0. <!--3d row *14 · · · 9-->
+3. Key 19 finds both slots occupied, so it advances to slot 1. <!--3d row 14 *19 · · 9-->
+4. Deleting 9 leaves a tombstone. Stopping at that marker would hide 14 and 19. <!--3d row +14 +19 · · ~×-->
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+## Cost
 
-## Python code
-
-```python
-def hashing_open_addressing(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_open_addressing([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
-
-For Hashing: Open Addressing, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) worst-case probes and O(1) extra space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Open Addressing example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

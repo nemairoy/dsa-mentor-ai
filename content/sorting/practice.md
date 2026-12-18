@@ -1,49 +1,30 @@
-# Sorting: Practice
+# Sorting — Practice
 
-## Goal
-Learn Practice in Sorting with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Sorting. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Sorting: Practice before writing code.
+Stability preserves the order of equal keys. In-place describes memory usage, a separate property.
 
-Input: `[5, 2, 4, 1]`
+## Worked example
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
+1. Two records have key 2. Record a starts before b. <!--3d row *2a 1 *2b-->
+2. Insert the smaller key 1 before both equal keys by shifting 2a right. <!--3d row 2a *1 2b-->
+3. Record a still precedes b. This insertion used one saved key and preserved stability. <!--3d row +1 +2a +2b-->
 
-## Python code
+## Python example
 
 ```python
-def sorting_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(sorting_practice([3, 1, 4, 1, 5]))
+records = [(2, "a"), (1, "x"), (2, "b")]
+records.sort(key=lambda record: record[0])
+print(records)  # [(1, 'x'), (2, 'a'), (2, 'b')]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Sorting: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: O(n^2) for elementary comparison sorts unless noted.
-- Space: O(1) auxiliary space for in-place versions.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) extra space for a typical buffered merge, O(1) for in-place insertion.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Stability And In Place example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

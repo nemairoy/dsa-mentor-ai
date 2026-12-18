@@ -1,7 +1,7 @@
 {
   "chapterId": "stack",
   "title": "Stack",
-  "description": "Stack topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Lifo Model, Push, Pop and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,63 +13,63 @@
   "animationMappings": {
     "introduction": {
       "animationId": "stack-introduction",
-      "component": "StackIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "lifo-model": {
       "animationId": "stack-lifo-model",
-      "component": "StackLifoModelAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "push": {
       "animationId": "stack-push",
-      "component": "StackPushAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "pop": {
       "animationId": "stack-pop",
-      "component": "StackPopAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "peek": {
       "animationId": "stack-peek",
-      "component": "StackPeekAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "is-empty": {
       "animationId": "stack-is-empty",
-      "component": "StackIsEmptyAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "implementation-array": {
       "animationId": "stack-implementation-array",
-      "component": "StackImplementationArrayAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "implementation-linked-list": {
       "animationId": "stack-implementation-linked-list",
-      "component": "StackImplementationLinkedListAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "monotonic-stack": {
       "animationId": "stack-monotonic-stack",
-      "component": "StackMonotonicStackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "stack-practice",
-      "component": "StackPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "stack-interview-questions",
-      "component": "StackInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "stack-revision-summary",
-      "component": "StackRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -77,7 +77,7 @@
       "lessonId": "stack.introduction",
       "chapter": "Stack",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Lifo Model — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -90,15 +90,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Stack: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lifo Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-introduction",
-      "animationComponent": "StackIntroductionAnimation",
-      "aiContext": "Stack / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Introduction — A stack removes the most recently inserted item first.",
+      "aiSummary": "A stack removes the most recently inserted item first.",
+      "aiPromptContext": "Explain the worked example for Lifo Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "introduction",
@@ -115,8 +115,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) per linked-stack operation",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -144,8 +144,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-introduction.py",
-          "code": "def stack_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_introduction([3, 1, 4, 1, 5]))"
+          "filename": "lifo-model.py",
+          "code": "stack = [\"A\", \"B\"]\nstack.append(\"C\")\nprint(stack.pop(), stack[-1])  # C B"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "lessonId": "stack.lifo-model",
       "chapter": "Stack",
       "title": "Lifo Model",
-      "summary": "Learn Lifo Model in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A stack removes the most recently inserted item first.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -166,15 +166,15 @@
         "lifo-model"
       ],
       "learningObjectives": [
-        "Explain Stack: Lifo Model clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Lifo Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-lifo-model",
-      "animationComponent": "StackLifoModelAnimation",
-      "aiContext": "Stack / Lifo Model: Learn Lifo Model in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Lifo Model lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Lifo Model. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Lifo Model — A stack removes the most recently inserted item first.",
+      "aiSummary": "A stack removes the most recently inserted item first.",
+      "aiPromptContext": "Explain the worked example for Lifo Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "lifo-model",
@@ -191,8 +191,8 @@
           "lifo-model"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) per linked-stack operation",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -220,8 +220,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-lifo-model.py",
-          "code": "def stack_lifo_model(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_lifo_model([3, 1, 4, 1, 5]))"
+          "filename": "lifo-model.py",
+          "code": "stack = [\"A\", \"B\"]\nstack.append(\"C\")\nprint(stack.pop(), stack[-1])  # C B"
         }
       ]
     },
@@ -229,7 +229,7 @@
       "lessonId": "stack.push",
       "chapter": "Stack",
       "title": "Push",
-      "summary": "Learn Push in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Push writes one item above the current top.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -242,15 +242,15 @@
         "push"
       ],
       "learningObjectives": [
-        "Explain Stack: Push clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Push from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-push",
-      "animationComponent": "StackPushAnimation",
-      "aiContext": "Stack / Push: Learn Push in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Push lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Push. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Push — Push writes one item above the current top.",
+      "aiSummary": "Push writes one item above the current top.",
+      "aiPromptContext": "Explain the worked example for Push using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "push",
@@ -267,8 +267,8 @@
           "push"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) amortized time for a dynamic array",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -296,8 +296,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-push.py",
-          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\nstack = Stack()\nstack.push(10)\nstack.push(20)\nprint(stack.items)"
+          "filename": "push.py",
+          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\nstack = Stack()\nstack.push(10)\nstack.push(20)\nstack.push(30)\nprint(stack.items)  # [10, 20, 30]"
         }
       ]
     },
@@ -305,7 +305,7 @@
       "lessonId": "stack.pop",
       "chapter": "Stack",
       "title": "Pop",
-      "summary": "Learn Pop in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Pop returns the current top and decreases the size. Check for an empty stack first.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -318,15 +318,15 @@
         "pop"
       ],
       "learningObjectives": [
-        "Explain Stack: Pop clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Pop from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-pop",
-      "animationComponent": "StackPopAnimation",
-      "aiContext": "Stack / Pop: Learn Pop in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Pop lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Pop. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Pop — Pop returns the current top and decreases the size. Check for an empty stack first.",
+      "aiSummary": "Pop returns the current top and decreases the size. Check for an empty stack first.",
+      "aiPromptContext": "Explain the worked example for Pop using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "pop",
@@ -343,8 +343,8 @@
           "pop"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) amortized time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -372,8 +372,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-pop.py",
-          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def pop(self):\n        if not self.items:\n            raise IndexError(\"pop from empty stack\")\n        return self.items.pop()\n\nstack = Stack()\nstack.items = [10, 20, 30]\nprint(stack.pop())"
+          "filename": "pop.py",
+          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def pop(self):\n        if not self.items:\n            raise IndexError(\"pop from empty stack\")\n        return self.items.pop()\n\nstack = Stack()\nstack.items = [10, 20, 30]\nprint(stack.pop())  # 30"
         }
       ]
     },
@@ -381,7 +381,7 @@
       "lessonId": "stack.peek",
       "chapter": "Stack",
       "title": "Peek",
-      "summary": "Learn Peek in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Peek reads the top without removing anything.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -394,15 +394,15 @@
         "peek"
       ],
       "learningObjectives": [
-        "Explain Stack: Peek clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Peek from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-peek",
-      "animationComponent": "StackPeekAnimation",
-      "aiContext": "Stack / Peek: Learn Peek in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Peek lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Peek. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Peek — Peek reads the top without removing anything.",
+      "aiSummary": "Peek reads the top without removing anything.",
+      "aiPromptContext": "Explain the worked example for Peek using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "peek",
@@ -419,8 +419,8 @@
           "peek"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) time and space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -448,8 +448,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-peek.py",
-          "code": "def stack_peek(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_peek([3, 1, 4, 1, 5]))"
+          "filename": "peek.py",
+          "code": "stack = [4, 8, 15]\nprint(stack[-1] if stack else None)  # 15"
         }
       ]
     },
@@ -457,7 +457,7 @@
       "lessonId": "stack.is-empty",
       "chapter": "Stack",
       "title": "Is Empty",
-      "summary": "Learn Is Empty in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An empty stack has size zero. The value zero itself is a valid element.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -470,15 +470,15 @@
         "is-empty"
       ],
       "learningObjectives": [
-        "Explain Stack: Is Empty clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Is Empty from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-is-empty",
-      "animationComponent": "StackIsEmptyAnimation",
-      "aiContext": "Stack / Is Empty: Learn Is Empty in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Is Empty lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Is Empty. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Is Empty — An empty stack has size zero. The value zero itself is a valid element.",
+      "aiSummary": "An empty stack has size zero. The value zero itself is a valid element.",
+      "aiPromptContext": "Explain the worked example for Is Empty using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "is-empty",
@@ -495,8 +495,8 @@
           "is-empty"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) time",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -524,8 +524,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-is-empty.py",
-          "code": "def stack_is_empty(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_is_empty([3, 1, 4, 1, 5]))"
+          "filename": "is-empty.py",
+          "code": "stack = [0]\nstack.pop()\nprint(not stack)  # True"
         }
       ]
     },
@@ -533,7 +533,7 @@
       "lessonId": "stack.implementation-array",
       "chapter": "Stack",
       "title": "Implementation Array",
-      "summary": "Learn Implementation Array in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An array-backed stack tracks a boundary between live elements and free slots.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -546,15 +546,15 @@
         "implementation-array"
       ],
       "learningObjectives": [
-        "Explain Stack: Implementation Array clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Array from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-implementation-array",
-      "animationComponent": "StackImplementationArrayAnimation",
-      "aiContext": "Stack / Implementation Array: Learn Implementation Array in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Implementation Array lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Implementation Array. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Implementation Array — An array-backed stack tracks a boundary between live elements and free slots.",
+      "aiSummary": "An array-backed stack tracks a boundary between live elements and free slots.",
+      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "implementation-array",
@@ -571,8 +571,8 @@
           "implementation-array"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) push and pop with available capacity",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -597,19 +597,13 @@
         "Dry-run Implementation Array on two edge cases.",
         "Explain Implementation Array complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "stack-implementation-array.py",
-          "code": "def stack_implementation_array(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_implementation_array([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "implementation-linked-list": {
       "lessonId": "stack.implementation-linked-list",
       "chapter": "Stack",
       "title": "Implementation Linked List",
-      "summary": "Learn Implementation Linked List in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A linked stack stores its top at the head, so no tail scan is needed.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -622,15 +616,15 @@
         "implementation-linked-list"
       ],
       "learningObjectives": [
-        "Explain Stack: Implementation Linked List clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Linked List from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-implementation-linked-list",
-      "animationComponent": "StackImplementationLinkedListAnimation",
-      "aiContext": "Stack / Implementation Linked List: Learn Implementation Linked List in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Implementation Linked List lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Implementation Linked List. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Implementation Linked List — A linked stack stores its top at the head, so no tail scan is needed.",
+      "aiSummary": "A linked stack stores its top at the head, so no tail scan is needed.",
+      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "implementation-linked-list",
@@ -647,8 +641,8 @@
           "implementation-linked-list"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) time per push or pop",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -673,19 +667,13 @@
         "Dry-run Implementation Linked List on two edge cases.",
         "Explain Implementation Linked List complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "stack-implementation-linked-list.py",
-          "code": "def stack_implementation_linked_list(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_implementation_linked_list([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "monotonic-stack": {
       "lessonId": "stack.monotonic-stack",
       "chapter": "Stack",
       "title": "Monotonic Stack",
-      "summary": "Learn Monotonic Stack in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A decreasing stack keeps unresolved values until a larger value arrives.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -698,15 +686,15 @@
         "monotonic-stack"
       ],
       "learningObjectives": [
-        "Explain Stack: Monotonic Stack clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Monotonic Stack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-monotonic-stack",
-      "animationComponent": "StackMonotonicStackAnimation",
-      "aiContext": "Stack / Monotonic Stack: Learn Monotonic Stack in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Monotonic Stack lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Monotonic Stack. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Monotonic Stack — A decreasing stack keeps unresolved values until a larger value arrives.",
+      "aiSummary": "A decreasing stack keeps unresolved values until a larger value arrives.",
+      "aiPromptContext": "Explain the worked example for Monotonic Stack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "monotonic-stack",
@@ -723,8 +711,8 @@
           "monotonic-stack"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(n) total time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -752,8 +740,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-monotonic-stack.py",
-          "code": "def stack_monotonic_stack(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_monotonic_stack([3, 1, 4, 1, 5]))"
+          "filename": "monotonic-stack.py",
+          "code": "pending, greater = [], {}\nfor value in [5, 2, 4, 6]:\n    while pending and pending[-1] < value:\n        greater[pending.pop()] = value\n    pending.append(value)\nprint(greater)  # {2: 4, 4: 6, 5: 6}"
         }
       ]
     },
@@ -761,7 +749,7 @@
       "lessonId": "stack.practice",
       "chapter": "Stack",
       "title": "Practice",
-      "summary": "Learn Practice in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Monotonic Stack — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -774,15 +762,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Stack: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Monotonic Stack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-practice",
-      "animationComponent": "StackPracticeAnimation",
-      "aiContext": "Stack / Practice: Learn Practice in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Practice — A decreasing stack keeps unresolved values until a larger value arrives.",
+      "aiSummary": "A decreasing stack keeps unresolved values until a larger value arrives.",
+      "aiPromptContext": "Explain the worked example for Monotonic Stack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "practice",
@@ -799,8 +787,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(n) total time and O(n) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -828,8 +816,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-practice.py",
-          "code": "def stack_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_practice([3, 1, 4, 1, 5]))"
+          "filename": "monotonic-stack.py",
+          "code": "pending, greater = [], {}\nfor value in [5, 2, 4, 6]:\n    while pending and pending[-1] < value:\n        greater[pending.pop()] = value\n    pending.append(value)\nprint(greater)  # {2: 4, 4: 6, 5: 6}"
         }
       ]
     },
@@ -837,7 +825,7 @@
       "lessonId": "stack.interview-questions",
       "chapter": "Stack",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Implementation Linked List — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -850,15 +838,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Stack: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Linked List from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-interview-questions",
-      "animationComponent": "StackInterviewQuestionsAnimation",
-      "aiContext": "Stack / Interview Questions: Learn Interview Questions in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Interview Questions — A linked stack stores its top at the head, so no tail scan is needed.",
+      "aiSummary": "A linked stack stores its top at the head, so no tail scan is needed.",
+      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "interview-questions",
@@ -875,8 +863,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) time per push or pop",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -901,19 +889,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "stack-interview-questions.py",
-          "code": "def stack_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "stack.revision-summary",
       "chapter": "Stack",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Stack with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Push — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -926,15 +908,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Stack: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Push from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "stack-revision-summary",
-      "animationComponent": "StackRevisionSummaryAnimation",
-      "aiContext": "Stack / Revision Summary: Learn Revision Summary in Stack with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Stack, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Stack: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Stack / Revision Summary — Push writes one item above the current top.",
+      "aiSummary": "Push writes one item above the current top.",
+      "aiPromptContext": "Explain the worked example for Push using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "revision-summary",
@@ -951,8 +933,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "O(1) for push, pop, peek, and is-empty.",
-      "spaceComplexity": "O(n) for n stored items.",
+      "timeComplexity": "O(1) amortized time for a dynamic array",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "stack/introduction"
       ],
@@ -980,8 +962,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "stack-revision-summary.py",
-          "code": "def stack_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(stack_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "push.py",
+          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\nstack = Stack()\nstack.push(10)\nstack.push(20)\nstack.push(30)\nprint(stack.items)  # [10, 20, 30]"
         }
       ]
     }

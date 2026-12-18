@@ -1,7 +1,7 @@
 {
   "chapterId": "queue",
   "title": "Queue",
-  "description": "Queue topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Fifo Model, Enqueue, Dequeue and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "queue-introduction",
-      "component": "QueueIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "fifo-model": {
       "animationId": "queue-fifo-model",
-      "component": "QueueFifoModelAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "enqueue": {
       "animationId": "queue-enqueue",
-      "component": "QueueEnqueueAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dequeue": {
       "animationId": "queue-dequeue",
-      "component": "QueueDequeueAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "front-rear": {
       "animationId": "queue-front-rear",
-      "component": "QueueFrontRearAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "circular-queue": {
       "animationId": "queue-circular-queue",
-      "component": "QueueCircularQueueAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "implementation-array": {
       "animationId": "queue-implementation-array",
-      "component": "QueueImplementationArrayAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "implementation-linked-list": {
       "animationId": "queue-implementation-linked-list",
-      "component": "QueueImplementationLinkedListAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "queue-practice",
-      "component": "QueuePracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "queue-interview-questions",
-      "component": "QueueInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "queue-revision-summary",
-      "component": "QueueRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "queue.introduction",
       "chapter": "Queue",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Fifo Model — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Queue: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Fifo Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-introduction",
-      "animationComponent": "QueueIntroductionAnimation",
-      "aiContext": "Queue / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Introduction — A queue serves arrivals in first-in, first-out order.",
+      "aiSummary": "A queue serves arrivals in first-in, first-out order.",
+      "aiPromptContext": "Explain the worked example for Fifo Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time per operation with a deque",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -139,8 +139,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-introduction.py",
-          "code": "def queue_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_introduction([3, 1, 4, 1, 5]))"
+          "filename": "fifo-model.py",
+          "code": "from collections import deque\nq = deque([\"A\", \"B\"])\nq.append(\"C\")\nprint(q.popleft(), list(q))  # A ['B', 'C']"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "lessonId": "queue.fifo-model",
       "chapter": "Queue",
       "title": "Fifo Model",
-      "summary": "Learn Fifo Model in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A queue serves arrivals in first-in, first-out order.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +161,15 @@
         "fifo-model"
       ],
       "learningObjectives": [
-        "Explain Queue: Fifo Model clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Fifo Model from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-fifo-model",
-      "animationComponent": "QueueFifoModelAnimation",
-      "aiContext": "Queue / Fifo Model: Learn Fifo Model in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Fifo Model lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Fifo Model. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Fifo Model — A queue serves arrivals in first-in, first-out order.",
+      "aiSummary": "A queue serves arrivals in first-in, first-out order.",
+      "aiPromptContext": "Explain the worked example for Fifo Model using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "fifo-model",
@@ -186,8 +186,8 @@
           "fifo-model"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time per operation with a deque",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -215,8 +215,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-fifo-model.py",
-          "code": "def queue_fifo_model(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_fifo_model([3, 1, 4, 1, 5]))"
+          "filename": "fifo-model.py",
+          "code": "from collections import deque\nq = deque([\"A\", \"B\"])\nq.append(\"C\")\nprint(q.popleft(), list(q))  # A ['B', 'C']"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "lessonId": "queue.enqueue",
       "chapter": "Queue",
       "title": "Enqueue",
-      "summary": "Learn Enqueue in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Enqueue appends at the rear while leaving the front in place.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +237,15 @@
         "enqueue"
       ],
       "learningObjectives": [
-        "Explain Queue: Enqueue clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Enqueue from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-enqueue",
-      "animationComponent": "QueueEnqueueAnimation",
-      "aiContext": "Queue / Enqueue: Learn Enqueue in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Enqueue lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Enqueue. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Enqueue — Enqueue appends at the rear while leaving the front in place.",
+      "aiSummary": "Enqueue appends at the rear while leaving the front in place.",
+      "aiPromptContext": "Explain the worked example for Enqueue using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "enqueue",
@@ -262,8 +262,8 @@
           "enqueue"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized time with a deque",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -291,8 +291,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-enqueue.py",
-          "code": "def queue_enqueue(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_enqueue([3, 1, 4, 1, 5]))"
+          "filename": "enqueue.py",
+          "code": "from collections import deque\nq = deque([1])\nq.extend([2, 3])\nprint(list(q))  # [1, 2, 3]"
         }
       ]
     },
@@ -300,7 +300,7 @@
       "lessonId": "queue.dequeue",
       "chapter": "Queue",
       "title": "Dequeue",
-      "summary": "Learn Dequeue in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Dequeue removes the front item. A moving head avoids shifting the rest.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +313,15 @@
         "dequeue"
       ],
       "learningObjectives": [
-        "Explain Queue: Dequeue clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Dequeue from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-dequeue",
-      "animationComponent": "QueueDequeueAnimation",
-      "aiContext": "Queue / Dequeue: Learn Dequeue in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Dequeue lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Dequeue. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Dequeue — Dequeue removes the front item. A moving head avoids shifting the rest.",
+      "aiSummary": "Dequeue removes the front item. A moving head avoids shifting the rest.",
+      "aiPromptContext": "Explain the worked example for Dequeue using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "dequeue",
@@ -338,8 +338,8 @@
           "dequeue"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time with a linked queue or ring buffer",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -367,8 +367,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-dequeue.py",
-          "code": "def queue_dequeue(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_dequeue([3, 1, 4, 1, 5]))"
+          "filename": "dequeue.py",
+          "code": "from collections import deque\nq = deque([10, 20, 30, 40])\nq.popleft()\nq.popleft()\nprint(list(q))  # [30, 40]"
         }
       ]
     },
@@ -376,7 +376,7 @@
       "lessonId": "queue.front-rear",
       "chapter": "Queue",
       "title": "Front Rear",
-      "summary": "Learn Front Rear in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "The front identifies the next departure and the rear identifies the latest arrival.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +389,15 @@
         "front-rear"
       ],
       "learningObjectives": [
-        "Explain Queue: Front Rear clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Front Rear from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-front-rear",
-      "animationComponent": "QueueFrontRearAnimation",
-      "aiContext": "Queue / Front Rear: Learn Front Rear in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Front Rear lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Front Rear. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Front Rear — The front identifies the next departure and the rear identifies the latest arrival.",
+      "aiSummary": "The front identifies the next departure and the rear identifies the latest arrival.",
+      "aiPromptContext": "Explain the worked example for Front Rear using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "front-rear",
@@ -414,8 +414,8 @@
           "front-rear"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time for either end",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -440,19 +440,13 @@
         "Dry-run Front Rear on two edge cases.",
         "Explain Front Rear complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "queue-front-rear.py",
-          "code": "def queue_front_rear(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_front_rear([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "circular-queue": {
       "lessonId": "queue.circular-queue",
       "chapter": "Queue",
       "title": "Circular Queue",
-      "summary": "Learn Circular Queue in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Circular queues wrap slot indices using the remainder after division by capacity.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +459,15 @@
         "circular-queue"
       ],
       "learningObjectives": [
-        "Explain Queue: Circular Queue clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Circular Queue from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-circular-queue",
-      "animationComponent": "QueueCircularQueueAnimation",
-      "aiContext": "Queue / Circular Queue: Learn Circular Queue in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Circular Queue lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Circular Queue. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Circular Queue — Circular queues wrap slot indices using the remainder after division by capacity.",
+      "aiSummary": "Circular queues wrap slot indices using the remainder after division by capacity.",
+      "aiPromptContext": "Explain the worked example for Circular Queue using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "circular-queue",
@@ -490,8 +484,8 @@
           "circular-queue"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time per operation and O(k) storage for capacity k",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -519,8 +513,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-circular-queue.py",
-          "code": "def queue_circular_queue(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_circular_queue([3, 1, 4, 1, 5]))"
+          "filename": "circular-queue.py",
+          "code": "buffer = [None, None, \"A\", \"B\"]\nhead, rear = 2, 3\nfor item in (\"C\", \"D\"):\n    rear = (rear + 1) % len(buffer)\n    buffer[rear] = item\nprint([buffer[(head+i) % 4] for i in range(4)])  # ['A', 'B', 'C', 'D']"
         }
       ]
     },
@@ -528,7 +522,7 @@
       "lessonId": "queue.implementation-array",
       "chapter": "Queue",
       "title": "Implementation Array",
-      "summary": "Learn Implementation Array in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Two indices let an array queue advance its front and append at its next free position.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +535,15 @@
         "implementation-array"
       ],
       "learningObjectives": [
-        "Explain Queue: Implementation Array clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Array from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-implementation-array",
-      "animationComponent": "QueueImplementationArrayAnimation",
-      "aiContext": "Queue / Implementation Array: Learn Implementation Array in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Implementation Array lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Implementation Array. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Implementation Array — Two indices let an array queue advance its front and append at its next free position.",
+      "aiSummary": "Two indices let an array queue advance its front and append at its next free position.",
+      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "implementation-array",
@@ -566,8 +560,8 @@
           "implementation-array"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation within capacity",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -592,19 +586,13 @@
         "Dry-run Implementation Array on two edge cases.",
         "Explain Implementation Array complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "queue-implementation-array.py",
-          "code": "def queue_implementation_array(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_implementation_array([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "implementation-linked-list": {
       "lessonId": "queue.implementation-linked-list",
       "chapter": "Queue",
       "title": "Implementation Linked List",
-      "summary": "Learn Implementation Linked List in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A linked queue removes at the head and appends through a tail pointer.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +605,15 @@
         "implementation-linked-list"
       ],
       "learningObjectives": [
-        "Explain Queue: Implementation Linked List clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Linked List from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-implementation-linked-list",
-      "animationComponent": "QueueImplementationLinkedListAnimation",
-      "aiContext": "Queue / Implementation Linked List: Learn Implementation Linked List in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Implementation Linked List lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Implementation Linked List. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Implementation Linked List — A linked queue removes at the head and appends through a tail pointer.",
+      "aiSummary": "A linked queue removes at the head and appends through a tail pointer.",
+      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "implementation-linked-list",
@@ -642,8 +630,8 @@
           "implementation-linked-list"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation with both endpoints",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -668,19 +656,13 @@
         "Dry-run Implementation Linked List on two edge cases.",
         "Explain Implementation Linked List complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "queue-implementation-linked-list.py",
-          "code": "def queue_implementation_linked_list(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_implementation_linked_list([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "queue.practice",
       "chapter": "Queue",
       "title": "Practice",
-      "summary": "Learn Practice in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Implementation Linked List — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +675,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Queue: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Linked List from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-practice",
-      "animationComponent": "QueuePracticeAnimation",
-      "aiContext": "Queue / Practice: Learn Practice in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Practice — A linked queue removes at the head and appends through a tail pointer.",
+      "aiSummary": "A linked queue removes at the head and appends through a tail pointer.",
+      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "practice",
@@ -718,8 +700,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation with both endpoints",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -744,19 +726,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "queue-practice.py",
-          "code": "def queue_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "queue.interview-questions",
       "chapter": "Queue",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Implementation Array — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +745,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Queue: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Implementation Array from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-interview-questions",
-      "animationComponent": "QueueInterviewQuestionsAnimation",
-      "aiContext": "Queue / Interview Questions: Learn Interview Questions in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Interview Questions — Two indices let an array queue advance its front and append at its next free position.",
+      "aiSummary": "Two indices let an array queue advance its front and append at its next free position.",
+      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "interview-questions",
@@ -794,8 +770,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per operation within capacity",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -820,19 +796,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "queue-interview-questions.py",
-          "code": "def queue_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "queue.revision-summary",
       "chapter": "Queue",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Queue with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Enqueue — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +815,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Queue: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Enqueue from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "queue-revision-summary",
-      "animationComponent": "QueueRevisionSummaryAnimation",
-      "aiContext": "Queue / Revision Summary: Learn Revision Summary in Queue with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Queue, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Queue: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Queue / Revision Summary — Enqueue appends at the rear while leaving the front in place.",
+      "aiSummary": "Enqueue appends at the rear while leaving the front in place.",
+      "aiPromptContext": "Explain the worked example for Enqueue using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "revision-summary",
@@ -870,8 +840,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) amortized time with a deque",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "queue/introduction"
       ],
@@ -899,8 +869,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "queue-revision-summary.py",
-          "code": "def queue_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(queue_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "enqueue.py",
+          "code": "from collections import deque\nq = deque([1])\nq.extend([2, 3])\nprint(list(q))  # [1, 2, 3]"
         }
       ]
     }

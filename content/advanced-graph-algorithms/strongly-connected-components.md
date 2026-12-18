@@ -1,49 +1,20 @@
-# Advanced Graph Algorithms: Strongly Connected Components
+# Advanced Graph Algorithms — Strongly Connected Components
 
-## Goal
-Learn Strongly Connected Components in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Strongly Connected Components is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Strongly Connected Components before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. A and B have edges in both directions, as do C and D. Only B → C crosses the groups. <!--3d directed *A *B C D@01,10,12,23,32-->
+2. Starting at A reaches D, but D cannot return across the middle edge. <!--3d directed +A +B *C *D@01,10,12,23,32-->
+3. Group {A, B} and {C, D} separately. Contracting the groups leaves one directed edge. <!--3d directed +AB +CD@01-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+## Cost
 
-## Python code
-
-```python
-def advanced_graph_algorithms_strongly_connected_components(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_strongly_connected_components([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Advanced Graph Algorithms: Strongly Connected Components, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V + E) time and space with Kosaraju’s algorithm.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Strongly Connected Components example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

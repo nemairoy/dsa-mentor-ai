@@ -1,49 +1,29 @@
-# Heap: Insert
+# Heap — Insert
 
-## Goal
-Learn Insert in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Insert is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Heap insertion fills the next complete-tree slot and sifts the new value toward the root.
 
-## Step-by-step example
-Use this trace to understand Heap: Insert before writing code.
+## Worked example
 
-Input: `insert 2 into heap [3, 5, 7]`
+1. Append 1 below 5 in a min-heap. <!--3d tree 3 5 7 9 *1-->
+2. Swap 1 with 5 because the child is smaller. <!--3d tree 3 *1 7 9 +5-->
+3. Swap 1 with 3. The minimum has reached the root. <!--3d tree +1 +3 7 9 5-->
 
-1. Put the new value in the next open position to keep the tree complete.
-2. Compare the new value with its parent.
-3. If heap property is broken, swap upward.
-4. Continue until parent order is correct or the value reaches root.
-5. Now both complete-tree shape and heap property are valid.
-
-## Python code
+## Python example
 
 ```python
-def heap_insert(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(heap_insert([3, 1, 4, 1, 5]))
+import heapq
+heap = [3, 5, 7, 9]
+heapq.heappush(heap, 1)
+print(heap)  # [1, 3, 7, 9, 5]
 ```
 
-## Explanation
-A heap has two rules at the same time: shape and priority. The shape says the tree must stay complete. The priority says the smallest or largest value must stay near the root. Insert fixes priority by bubbling the value upward.
+## Cost
 
-For Heap: Insert, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log n) time.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Insert example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,31 @@
-# Graph: Introduction
+# Graph — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Graph. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Graph: Introduction before writing code.
+An adjacency list keeps only the neighbors of each vertex. These edges are undirected.
 
-Input: `A connected to B and C; B connected to D`
+## Worked example
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+1. From A the edges lead to B and D. <!--3d graph *A B C D@01,03,12-->
+2. B lists A and C because edges work in both directions. <!--3d graph A *B C D@01,03,12-->
+3. C lists B and D lists A. Three edges occupy six neighbor entries. <!--3d graph +A +B +C +D@01,03,12-->
 
-## Python code
+## Cost
 
-```python
-def graph_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(V + E) space for adjacency lists.
 
-print(graph_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Graph: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- BFS — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.
+- DFS — Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.
+- Connected Components — Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.
+- Cycle Detection — In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.
+- Topological Sort — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.
+- Shortest Path Unweighted — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Representation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

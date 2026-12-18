@@ -1,49 +1,20 @@
-# Big Omega: Best Case Analysis
+# Big Omega — Best Case Analysis
 
-## Goal
-Learn Best Case Analysis in Big Omega with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Best Case Analysis is a focused part of Big Omega. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Best-case analysis minimizes work over inputs of a fixed size. Omega can bound any chosen cost function.
 
-## Step-by-step example
-Use this trace to understand Big Omega: Best Case Analysis before writing code.
+## Worked example
 
-Input: `n = number of items`
+1. Choose an input where the target 7 is first. <!--3d row *7 3 5-->
+2. One comparison succeeds. No suffix inspection is needed. <!--3d row +7 ~3 ~5-->
+3. Even a longer input can finish after one comparison. This best-case function has a constant lower bound. <!--3d row +7 ~3 ~5 ~8 ~9-->
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+## Cost
 
-## Python code
-
-```python
-def big_omega_best_case_analysis(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(big_omega_best_case_analysis([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big Omega: Best Case Analysis, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+Θ(1) best-case time for a successful linear search.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Best Case Analysis example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

@@ -1,49 +1,29 @@
-# Big O: Introduction
+# Big O — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Big O. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Big O: Introduction before writing code.
+Big O is an eventual upper bound up to a fixed positive factor.
 
-Input: `n = number of items`
+## Worked example
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+1. For n = 1 compare the cost 2n + 1 with 3n. Both equal 3. <!--3d bars *1 3 3-->
+2. At n = 2 the cost 5 is below 6. <!--3d bars 2 *5 6-->
+3. For every n ≥ 1 the extra one is at most n. Thus 2n + 1 ≤ 3n. <!--3d bars 3 +7 +9-->
 
-## Python code
+## Cost
 
-```python
-def big_o_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) upper bound for 2n + 1.
 
-print(big_o_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Big O: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Drop Constants — A constant multiplier changes the amount of work but leaves its growth class unchanged.
+- Dominant Term — The fastest growing term bounds the sum when the remaining terms grow no faster.
+- Common Classes — Growth classes predict how costs diverge as inputs increase.
+- Examples — A search can stop early while still having a linear worst-case upper bound.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Definition example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

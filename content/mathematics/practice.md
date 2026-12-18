@@ -1,49 +1,35 @@
-# Mathematics: Practice
+# Mathematics — Practice
 
-## Goal
-Learn Practice in Mathematics with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Mathematics. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Mathematics: Practice before writing code.
+Binary exponentiation squares the base while halving the exponent. An odd exponent contributes one factor to the result.
 
-Input: `gcd(18, 12)`
+## Worked example
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
+1. Compute 3 to the fifth power. Track base, exponent and result in that order. <!--3d row *3 *5 1-->
+2. Five is odd, so multiply the result by 3. Square the base and halve the exponent, rounding down. <!--3d row 9 *2 +3-->
+3. Two is even. Square 9 to get 81 and halve 2 to get 1. <!--3d row 81 *1 3-->
+4. Multiply 3 by 81 for the final set bit. The answer is 243. <!--3d row 81 0 +243-->
 
-## Python code
+## Python example
 
 ```python
-def mathematics_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(mathematics_practice([3, 1, 4, 1, 5]))
+base, exponent, result = 3, 5, 1
+while exponent:
+    if exponent & 1:
+        result *= base
+    base *= base
+    exponent //= 2
+print(result)  # 243
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Mathematics: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log e) multiplications and O(1) working variables.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Fast Exponentiation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

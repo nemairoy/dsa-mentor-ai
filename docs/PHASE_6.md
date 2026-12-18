@@ -1,5 +1,7 @@
 # Phase 6: Visualization Framework
 
+> Historical design. The current implementation uses [Markdown walkthroughs](VISUALIZATIONS.md).
+
 ## Scope
 
 Phase 6 adds a JSON-driven visualization framework. It does not add GIFs, videos, Lottie, recommendation logic, admin tooling, CMS, or hundreds of custom animations.

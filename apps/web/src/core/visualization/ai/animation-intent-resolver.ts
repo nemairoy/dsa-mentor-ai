@@ -1,17 +1,18 @@
 import { animationRegistry } from "@/core/visualization/registry/animation-registry";
 
-export class AnimationIntentResolver {
-  resolve(query: string) {
-    const normalized = query.toLowerCase();
-    const entries = animationRegistry.list();
+export const animationIntentResolver = {
+  async resolve(query: string) {
+    const normalized = query.toLowerCase().replaceAll("-", " ");
+    const entries = await animationRegistry.list();
+    const direct = await animationRegistry.get(query.trim());
+    if (direct) return direct;
+    const match = (name: string) => normalized.includes(name.toLowerCase().replaceAll("-", " "));
+    return entries.filter((entry) => match(entry.title) || match(entry.category) || match(entry.lessonSlug))
+      .sort((a, b) => score(b) - score(a))[0] ?? null;
 
-    return (
-      entries.find((entry) => normalized.includes(entry.title.toLowerCase())) ??
-      entries.find((entry) => normalized.includes(entry.category.toLowerCase())) ??
-      null
-    );
-  }
-}
-
-export const animationIntentResolver = new AnimationIntentResolver();
-
+    function score(item: (typeof entries)[number]) {
+      return (match(item.category) ? item.category.length : 0)
+        + (match(item.title) || match(item.lessonSlug) ? item.title.length + 10 : 0);
+    }
+  },
+};

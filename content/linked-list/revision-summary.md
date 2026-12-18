@@ -1,49 +1,44 @@
-# Linked List: Revision Summary
+# Linked List — Revision Summary
 
-## Goal
-Learn Revision Summary in Linked List with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Revision Summary is a focused part of Linked List. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Reconstruct the example from memory. Compare your final answer with the last step.
 
-## Step-by-step example
-Use this trace to understand Linked List: Revision Summary before writing code.
+Traversal follows one next pointer at a time until it reaches null.
 
-Input: `3 -> 1 -> 4 -> null`
+## Worked example
 
-1. Start at the head node containing 3.
-2. Visit the current node, then follow its next pointer.
-3. Move from 3 to 1, then from 1 to 4.
-4. When next becomes null, traversal is finished.
-5. For insertion or deletion, save next before changing links.
+1. Read 3 from the head. <!--3d chain *3 1 4-->
+2. Follow the first link and read 1. <!--3d chain +3 *1 4-->
+3. Visit 4. Its next pointer is null, so the traversal ends. <!--3d chain +3 +1 +4-->
 
-## Python code
+## Python example
 
 ```python
-def linked_list_revision_summary(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(linked_list_revision_summary([3, 1, 4, 1, 5]))
+links = {3: 1, 1: 4, 4: None}
+node, order = 3, []
+while node is not None:
+    order.append(node)
+    node = links[node]
+print(order)  # [3, 1, 4]
 ```
 
-## Explanation
-A linked list is controlled by pointers, not indexes. Each node only knows the next node. That means every update must preserve the chain. Before changing a link, identify current, previous, and next; otherwise part of the list can be lost.
+## Cost
 
-For Linked List: Revision Summary, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
+O(n) time and O(1) extra space.
 
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
+## Review the chapter
 
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- A singly linked node holds a value and a reference to its successor.
+- Traversal follows one next pointer at a time until it reaches null.
+- Inserting a node requires preserving the old successor before changing the predecessor.
+- Remove a node by linking its predecessor directly to its successor.
+- Linked-list search compares the current node before advancing the pointer.
+- Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.
+- Two pointers moving at different speeds reveal the midpoint without counting nodes first.
+- Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Traversal example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

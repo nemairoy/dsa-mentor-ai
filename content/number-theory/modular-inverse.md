@@ -1,49 +1,26 @@
-# Number Theory: Modular Inverse
+# Number Theory — Modular Inverse
 
-## Goal
-Learn Modular Inverse in Number Theory with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Modular Inverse is a focused part of Number Theory. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A modular inverse exists exactly when the number and modulus are coprime.
 
-## Step-by-step example
-Use this trace to understand Number Theory: Modular Inverse before writing code.
+## Worked example
 
-Input: `gcd(18, 12)`
+1. Find x with 3x congruent to 1 modulo 7. <!--3d row *3 *7-->
+2. Euclid gives 7 = 2 × 3 + 1, so 1 = 7 − 2 × 3. <!--3d row 7 3 *1-->
+3. The coefficient −2 is 5 modulo 7. Check that 3 × 5 leaves remainder 1. <!--3d row 3 +5 7-->
 
-1. Use the property gcd(a, b) = gcd(b, a % b).
-2. gcd(18, 12) becomes gcd(12, 6).
-3. gcd(12, 6) becomes gcd(6, 0).
-4. When remainder becomes 0, the current non-zero value is the answer.
-5. So gcd(18, 12) = 6.
-
-## Python code
+## Python example
 
 ```python
-def number_theory_modular_inverse(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(number_theory_modular_inverse([3, 1, 4, 1, 5]))
+print(pow(3, -1, 7))  # 5
 ```
 
-## Explanation
-Mathematical DSA topics rely on properties. The formula is useful only when you can explain why it preserves the answer. Always test the property on one small example before using it in code.
+## Cost
 
-For Number Theory: Modular Inverse, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(log m) arithmetic steps with extended Euclid.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Modular Inverse example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

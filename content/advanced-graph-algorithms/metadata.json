@@ -1,7 +1,7 @@
 {
   "chapterId": "advanced-graph-algorithms",
   "title": "Advanced Graph Algorithms",
-  "description": "Advanced Graph Algorithms topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Dijkstra, Bellman Ford, Floyd Warshall and more through worked examples.",
   "difficulty": "Advanced",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "advanced-graph-algorithms-introduction",
-      "component": "AdvancedGraphAlgorithmsIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dijkstra": {
       "animationId": "advanced-graph-algorithms-dijkstra",
-      "component": "AdvancedGraphAlgorithmsDijkstraAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bellman-ford": {
       "animationId": "advanced-graph-algorithms-bellman-ford",
-      "component": "AdvancedGraphAlgorithmsBellmanFordAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "floyd-warshall": {
       "animationId": "advanced-graph-algorithms-floyd-warshall",
-      "component": "AdvancedGraphAlgorithmsFloydWarshallAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "minimum-spanning-tree": {
       "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
-      "component": "AdvancedGraphAlgorithmsMinimumSpanningTreeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "strongly-connected-components": {
       "animationId": "advanced-graph-algorithms-strongly-connected-components",
-      "component": "AdvancedGraphAlgorithmsStronglyConnectedComponentsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bridges-and-articulation-points": {
       "animationId": "advanced-graph-algorithms-bridges-and-articulation-points",
-      "component": "AdvancedGraphAlgorithmsBridgesAndArticulationPointsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "advanced-graph-algorithms-practice",
-      "component": "AdvancedGraphAlgorithmsPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "advanced-graph-algorithms-interview-questions",
-      "component": "AdvancedGraphAlgorithmsInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "advanced-graph-algorithms-revision-summary",
-      "component": "AdvancedGraphAlgorithmsRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "advanced-graph-algorithms.introduction",
       "chapter": "Advanced Graph Algorithms",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Dijkstra — Trace the first move and identify the rule behind it.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Dijkstra from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-introduction",
-      "animationComponent": "AdvancedGraphAlgorithmsIntroductionAnimation",
-      "aiContext": "Advanced Graph Algorithms / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Introduction — Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
+      "aiSummary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
+      "aiPromptContext": "Explain the worked example for Dijkstra using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O((V + E) log V) time with a binary heap on a simple graph",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -134,8 +134,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-graph-algorithms-introduction.py",
-          "code": "def advanced_graph_algorithms_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_introduction([3, 1, 4, 1, 5]))"
+          "filename": "dijkstra.py",
+          "code": "from heapq import heappop, heappush\ngraph = {\"A\": {\"B\": 1, \"C\": 5}, \"B\": {\"C\": 2, \"D\": 6},\n         \"C\": {\"D\": 1}, \"D\": {}}\ndist, queue = {\"A\": 0}, [(0, \"A\")]\nwhile queue:\n    cost, u = heappop(queue)\n    if cost != dist[u]:\n        continue\n    for v, weight in graph[u].items():\n        candidate = cost + weight\n        if candidate < dist.get(v, float(\"inf\")):\n            dist[v] = candidate\n            heappush(queue, (candidate, v))\nprint(dist[\"D\"])  # 4"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "lessonId": "advanced-graph-algorithms.dijkstra",
       "chapter": "Advanced Graph Algorithms",
       "title": "Dijkstra",
-      "summary": "Learn Dijkstra in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +156,15 @@
         "dijkstra"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Dijkstra clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Dijkstra from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-dijkstra",
-      "animationComponent": "AdvancedGraphAlgorithmsDijkstraAnimation",
-      "aiContext": "Advanced Graph Algorithms / Dijkstra: Learn Dijkstra in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Dijkstra lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Dijkstra. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Dijkstra — Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
+      "aiSummary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
+      "aiPromptContext": "Explain the worked example for Dijkstra using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "dijkstra",
@@ -181,8 +181,8 @@
           "dijkstra"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O((V + E) log V) time with a binary heap on a simple graph",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -210,8 +210,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-graph-algorithms-dijkstra.py",
-          "code": "def advanced_graph_algorithms_dijkstra(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_dijkstra([3, 1, 4, 1, 5]))"
+          "filename": "dijkstra.py",
+          "code": "from heapq import heappop, heappush\ngraph = {\"A\": {\"B\": 1, \"C\": 5}, \"B\": {\"C\": 2, \"D\": 6},\n         \"C\": {\"D\": 1}, \"D\": {}}\ndist, queue = {\"A\": 0}, [(0, \"A\")]\nwhile queue:\n    cost, u = heappop(queue)\n    if cost != dist[u]:\n        continue\n    for v, weight in graph[u].items():\n        candidate = cost + weight\n        if candidate < dist.get(v, float(\"inf\")):\n            dist[v] = candidate\n            heappush(queue, (candidate, v))\nprint(dist[\"D\"])  # 4"
         }
       ]
     },
@@ -219,7 +219,7 @@
       "lessonId": "advanced-graph-algorithms.bellman-ford",
       "chapter": "Advanced Graph Algorithms",
       "title": "Bellman Ford",
-      "summary": "Learn Bellman Ford in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +232,15 @@
         "bellman-ford"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Bellman Ford clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bellman Ford from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-bellman-ford",
-      "animationComponent": "AdvancedGraphAlgorithmsBellmanFordAnimation",
-      "aiContext": "Advanced Graph Algorithms / Bellman Ford: Learn Bellman Ford in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Bellman Ford lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Bellman Ford. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Bellman Ford — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
+      "aiSummary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
+      "aiPromptContext": "Explain the worked example for Bellman Ford using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "bellman-ford",
@@ -257,8 +257,8 @@
           "bellman-ford"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(VE) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -286,8 +286,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-graph-algorithms-bellman-ford.py",
-          "code": "def advanced_graph_algorithms_bellman_ford(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_bellman_ford([3, 1, 4, 1, 5]))"
+          "filename": "bellman-ford.py",
+          "code": "edges = [(\"A\", \"B\", 4), (\"A\", \"C\", 5), (\"B\", \"C\", -2)]\ndist = {\"A\": 0, \"B\": float(\"inf\"), \"C\": float(\"inf\")}\nfor _ in range(len(dist) - 1):\n    for u, v, w in edges:\n        dist[v] = min(dist[v], dist[u] + w)\nif any(dist[u] + w < dist[v] for u, v, w in edges):\n    raise ValueError(\"Reachable negative cycle\")\nprint(dist[\"C\"])  # 2"
         }
       ]
     },
@@ -295,7 +295,7 @@
       "lessonId": "advanced-graph-algorithms.floyd-warshall",
       "chapter": "Advanced Graph Algorithms",
       "title": "Floyd Warshall",
-      "summary": "Learn Floyd Warshall in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +308,15 @@
         "floyd-warshall"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Floyd Warshall clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Floyd Warshall from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-floyd-warshall",
-      "animationComponent": "AdvancedGraphAlgorithmsFloydWarshallAnimation",
-      "aiContext": "Advanced Graph Algorithms / Floyd Warshall: Learn Floyd Warshall in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Floyd Warshall lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Floyd Warshall. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Floyd Warshall — Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
+      "aiSummary": "Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
+      "aiPromptContext": "Explain the worked example for Floyd Warshall using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "floyd-warshall",
@@ -333,8 +333,8 @@
           "floyd-warshall"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V³) time and O(V²) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -359,19 +359,13 @@
         "Dry-run Floyd Warshall on two edge cases.",
         "Explain Floyd Warshall complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-floyd-warshall.py",
-          "code": "def advanced_graph_algorithms_floyd_warshall(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_floyd_warshall([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "minimum-spanning-tree": {
       "lessonId": "advanced-graph-algorithms.minimum-spanning-tree",
       "chapter": "Advanced Graph Algorithms",
       "title": "Minimum Spanning Tree",
-      "summary": "Learn Minimum Spanning Tree in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +378,15 @@
         "minimum-spanning-tree"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Minimum Spanning Tree clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Minimum Spanning Tree from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
-      "animationComponent": "AdvancedGraphAlgorithmsMinimumSpanningTreeAnimation",
-      "aiContext": "Advanced Graph Algorithms / Minimum Spanning Tree: Learn Minimum Spanning Tree in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Minimum Spanning Tree lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Minimum Spanning Tree. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Minimum Spanning Tree — A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
+      "aiSummary": "A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
+      "aiPromptContext": "Explain the worked example for Minimum Spanning Tree using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "minimum-spanning-tree",
@@ -409,8 +403,8 @@
           "minimum-spanning-tree"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(E log E) time for Kruskal’s algorithm",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -435,19 +429,13 @@
         "Dry-run Minimum Spanning Tree on two edge cases.",
         "Explain Minimum Spanning Tree complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-minimum-spanning-tree.py",
-          "code": "def advanced_graph_algorithms_minimum_spanning_tree(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_minimum_spanning_tree([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "strongly-connected-components": {
       "lessonId": "advanced-graph-algorithms.strongly-connected-components",
       "chapter": "Advanced Graph Algorithms",
       "title": "Strongly Connected Components",
-      "summary": "Learn Strongly Connected Components in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +448,15 @@
         "strongly-connected-components"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Strongly Connected Components clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Strongly Connected Components from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-strongly-connected-components",
-      "animationComponent": "AdvancedGraphAlgorithmsStronglyConnectedComponentsAnimation",
-      "aiContext": "Advanced Graph Algorithms / Strongly Connected Components: Learn Strongly Connected Components in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Strongly Connected Components lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Strongly Connected Components. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Strongly Connected Components — A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
+      "aiSummary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
+      "aiPromptContext": "Explain the worked example for Strongly Connected Components using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "strongly-connected-components",
@@ -485,8 +473,8 @@
           "strongly-connected-components"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and space with Kosaraju’s algorithm",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -511,19 +499,13 @@
         "Dry-run Strongly Connected Components on two edge cases.",
         "Explain Strongly Connected Components complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-strongly-connected-components.py",
-          "code": "def advanced_graph_algorithms_strongly_connected_components(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_strongly_connected_components([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "bridges-and-articulation-points": {
       "lessonId": "advanced-graph-algorithms.bridges-and-articulation-points",
       "chapter": "Advanced Graph Algorithms",
       "title": "Bridges And Articulation Points",
-      "summary": "Learn Bridges And Articulation Points in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +518,15 @@
         "bridges-and-articulation-points"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Bridges And Articulation Points clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bridges And Articulation Points from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-bridges-and-articulation-points",
-      "animationComponent": "AdvancedGraphAlgorithmsBridgesAndArticulationPointsAnimation",
-      "aiContext": "Advanced Graph Algorithms / Bridges And Articulation Points: Learn Bridges And Articulation Points in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Bridges And Articulation Points lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Bridges And Articulation Points. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Bridges And Articulation Points — Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
+      "aiSummary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
+      "aiPromptContext": "Explain the worked example for Bridges And Articulation Points using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "bridges-and-articulation-points",
@@ -561,8 +543,8 @@
           "bridges-and-articulation-points"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time with DFS discovery times and low links",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -587,19 +569,13 @@
         "Dry-run Bridges And Articulation Points on two edge cases.",
         "Explain Bridges And Articulation Points complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-bridges-and-articulation-points.py",
-          "code": "def advanced_graph_algorithms_bridges_and_articulation_points(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_bridges_and_articulation_points([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "advanced-graph-algorithms.practice",
       "chapter": "Advanced Graph Algorithms",
       "title": "Practice",
-      "summary": "Learn Practice in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Bridges And Articulation Points — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +588,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bridges And Articulation Points from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-practice",
-      "animationComponent": "AdvancedGraphAlgorithmsPracticeAnimation",
-      "aiContext": "Advanced Graph Algorithms / Practice: Learn Practice in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Practice — Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
+      "aiSummary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
+      "aiPromptContext": "Explain the worked example for Bridges And Articulation Points using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "practice",
@@ -637,8 +613,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time with DFS discovery times and low links",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -663,19 +639,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-practice.py",
-          "code": "def advanced_graph_algorithms_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "advanced-graph-algorithms.interview-questions",
       "chapter": "Advanced Graph Algorithms",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Strongly Connected Components — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +658,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Strongly Connected Components from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-interview-questions",
-      "animationComponent": "AdvancedGraphAlgorithmsInterviewQuestionsAnimation",
-      "aiContext": "Advanced Graph Algorithms / Interview Questions: Learn Interview Questions in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Interview Questions — A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
+      "aiSummary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
+      "aiPromptContext": "Explain the worked example for Strongly Connected Components using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "interview-questions",
@@ -713,8 +683,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and space with Kosaraju’s algorithm",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -739,19 +709,13 @@
         "Dry-run Interview Questions on two edge cases.",
         "Explain Interview Questions complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "advanced-graph-algorithms-interview-questions.py",
-          "code": "def advanced_graph_algorithms_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_interview_questions([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "revision-summary": {
       "lessonId": "advanced-graph-algorithms.revision-summary",
       "chapter": "Advanced Graph Algorithms",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Bellman Ford — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Advanced",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +728,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Advanced Graph Algorithms: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bellman Ford from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "advanced-graph-algorithms-revision-summary",
-      "animationComponent": "AdvancedGraphAlgorithmsRevisionSummaryAnimation",
-      "aiContext": "Advanced Graph Algorithms / Revision Summary: Learn Revision Summary in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Advanced Graph Algorithms, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Advanced Graph Algorithms: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Advanced Graph Algorithms / Revision Summary — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
+      "aiSummary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
+      "aiPromptContext": "Explain the worked example for Bellman Ford using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "revision-summary",
@@ -789,8 +753,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(VE) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "advanced-graph-algorithms/introduction"
       ],
@@ -818,8 +782,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "advanced-graph-algorithms-revision-summary.py",
-          "code": "def advanced_graph_algorithms_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(advanced_graph_algorithms_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "bellman-ford.py",
+          "code": "edges = [(\"A\", \"B\", 4), (\"A\", \"C\", 5), (\"B\", \"C\", -2)]\ndist = {\"A\": 0, \"B\": float(\"inf\"), \"C\": float(\"inf\")}\nfor _ in range(len(dist) - 1):\n    for u, v, w in edges:\n        dist[v] = min(dist[v], dist[u] + w)\nif any(dist[u] + w < dist[v] for u, v, w in edges):\n    raise ValueError(\"Reachable negative cycle\")\nprint(dist[\"C\"])  # 2"
         }
       ]
     }

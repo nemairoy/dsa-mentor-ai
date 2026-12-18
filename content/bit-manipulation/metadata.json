@@ -1,7 +1,7 @@
 {
   "chapterId": "bit-manipulation",
   "title": "Bit Manipulation",
-  "description": "Bit Manipulation topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Binary Representation, And Or Xor, Shifts and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "bit-manipulation-introduction",
-      "component": "BitManipulationIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "binary-representation": {
       "animationId": "bit-manipulation-binary-representation",
-      "component": "BitManipulationBinaryRepresentationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "and-or-xor": {
       "animationId": "bit-manipulation-and-or-xor",
-      "component": "BitManipulationAndOrXorAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "shifts": {
       "animationId": "bit-manipulation-shifts",
-      "component": "BitManipulationShiftsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "set-clear-toggle-bit": {
       "animationId": "bit-manipulation-set-clear-toggle-bit",
-      "component": "BitManipulationSetClearToggleBitAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "check-power-of-two": {
       "animationId": "bit-manipulation-check-power-of-two",
-      "component": "BitManipulationCheckPowerOfTwoAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bitmasking": {
       "animationId": "bit-manipulation-bitmasking",
-      "component": "BitManipulationBitmaskingAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "bit-manipulation-practice",
-      "component": "BitManipulationPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "bit-manipulation-interview-questions",
-      "component": "BitManipulationInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "bit-manipulation-revision-summary",
-      "component": "BitManipulationRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "bit-manipulation.introduction",
       "chapter": "Bit Manipulation",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Binary Representation — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Binary Representation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-introduction",
-      "animationComponent": "BitManipulationIntroductionAnimation",
-      "aiContext": "Bit Manipulation / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Introduction — Binary place values double from right to left.",
+      "aiSummary": "Binary place values double from right to left.",
+      "aiPromptContext": "Explain the worked example for Binary Representation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) digits for a positive integer",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -131,19 +131,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bit-manipulation-introduction.py",
-          "code": "def bit_manipulation_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "binary-representation": {
       "lessonId": "bit-manipulation.binary-representation",
       "chapter": "Bit Manipulation",
       "title": "Binary Representation",
-      "summary": "Learn Binary Representation in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Binary place values double from right to left.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -156,15 +150,15 @@
         "binary-representation"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Binary Representation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Binary Representation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-binary-representation",
-      "animationComponent": "BitManipulationBinaryRepresentationAnimation",
-      "aiContext": "Bit Manipulation / Binary Representation: Learn Binary Representation in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Binary Representation lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Binary Representation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Binary Representation — Binary place values double from right to left.",
+      "aiSummary": "Binary place values double from right to left.",
+      "aiPromptContext": "Explain the worked example for Binary Representation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "binary-representation",
@@ -181,8 +175,8 @@
           "binary-representation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(log n) digits for a positive integer",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -207,19 +201,13 @@
         "Dry-run Binary Representation on two edge cases.",
         "Explain Binary Representation complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bit-manipulation-binary-representation.py",
-          "code": "def bit_manipulation_binary_representation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_binary_representation([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "and-or-xor": {
       "lessonId": "bit-manipulation.and-or-xor",
       "chapter": "Bit Manipulation",
       "title": "And Or Xor",
-      "summary": "Learn And Or Xor in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -232,15 +220,15 @@
         "and-or-xor"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: And Or Xor clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace And Or Xor from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-and-or-xor",
-      "animationComponent": "BitManipulationAndOrXorAnimation",
-      "aiContext": "Bit Manipulation / And Or Xor: Learn And Or Xor in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "And Or Xor lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: And Or Xor. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / And Or Xor — AND requires both bits, OR requires either bit and XOR requires different bits.",
+      "aiSummary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
+      "aiPromptContext": "Explain the worked example for And Or Xor using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "and-or-xor",
@@ -257,8 +245,8 @@
           "and-or-xor"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -286,8 +274,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "bit-manipulation-and-or-xor.py",
-          "code": "def bit_manipulation_and_or_xor(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_and_or_xor([3, 1, 4, 1, 5]))"
+          "filename": "and-or-xor.py",
+          "code": "a, b = 0b1100, 0b1010\nprint(a & b, a | b, a ^ b)  # 8 14 6"
         }
       ]
     },
@@ -295,7 +283,7 @@
       "lessonId": "bit-manipulation.shifts",
       "chapter": "Bit Manipulation",
       "title": "Shifts",
-      "summary": "Learn Shifts in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -308,15 +296,15 @@
         "shifts"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Shifts clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Shifts from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-shifts",
-      "animationComponent": "BitManipulationShiftsAnimation",
-      "aiContext": "Bit Manipulation / Shifts: Learn Shifts in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Shifts lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Shifts. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Shifts — A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
+      "aiSummary": "A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
+      "aiPromptContext": "Explain the worked example for Shifts using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "shifts",
@@ -333,8 +321,8 @@
           "shifts"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) for a fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -359,19 +347,13 @@
         "Dry-run Shifts on two edge cases.",
         "Explain Shifts complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bit-manipulation-shifts.py",
-          "code": "def bit_manipulation_shifts(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_shifts([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "set-clear-toggle-bit": {
       "lessonId": "bit-manipulation.set-clear-toggle-bit",
       "chapter": "Bit Manipulation",
       "title": "Set Clear Toggle Bit",
-      "summary": "Learn Set Clear Toggle Bit in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A one-bit mask isolates the position to change while preserving other bits.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -384,15 +366,15 @@
         "set-clear-toggle-bit"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Set Clear Toggle Bit clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Set Clear Toggle Bit from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-set-clear-toggle-bit",
-      "animationComponent": "BitManipulationSetClearToggleBitAnimation",
-      "aiContext": "Bit Manipulation / Set Clear Toggle Bit: Learn Set Clear Toggle Bit in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Set Clear Toggle Bit lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Set Clear Toggle Bit. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Set Clear Toggle Bit — A one-bit mask isolates the position to change while preserving other bits.",
+      "aiSummary": "A one-bit mask isolates the position to change while preserving other bits.",
+      "aiPromptContext": "Explain the worked example for Set Clear Toggle Bit using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "set-clear-toggle-bit",
@@ -409,8 +391,8 @@
           "set-clear-toggle-bit"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) for a fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -438,8 +420,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "bit-manipulation-set-clear-toggle-bit.py",
-          "code": "def bit_manipulation_set_clear_toggle_bit(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_set_clear_toggle_bit([3, 1, 4, 1, 5]))"
+          "filename": "set-clear-toggle-bit.py",
+          "code": "x, mask = 8, 1 << 1\nx |= mask\nx &= ~mask\nx ^= mask\nprint(bin(x))  # 0b1010"
         }
       ]
     },
@@ -447,7 +429,7 @@
       "lessonId": "bit-manipulation.check-power-of-two",
       "chapter": "Bit Manipulation",
       "title": "Check Power Of Two",
-      "summary": "Learn Check Power Of Two in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A positive power of two contains exactly one set bit.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -460,15 +442,15 @@
         "check-power-of-two"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Check Power Of Two clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Check Power Of Two from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-check-power-of-two",
-      "animationComponent": "BitManipulationCheckPowerOfTwoAnimation",
-      "aiContext": "Bit Manipulation / Check Power Of Two: Learn Check Power Of Two in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Check Power Of Two lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Check Power Of Two. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Check Power Of Two — A positive power of two contains exactly one set bit.",
+      "aiSummary": "A positive power of two contains exactly one set bit.",
+      "aiPromptContext": "Explain the worked example for Check Power Of Two using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "check-power-of-two",
@@ -485,8 +467,8 @@
           "check-power-of-two"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) for a fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -514,8 +496,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "bit-manipulation-check-power-of-two.py",
-          "code": "def bit_manipulation_check_power_of_two(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_check_power_of_two([3, 1, 4, 1, 5]))"
+          "filename": "check-power-of-two.py",
+          "code": "def power_of_two(n):\n    return n > 0 and (n & (n - 1)) == 0\nprint(power_of_two(8))  # True"
         }
       ]
     },
@@ -523,7 +505,7 @@
       "lessonId": "bit-manipulation.bitmasking",
       "chapter": "Bit Manipulation",
       "title": "Bitmasking",
-      "summary": "Learn Bitmasking in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A bitmask represents membership using one bit per item.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -536,15 +518,15 @@
         "bitmasking"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Bitmasking clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bitmasking from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-bitmasking",
-      "animationComponent": "BitManipulationBitmaskingAnimation",
-      "aiContext": "Bit Manipulation / Bitmasking: Learn Bitmasking in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Bitmasking lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Bitmasking. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Bitmasking — A bitmask represents membership using one bit per item.",
+      "aiSummary": "A bitmask represents membership using one bit per item.",
+      "aiPromptContext": "Explain the worked example for Bitmasking using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "bitmasking",
@@ -561,8 +543,8 @@
           "bitmasking"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) membership test within a machine word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -587,19 +569,13 @@
         "Dry-run Bitmasking on two edge cases.",
         "Explain Bitmasking complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bit-manipulation-bitmasking.py",
-          "code": "def bit_manipulation_bitmasking(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_bitmasking([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "bit-manipulation.practice",
       "chapter": "Bit Manipulation",
       "title": "Practice",
-      "summary": "Learn Practice in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Bitmasking — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -612,15 +588,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Bitmasking from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-practice",
-      "animationComponent": "BitManipulationPracticeAnimation",
-      "aiContext": "Bit Manipulation / Practice: Learn Practice in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Practice — A bitmask represents membership using one bit per item.",
+      "aiSummary": "A bitmask represents membership using one bit per item.",
+      "aiPromptContext": "Explain the worked example for Bitmasking using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "practice",
@@ -637,8 +613,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) membership test within a machine word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -663,19 +639,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bit-manipulation-practice.py",
-          "code": "def bit_manipulation_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "bit-manipulation.interview-questions",
       "chapter": "Bit Manipulation",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Check Power Of Two — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -688,15 +658,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Check Power Of Two from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-interview-questions",
-      "animationComponent": "BitManipulationInterviewQuestionsAnimation",
-      "aiContext": "Bit Manipulation / Interview Questions: Learn Interview Questions in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Interview Questions — A positive power of two contains exactly one set bit.",
+      "aiSummary": "A positive power of two contains exactly one set bit.",
+      "aiPromptContext": "Explain the worked example for Check Power Of Two using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "interview-questions",
@@ -713,8 +683,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) for a fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -742,8 +712,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "bit-manipulation-interview-questions.py",
-          "code": "def bit_manipulation_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "check-power-of-two.py",
+          "code": "def power_of_two(n):\n    return n > 0 and (n & (n - 1)) == 0\nprint(power_of_two(8))  # True"
         }
       ]
     },
@@ -751,7 +721,7 @@
       "lessonId": "bit-manipulation.revision-summary",
       "chapter": "Bit Manipulation",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
+      "summary": "And Or Xor — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -764,15 +734,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Bit Manipulation: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace And Or Xor from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "bit-manipulation-revision-summary",
-      "animationComponent": "BitManipulationRevisionSummaryAnimation",
-      "aiContext": "Bit Manipulation / Revision Summary: Learn Revision Summary in Bit Manipulation with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Bit Manipulation, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Bit Manipulation: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Bit Manipulation / Revision Summary — AND requires both bits, OR requires either bit and XOR requires different bits.",
+      "aiSummary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
+      "aiPromptContext": "Explain the worked example for And Or Xor using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "revision-summary",
@@ -789,8 +759,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) per fixed-width word",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "bit-manipulation/introduction"
       ],
@@ -818,8 +788,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "bit-manipulation-revision-summary.py",
-          "code": "def bit_manipulation_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(bit_manipulation_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "and-or-xor.py",
+          "code": "a, b = 0b1100, 0b1010\nprint(a & b, a | b, a ^ b)  # 8 14 6"
         }
       ]
     }

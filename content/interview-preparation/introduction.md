@@ -1,49 +1,30 @@
-# Interview Preparation: Introduction
+# Interview Preparation — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of Interview Preparation. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Interview Preparation: Introduction before writing code.
+Ask what the output means before choosing an algorithm, especially when several answers are possible.
 
-Input: `problem statement with constraints`
+## Worked example
 
-1. Clarify input size, empty input, duplicates, and expected output.
-2. Explain the brute-force approach briefly.
-3. Improve the approach using the relevant DSA pattern.
-4. Dry-run with a small sample so the interviewer can follow the state.
-5. Finish with time and space complexity.
+1. Two positions contain 5. Clarify whether to return any match, the first match or all matches. <!--3d row *5 2 *5-->
+2. Suppose the interviewer requires the first index. Later matches cannot improve it. <!--3d row *5 2 ~5-->
+3. Return 0 and agree on −1 for a missing target. <!--3d row +0-->
 
-## Python code
+## Cost
 
-```python
-def interview_preparation_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(n) time for a first-match scan.
 
-print(interview_preparation_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Interview performance is not only about the final code. A strong answer shows assumptions, approach, dry-run, correctness, and complexity. Speak in a structured way so the interviewer can follow your decisions.
-
-For Interview Preparation: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Brute Force To Optimal — Improve a brute-force pair search by storing information from earlier elements.
+- Communication — Describe what remains true after each iteration so the reasoning can be checked aloud.
+- Dry Run — A dry run records the input and variables after each operation to expose the first incorrect update.
+- Edge Cases — Choose tests that force different branches, especially boundaries and repeated values.
+- Mock Interview Flow — A mock interview should connect the contract, reasoning and tests to one concrete solution.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Problem Clarification example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

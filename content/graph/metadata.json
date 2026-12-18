@@ -1,7 +1,7 @@
 {
   "chapterId": "graph",
   "title": "Graph",
-  "description": "Graph topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Representation, BFS, DFS and more through worked examples.",
   "difficulty": "Intermediate",
   "estimatedHours": 5,
   "tags": [
@@ -13,58 +13,58 @@
   "animationMappings": {
     "introduction": {
       "animationId": "graph-introduction",
-      "component": "GraphIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "representation": {
       "animationId": "graph-representation",
-      "component": "GraphRepresentationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "bfs": {
       "animationId": "graph-bfs",
-      "component": "GraphBFSAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "dfs": {
       "animationId": "graph-dfs",
-      "component": "GraphDFSAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "connected-components": {
       "animationId": "graph-connected-components",
-      "component": "GraphConnectedComponentsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "cycle-detection": {
       "animationId": "graph-cycle-detection",
-      "component": "GraphCycleDetectionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "topological-sort": {
       "animationId": "graph-topological-sort",
-      "component": "GraphTopologicalSortAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "shortest-path-unweighted": {
       "animationId": "graph-shortest-path-unweighted",
-      "component": "GraphShortestPathUnweightedAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "graph-practice",
-      "component": "GraphPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "graph-interview-questions",
-      "component": "GraphInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "graph-revision-summary",
-      "component": "GraphRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -72,7 +72,7 @@
       "lessonId": "graph.introduction",
       "chapter": "Graph",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Representation — Trace the first move and identify the rule behind it.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -85,15 +85,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Graph: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Representation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-introduction",
-      "animationComponent": "GraphIntroductionAnimation",
-      "aiContext": "Graph / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Introduction — An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
+      "aiSummary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
+      "aiPromptContext": "Explain the worked example for Representation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "introduction",
@@ -110,8 +110,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) space for adjacency lists",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -136,19 +136,13 @@
         "Dry-run Introduction on two edge cases.",
         "Explain Introduction complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-introduction.py",
-          "code": "def graph_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_introduction([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "representation": {
       "lessonId": "graph.representation",
       "chapter": "Graph",
       "title": "Representation",
-      "summary": "Learn Representation in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -161,15 +155,15 @@
         "representation"
       ],
       "learningObjectives": [
-        "Explain Graph: Representation clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Representation from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-representation",
-      "animationComponent": "GraphRepresentationAnimation",
-      "aiContext": "Graph / Representation: Learn Representation in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Representation lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Representation. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Representation — An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
+      "aiSummary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
+      "aiPromptContext": "Explain the worked example for Representation using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "representation",
@@ -186,8 +180,8 @@
           "representation"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) space for adjacency lists",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -212,19 +206,13 @@
         "Dry-run Representation on two edge cases.",
         "Explain Representation complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-representation.py",
-          "code": "def graph_representation(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_representation([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "bfs": {
       "lessonId": "graph.bfs",
       "chapter": "Graph",
       "title": "BFS",
-      "summary": "Learn BFS in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -237,15 +225,15 @@
         "bfs"
       ],
       "learningObjectives": [
-        "Explain Graph: BFS clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace BFS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-bfs",
-      "animationComponent": "GraphBFSAnimation",
-      "aiContext": "Graph / BFS: Learn BFS in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "BFS lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: BFS. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / BFS — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
+      "aiSummary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
+      "aiPromptContext": "Explain the worked example for BFS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "bfs",
@@ -262,8 +250,8 @@
           "bfs"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -291,8 +279,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "graph-bfs.py",
-          "code": "def graph_bfs(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_bfs([3, 1, 4, 1, 5]))"
+          "filename": "bfs.py",
+          "code": "from collections import deque\ngraph = {\"A\": \"BE\", \"B\": \"AC\", \"C\": \"B\", \"D\": \"E\", \"E\": \"AD\"}\nseen, order, queue = {\"A\"}, [], deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    order.append(node)\n    for child in graph[node]:\n        if child not in seen:\n            seen.add(child)\n            queue.append(child)\nprint(\" \".join(order))  # A B E C D"
         }
       ]
     },
@@ -300,7 +288,7 @@
       "lessonId": "graph.dfs",
       "chapter": "Graph",
       "title": "DFS",
-      "summary": "Learn DFS in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -313,15 +301,15 @@
         "dfs"
       ],
       "learningObjectives": [
-        "Explain Graph: DFS clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace DFS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-dfs",
-      "animationComponent": "GraphDFSAnimation",
-      "aiContext": "Graph / DFS: Learn DFS in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "DFS lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: DFS. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / DFS — Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
+      "aiSummary": "Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
+      "aiPromptContext": "Explain the worked example for DFS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "dfs",
@@ -338,8 +326,8 @@
           "dfs"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) space for visited vertices and calls",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -367,8 +355,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "graph-dfs.py",
-          "code": "def graph_dfs(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_dfs([3, 1, 4, 1, 5]))"
+          "filename": "dfs.py",
+          "code": "graph = {\"A\": \"BE\", \"B\": \"AC\", \"C\": \"B\", \"D\": \"E\", \"E\": \"AD\"}\nseen, order = set(), []\ndef visit(node):\n    seen.add(node)\n    order.append(node)\n    for child in graph[node]:\n        if child not in seen:\n            visit(child)\nvisit(\"A\")\nprint(\" \".join(order))  # A B C E D"
         }
       ]
     },
@@ -376,7 +364,7 @@
       "lessonId": "graph.connected-components",
       "chapter": "Graph",
       "title": "Connected Components",
-      "summary": "Learn Connected Components in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -389,15 +377,15 @@
         "connected-components"
       ],
       "learningObjectives": [
-        "Explain Graph: Connected Components clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Connected Components from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-connected-components",
-      "animationComponent": "GraphConnectedComponentsAnimation",
-      "aiContext": "Graph / Connected Components: Learn Connected Components in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Connected Components lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Connected Components. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Connected Components — Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
+      "aiSummary": "Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
+      "aiPromptContext": "Explain the worked example for Connected Components using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "connected-components",
@@ -414,8 +402,8 @@
           "connected-components"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -440,19 +428,13 @@
         "Dry-run Connected Components on two edge cases.",
         "Explain Connected Components complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-connected-components.py",
-          "code": "def graph_connected_components(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_connected_components([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "cycle-detection": {
       "lessonId": "graph.cycle-detection",
       "chapter": "Graph",
       "title": "Cycle Detection",
-      "summary": "Learn Cycle Detection in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -465,15 +447,15 @@
         "cycle-detection"
       ],
       "learningObjectives": [
-        "Explain Graph: Cycle Detection clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Cycle Detection from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-cycle-detection",
-      "animationComponent": "GraphCycleDetectionAnimation",
-      "aiContext": "Graph / Cycle Detection: Learn Cycle Detection in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Cycle Detection lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Cycle Detection. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Cycle Detection — In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
+      "aiSummary": "In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
+      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "cycle-detection",
@@ -490,8 +472,8 @@
           "cycle-detection"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -516,19 +498,13 @@
         "Dry-run Cycle Detection on two edge cases.",
         "Explain Cycle Detection complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-cycle-detection.py",
-          "code": "def graph_cycle_detection(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_cycle_detection([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "topological-sort": {
       "lessonId": "graph.topological-sort",
       "chapter": "Graph",
       "title": "Topological Sort",
-      "summary": "Learn Topological Sort in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -541,15 +517,15 @@
         "topological-sort"
       ],
       "learningObjectives": [
-        "Explain Graph: Topological Sort clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Topological Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-topological-sort",
-      "animationComponent": "GraphTopologicalSortAnimation",
-      "aiContext": "Graph / Topological Sort: Learn Topological Sort in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Topological Sort lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Topological Sort. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Topological Sort — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
+      "aiSummary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
+      "aiPromptContext": "Explain the worked example for Topological Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "topological-sort",
@@ -566,8 +542,8 @@
           "topological-sort"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -595,8 +571,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "graph-topological-sort.py",
-          "code": "def graph_topological_sort(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_topological_sort([3, 1, 4, 1, 5]))"
+          "filename": "topological-sort.py",
+          "code": "from collections import deque\ngraph = {\"A\": \"BD\", \"B\": \"C\", \"C\": \"\", \"D\": \"C\"}\ndegree = {node: 0 for node in graph}\nfor edges in graph.values():\n    for v in edges:\n        degree[v] += 1\nq = deque(v for v in graph if not degree[v])\norder = []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in graph[u]:\n        degree[v] -= 1\n        if degree[v] == 0:\n            q.append(v)\nprint(\" \".join(order) if len(order) == len(graph) else \"cycle\")  # A B D C"
         }
       ]
     },
@@ -604,7 +580,7 @@
       "lessonId": "graph.shortest-path-unweighted",
       "chapter": "Graph",
       "title": "Shortest Path Unweighted",
-      "summary": "Learn Shortest Path Unweighted in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -617,15 +593,15 @@
         "shortest-path-unweighted"
       ],
       "learningObjectives": [
-        "Explain Graph: Shortest Path Unweighted clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Shortest Path Unweighted from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-shortest-path-unweighted",
-      "animationComponent": "GraphShortestPathUnweightedAnimation",
-      "aiContext": "Graph / Shortest Path Unweighted: Learn Shortest Path Unweighted in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Shortest Path Unweighted lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Shortest Path Unweighted. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Shortest Path Unweighted — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
+      "aiSummary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
+      "aiPromptContext": "Explain the worked example for Shortest Path Unweighted using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "shortest-path-unweighted",
@@ -642,8 +618,8 @@
           "shortest-path-unweighted"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -668,19 +644,13 @@
         "Dry-run Shortest Path Unweighted on two edge cases.",
         "Explain Shortest Path Unweighted complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-shortest-path-unweighted.py",
-          "code": "def graph_shortest_path_unweighted(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_shortest_path_unweighted([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "practice": {
       "lessonId": "graph.practice",
       "chapter": "Graph",
       "title": "Practice",
-      "summary": "Learn Practice in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Shortest Path Unweighted — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -693,15 +663,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Graph: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Shortest Path Unweighted from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-practice",
-      "animationComponent": "GraphPracticeAnimation",
-      "aiContext": "Graph / Practice: Learn Practice in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Practice — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
+      "aiSummary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
+      "aiPromptContext": "Explain the worked example for Shortest Path Unweighted using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "practice",
@@ -718,8 +688,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -744,19 +714,13 @@
         "Dry-run Practice on two edge cases.",
         "Explain Practice complexity in one minute."
       ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "graph-practice.py",
-          "code": "def graph_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_practice([3, 1, 4, 1, 5]))"
-        }
-      ]
+      "codeExamples": []
     },
     "interview-questions": {
       "lessonId": "graph.interview-questions",
       "chapter": "Graph",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Topological Sort — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -769,15 +733,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Graph: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Topological Sort from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-interview-questions",
-      "animationComponent": "GraphInterviewQuestionsAnimation",
-      "aiContext": "Graph / Interview Questions: Learn Interview Questions in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Interview Questions — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
+      "aiSummary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
+      "aiPromptContext": "Explain the worked example for Topological Sort using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "interview-questions",
@@ -794,8 +758,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -823,8 +787,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "graph-interview-questions.py",
-          "code": "def graph_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "topological-sort.py",
+          "code": "from collections import deque\ngraph = {\"A\": \"BD\", \"B\": \"C\", \"C\": \"\", \"D\": \"C\"}\ndegree = {node: 0 for node in graph}\nfor edges in graph.values():\n    for v in edges:\n        degree[v] += 1\nq = deque(v for v in graph if not degree[v])\norder = []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in graph[u]:\n        degree[v] -= 1\n        if degree[v] == 0:\n            q.append(v)\nprint(\" \".join(order) if len(order) == len(graph) else \"cycle\")  # A B D C"
         }
       ]
     },
@@ -832,7 +796,7 @@
       "lessonId": "graph.revision-summary",
       "chapter": "Graph",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Graph with theory, example, code, explanation, complexity, and practice.",
+      "summary": "BFS — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Intermediate",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -845,15 +809,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Graph: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace BFS from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "graph-revision-summary",
-      "animationComponent": "GraphRevisionSummaryAnimation",
-      "aiContext": "Graph / Revision Summary: Learn Revision Summary in Graph with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Graph, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Graph: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Graph / Revision Summary — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
+      "aiSummary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
+      "aiPromptContext": "Explain the worked example for BFS using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "revision-summary",
@@ -870,8 +834,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(V + E) time and O(V) extra space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "graph/introduction"
       ],
@@ -899,8 +863,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "graph-revision-summary.py",
-          "code": "def graph_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(graph_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "bfs.py",
+          "code": "from collections import deque\ngraph = {\"A\": \"BE\", \"B\": \"AC\", \"C\": \"B\", \"D\": \"E\", \"E\": \"AD\"}\nseen, order, queue = {\"A\"}, [], deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    order.append(node)\n    for child in graph[node]:\n        if child not in seen:\n            seen.add(child)\n            queue.append(child)\nprint(\" \".join(order))  # A B E C D"
         }
       ]
     }

@@ -1,49 +1,42 @@
-# Heap: Heap Sort
+# Heap — Heap Sort
 
-## Goal
-Learn Heap Sort in Heap with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Heap Sort is a focused part of Heap. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+A max-heap repeatedly transfers its largest value into a growing sorted suffix.
 
-## Step-by-step example
-Use this trace to understand Heap: Heap Sort before writing code.
+## Worked example
 
-Input: `[5, 2, 4, 1]`
+1. Move the maximum 8 to the last slot. <!--3d bars *8 4 6 1-->
+2. Promote 6 above 1, then extract 6 to the next slot. <!--3d bars *1 4 *6 +8-->
+3. Repair the last two values into the heap [4, 1]. <!--3d bars *1 *4 +6 +8-->
+4. Move 4 to the end of the remaining heap. The output is ascending. <!--3d bars +1 +4 +6 +8-->
 
-1. Separate the array into a sorted part and an unsorted part.
-2. Find or move the next correct value using the sorting rule.
-3. For this input, 1 is the smallest value, so it belongs at the front.
-4. After placing 1, the sorted part has grown and the remaining values are handled the same way.
-5. Continue until every position is fixed in sorted order.
-
-## Python code
+## Python example
 
 ```python
-def heap_heap_sort(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(heap_heap_sort([3, 1, 4, 1, 5]))
+def sift(a, i, end):
+    while 2 * i + 1 < end:
+        child = 2 * i + 1
+        if child + 1 < end and a[child + 1] > a[child]:
+            child += 1
+        if a[i] >= a[child]:
+            break
+        a[i], a[child] = a[child], a[i]
+        i = child
+a = [8, 4, 6, 1]
+for i in reversed(range(len(a) // 2)):
+    sift(a, i, len(a))
+for end in range(len(a) - 1, 0, -1):
+    a[0], a[end] = a[end], a[0]
+    sift(a, 0, end)
+print(a)  # [1, 4, 6, 8]
 ```
 
-## Explanation
-Sorting is not just swapping randomly. At every step, you must know which region is already correct and which region still needs work. A professional dry-run explains why a value moves, which part becomes sorted, and why the final array is ordered.
+## Cost
 
-For Heap: Heap Sort, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n log n) time and O(1) iterative auxiliary space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Heap Sort example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

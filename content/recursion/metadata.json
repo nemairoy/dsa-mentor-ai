@@ -1,7 +1,7 @@
 {
   "chapterId": "recursion",
   "title": "Recursion",
-  "description": "Recursion topic with focused parts, examples, code, explanations, complexity analysis, practice, interview preparation, and revision.",
+  "description": "Explore Call Stack, Base Case, Recursive Case and more through worked examples.",
   "difficulty": "Beginner",
   "estimatedHours": 5,
   "tags": [
@@ -13,53 +13,53 @@
   "animationMappings": {
     "introduction": {
       "animationId": "recursion-introduction",
-      "component": "RecursionIntroductionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "call-stack": {
       "animationId": "recursion-call-stack",
-      "component": "RecursionCallStackAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "base-case": {
       "animationId": "recursion-base-case",
-      "component": "RecursionBaseCaseAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "recursive-case": {
       "animationId": "recursion-recursive-case",
-      "component": "RecursionRecursiveCaseAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "tree-recursion": {
       "animationId": "recursion-tree-recursion",
-      "component": "RecursionTreeRecursionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "tail-recursion": {
       "animationId": "recursion-tail-recursion",
-      "component": "RecursionTailRecursionAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "recursion-vs-iteration": {
       "animationId": "recursion-recursion-vs-iteration",
-      "component": "RecursionRecursionVsIterationAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "practice": {
       "animationId": "recursion-practice",
-      "component": "RecursionPracticeAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "interview-questions": {
       "animationId": "recursion-interview-questions",
-      "component": "RecursionInterviewQuestionsAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     },
     "revision-summary": {
       "animationId": "recursion-revision-summary",
-      "component": "RecursionRevisionSummaryAnimation",
-      "status": "planned"
+      "component": "AnimationPlayer",
+      "status": "implemented"
     }
   },
   "lessons": {
@@ -67,7 +67,7 @@
       "lessonId": "recursion.introduction",
       "chapter": "Recursion",
       "title": "Introduction",
-      "summary": "Build the mental model, vocabulary, and why this topic matters.",
+      "summary": "Call Stack — Trace the first move and identify the rule behind it.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -80,15 +80,15 @@
         "introduction"
       ],
       "learningObjectives": [
-        "Explain Recursion: Introduction clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Call Stack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-introduction",
-      "animationComponent": "RecursionIntroductionAnimation",
-      "aiContext": "Recursion / Introduction: Build the mental model, vocabulary, and why this topic matters.",
-      "aiSummary": "Introduction lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Introduction. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Introduction — Each unfinished call keeps its arguments and return point on a stack.",
+      "aiSummary": "Each unfinished call keeps its arguments and return point on a stack.",
+      "aiPromptContext": "Explain the worked example for Call Stack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "introduction",
@@ -105,8 +105,8 @@
           "introduction"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) call frames for depth n",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -134,8 +134,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-introduction.py",
-          "code": "def recursion_introduction(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_introduction([3, 1, 4, 1, 5]))"
+          "filename": "call-stack.py",
+          "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(3))  # 6"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "lessonId": "recursion.call-stack",
       "chapter": "Recursion",
       "title": "Call Stack",
-      "summary": "Learn Call Stack in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Each unfinished call keeps its arguments and return point on a stack.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -155,15 +155,15 @@
         "call-stack"
       ],
       "learningObjectives": [
-        "Explain Recursion: Call Stack clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Call Stack from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-call-stack",
-      "animationComponent": "RecursionCallStackAnimation",
-      "aiContext": "Recursion / Call Stack: Learn Call Stack in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Call Stack lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Call Stack. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Call Stack — Each unfinished call keeps its arguments and return point on a stack.",
+      "aiSummary": "Each unfinished call keeps its arguments and return point on a stack.",
+      "aiPromptContext": "Explain the worked example for Call Stack using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "call-stack",
@@ -179,8 +179,8 @@
           "call-stack"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) call frames for depth n",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -208,8 +208,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-call-stack.py",
-          "code": "def recursion_call_stack(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_call_stack([3, 1, 4, 1, 5]))"
+          "filename": "call-stack.py",
+          "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(3))  # 6"
         }
       ]
     },
@@ -217,7 +217,7 @@
       "lessonId": "recursion.base-case",
       "chapter": "Recursion",
       "title": "Base Case",
-      "summary": "Learn Base Case in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A base case returns a known answer before making another recursive call.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -230,15 +230,15 @@
         "base-case"
       ],
       "learningObjectives": [
-        "Explain Recursion: Base Case clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Base Case from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-base-case",
-      "animationComponent": "RecursionBaseCaseAnimation",
-      "aiContext": "Recursion / Base Case: Learn Base Case in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Base Case lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Base Case. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Base Case — A base case returns a known answer before making another recursive call.",
+      "aiSummary": "A base case returns a known answer before making another recursive call.",
+      "aiPromptContext": "Explain the worked example for Base Case using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "base-case",
@@ -255,8 +255,8 @@
           "base-case"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time at the stopping condition",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -284,8 +284,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-base-case.py",
-          "code": "def recursion_base_case(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_base_case([3, 1, 4, 1, 5]))"
+          "filename": "base-case.py",
+          "code": "def countdown(n):\n    if n == 0:\n        return 0\n    return countdown(n - 1)\nprint(countdown(2))  # 0"
         }
       ]
     },
@@ -293,7 +293,7 @@
       "lessonId": "recursion.recursive-case",
       "chapter": "Recursion",
       "title": "Recursive Case",
-      "summary": "Learn Recursive Case in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A recursive case reduces the input and explains how to combine the smaller answer.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -306,15 +306,15 @@
         "recursive-case"
       ],
       "learningObjectives": [
-        "Explain Recursion: Recursive Case clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Recursive Case from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-recursive-case",
-      "animationComponent": "RecursionRecursiveCaseAnimation",
-      "aiContext": "Recursion / Recursive Case: Learn Recursive Case in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Recursive Case lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Recursive Case. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Recursive Case — A recursive case reduces the input and explains how to combine the smaller answer.",
+      "aiSummary": "A recursive case reduces the input and explains how to combine the smaller answer.",
+      "aiPromptContext": "Explain the worked example for Recursive Case using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "recursive-case",
@@ -331,8 +331,8 @@
           "recursive-case"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and stack space",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -360,8 +360,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-recursive-case.py",
-          "code": "def recursion_recursive_case(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_recursive_case([3, 1, 4, 1, 5]))"
+          "filename": "recursive-case.py",
+          "code": "def total(n):\n    if n <= 1:\n        return n\n    return n + total(n - 1)\nprint(total(3))  # 6"
         }
       ]
     },
@@ -369,7 +369,7 @@
       "lessonId": "recursion.tree-recursion",
       "chapter": "Recursion",
       "title": "Tree Recursion",
-      "summary": "Learn Tree Recursion in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -382,15 +382,15 @@
         "tree-recursion"
       ],
       "learningObjectives": [
-        "Explain Recursion: Tree Recursion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tree Recursion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-tree-recursion",
-      "animationComponent": "RecursionTreeRecursionAnimation",
-      "aiContext": "Recursion / Tree Recursion: Learn Tree Recursion in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Tree Recursion lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Tree Recursion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Tree Recursion — Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
+      "aiSummary": "Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
+      "aiPromptContext": "Explain the worked example for Tree Recursion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "tree-recursion",
@@ -407,8 +407,8 @@
           "tree-recursion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(2ⁿ) upper bound on time and O(n) stack space for naive Fibonacci",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -436,8 +436,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-tree-recursion.py",
-          "code": "def recursion_tree_recursion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_tree_recursion([3, 1, 4, 1, 5]))"
+          "filename": "tree-recursion.py",
+          "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint(fib(3))  # 2"
         }
       ]
     },
@@ -445,7 +445,7 @@
       "lessonId": "recursion.tail-recursion",
       "chapter": "Recursion",
       "title": "Tail Recursion",
-      "summary": "Learn Tail Recursion in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "A tail call returns the next call directly. An accumulator holds the work already done.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -458,15 +458,15 @@
         "tail-recursion"
       ],
       "learningObjectives": [
-        "Explain Recursion: Tail Recursion clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tail Recursion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-tail-recursion",
-      "animationComponent": "RecursionTailRecursionAnimation",
-      "aiContext": "Recursion / Tail Recursion: Learn Tail Recursion in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Tail Recursion lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Tail Recursion. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Tail Recursion — A tail call returns the next call directly. An accumulator holds the work already done.",
+      "aiSummary": "A tail call returns the next call directly. An accumulator holds the work already done.",
+      "aiPromptContext": "Explain the worked example for Tail Recursion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "tail-recursion",
@@ -483,8 +483,8 @@
           "tail-recursion"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) stack space in Python",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -512,8 +512,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-tail-recursion.py",
-          "code": "def recursion_tail_recursion(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_tail_recursion([3, 1, 4, 1, 5]))"
+          "filename": "tail-recursion.py",
+          "code": "def factorial(n, acc=1):\n    if n <= 1:\n        return acc\n    return factorial(n - 1, n * acc)\nprint(factorial(3))  # 6"
         }
       ]
     },
@@ -521,7 +521,7 @@
       "lessonId": "recursion.recursion-vs-iteration",
       "chapter": "Recursion",
       "title": "Recursion Vs Iteration",
-      "summary": "Learn Recursion Vs Iteration in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -534,15 +534,15 @@
         "recursion-vs-iteration"
       ],
       "learningObjectives": [
-        "Explain Recursion: Recursion Vs Iteration clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Recursion Vs Iteration from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-recursion-vs-iteration",
-      "animationComponent": "RecursionRecursionVsIterationAnimation",
-      "aiContext": "Recursion / Recursion Vs Iteration: Learn Recursion Vs Iteration in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Recursion Vs Iteration lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Recursion Vs Iteration. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Recursion Vs Iteration — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
+      "aiSummary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
+      "aiPromptContext": "Explain the worked example for Recursion Vs Iteration using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "recursion-vs-iteration",
@@ -559,8 +559,8 @@
           "recursion-vs-iteration"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for either approach and O(1) extra space for the loop",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -588,8 +588,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-recursion-vs-iteration.py",
-          "code": "def recursion_recursion_vs_iteration(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_recursion_vs_iteration([3, 1, 4, 1, 5]))"
+          "filename": "recursion-vs-iteration.py",
+          "code": "n, total = 3, 0\nwhile n:\n    total += n\n    n -= 1\nprint(total)  # 6"
         }
       ]
     },
@@ -597,7 +597,7 @@
       "lessonId": "recursion.practice",
       "chapter": "Recursion",
       "title": "Practice",
-      "summary": "Learn Practice in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Recursion Vs Iteration — Pause before each step and predict the next state. Then compare it with the walkthrough.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -610,15 +610,15 @@
         "practice"
       ],
       "learningObjectives": [
-        "Explain Recursion: Practice clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Recursion Vs Iteration from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-practice",
-      "animationComponent": "RecursionPracticeAnimation",
-      "aiContext": "Recursion / Practice: Learn Practice in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Practice lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Practice. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Practice — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
+      "aiSummary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
+      "aiPromptContext": "Explain the worked example for Recursion Vs Iteration using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "practice",
@@ -635,8 +635,8 @@
           "practice"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time for either approach and O(1) extra space for the loop",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -664,8 +664,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-practice.py",
-          "code": "def recursion_practice(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_practice([3, 1, 4, 1, 5]))"
+          "filename": "recursion-vs-iteration.py",
+          "code": "n, total = 3, 0\nwhile n:\n    total += n\n    n -= 1\nprint(total)  # 6"
         }
       ]
     },
@@ -673,7 +673,7 @@
       "lessonId": "recursion.interview-questions",
       "chapter": "Recursion",
       "title": "Interview Questions",
-      "summary": "Learn Interview Questions in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Tail Recursion — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -686,15 +686,15 @@
         "interview-questions"
       ],
       "learningObjectives": [
-        "Explain Recursion: Interview Questions clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Tail Recursion from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-interview-questions",
-      "animationComponent": "RecursionInterviewQuestionsAnimation",
-      "aiContext": "Recursion / Interview Questions: Learn Interview Questions in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Interview Questions lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Interview Questions. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Interview Questions — A tail call returns the next call directly. An accumulator holds the work already done.",
+      "aiSummary": "A tail call returns the next call directly. An accumulator holds the work already done.",
+      "aiPromptContext": "Explain the worked example for Tail Recursion using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "interview-questions",
@@ -711,8 +711,8 @@
           "interview-questions"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(n) time and O(n) stack space in Python",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -740,8 +740,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-interview-questions.py",
-          "code": "def recursion_interview_questions(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_interview_questions([3, 1, 4, 1, 5]))"
+          "filename": "tail-recursion.py",
+          "code": "def factorial(n, acc=1):\n    if n <= 1:\n        return acc\n    return factorial(n - 1, n * acc)\nprint(factorial(3))  # 6"
         }
       ]
     },
@@ -749,7 +749,7 @@
       "lessonId": "recursion.revision-summary",
       "chapter": "Recursion",
       "title": "Revision Summary",
-      "summary": "Learn Revision Summary in Recursion with theory, example, code, explanation, complexity, and practice.",
+      "summary": "Base Case — Reconstruct the example from memory. Compare your final answer with the last step.",
       "difficulty": "Beginner",
       "estimatedTimeMinutes": 25,
       "durationMinutes": 25,
@@ -762,15 +762,15 @@
         "revision-summary"
       ],
       "learningObjectives": [
-        "Explain Recursion: Revision Summary clearly.",
-        "Dry-run the idea on a small example.",
-        "Write code and analyze time and space complexity."
+        "Trace Base Case from its starting state.",
+        "Justify each decision using the rule in the example.",
+        "Check the result on a different input."
       ],
       "animationId": "recursion-revision-summary",
-      "animationComponent": "RecursionRevisionSummaryAnimation",
-      "aiContext": "Recursion / Revision Summary: Learn Revision Summary in Recursion with theory, example, code, explanation, complexity, and practice.",
-      "aiSummary": "Revision Summary lesson for Recursion, including theory, examples, code, explanation, complexity, and practice.",
-      "aiPromptContext": "Act as a DSA mentor teaching Recursion: Revision Summary. Use concise explanations, examples, code, and complexity analysis.",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Recursion / Revision Summary — A base case returns a known answer before making another recursive call.",
+      "aiSummary": "A base case returns a known answer before making another recursive call.",
+      "aiPromptContext": "Explain the worked example for Base Case using its actual inputs. Ask the learner to predict the next step.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "revision-summary",
@@ -787,8 +787,8 @@
           "revision-summary"
         ]
       },
-      "timeComplexity": "Depends on the dominant loop, recursion, or data-structure operation.",
-      "spaceComplexity": "Count auxiliary structures and recursion stack separately.",
+      "timeComplexity": "O(1) time at the stopping condition",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
         "recursion/introduction"
       ],
@@ -816,8 +816,8 @@
       "codeExamples": [
         {
           "language": "python",
-          "filename": "recursion-revision-summary.py",
-          "code": "def recursion_revision_summary(items):\n    result = []\n    for index, value in enumerate(items):\n        result.append((index, value))\n    return result\n\nprint(recursion_revision_summary([3, 1, 4, 1, 5]))"
+          "filename": "base-case.py",
+          "code": "def countdown(n):\n    if n == 0:\n        return 0\n    return countdown(n - 1)\nprint(countdown(2))  # 0"
         }
       ]
     }

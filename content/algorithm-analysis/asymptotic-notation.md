@@ -1,49 +1,20 @@
-# Algorithm Analysis: Asymptotic Notation
+# Algorithm Analysis — Asymptotic Notation
 
-## Goal
-Learn Asymptotic Notation in Algorithm Analysis with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Asymptotic Notation is a focused part of Algorithm Analysis. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.
 
-## Step-by-step example
-Use this trace to understand Algorithm Analysis: Asymptotic Notation before writing code.
+## Worked example
 
-Input: `n = number of items`
+1. For n = 1 the expression 3n + 2 gives 5 operations. <!--3d bars *1 2 4-->
+2. For n = 2 the cost is 8. The fixed overhead stays at 2. <!--3d bars 1 *2 4-->
+3. For n = 4 the cost is 14. For every n ≥ 1, 3n ≤ 3n + 2 ≤ 5n, proving linear growth. <!--3d bars 1 2 +4-->
 
-1. Identify the operation that dominates runtime.
-2. Count how many times that operation runs as n grows.
-3. One loop over n items gives O(n).
-4. A nested loop that scans n items for each item gives O(n^2).
-5. Drop constants and smaller terms only after explaining the count.
+## Cost
 
-## Python code
-
-```python
-def algorithm_analysis_asymptotic_notation(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(algorithm_analysis_asymptotic_notation([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Complexity explains scaling, not exact stopwatch time. Count the dominant operation, express it using input size, and then simplify. If code has a loop and a nested loop, the nested loop usually dominates.
-
-For Algorithm Analysis: Asymptotic Notation, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+Θ(n) growth for 3n + 2 operations.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Asymptotic Notation example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

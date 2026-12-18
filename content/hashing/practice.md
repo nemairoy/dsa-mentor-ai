@@ -1,49 +1,34 @@
-# Hashing: Practice
+# Hashing — Practice
 
-## Goal
-Learn Practice in Hashing with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Practice is a focused part of Hashing. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Pause before each step and predict the next state. Then compare it with the walkthrough.
 
-## Step-by-step example
-Use this trace to understand Hashing: Practice before writing code.
+A set represents membership. Checking before insertion detects the first repeated item.
 
-Input: `[4, 2, 7, 2]`
+## Worked example
 
-1. Start with an empty seen set.
-2. Read 4: it is not in seen, so add it.
-3. Read 2: it is not in seen, so add it.
-4. Read 7: it is not in seen, so add it.
-5. Read the second 2: it is already in seen, so duplicate is found.
+1. Insert 4 into the empty set. <!--3d row *4 2 7 2-->
+2. Two is new, so insert it. <!--3d row +4 *2 7 2-->
+3. Seven is new as well. <!--3d row +4 +2 *7 2-->
+4. Two is already present. Return 2 as the first repeated value. <!--3d row 4 +2 7 +2-->
 
-## Python code
+## Python example
 
 ```python
-def hashing_practice(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(hashing_practice([3, 1, 4, 1, 5]))
+seen = set()
+for x in [4, 2, 7, 2]:
+    if x in seen:
+        break
+    seen.add(x)
+print(x)  # 2
 ```
 
-## Explanation
-Hashing stores information from previous steps so the current step can ask a fast question: have I seen this before, what is its count, or what value maps to it? Update the map/set at the correct time to avoid counting the current value incorrectly.
+## Cost
 
-For Hashing: Practice, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) expected time and O(n) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Set Usage example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

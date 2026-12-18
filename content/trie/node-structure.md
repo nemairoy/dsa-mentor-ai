@@ -1,49 +1,20 @@
-# Trie: Node Structure
+# Trie — Node Structure
 
-## Goal
-Learn Node Structure in Trie with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Node Structure is a focused part of Trie. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Each trie edge consumes a character. A terminal flag marks a complete word.
 
-## Step-by-step example
-Use this trace to understand Trie: Node Structure before writing code.
+## Worked example
 
-Input: `words = ["cat", "car"]`
+1. Start at the root representing the empty prefix. <!--3d chain *∅ c a t-->
+2. The path c then a represents the prefix ca. <!--3d chain ∅ +c *a t-->
+3. Mark t as terminal to store cat. The prefix ca need not be a word. <!--3d chain ∅ +c +a +t-->
 
-1. Start at the root node with no character selected.
-2. Insert c, then a; both words share this prefix.
-3. For cat, create or follow t and mark word end.
-4. For car, return to c -> a, then create or follow r and mark word end.
-5. The shared path saves space and makes prefix lookup fast.
+## Cost
 
-## Python code
-
-```python
-def trie_node_structure(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(trie_node_structure([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-A trie stores words as character paths. Prefixes are shared, but full words need an end marker. That is why ca can be a prefix even if it is not a complete word.
-
-For Trie: Node Structure, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(L) lookup for a word of length L with constant-time transitions.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Node Structure example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

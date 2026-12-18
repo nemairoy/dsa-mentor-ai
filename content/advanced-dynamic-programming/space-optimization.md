@@ -1,49 +1,30 @@
-# Advanced Dynamic Programming: Space Optimization
+# Advanced Dynamic Programming — Space Optimization
 
-## Goal
-Learn Space Optimization in Advanced Dynamic Programming with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Space Optimization is a focused part of Advanced Dynamic Programming. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+If a recurrence uses only two preceding states, reuse two variables and discard older answers.
 
-## Step-by-step example
-Use this trace to understand Advanced Dynamic Programming: Space Optimization before writing code.
+## Worked example
 
-Input: `nums = [2, 7, 9, 3], choose non-adjacent max sum`
+1. Store F0 and F1 instead of a whole table. <!--3d row *0 *1-->
+2. Compute their sum first, then shift the pair to F1 and F2. <!--3d row *1 +1-->
+3. Shift again using the two saved values. <!--3d row *1 +2-->
+4. The pair now holds F3 and F4. No earlier result is needed. <!--3d row *2 +3-->
 
-1. Define the state: best answer up to the current index.
-2. Base cases handle the first one or two values.
-3. At each index, choose between taking current value or skipping it.
-4. Taking current means adding it to the best answer two positions back.
-5. The final state contains the best answer for the whole input.
-
-## Python code
+## Python example
 
 ```python
-def advanced_dynamic_programming_space_optimization(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_dynamic_programming_space_optimization([3, 1, 4, 1, 5]))
+a, b = 0, 1
+for _ in range(3):
+    a, b = b, a + b
+print(b)  # 3
 ```
 
-## Explanation
-Dynamic programming works when a problem has repeated subproblems and a clear state. Do not start by writing code. First define what dp[i] means, then define base cases, then write the transition. If the state is wrong, the whole solution becomes confusing.
+## Cost
 
-For Advanced Dynamic Programming: Space Optimization, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n) time and O(1) auxiliary space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Space Optimization example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

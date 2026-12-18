@@ -1,49 +1,30 @@
-# AVL Tree: Introduction
+# AVL Tree — Introduction
 
-## Goal
-Build the mental model, vocabulary, and why this topic matters.
+## Key idea
 
-## Theory
-Introduction is a focused part of AVL Tree. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Trace the first move and identify the rule behind it.
 
-## Step-by-step example
-Use this trace to understand Avl Tree: Introduction before writing code.
+The AVL balance factor equals left height minus right height. Its absolute value must be at most one.
 
-Input: `root with left child and right child`
+## Worked example
 
-1. Decide what one node should return.
-2. Solve the left child using the same rule.
-3. Solve the right child using the same rule.
-4. Combine left result, right result, and current node value.
-5. Return the combined result to the parent.
+1. Use height −1 for an empty subtree. The leaf 10 has height zero. <!--3d tree 8 *3 *10 1 ·-->
+2. Node 3 has height one because of its left child. <!--3d tree 8 *3 10 +1 ·-->
+3. The root factor is 1 − 0 = 1, so the tree is balanced. <!--3d tree +8 +3 +10 1 ·-->
 
-## Python code
+## Cost
 
-```python
-def avl_tree_introduction(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
+O(1) time per balance check with cached heights.
 
-print(avl_tree_introduction([3, 1, 4, 1, 5]))
-```
+## What comes next
 
-## Explanation
-Tree problems repeat the same rule at every node. The key is to define what a single node returns. For height, a node returns 1 plus the larger child height. For traversal, order decides when the current node is processed.
-
-For Avl Tree: Introduction, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+- Rotations — A rotation changes the root of a subtree without changing its inorder sequence.
+- Ll Rr Cases — An outer insertion needs a single rotation. Left-left rotates right, and right-right rotates left.
+- Lr Rl Cases — An inner imbalance needs two rotations. First straighten the child, then rotate the root.
+- Insertion — Insert as in a BST, update heights on the return path and repair the first unbalanced ancestor.
+- Deletion — AVL deletion may reduce a subtree height, so check every ancestor on the return path.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Balance Factor example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

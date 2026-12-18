@@ -1,49 +1,20 @@
-# Advanced Graph Algorithms: Floyd Warshall
+# Advanced Graph Algorithms — Floyd Warshall
 
-## Goal
-Learn Floyd Warshall in Advanced Graph Algorithms with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-Floyd Warshall is a focused part of Advanced Graph Algorithms. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.
 
-## Step-by-step example
-Use this trace to understand Advanced Graph Algorithms: Floyd Warshall before writing code.
+## Worked example
 
-Input: `A connected to B and C; B connected to D`
+1. The direct A–C distance is 9. A–B costs 2 and B–C costs 3. <!--3d graph *A B *C@01:2,02:9,12:3-->
+2. Allow B as an intermediate vertex. The candidate cost is 2 + 3 = 5. <!--3d graph A *B C@01:2,02:9,12:3-->
+3. Replace distance[A][C] by the smaller value 5. Repeat this comparison for every pair. <!--3d graph +A +B +C@01:2,12:3-->
 
-1. Start from source node A and mark it visited.
-2. Add safe unvisited neighbors B and C to the frontier.
-3. Process B, then discover D through B.
-4. Do not add a node twice after it is visited.
-5. Stop when the frontier is empty or the target condition is met.
+## Cost
 
-## Python code
-
-```python
-def advanced_graph_algorithms_floyd_warshall(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(advanced_graph_algorithms_floyd_warshall([3, 1, 4, 1, 5]))
-```
-
-## Explanation
-Graph problems are about relationships. The visited set is important because the same node can be reached through multiple paths. BFS explores nearest nodes first, DFS explores deep paths first, and shortest-path algorithms also track distance.
-
-For Advanced Graph Algorithms: Floyd Warshall, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(V³) time and O(V²) space.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the Floyd Warshall example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

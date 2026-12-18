@@ -1,49 +1,35 @@
-# Backtracking: N Queens
+# Backtracking — N Queens
 
-## Goal
-Learn N Queens in Backtracking with theory, example, code, explanation, complexity, and practice.
+## Key idea
 
-## Theory
-N Queens is a focused part of Backtracking. Learn the rule, the state it changes, and the invariant that makes the operation correct.
+Place one queen per row while excluding used columns and both diagonals.
 
-## Step-by-step example
-Use this trace to understand Backtracking: N Queens before writing code.
+## Worked example
 
-Input: `nums = [1, 2]`
+1. On a four-by-four board choose column 2 in the first row, counting from one. <!--3d grid ~· *Q ~· ~· · · · · · · · · · · · ·-->
+2. The first queen blocks columns 1, 2 and 3 in row two. Only column 4 is safe. <!--3d grid · +Q · · ~· ~· ~· *Q · · · · · · · ·-->
+3. The third queen can occupy column 1 without sharing a diagonal. <!--3d grid · +Q · · · · · +Q *Q · · · · · · ·-->
+4. Column 3 completes the last row. All four columns and both sets of diagonals are conflict-free. <!--3d grid · +Q · · · · · +Q +Q · · · · · +Q ·-->
 
-1. At each value, make a choice: include it or skip it.
-2. For value 1, branch into paths with 1 and without 1.
-3. For value 2, again branch into include and skip.
-4. When index reaches the end, store the current path as one answer.
-5. The generated subsets are [], [1], [2], and [1, 2].
-
-## Python code
+## Python example
 
 ```python
-def backtracking_n_queens(items):
-    result = []
-    for index, value in enumerate(items):
-        result.append((index, value))
-    return result
-
-print(backtracking_n_queens([3, 1, 4, 1, 5]))
+def queens(n, cols=()):
+    r = len(cols)
+    if r == n:
+        yield cols
+    for c in range(1, n + 1):
+        if all(c != prev and abs(c - prev) != r - i
+               for i, prev in enumerate(cols)):
+            yield from queens(n, cols + (c,))
+print(next(queens(4)))  # (2, 4, 1, 3)
 ```
 
-## Explanation
-Recursion is a chain of smaller pending calls. Backtracking adds one more idea: after exploring one choice, undo it before trying the next choice. The base case tells when a complete answer is ready.
+## Cost
 
-For Backtracking: N Queens, focus on the state before and after each step. A correct explanation should say what changed, why it changed, and why the final answer follows from the rule.
-
-## Complexity
-- Time: Depends on the dominant loop, recursion, or data-structure operation.
-- Space: Count auxiliary structures and recursion stack separately.
-
-## Common mistakes
-- Skipping boundary cases.
-- Updating the wrong index, pointer, or state.
-- Giving code without explaining the invariant.
+O(n!) upper bound on full placements with column pruning and O(n) auxiliary sets.
 
 ## Practice
-- Dry-run the code by hand.
-- Implement it again without looking.
-- Explain complexity in one minute.
+
+- Repeat the N Queens example with one changed input. Which step changes first?
+- Explain why the final state follows from the previous one.

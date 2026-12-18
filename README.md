@@ -22,7 +22,7 @@ An end-to-end DSA learning platform that combines a structured 385-lesson roadma
 - **Coding Marathon:** an AI problem setter beside a Judge0-backed compiler, with validated test cases, hints, autosaved drafts, and copy-ready solutions.
 - **AI tutor:** lesson-aware explanations, follow-up help, code review, complete fenced solutions, and retrieval from the indexed knowledge base.
 - **Practice workspace:** Python, Java, and C++ execution with per-test results and AI-assisted validation.
-- **Visual learning:** topic-specific concept diagrams and algorithm animations designed for desktop and mobile.
+- **Interactive 3D walkthroughs** cover 385 lessons in 1,286 explained steps. [Try binary search](https://dsamentor-ai.vercel.app/topics/searching/binary-search#visualization) or [learn how to author a scene](docs/VISUALIZATIONS.md).
 - **Personal workspace:** Google sign-in, profile, notes, bookmarks, progress, achievements, analytics, and idle-session protection.
 - **Production hardening:** health/readiness endpoints, pooled PostgreSQL connections, distributed rate limiting, internal API authentication, low-memory RAG indexing, CI, and responsive error/loading states.
 
@@ -188,7 +188,7 @@ See [Security Review](docs/SECURITY_REVIEW.md) for threat boundaries and remaini
 
 ## Repository status
 
-The production web app, API, database readiness, Google OAuth start flow, AI generation, and 385-lesson/3,083-chunk RAG index are actively smoke-tested. Operational limitations and follow-up recommendations are recorded in [Production Readiness](docs/PRODUCTION_READINESS_REPORT.md).
+The current curriculum produces 1,812 retrieval chunks from 385 lessons with the default settings. After deployment, check API readiness and index status, then smoke-test Google sign-in and AI generation. See [Production Readiness](docs/PRODUCTION_READINESS_REPORT.md) for operational limitations.
 
 ## Ownership and license
 
