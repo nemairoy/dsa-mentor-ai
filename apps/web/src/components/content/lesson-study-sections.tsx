@@ -3,6 +3,8 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Layers3, ListTree } fr
 import type { ReactNode } from "react";
 import type { Lesson } from "@/core/content/domain/content";
 import { AnimationPlayer } from "@/components/visualization/player/animation-player";
+import checks from "../../../../../content/lesson-checks.json";
+import { KnowledgeCheck } from "@/components/learn/knowledge-check";
 import { StudyTabs } from "@/components/learn/study-tabs";
 import { MarkdownContent } from "./markdown-content";
 import { LessonNavigation } from "./lesson-navigation";
@@ -31,6 +33,11 @@ export function LessonStudySections({ lesson, workspace }: Props) {
   const code = text("Python example");
   const extra = sections.filter(({ heading }) =>
     !["Key idea", "Cost", "Complexity", "Python example", "Worked example", "Practice"].includes(heading));
+  const review = part.slug === "practice" || part.slug === "revision-summary";
+  const questions = review
+    ? chapter.lessons.filter((item) => Object.hasOwn(checks, item.lessonId))
+        .map((item) => checks[item.lessonId as keyof typeof checks])
+    : [checks[presentation.sourceId as keyof typeof checks]];
   const home = workspace ? "/learn" : "/topics";
   const position = chapter.lessons.findIndex((item) => item.slug === part.slug) + 1;
   const final = trace.frames.at(-1)!;
@@ -68,6 +75,7 @@ export function LessonStudySections({ lesson, workspace }: Props) {
         {workspace?.actions}
       </div>
 
+      <KnowledgeCheck key={part.lessonId} questions={questions} />
       <StudyTabs panels={{
         overview: (
           <>
@@ -87,10 +95,10 @@ export function LessonStudySections({ lesson, workspace }: Props) {
             ))}
           </>
         ),
-        code: code && <MarkdownContent markdown={code} />,
+        code: code && <><h2>Lesson example in Python</h2><MarkdownContent markdown={code} /></>,
         practice: (
           <>
-            <h2>Predict the last step</h2>
+            <h2>Predict the last step of the lesson example</h2>
             <p className={styles.prompt}>{before.explanation} What happens next?</p>
             <details className={styles.answer}>
               <summary>Check your reasoning</summary>

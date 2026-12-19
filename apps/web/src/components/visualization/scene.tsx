@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Block, Trace } from "@/core/visualization/trace.mjs";
 
 type Point = [number, number, number];
@@ -169,27 +169,27 @@ export function Scene({ trace, step, camera }: { trace: Trace; step: number; cam
     return () => observer.disconnect();
   }, []);
   const reduced = useSyncExternalStore(watchMotionPreference, () => window.matchMedia(motionQuery).matches, () => false);
-  const previous = useRef(step);
-  const [motion, setMotion] = useState({ from: step, to: step, t: 1 });
+  const previous = useRef({ trace, step });
+  const [motion, setMotion] = useState({ trace, from: step, to: step, t: 1 });
   useEffect(() => {
-    const from = previous.current;
-    previous.current = step;
-    if (from === step && !reduced) return;
-    if (reduced) {
-      const settle = requestAnimationFrame(() => setMotion({ from: step, to: step, t: 1 }));
+    // Reuse the WebGL context on edits, but never interpolate across two different inputs.
+    const { trace: prior, step: from } = previous.current;
+    previous.current = { trace, step };
+    if (prior === trace && from === step && !reduced) return;
+    if (prior !== trace || reduced) {
+      const settle = requestAnimationFrame(() => setMotion({ trace, from: step, to: step, t: 1 }));
       return () => cancelAnimationFrame(settle);
     }
     const start = performance.now();
     let frame: number;
     function tick(now: number) {
       const t = Math.min(1, Math.max(0, (now - start) / 720));
-      setMotion({ from, to: step, t: t * t * (3 - 2 * t) });
+      setMotion({ trace, from, to: step, t: t * t * (3 - 2 * t) });
       if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [step, reduced]);
-  const max = Math.max(...trace.frames.map((f) => f.nodes.length));
+  }, [step, reduced, trace]);
   const { layout } = trace;
   const grid = layout === "grid";
   const round = layout === "graph" || layout === "tree";
@@ -197,19 +197,27 @@ export function Scene({ trace, step, camera }: { trace: Trace; step: number; cam
   const sin = Math.sin(camera.yaw), cos = Math.cos(camera.yaw);
   const sp = Math.sin(pitch), cp = Math.cos(pitch);
   const depth = ([x, y, z]: Point) => (z * cos - x * sin) * cp + y * sp;
-  const project = ([x, y, z]: Point) => [x * cos + z * sin, (z * cos - x * sin) * sp - y * cp];
-  const peak = layout === "bars" ? Math.max(1, ...trace.frames.flatMap((f) => f.nodes.map((n) => Number(n.label) || 0))) : 1;
-  const scenes = trace.frames.map((_, i) => positions(trace, i, max, peak));
-  const bounds = scenes.flat().flatMap(vertices).map(project);
-  const xs = bounds.map((p) => p[0]), ys = bounds.map((p) => p[1]);
-  const left = Math.min(...xs), top = Math.min(...ys);
-  const w = Math.max(...xs) - left, h = Math.max(...ys) - top;
+  const project = useCallback(([x, y, z]: Point) =>
+    [x * cos + z * sin, (z * cos - x * sin) * sp - y * cp], [cos, sin, sp, cp]);
+  // Scene geometry stays fixed while the camera moves or a swap animates.
+  const { scenes, corners } = useMemo(() => {
+    const max = Math.max(...trace.frames.map((f) => f.nodes.length));
+    const peak = trace.layout === "bars" ? Math.max(1, ...trace.frames.flatMap((f) => f.nodes.map((n) => Number(n.label) || 0))) : 1;
+    const scenes = trace.frames.map((_, i) => positions(trace, i, max, peak));
+    return { scenes, corners: scenes.flat().flatMap(vertices) };
+  }, [trace]);
+  const { left, top, w, h } = useMemo(() => {
+    const bounds = corners.map(project);
+    const xs = bounds.map((p) => p[0]), ys = bounds.map((p) => p[1]);
+    const left = Math.min(...xs), top = Math.min(...ys);
+    return { left, top, w: Math.max(...xs) - left, h: Math.max(...ys) - top };
+  }, [corners, project]);
   const scale = Math.min(125, viewWidth * 0.88 / w, (round ? 272 : 240) / h) * camera.zoom;
   function screen(point: Point) {
     const [x, y] = project(point);
     return [420 + (x - left - w / 2) * scale, 163 + (y - top - h / 2) * scale];
   }
-  const blocks = reduced ? scenes[step] : motion.to !== step
+  const blocks = reduced || motion.trace !== trace ? scenes[step] : motion.to !== step
     ? interpolate(scenes[motion.to], scenes[step], 0)
     : interpolate(scenes[motion.from], scenes[step], motion.t);
   const viewBox = [420 - viewWidth / 2, 0, viewWidth, 350].join(" ");

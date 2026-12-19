@@ -44,10 +44,8 @@ export async function buildCatalog() {
       assert.match(brief.hi, /[\u0900-\u097f]/u, expected);
       assert.ok(brief.titles.every((title) => title.trim()), expected);
       assert.equal(brief.titles.length, trace.frames.length, "Slide count for " + expected);
-      if (brief.readouts) {
-        assert.equal(brief.readouts.length, trace.frames.length, "Readout count for " + expected);
-        assert.ok(brief.readouts.every((value) => value.trim()), expected);
-      }
+      assert.equal(brief.readouts?.length, trace.frames.length, "Readout count for " + expected);
+      assert.ok(brief.readouts.every((value) => value.trim()), expected);
       traces.set(expected, trace);
       steps += trace.frames.length;
       const snippets = [...markdown.matchAll(/```python\r?\n([\s\S]+?)\r?\n```/g)];

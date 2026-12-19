@@ -122,7 +122,7 @@ export type ChapterSummary = {
   lessons: LessonSummary[];
 };
 
-export type Presentation = { en: string; bn: string; hi: string; titles: string[]; readouts?: string[]; topic: string };
+export type Presentation = { sourceId: string; en: string; bn: string; hi: string; titles: string[]; readouts: string[]; topic: string };
 
 export type Lesson = {
   presentation: Presentation;

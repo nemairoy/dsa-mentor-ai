@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Box, ListOrdered, ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Rotate3D } from "lucide-react";
 import type { Presentation } from "@/core/content/domain/content";
 import type { Trace } from "@/core/visualization/trace.mjs";
+import { exampleForm, type Experiment } from "@/core/visualization/experiments.mjs";
+import { ExampleEditor } from "./example-editor";
 import { Scene, defaultCamera } from "../scene";
 import styles from "./player.module.css";
 
@@ -14,7 +16,12 @@ const speeds = [0.5, 1, 1.5, 2];
 const languages = { en: "English", bn: "বাংলা", hi: "हिन्दी" };
 type Language = keyof typeof languages;
 
-export function AnimationPlayer({ trace, title, presentation, animationId, lessonId }: Props) {
+export function AnimationPlayer({ trace: original, title, presentation, animationId, lessonId }: Props) {
+  const [run, setRun] = useState<Experiment | null>(null);
+  const [revision, setRevision] = useState(0);
+  const form = exampleForm(presentation.sourceId);
+  const trace = run?.trace ?? original;
+  const { titles, readouts } = run ?? presentation;
   const [language, setLanguage] = useState<Language>("en");
   const [showSteps, setShowSteps] = useState(false);
   useEffect(() => {
@@ -37,13 +44,14 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
   const [expanded, setExpanded] = useState(false);
   const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
   const panel = useRef<HTMLElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const start = useRef(0);
   const events = useRef(new Set<string>());
   const last = trace.frames.length - 1;
   const current = trace.frames[step];
 
   useEffect(() => {
-    if (!animationId) return;
+    if (!animationId || run) return;
     if (!start.current) start.current = performance.now();
     const event = step === last ? "completed" : playing ? "played" : "opened";
     if (events.current.has(event)) return;
@@ -52,7 +60,7 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ animationId, lessonId, event, durationSeconds: Math.round((performance.now() - start.current) / 1000) }),
     }).catch(() => undefined);
-  }, [animationId, lessonId, playing, step, last]);
+  }, [animationId, lessonId, playing, step, last, run]);
 
   useEffect(() => {
     if (!playing || step === last) return;
@@ -88,9 +96,26 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
     };
   }, [expanded]);
 
+  useEffect(() => {
+    if (!showSteps || !list.current) return;
+    const container = list.current;
+    const selected = container.querySelector<HTMLElement>('[aria-current="step"]');
+    if (selected) container.scrollTop = selected.offsetTop - (container.clientHeight - selected.offsetHeight) / 2;
+  }, [showSteps, step]);
+
   function seek(index: number) {
     setPlaying(false);
     setStep(clamp(index, 0, last));
+  }
+  function applyExample(next: Experiment | null) {
+    setRun(next);
+    setRevision((n) => n + 1);
+    setCamera(defaultCamera);
+    setPlaying(false);
+    setShowSteps(false);
+    setStep(0);
+    panel.current?.focus({ preventScroll: true });
+    panel.current?.scrollTo(0, 0);
   }
   function toggle() {
     if (step === last) setStep(0);
@@ -136,6 +161,8 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
       <div className={styles.stage}>
         <div className={styles.top}>
           <span className={styles.badge}><Box size={17} />{presentation.topic}</span>
+          {form && <ExampleEditor sourceId={presentation.sourceId} topic={presentation.topic}
+            form={form} custom={!!run} pause={() => setPlaying(false)} apply={applyExample} />}
           <div className={styles.tools}>
             <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoom(-0.1)}><Minus size={16} /></button>
             <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoom(0.1)}><Plus size={16} /></button>
@@ -148,16 +175,18 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
           <div className={styles.caption} role="status" aria-atomic="true">
             <div className={styles.counter}>
               <span>Step {marker(step+1)}</span>
-              <span aria-hidden="true" className={styles.segments}>{trace.frames.map((_, i) =>
-                <i key={i} data-filled={i <= step} />)}</span>
+              <span aria-hidden="true" className={styles.segments}>
+                {last < 9 ? trace.frames.map((_, i) => <i key={i} data-filled={i <= step} />) :
+                  <b style={{ width: ((step + 1) / (last + 1)) * 100 + "%" }} />}
+              </span>
               <span>of {marker(last+1)}</span>
             </div>
-            <div className={styles.lines}>
+            <div className={styles.lines} key={revision}>
               {trace.frames.map((frame, index) => (
                 <div key={index} aria-hidden={step !== index} className={styles.reveal}>
-                  <h2>{presentation.titles[index]}</h2>
+                  <h2>{titles[index]}</h2>
                   <p>{frame.explanation}</p>
-                  {presentation.readouts && <span className={styles.readout}>{presentation.readouts[index]}</span>}
+                  <span className={styles.readout}>{readouts[index]}</span>
                 </div>
               ))}
             </div>
@@ -201,12 +230,13 @@ export function AnimationPlayer({ trace, title, presentation, animationId, lesso
         <button type="button" className={styles.list} aria-expanded={showSteps} aria-controls="slide-list"
           aria-label="All steps" onClick={() => setShowSteps(!showSteps)}><ListOrdered size={18} /><span>All steps</span></button>
       </div>
-      <ol className={styles.steps} id="slide-list" hidden={!showSteps}>
+      <ol ref={list} className={styles.steps} id="slide-list" hidden={!showSteps}>
         {trace.frames.map((frame, i) => (
           <li key={i}>
             <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => seek(i)}>
               <b>{marker(i+1)}</b>
-              <span><strong>{presentation.titles[i]}</strong>{frame.explanation}</span>
+              <span><strong>{titles[i]}</strong>{frame.explanation}
+                <code>{readouts[i]}</code></span>
             </button>
           </li>
         ))}

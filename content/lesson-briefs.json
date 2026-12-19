@@ -249,6 +249,11 @@
         "Store two values",
         "Double the storage",
         "Separate working space"
+      ],
+      "readouts": [
+        "n = 2 → 2 slots",
+        "n = 4 → 4 slots",
+        "input Θ(n)  ·  extra Θ(1)"
       ]
     },
     "space-complexity.recursion-stack": {
@@ -274,6 +279,11 @@
         "Swap the ends",
         "Move inward",
         "Swap the middle"
+      ],
+      "readouts": [
+        "swap A[0], A[3]",
+        "left = 1  ·  right = 2",
+        "swap A[1], A[2]  ·  Θ(1) extra"
       ]
     },
     "space-complexity.space-time-tradeoff": {
@@ -283,6 +293,11 @@
         "Measure a scan",
         "Build a set",
         "Reuse the index"
+      ],
+      "readouts": [
+        "1 query → 4 checks",
+        "set size ≤ 4",
+        "build O(n)  ·  expected O(1) lookup"
       ]
     },
     "big-o.definition": {
@@ -306,6 +321,11 @@
         "One pass",
         "Two passes",
         "Three linear passes"
+      ],
+      "readouts": [
+        "1 × 2 = 2",
+        "2 × 2 = 4",
+        "3 × 2 = 6  ·  Θ(n)"
       ]
     },
     "big-o.dominant-term": {
@@ -315,6 +335,11 @@
         "Compare the terms",
         "Watch the square grow",
         "Bound the sum"
+      ],
+      "readouts": [
+        "1 + 2 + 4 = 7",
+        "1 + 3 + 9 = 13",
+        "1 + n + n² ≤ 3n²"
       ]
     },
     "big-o.common-classes": {
@@ -338,6 +363,11 @@
         "Look for five",
         "Keep searching",
         "Bound the checks"
+      ],
+      "readouts": [
+        "target = 5  ·  checks = 1",
+        "checks = 2  ·  left to check = 1",
+        "checks ≤ n → O(n)"
       ]
     },
     "big-omega.definition": {
@@ -361,6 +391,11 @@
         "Eliminate one candidate",
         "Compare the next",
         "Count the losers"
+      ],
+      "readouts": [
+        "3 < 7  ·  candidates = 3",
+        "5 < 7  ·  candidates = 2",
+        "n − 1 = 3 comparisons"
       ]
     },
     "big-omega.best-case-analysis": {
@@ -370,6 +405,11 @@
         "Place the target first",
         "Stop on a match",
         "Extend the suffix"
+      ],
+      "readouts": [
+        "target = A[0] = 7",
+        "checks = 1",
+        "best(n) = 1 → Ω(1)"
       ]
     },
     "big-omega.examples": {
@@ -379,6 +419,11 @@
         "Write A",
         "Write B",
         "Finish the output"
+      ],
+      "readouts": [
+        "writes = 1  ·  remaining = 2",
+        "writes = 2  ·  remaining = 1",
+        "writes ≥ n → Ω(n)"
       ]
     },
     "big-omega.big-o-vs-big-omega": {
@@ -388,6 +433,11 @@
         "Set both bounds",
         "Check the interval",
         "Combine the bounds"
+      ],
+      "readouts": [
+        "2 ≤ 5 ≤ 6",
+        "3 ≤ 7 ≤ 9",
+        "n ≤ 2n + 1 ≤ 3n"
       ]
     },
     "big-theta.definition": {
@@ -411,6 +461,11 @@
         "Read every value",
         "Add exactly once",
         "Match both bounds"
+      ],
+      "readouts": [
+        "unread value → unknown sum",
+        "1 addition per value",
+        "T(n) = n → Θ(n)"
       ]
     },
     "big-theta.sandwich-rule": {
@@ -434,6 +489,11 @@
         "Read the first row",
         "Read the second row",
         "Generalize the count"
+      ],
+      "readouts": [
+        "1 × 2 = 2 visits",
+        "2 × 2 = 4 visits",
+        "n × n → Θ(n²)"
       ]
     },
     "big-theta.choosing-notation": {
@@ -443,6 +503,11 @@
         "Show the best case",
         "Force a full scan",
         "Identify the tight bound"
+      ],
+      "readouts": [
+        "target = 3  ·  checks = 1",
+        "target = 5  ·  checks = 3",
+        "worst(n) = n → Θ(n)"
       ]
     },
     "arrays.memory-layout": {
@@ -588,6 +653,11 @@
         "Read the letters",
         "Replace the first letter",
         "Join the result"
+      ],
+      "readouts": [
+        "chars = [c, a, t]",
+        "chars[0] ← b",
+        "join(chars) → bat"
       ]
     },
     "strings.traversal": {
@@ -629,6 +699,11 @@
         "Select the ends",
         "Swap and move inward",
         "Read in reverse"
+      ],
+      "readouts": [
+        "left = 0  ·  right = 3",
+        "e o d c  ·  swap 1 and 2",
+        "left = 2 > right = 1"
       ]
     },
     "strings.sliding-window": {
@@ -639,6 +714,12 @@
         "Extend to b",
         "Remove the repeat",
         "Keep the longest window"
+      ],
+      "readouts": [
+        "a  ·  best = 1",
+        "ab  ·  best = 2",
+        "left = 1 + 1 = 2",
+        "bcd  ·  best = 3"
       ]
     },
     "strings.palindrome": {
@@ -663,6 +744,12 @@
         "Shift by one",
         "Align the pattern",
         "Confirm the match"
+      ],
+      "readouts": [
+        "aba ≠ abc",
+        "bab ≠ abc",
+        "abc = abc",
+        "return 2"
       ]
     },
     "searching.linear-search": {
@@ -860,6 +947,13 @@
         "Restore the heap",
         "Extract seven",
         "Finish the last pair"
+      ],
+      "readouts": [
+        "max = 9  ·  heap size = 4",
+        "heap size = 3  ·  7 > 5",
+        "root ← 7  ·  tail [9]",
+        "root ← 5  ·  tail [7, 9]",
+        "[2, 5, 7, 9]"
       ]
     },
     "sorting.counting-sort": {
@@ -869,6 +963,11 @@
         "Read the input",
         "Count each key",
         "Rebuild in order"
+      ],
+      "readouts": [
+        "keys = {0, 1, 2}",
+        "count = [1, 1, 2]",
+        "output = [0, 1, 2, 2]"
       ]
     },
     "sorting.radix-sort": {
@@ -878,6 +977,11 @@
         "Inspect the digits",
         "Sort by ones",
         "Sort by tens"
+      ],
+      "readouts": [
+        "digit = x mod 10",
+        "[21, 12, 13, 23]",
+        "[12, 13, 21, 23]"
       ]
     },
     "sorting.stability-and-in-place": {
@@ -887,6 +991,11 @@
         "Identify equal keys",
         "Move the smaller key",
         "Check relative order"
+      ],
+      "readouts": [
+        "key(2a) = key(2b)",
+        "1 < 2  ·  shift 2a",
+        "[1, 2a, 2b]  ·  O(1) extra"
       ]
     },
     "recursion.call-stack": {
@@ -914,6 +1023,11 @@
         "Start the countdown",
         "Reduce the input",
         "Stop at zero"
+      ],
+      "readouts": [
+        "n = 2 → call(1)",
+        "n = 1 → call(0)",
+        "n = 0 → stop"
       ]
     },
     "recursion.recursive-case": {
@@ -925,6 +1039,13 @@
         "Return one",
         "Combine to three",
         "Finish at six"
+      ],
+      "readouts": [
+        "S(3) = 3 + S(2)",
+        "S(2) = 2 + S(1)",
+        "S(1) = 1",
+        "S(2) = 2 + 1 = 3",
+        "S(3) = 3 + 3 = 6"
       ]
     },
     "recursion.tree-recursion": {
@@ -935,6 +1056,12 @@
         "Evaluate the left branch",
         "Reuse the base value",
         "Combine both results"
+      ],
+      "readouts": [
+        "F(3) = F(2) + F(1)",
+        "F(2) = 1 + 0 = 1",
+        "calls to F(1) = 2",
+        "F(3) = 1 + 1 = 2"
       ]
     },
     "recursion.tail-recursion": {
@@ -945,6 +1072,12 @@
         "Carry three forward",
         "Accumulate six",
         "Return the accumulator"
+      ],
+      "readouts": [
+        "n = 3  ·  acc = 1",
+        "n = 2  ·  acc = 1 × 3",
+        "n = 1  ·  acc = 3 × 2",
+        "return 6  ·  O(n) stack"
       ]
     },
     "recursion.recursion-vs-iteration": {
@@ -955,6 +1088,12 @@
         "Accumulate three",
         "Add two",
         "Stop at zero"
+      ],
+      "readouts": [
+        "n = 3  ·  total = 0",
+        "n = 2  ·  total = 3",
+        "n = 1  ·  total = 5",
+        "n = 0  ·  return 6"
       ]
     },
     "backtracking.choice-constraint-goal": {
@@ -964,6 +1103,11 @@
         "Start with no choices",
         "Reject the repeated letter",
         "Reach a valid goal"
+      ],
+      "readouts": [
+        "length = 2  ·  choices {A, B}",
+        "AA → reject",
+        "AB → record → undo"
       ]
     },
     "backtracking.subsets": {
@@ -973,6 +1117,11 @@
         "Branch on each choice",
         "Skip A",
         "Include A"
+      ],
+      "readouts": [
+        "A in or out → 2 branches",
+        "A out → ∅, {B}",
+        "2² = 4 subsets"
       ]
     },
     "backtracking.permutations": {
@@ -982,6 +1131,11 @@
         "Choose a first letter",
         "Start with A",
         "Start with B"
+      ],
+      "readouts": [
+        "first ∈ {A, B}",
+        "A → B  ·  save AB",
+        "AB, BA  ·  2! = 2"
       ]
     },
     "backtracking.combination-sum": {
@@ -1023,6 +1177,11 @@
         "Find the missing digit",
         "Check the last gap",
         "Verify the grid"
+      ],
+      "readouts": [
+        "row 1 ∩ col 2 ∩ box → {2}",
+        "row 4 ∩ col 4 ∩ box → {1}",
+        "empty cells = 0"
       ]
     },
     "backtracking.pruning": {
@@ -1032,6 +1191,11 @@
         "Set the limit",
         "Cut an invalid branch",
         "Keep a valid path"
+      ],
+      "readouts": [
+        "sum = 0  ·  target = 6",
+        "7 > 6 → prune",
+        "4 + 2 = 6  ·  4 + 5 > 6"
       ]
     },
     "stack.lifo-model": {
@@ -1085,6 +1249,11 @@
         "Inspect the stack",
         "Read the top",
         "Leave it in place"
+      ],
+      "readouts": [
+        "size = 3 > 0",
+        "top = size − 1 = 2",
+        "peek = 15  ·  size = 3"
       ]
     },
     "stack.is-empty": {
@@ -1094,6 +1263,11 @@
         "Store a zero",
         "Check the size",
         "Recognize an empty stack"
+      ],
+      "readouts": [
+        "stack = [0]  ·  size = 1",
+        "1 == 0 → false",
+        "0 == 0 → true"
       ]
     },
     "stack.implementation-array": {
@@ -1103,6 +1277,11 @@
         "Track the top",
         "Write into a free slot",
         "Move back one position"
+      ],
+      "readouts": [
+        "size = 2  ·  next = 2",
+        "A[2] ← 9  ·  size = 3",
+        "size = 2  ·  top = 1"
       ]
     },
     "stack.implementation-linked-list": {
@@ -1112,6 +1291,11 @@
         "Treat the head as top",
         "Link a new head",
         "Restore the old head"
+      ],
+      "readouts": [
+        "head → B → A",
+        "C.next ← B  ·  head ← C",
+        "head ← C.next = B"
       ]
     },
     "stack.monotonic-stack": {
@@ -1123,6 +1307,13 @@
         "Pop two",
         "Push four",
         "Clear smaller values"
+      ],
+      "readouts": [
+        "pending = [5]",
+        "pending = [5, 2]",
+        "nextGreater(2) = 4",
+        "pending = [5, 4]",
+        "4 → 6  ·  5 → 6"
       ]
     },
     "queue.fifo-model": {
@@ -1146,6 +1337,11 @@
         "Start with one",
         "Append two",
         "Append three"
+      ],
+      "readouts": [
+        "front = rear = 1",
+        "queue = [1, 2]",
+        "front = 1  ·  rear = 3"
       ]
     },
     "queue.dequeue": {
@@ -1169,6 +1365,11 @@
         "Find the front",
         "Locate the rear",
         "Update both ends"
+      ],
+      "readouts": [
+        "front = A",
+        "rear = C  ·  size = 3",
+        "queue = [B, C, D]"
       ]
     },
     "queue.circular-queue": {
@@ -1179,6 +1380,12 @@
         "Wrap to zero",
         "Fill the final gap",
         "Advance the front"
+      ],
+      "readouts": [
+        "head = 2  ·  rear = 3",
+        "rear = 4 mod 4 = 0",
+        "rear = 1  ·  size = 4",
+        "head = 3  ·  size = 3"
       ]
     },
     "queue.implementation-array": {
@@ -1188,6 +1395,11 @@
         "Track the occupied slots",
         "Append eight",
         "Move the front"
+      ],
+      "readouts": [
+        "head = 0  ·  next = 2",
+        "A[2] ← 8  ·  next = 3",
+        "head = 1  ·  return 2"
       ]
     },
     "queue.implementation-linked-list": {
@@ -1197,6 +1409,11 @@
         "Remember head and tail",
         "Link the new tail",
         "Advance the head"
+      ],
+      "readouts": [
+        "head = A  ·  tail = B",
+        "B.next ← C  ·  tail ← C",
+        "head ← B  ·  tail = C"
       ]
     },
     "deque.double-ended-model": {
@@ -1207,6 +1424,12 @@
         "Prepend A",
         "Append D",
         "Remove both ends"
+      ],
+      "readouts": [
+        "[B, C]",
+        "pushFront(A) → [A, B, C]",
+        "pushBack(D) → [A, B, C, D]",
+        "pop A, D → [B, C]"
       ]
     },
     "deque.push-front": {
@@ -1216,6 +1439,11 @@
         "Locate the front",
         "Move one slot back",
         "Write A"
+      ],
+      "readouts": [
+        "head = 1  ·  front = B",
+        "head ← 1 − 1 = 0",
+        "A at slot 0"
       ]
     },
     "deque.push-back": {
@@ -1225,6 +1453,11 @@
         "Locate the back",
         "Reserve the next slot",
         "Write C"
+      ],
+      "readouts": [
+        "rear = B",
+        "index ← rearIndex + 1",
+        "front = A  ·  rear = C"
       ]
     },
     "deque.pop-front": {
@@ -1234,6 +1467,11 @@
         "Read A",
         "Advance the front",
         "Confirm B is first"
+      ],
+      "readouts": [
+        "save A  ·  size = 3",
+        "head ← head + 1  ·  size = 2",
+        "return A  ·  front = B"
       ]
     },
     "deque.pop-back": {
@@ -1243,6 +1481,11 @@
         "Read C",
         "Move the back pointer",
         "Confirm B is last"
+      ],
+      "readouts": [
+        "save C  ·  rear index = 2",
+        "rear index ← 2 − 1 = 1",
+        "return C  ·  back = B"
       ]
     },
     "deque.sliding-window-maximum": {
@@ -1253,6 +1496,12 @@
         "Discard a weaker value",
         "Expire the old maximum",
         "Promote five"
+      ],
+      "readouts": [
+        "indices [0, 1]  ·  width = 3",
+        "[0, 2]  ·  max = 4",
+        "[2, 3]  ·  max = 3",
+        "[4]  ·  max = 5"
       ]
     },
     "linked-list.node-structure": {
@@ -1262,6 +1511,11 @@
         "Read the head",
         "Follow the link",
         "Find the tail"
+      ],
+      "readouts": [
+        "head.value = 7",
+        "head.next.value = 2",
+        "node(9).next = null"
       ]
     },
     "linked-list.traversal": {
@@ -1271,6 +1525,11 @@
         "Start at the head",
         "Follow the next link",
         "Reach the tail"
+      ],
+      "readouts": [
+        "visited [3]",
+        "visited [3, 1]",
+        "[3, 1, 4]  ·  next = null"
       ]
     },
     "linked-list.insertion": {
@@ -1280,6 +1539,11 @@
         "Find the predecessor",
         "Connect the new node",
         "Redirect the old link"
+      ],
+      "readouts": [
+        "saved ← A.next = C",
+        "B.next ← C  ·  A.next ← B",
+        "A → B → C → D"
       ]
     },
     "linked-list.deletion": {
@@ -1289,6 +1553,11 @@
         "Choose B",
         "Bypass the node",
         "Check the shorter list"
+      ],
+      "readouts": [
+        "prev = A  ·  current = B",
+        "next = B.next = C",
+        "A.next ← C"
       ]
     },
     "linked-list.search": {
@@ -1298,6 +1567,11 @@
         "Check the first node",
         "Follow the pointer",
         "Match eight"
+      ],
+      "readouts": [
+        "target = 8  ·  head = 6",
+        "6 ≠ 8  ·  3 ≠ 8",
+        "return node(8)"
       ]
     },
     "linked-list.reverse-list": {
@@ -1353,6 +1627,11 @@
         "Choose the table size",
         "Compute the bucket",
         "Check the index"
+      ],
+      "readouts": [
+        "h(k) = k mod 5",
+        "12 mod 5 = 2",
+        "17 mod 5 = 2"
       ]
     },
     "hashing.hash-table": {
@@ -1362,6 +1641,11 @@
         "Place the first key",
         "Hash a second key",
         "Look up six"
+      ],
+      "readouts": [
+        "6 mod 5 = 1",
+        "8 mod 5 = 3",
+        "bucket[1] → key 6"
       ]
     },
     "hashing.collision-handling": {
@@ -1371,6 +1655,11 @@
         "Store seven",
         "Detect a collision",
         "Use the next slot"
+      ],
+      "readouts": [
+        "7 mod 5 = 2",
+        "12 mod 5 = 2 → occupied",
+        "slot = (2 + 1) mod 5 = 3"
       ]
     },
     "hashing.chaining": {
@@ -1380,6 +1669,11 @@
         "Open a bucket",
         "Extend the chain",
         "Search the chain"
+      ],
+      "readouts": [
+        "bucket[2] → 7",
+        "bucket[2] → 12 → 7",
+        "key 7  ·  checks = 2"
       ]
     },
     "hashing.open-addressing": {
@@ -1390,6 +1684,12 @@
         "Wrap around",
         "Probe again",
         "Mark a deletion"
+      ],
+      "readouts": [
+        "9 mod 5 = 4",
+        "14 → 4 → 0",
+        "19 → 4 → 0 → 1",
+        "slot 4 = deleted → continue"
       ]
     },
     "hashing.frequency-map": {
@@ -1400,6 +1700,12 @@
         "Record two",
         "Update the repeat",
         "Complete the counts"
+      ],
+      "readouts": [
+        "count[4] = 1",
+        "count[2] = 1",
+        "count[4] = 1 + 1 = 2",
+        "4 × 2  ·  2 × 1  ·  7 × 1"
       ]
     },
     "hashing.set-usage": {
@@ -1410,6 +1716,12 @@
         "Insert two",
         "Insert seven",
         "Spot the duplicate"
+      ],
+      "readouts": [
+        "seen = {4}",
+        "seen = {4, 2}",
+        "seen = {4, 2, 7}",
+        "2 ∈ seen → return 2"
       ]
     },
     "tree.terminology": {
@@ -1419,6 +1731,11 @@
         "Find the root",
         "Identify a parent",
         "Mark the leaves"
+      ],
+      "readouts": [
+        "parent(A) = null",
+        "children(B) = {D, E}",
+        "leaves = {C, D, E}"
       ]
     },
     "tree.node-depth-height": {
@@ -1428,6 +1745,11 @@
         "Measure from the root",
         "Inspect a child",
         "Count edges to a leaf"
+      ],
+      "readouts": [
+        "depth(A) = 0",
+        "depth(B) = height(B) = 1",
+        "depth(D) = 2  ·  height(D) = 0"
       ]
     },
     "tree.traversals": {
@@ -1451,6 +1773,11 @@
         "Visit level zero",
         "Process both children",
         "Visit the last level"
+      ],
+      "readouts": [
+        "queue [B, C]",
+        "queue [C, D, E] → [D, E]",
+        "[A] → [B, C] → [D, E]"
       ]
     },
     "tree.binary-tree": {
@@ -1460,6 +1787,11 @@
         "Read the two branches",
         "Check the empty slot",
         "Identify the leaves"
+      ],
+      "readouts": [
+        "children(8) = 2",
+        "3.left = 1  ·  3.right = null",
+        "leaves = {1, 10}"
       ]
     },
     "tree.tree-recursion": {
@@ -1469,6 +1801,11 @@
         "Evaluate the leaves",
         "Combine the left subtree",
         "Resolve the root"
+      ],
+      "readouts": [
+        "leaves → 1, 6, 10",
+        "sum(3) = 3 + 1 + 6 = 10",
+        "sum(8) = 8 + 10 + 10 = 28"
       ]
     },
     "binary-tree.node-structure": {
@@ -1478,6 +1815,11 @@
         "Read the root value",
         "Follow the left link",
         "Follow the right link"
+      ],
+      "readouts": [
+        "root.value = 8",
+        "root.left.value = 3",
+        "root.right.value = 10"
       ]
     },
     "binary-tree.preorder": {
@@ -1557,6 +1899,11 @@
         "Start from leaves",
         "Combine child heights",
         "Trace the longest path"
+      ],
+      "readouts": [
+        "leaf height = 0",
+        "height(3) = 1  ·  path = 2",
+        "height = 2  ·  diameter = 3"
       ]
     },
     "binary-tree.lowest-common-ancestor": {
@@ -1566,6 +1913,11 @@
         "Locate both targets",
         "Find the meeting point",
         "Rule out higher ancestors"
+      ],
+      "readouts": [
+        "targets = {1, 6}",
+        "left → 1  ·  right → 6",
+        "LCA(1, 6) = 3"
       ]
     },
     "binary-search-tree.bst-property": {
@@ -1575,6 +1927,11 @@
         "Choose the root boundary",
         "Check the left range",
         "Verify both subtrees"
+      ],
+      "readouts": [
+        "left < 8 < right",
+        "max(left) = 6 < 8",
+        "1 < 3 < 6 < 8 < 10"
       ]
     },
     "binary-search-tree.search": {
@@ -1584,6 +1941,11 @@
         "Compare with eight",
         "Go left to three",
         "Turn right to six"
+      ],
+      "readouts": [
+        "6 < 8 → left",
+        "6 > 3 → right",
+        "6 = 6  ·  checks = 3"
       ]
     },
     "binary-search-tree.insertion": {
@@ -1593,6 +1955,11 @@
         "Choose the left subtree",
         "Take the right branch",
         "Attach a new leaf"
+      ],
+      "readouts": [
+        "6 < 8 → left",
+        "6 > 3 → right",
+        "3 < 6 < 8"
       ]
     },
     "binary-search-tree.deletion": {
@@ -1602,6 +1969,11 @@
         "Remove a two-child node",
         "Find its successor",
         "Replace and detach"
+      ],
+      "readouts": [
+        "delete 8  ·  children = 2",
+        "min(right) = 10",
+        "root ← 10"
       ]
     },
     "binary-search-tree.inorder-sorted-order": {
@@ -1611,6 +1983,11 @@
         "Start with the minimum",
         "Finish the left subtree",
         "Read the sorted sequence"
+      ],
+      "readouts": [
+        "inorder [1]",
+        "inorder [1, 3, 6]",
+        "[1, 3, 6, 8, 10]"
       ]
     },
     "binary-search-tree.floor-ceil": {
@@ -1620,6 +1997,11 @@
         "Record an upper candidate",
         "Refine the lower candidate",
         "Keep the closest bounds"
+      ],
+      "readouts": [
+        "ceil = 8",
+        "floor = 3  ·  ceil = 8",
+        "6 ≤ 7 ≤ 8"
       ]
     },
     "binary-search-tree.validation": {
@@ -1629,6 +2011,11 @@
         "Set the allowed range",
         "Narrow the upper limit",
         "Catch the invalid nine"
+      ],
+      "readouts": [
+        "key < 8",
+        "3 < key < 8",
+        "9 > 8 → invalid"
       ]
     },
     "avl-tree.balance-factor": {
@@ -1638,6 +2025,11 @@
         "Compare subtree heights",
         "Count the extra edge",
         "Check the balance factor"
+      ],
+      "readouts": [
+        "h(∅) = −1  ·  h(10) = 0",
+        "h(3) = 1 + max(0, −1)",
+        "BF(8) = 1 − 0 = 1"
       ]
     },
     "avl-tree.rotations": {
@@ -1647,6 +2039,11 @@
         "Spot the imbalance",
         "Choose a pivot",
         "Rotate to the right"
+      ],
+      "readouts": [
+        "rotateRight(8)",
+        "4 < 6 < 8",
+        "4.right ← 8  ·  8.left ← 6"
       ]
     },
     "avl-tree.ll-rr-cases": {
@@ -1656,6 +2053,11 @@
         "Identify a straight chain",
         "Choose the middle key",
         "Rotate once"
+      ],
+      "readouts": [
+        "3 → 2 → 1  ·  LL",
+        "root ← 2  ·  left ← 1",
+        "inorder [1, 2, 3]"
       ]
     },
     "avl-tree.lr-rl-cases": {
@@ -1665,6 +2067,11 @@
         "Identify the bend",
         "Rotate the child",
         "Rotate the parent"
+      ],
+      "readouts": [
+        "3 → 1 → 2  ·  LR",
+        "rotateLeft(1)",
+        "rotateRight(3) → root 2"
       ]
     },
     "avl-tree.insertion": {
@@ -1674,6 +2081,11 @@
         "Follow the search path",
         "Insert the new leaf",
         "Repair the imbalance"
+      ],
+      "readouts": [
+        "1.right = 2",
+        "BF(1) = −1 − 1 = −2",
+        "rotateLeft(1)  ·  BF(2) = 0"
       ]
     },
     "avl-tree.deletion": {
@@ -1683,6 +2095,11 @@
         "Remove the leaf",
         "Recompute the heights",
         "Rebalance the root"
+      ],
+      "readouts": [
+        "3.right ← null",
+        "BF(3) = 1 − (−1) = 2",
+        "rotateRight(3)"
       ]
     },
     "heap.heap-property": {
@@ -1692,6 +2109,11 @@
         "Inspect the minimum",
         "Compare both children",
         "Verify every parent"
+      ],
+      "readouts": [
+        "2 ≤ 5  ·  2 ≤ 3",
+        "5 ≤ 9  ·  5 ≤ 7",
+        "min = 2"
       ]
     },
     "heap.array-representation": {
@@ -1701,6 +2123,11 @@
         "Start at index zero",
         "Find the first children",
         "Compute the next pair"
+      ],
+      "readouts": [
+        "root index = 0",
+        "children(0) = [1, 2]",
+        "parent(3) = parent(4) = 1"
       ]
     },
     "heap.insert": {
@@ -1710,6 +2137,11 @@
         "Add the last leaf",
         "Swap with the parent",
         "Reach the root"
+      ],
+      "readouts": [
+        "append 1  ·  parent = 5",
+        "1 < 5 → swap",
+        "1 < 3 → root = 1"
       ]
     },
     "heap.extract-min-max": {
@@ -1719,6 +2151,11 @@
         "Remove the root",
         "Compare the replacement",
         "Restore the minimum"
+      ],
+      "readouts": [
+        "save 2  ·  root ← 7",
+        "3 < 7 → swap",
+        "return 2  ·  new min = 3"
       ]
     },
     "heap.heapify": {
@@ -1729,6 +2166,12 @@
         "Repair the root",
         "Sift down again",
         "Verify the heap"
+      ],
+      "readouts": [
+        "swap 7 ↔ 2",
+        "swap 9 ↔ 2",
+        "swap 9 ↔ 6",
+        "min-heap [2, 6, 4, 7, 9]"
       ]
     },
     "heap.priority-queue": {
@@ -1738,6 +2181,11 @@
         "Check current priority",
         "Insert a higher priority",
         "Serve the new minimum"
+      ],
+      "readouts": [
+        "min(2, 4, 5) = 2",
+        "insert 1  ·  parent = 5",
+        "1 < 5  ·  1 < 2 → min = 1"
       ]
     },
     "heap.heap-sort": {
@@ -1748,6 +2196,12 @@
         "Fix eight",
         "Fix six",
         "Finish the ordering"
+      ],
+      "readouts": [
+        "tail [8]",
+        "tail [6, 8]",
+        "heap [4, 1]",
+        "[1, 4, 6, 8]"
       ]
     },
     "trie.node-structure": {
@@ -1757,6 +2211,11 @@
         "Begin at the empty root",
         "Follow the prefix",
         "Mark the word ending"
+      ],
+      "readouts": [
+        "prefix = ε",
+        "prefix = ca",
+        "terminal(cat) = true"
       ]
     },
     "trie.insert": {
@@ -1766,6 +2225,11 @@
         "Inspect the existing path",
         "Reuse the prefix",
         "Add the last letter"
+      ],
+      "readouts": [
+        "insert(cat)  ·  existing ca",
+        "reuse c → a",
+        "create t  ·  terminal = true"
       ]
     },
     "trie.search": {
@@ -1775,6 +2239,11 @@
         "Start at the root",
         "Match the first letter",
         "Check the end marker"
+      ],
+      "readouts": [
+        "search(ca)",
+        "matched c  ·  remaining a",
+        "terminal(ca) = false"
       ]
     },
     "trie.starts-with": {
@@ -1784,6 +2253,11 @@
         "Choose a prefix",
         "Follow c",
         "Accept the shared path"
+      ],
+      "readouts": [
+        "startsWith(ca)",
+        "root → c",
+        "c → a  ·  return true"
       ]
     },
     "trie.delete-word": {
@@ -1793,6 +2267,11 @@
         "Find the shared prefix",
         "Remove the word ending",
         "Preserve the other word"
+      ],
+      "readouts": [
+        "ca → {r, t}",
+        "terminal(car) ← false",
+        "delete r  ·  keep cat"
       ]
     },
     "trie.autocomplete": {
@@ -1802,6 +2281,11 @@
         "Start matching",
         "Reach the prefix",
         "Collect completions"
+      ],
+      "readouts": [
+        "root → c",
+        "prefix = ca",
+        "matches [car, cat]"
       ]
     },
     "trie.word-break": {
@@ -1811,6 +2295,11 @@
         "Start a word",
         "Mark the first boundary",
         "Complete the split"
+      ],
+      "readouts": [
+        "reachable[0] = true",
+        "cat → reachable[3] = true",
+        "dog → reachable[6] = true"
       ]
     },
     "graph.representation": {
@@ -1820,6 +2309,11 @@
         "List the neighbors of A",
         "Inspect the next vertex",
         "Verify the connections"
+      ],
+      "readouts": [
+        "adj[A] = [B, D]",
+        "adj[B] = [A, C]",
+        "2 × 3 = 6 entries"
       ]
     },
     "graph.bfs": {
@@ -1869,6 +2363,11 @@
         "Select an unvisited node",
         "Finish the first group",
         "Discover a second group"
+      ],
+      "readouts": [
+        "start A  ·  components = 1",
+        "seen = {A, B, C}",
+        "{A, B, C}, {D, E} → 2"
       ]
     },
     "graph.cycle-detection": {
@@ -1878,6 +2377,11 @@
         "Start a search path",
         "Remember the parent",
         "Detect the closing edge"
+      ],
+      "readouts": [
+        "A → B  ·  parent(B) = A",
+        "B → C  ·  parent(C) = B",
+        "A ≠ parent(C) → cycle"
       ]
     },
     "graph.topological-sort": {
@@ -1902,6 +2406,12 @@
         "Visit distance one",
         "Reach distance two",
         "Trace the shortest path"
+      ],
+      "readouts": [
+        "dist[A] = 0",
+        "dist[B] = dist[E] = 1",
+        "dist[C] = dist[D] = 2",
+        "A → E → D  ·  length = 2"
       ]
     },
     "greedy.greedy-choice-property": {
@@ -1911,6 +2421,11 @@
         "Take the earliest finish",
         "Check compatibility",
         "Keep future choices open"
+      ],
+      "readouts": [
+        "finish = 3",
+        "2 < 3 → skip  ·  3 ≥ 3 → take",
+        "[1, 3) + [3, 5) → 2"
       ]
     },
     "greedy.activity-selection": {
@@ -1920,6 +2435,11 @@
         "Set the free time",
         "Skip the overlap",
         "Use the boundary"
+      ],
+      "readouts": [
+        "free = 2  ·  count = 1",
+        "free = 5  ·  count = 2",
+        "5 ≥ 5 → count = 3"
       ]
     },
     "greedy.fractional-knapsack": {
@@ -1943,6 +2463,11 @@
         "Accept the first interval",
         "Reject an overlap",
         "Allow touching endpoints"
+      ],
+      "readouts": [
+        "finish = 3",
+        "2 < 3 → skip",
+        "3 ≥ 3 → accept"
       ]
     },
     "greedy.huffman-coding": {
@@ -1968,6 +2493,11 @@
         "Start with an optimal plan",
         "Exchange one activity",
         "Preserve the count"
+      ],
+      "readouts": [
+        "first finish = 4",
+        "new finish = 3 ≤ 4",
+        "count before = count after"
       ]
     },
     "dynamic-programming.overlapping-subproblems": {
@@ -1977,6 +2507,11 @@
         "Expand the recurrence",
         "Spot a repeated call",
         "Reuse the answer"
+      ],
+      "readouts": [
+        "F(4) = F(3) + F(2)",
+        "F(3) = F(2) + F(1)",
+        "cache[2] = 1"
       ]
     },
     "dynamic-programming.optimal-substructure": {
@@ -2035,6 +2570,12 @@
         "Process the first item",
         "Combine both values",
         "Finish from right to left"
+      ],
+      "readouts": [
+        "w₁ = 2  ·  v₁ = 3",
+        "w₂ = 3  ·  v₂ = 4",
+        "dp[5] = max(3, 4 + dp[2])",
+        "3 + 4 = 7  ·  weight = 5"
       ]
     },
     "dynamic-programming.lcs": {
@@ -2044,6 +2585,11 @@
         "Match A",
         "Skip B and match C",
         "Complete ACD"
+      ],
+      "readouts": [
+        "A  ·  length = 1",
+        "AC  ·  length = 2",
+        "ACD  ·  length = 3"
       ]
     },
     "dynamic-programming.lis": {
@@ -2055,6 +2601,13 @@
         "Extend to length two",
         "Improve the second tail",
         "Extend to length three"
+      ],
+      "readouts": [
+        "tails [3]",
+        "tails [1]",
+        "tails [1, 5]",
+        "tails [1, 2]",
+        "tails [1, 2, 6] → 3"
       ]
     },
     "bit-manipulation.binary-representation": {
@@ -2064,6 +2617,11 @@
         "Read the eights place",
         "Add the twos place",
         "Recover ten"
+      ],
+      "readouts": [
+        "1 × 2³ = 8",
+        "1 × 2¹ = 2",
+        "1010₂ = 8 + 2 = 10"
       ]
     },
     "bit-manipulation.and-or-xor": {
@@ -2087,6 +2645,11 @@
         "Start with five",
         "Shift one place left",
         "Shift back to the right"
+      ],
+      "readouts": [
+        "0101₂ = 5",
+        "5 << 1 = 10",
+        "10 >> 1 = 5"
       ]
     },
     "bit-manipulation.set-clear-toggle-bit": {
@@ -2097,6 +2660,12 @@
         "Set with OR",
         "Clear with AND",
         "Toggle with XOR"
+      ],
+      "readouts": [
+        "mask = 1 << 1 = 0010",
+        "1000 OR 0010 = 1010",
+        "1010 AND 1101 = 1000",
+        "1000 XOR 0010 = 1010"
       ]
     },
     "bit-manipulation.check-power-of-two": {
@@ -2120,6 +2689,11 @@
         "Assign one bit per item",
         "Include item one",
         "Include item three"
+      ],
+      "readouts": [
+        "mask = 0000 → ∅",
+        "0010 → {1}",
+        "1010 → {1, 3}"
       ]
     },
     "segment-tree.range-query-model": {
@@ -2129,6 +2703,11 @@
         "Mark the requested range",
         "Combine two positions",
         "Finish the range sum"
+      ],
+      "readouts": [
+        "query [1, 3]",
+        "1 + 5 = 6",
+        "6 + 3 = 9"
       ]
     },
     "segment-tree.build": {
@@ -2166,6 +2745,11 @@
         "Replace the leaf",
         "Update the parent",
         "Refresh the root"
+      ],
+      "readouts": [
+        "A[1] ← 4  ·  Δ = +3",
+        "left = 2 + 4 = 6",
+        "root = 6 + 8 = 14"
       ]
     },
     "segment-tree.lazy-propagation": {
@@ -2176,6 +2760,12 @@
         "Store a pending update",
         "Push to both children",
         "Clear the parent tag"
+      ],
+      "readouts": [
+        "Δsum = 4 × 2 = 8",
+        "sum = 19  ·  lazy = +2",
+        "left = 7  ·  right = 12",
+        "lazy = 0  ·  return 7"
       ]
     },
     "segment-tree.min-max-sum-queries": {
@@ -2186,6 +2776,12 @@
         "Find the minimum",
         "Find the maximum",
         "Sum the range"
+      ],
+      "readouts": [
+        "values [1, 5, 3]",
+        "min(1, 5, 3, +∞) = 1",
+        "max(1, 5, 3, −∞) = 5",
+        "1 + 5 + 3 + 0 = 9"
       ]
     },
     "fenwick-tree.binary-indexed-tree-model": {
@@ -2195,6 +2791,11 @@
         "Start at cell one",
         "Combine the first pair",
         "Cover four positions"
+      ],
+      "readouts": [
+        "BIT[1] = 2",
+        "BIT[2] = 3  ·  BIT[3] = 5",
+        "BIT[4] = 2 + 1 + 5 + 3 = 11"
       ]
     },
     "fenwick-tree.lsb": {
@@ -2204,6 +2805,11 @@
         "Read twelve in binary",
         "Locate the lowest set bit",
         "Isolate the block size"
+      ],
+      "readouts": [
+        "12 = 1100₂",
+        "lowest set bit = 2²",
+        "lowbit(12) = 4 → [9, 12]"
       ]
     },
     "fenwick-tree.prefix-sum-query": {
@@ -2213,6 +2819,11 @@
         "Read cell six",
         "Jump back to four",
         "Stop at zero"
+      ],
+      "readouts": [
+        "total = BIT[6] = 6",
+        "6 − 2 = 4  ·  total = 6 + 11",
+        "4 − 4 = 0  ·  return 17"
       ]
     },
     "fenwick-tree.point-update": {
@@ -2222,6 +2833,11 @@
         "Increase cell three",
         "Jump to its parent",
         "Update and stop"
+      ],
+      "readouts": [
+        "BIT[3] = 5 + 2 = 7",
+        "i = 3 + 1 = 4",
+        "BIT[4] = 11 + 2 = 13"
       ]
     },
     "fenwick-tree.range-sum-query": {
@@ -2245,6 +2861,11 @@
         "Use one input",
         "Subtract for a sum",
         "Merge for a minimum"
+      ],
+      "readouts": [
+        "A = [2, 1, 5, 3]",
+        "11 − 2 = 9",
+        "min(1, 5, 3) = 1"
       ]
     },
     "disjoint-set-union.make-set": {
@@ -2254,6 +2875,11 @@
         "Create a singleton",
         "Initialize two more",
         "Finish the separate sets"
+      ],
+      "readouts": [
+        "parent[0] = 0",
+        "parent[1] = 1  ·  parent[2] = 2",
+        "parent = [0, 1, 2, 3]"
       ]
     },
     "disjoint-set-union.find": {
@@ -2263,6 +2889,11 @@
         "Start at node three",
         "Follow the parent",
         "Return the root"
+      ],
+      "readouts": [
+        "find(3)",
+        "3 → 2 → 0",
+        "parent[0] = 0 → return 0"
       ]
     },
     "disjoint-set-union.union": {
@@ -2272,6 +2903,11 @@
         "Locate both roots",
         "Link the representatives",
         "Confirm a shared root"
+      ],
+      "readouts": [
+        "find(1) = 0  ·  find(3) = 2",
+        "parent[2] ← 0",
+        "parent = [0, 0, 0, 0]"
       ]
     },
     "disjoint-set-union.path-compression": {
@@ -2281,6 +2917,11 @@
         "Follow a long path",
         "Reach the representative",
         "Shorten the path"
+      ],
+      "readouts": [
+        "find(3)",
+        "3 → 2 → 1 → 0",
+        "3 → 0  ·  1 hop"
       ]
     },
     "disjoint-set-union.union-by-rank": {
@@ -2290,6 +2931,11 @@
         "Compare the ranks",
         "Check the third root",
         "Keep the tree shallow"
+      ],
+      "readouts": [
+        "rank(A) = 1",
+        "rank(C) = 0",
+        "parent[C] ← A  ·  rank(A) = 1"
       ]
     },
     "disjoint-set-union.cycle-detection": {
@@ -2299,6 +2945,11 @@
         "Connect A and B",
         "Add C to the group",
         "Detect the cycle"
+      ],
+      "readouts": [
+        "find(A) ≠ find(B)",
+        "find(A) = find(B) = find(C)",
+        "find(C) = find(A) → cycle"
       ]
     },
     "disjoint-set-union.kruskal-algorithm": {
@@ -2324,6 +2975,11 @@
         "Choose the pair",
         "Find the common divisor",
         "Compute the common multiple"
+      ],
+      "readouts": [
+        "a = 12  ·  b = 18",
+        "18 mod 12 = 6  ·  12 mod 6 = 0",
+        "LCM = (12 ÷ 6) × 18 = 36"
       ]
     },
     "mathematics.modular-arithmetic": {
@@ -2333,6 +2989,11 @@
         "Set the modulus",
         "Reduce both numbers",
         "Take the final remainder"
+      ],
+      "readouts": [
+        "(8 + 9) mod 5",
+        "8 mod 5 = 3  ·  9 mod 5 = 4",
+        "7 mod 5 = 17 mod 5 = 2"
       ]
     },
     "mathematics.prime-checking": {
@@ -2342,6 +3003,11 @@
         "Check parity",
         "Test small divisors",
         "Stop at the square root"
+      ],
+      "readouts": [
+        "29 mod 2 = 1",
+        "29 mod 3 = 2  ·  29 mod 4 = 1",
+        "29 mod 5 = 4  ·  6² > 29"
       ]
     },
     "mathematics.sieve-of-eratosthenes": {
@@ -2351,6 +3017,11 @@
         "Start at two",
         "Strike out even multiples",
         "Cross out nine"
+      ],
+      "readouts": [
+        "p = 2  ·  p² = 4",
+        "remove 4, 6, 8, 10",
+        "3² = 9 → primes {2, 3, 5, 7}"
       ]
     },
     "mathematics.combinatorics": {
@@ -2360,6 +3031,11 @@
         "Choose two letters",
         "Count ordered pairs",
         "Remove duplicate orders"
+      ],
+      "readouts": [
+        "n = 4  ·  k = 2",
+        "4 × 3 = 12",
+        "12 ÷ 2! = 6"
       ]
     },
     "mathematics.fast-exponentiation": {
@@ -2370,6 +3046,12 @@
         "Handle an odd exponent",
         "Square again",
         "Multiply the final factor"
+      ],
+      "readouts": [
+        "base 3  ·  exp 5  ·  result 1",
+        "base 9  ·  exp 2  ·  result 3",
+        "base 81  ·  exp 1  ·  result 3",
+        "3 × 81 = 243"
       ]
     },
     "number-theory.divisibility": {
@@ -2379,6 +3061,11 @@
         "Choose the divisor",
         "Count complete groups",
         "Check the remainder"
+      ],
+      "readouts": [
+        "24 mod 6 = ?",
+        "4 × 6 = 24",
+        "24 mod 6 = 0"
       ]
     },
     "number-theory.gcd-euclid": {
@@ -2389,6 +3076,12 @@
         "Reuse the remainder",
         "Divide evenly",
         "Return six"
+      ],
+      "readouts": [
+        "48 mod 18 = 12",
+        "18 mod 12 = 6",
+        "12 mod 6 = 0",
+        "gcd(6, 0) = 6"
       ]
     },
     "number-theory.sieve": {
@@ -2398,6 +3091,11 @@
         "Initialize the candidates",
         "Remove multiples of two",
         "Save the primes"
+      ],
+      "readouts": [
+        "candidates = {2, …, 9}",
+        "remove 4, 6, 8",
+        "primes = {2, 3, 5, 7}"
       ]
     },
     "number-theory.prime-factorization": {
@@ -2408,6 +3106,12 @@
         "Extract both twos",
         "Divide by three",
         "Keep the remaining prime"
+      ],
+      "readouts": [
+        "60 ÷ 2 = 30",
+        "30 ÷ 2 = 15",
+        "15 ÷ 3 = 5",
+        "60 = 2² × 3 × 5"
       ]
     },
     "number-theory.modular-inverse": {
@@ -2417,6 +3121,11 @@
         "Set the target remainder",
         "Express one as a difference",
         "Verify the inverse"
+      ],
+      "readouts": [
+        "3x ≡ 1 (mod 7)",
+        "1 = 7 − 2 × 3",
+        "3 × 5 mod 7 = 1"
       ]
     },
     "number-theory.chinese-remainder-theorem": {
@@ -2426,6 +3135,11 @@
         "List possible values",
         "Apply the second condition",
         "Find the repetition period"
+      ],
+      "readouts": [
+        "{2, 5, 8, 11, 14}",
+        "8 mod 5 = 3",
+        "x = 8 + 15k  ·  k ∈ ℤ"
       ]
     },
     "competitive-programming.input-output": {
@@ -2435,6 +3149,11 @@
         "Read the length",
         "Sum the data",
         "Print one result"
+      ],
+      "readouts": [
+        "n = 3",
+        "4 + 1 + 7 = 12",
+        "stdout → 12"
       ]
     },
     "competitive-programming.constraints-analysis": {
@@ -2444,6 +3163,11 @@
         "Estimate one scan",
         "Compare nested loops",
         "Check the largest input"
+      ],
+      "readouts": [
+        "n → 2n  ·  work × 2",
+        "n → 2n  ·  work × 4",
+        "10⁵ vs 10¹⁰ iterations"
       ]
     },
     "competitive-programming.common-patterns": {
@@ -2453,6 +3177,11 @@
         "Identify shared work",
         "Precompute prefix sums",
         "Answer both queries"
+      ],
+      "readouts": [
+        "[0, 1] ∩ [1, 2] = {1}",
+        "prefix = [0, 2, 7, 8]",
+        "7 − 0 = 7  ·  8 − 2 = 6"
       ]
     },
     "competitive-programming.debugging-strategy": {
@@ -2462,6 +3191,11 @@
         "Reproduce the failure",
         "Shrink the test",
         "Fix the loop boundary"
+      ],
+      "readouts": [
+        "bug → i < n − 1",
+        "[9]  ·  expected 0",
+        "fix → 0 ≤ i < n"
       ]
     },
     "competitive-programming.contest-template": {
@@ -2471,6 +3205,11 @@
         "Read a case",
         "Solve independently",
         "Print clean output"
+      ],
+      "readouts": [
+        "read case 1 of T",
+        "answer ← solve(case)",
+        "T cases → T results"
       ]
     },
     "competitive-programming.practice-plan": {
@@ -2480,6 +3219,11 @@
         "Make a timed attempt",
         "Record the failure",
         "Solve it again"
+      ],
+      "readouts": [
+        "record first blocked step",
+        "save input + expected window",
+        "retest → compare actual"
       ]
     },
     "interview-preparation.problem-clarification": {
@@ -2489,6 +3233,11 @@
         "Notice the ambiguity",
         "Agree on the first match",
         "Specify the missing case"
+      ],
+      "readouts": [
+        "target = 5  ·  first or all?",
+        "first = smallest index",
+        "found → 0  ·  absent → −1"
       ]
     },
     "interview-preparation.brute-force-to-optimal": {
@@ -2498,6 +3247,11 @@
         "Start with all pairs",
         "Look up the complement",
         "Use the earlier value"
+      ],
+      "readouts": [
+        "pairs ≤ n(n − 1) / 2",
+        "9 − 7 = 2  ·  seen = {2}",
+        "2 + 7 = 9  ·  expected O(n)"
       ]
     },
     "interview-preparation.communication": {
@@ -2507,6 +3261,11 @@
         "State the rule",
         "Explain the update",
         "Justify the result"
+      ],
+      "readouts": [
+        "max = 3",
+        "8 > 3 → max = 8",
+        "5 < 8 → return 8"
       ]
     },
     "interview-preparation.dry-run": {
@@ -2516,6 +3275,11 @@
         "Start the trace",
         "Update the running sum",
         "Cross-check the total"
+      ],
+      "readouts": [
+        "0 + 2 = 2",
+        "2 + 3 = 5",
+        "5 + 4 = 9"
       ]
     },
     "interview-preparation.edge-cases": {
@@ -2525,6 +3289,11 @@
         "Handle empty input",
         "Test one element",
         "Check duplicates"
+      ],
+      "readouts": [
+        "[] → −1",
+        "[4] → 0",
+        "[4, 2, 4] → 0"
       ]
     },
     "interview-preparation.mock-interview-flow": {
@@ -2534,6 +3303,11 @@
         "Clarify the task",
         "Explain a scan",
         "Test the result"
+      ],
+      "readouts": [
+        "target = 7  ·  first index",
+        "scan while A[i] ≠ 7",
+        "return 1  ·  worst O(n)"
       ]
     },
     "advanced-graph-algorithms.dijkstra": {
@@ -2603,6 +3377,11 @@
         "Identify two-way links",
         "Test the return path",
         "Collapse the components"
+      ],
+      "readouts": [
+        "A ↔ B → C ↔ D",
+        "A → D reachable  ·  D ↛ A",
+        "{A, B} → {C, D}"
       ]
     },
     "advanced-graph-algorithms.bridges-and-articulation-points": {
@@ -2612,6 +3391,11 @@
         "Inspect the only link",
         "Remove the bridge",
         "Test the shared vertex"
+      ],
+      "readouts": [
+        "degree(D) = 1",
+        "remove C–D → {A, B, C}, {D}",
+        "remove C → {A, B}, {D}"
       ]
     },
     "advanced-dynamic-programming.state-design": {
@@ -2621,6 +3405,11 @@
         "Define the prefix state",
         "Set the first answers",
         "Combine compatible choices"
+      ],
+      "readouts": [
+        "best[0] = 0",
+        "best[1] = 2  ·  best[2] = 7",
+        "best[3] = max(7, 2 + 9) = 11"
       ]
     },
     "advanced-dynamic-programming.transition-design": {
@@ -2631,6 +3420,12 @@
         "Skip three",
         "Take three",
         "Choose the better sum"
+      ],
+      "readouts": [
+        "last = 3  ·  skip or take?",
+        "skip = best[3] = 11",
+        "take = best[2] + 3 = 10",
+        "best[4] = max(11, 10) = 11"
       ]
     },
     "advanced-dynamic-programming.space-optimization": {
@@ -2657,6 +3452,12 @@
         "Solve each leaf",
         "Compare at the parent",
         "Choose at the root"
+      ],
+      "readouts": [
+        "take(parent) → skip(children)",
+        "take = weight  ·  skip = 0",
+        "take(2) = 2  ·  skip(2) = 6",
+        "max(4 + 6, 6 + 3) = 10"
       ]
     },
     "advanced-dynamic-programming.dp-on-bitmasks": {
@@ -2666,6 +3467,11 @@
         "Start with no jobs",
         "Try both assignments",
         "Minimize the total cost"
+      ],
+      "readouts": [
+        "dp[00] = 0",
+        "dp[01] = 2  ·  dp[10] = 5",
+        "dp[11] = min(3, 9) = 3"
       ]
     },
     "advanced-dynamic-programming.digit-dp": {

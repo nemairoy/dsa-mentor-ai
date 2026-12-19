@@ -165,7 +165,7 @@ export class FileContentRepository implements ContentRepository {
       if (!localized || !source) throw new Error("Missing lesson description for " + id);
 
       return {
-        presentation: { ...localized, en: source.summary, topic: source.title },
+        presentation: { ...localized, sourceId, en: source.summary, topic: source.title },
         chapter: current.chapter,
         lesson: current.lesson,
         markdown: lessonText(markdown),

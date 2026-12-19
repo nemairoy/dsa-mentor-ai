@@ -1,0 +1,2372 @@
+{
+  "introduction.what-is-dsa": {
+    "question": "A list stores exam scores. Which part is the algorithm?",
+    "choices": [
+      "Scan and keep the largest score",
+      "The list of scores",
+      "The first score"
+    ],
+    "correct": 0,
+    "explanation": "The list organizes the data. The scan gives repeatable instructions for turning that data into a maximum."
+  },
+  "introduction.problem-solving-process": {
+    "question": "A task asks for a pair with sum 10. Which question changes whether [5] is a solution?",
+    "choices": [
+      "How long is the variable name?",
+      "Is the target even?",
+      "May one index be reused?"
+    ],
+    "correct": 2,
+    "explanation": "Reusing index 0 gives 5 + 5. If indices must differ, a single element cannot form a pair."
+  },
+  "introduction.pseudocode": {
+    "question": "Start with x = 2. Repeat “x ← x + 3” twice. What is x?",
+    "choices": [
+      "5",
+      "12",
+      "8"
+    ],
+    "correct": 2,
+    "explanation": "Each assignment uses the current value. The first update gives 5 and the second gives 8."
+  },
+  "introduction.dry-run": {
+    "question": "Trace s = 1, then multiply s by each of [2, 3, 4]. What is s just before processing 4?",
+    "choices": [
+      "24",
+      "6",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "Record the state before each multiplication. The sequence is 1, 2, 6, then the final result 24."
+  },
+  "introduction.complexity-preview": {
+    "question": "A scan checks every item once. What happens to the number of checks when n triples?",
+    "choices": [
+      "It stays fixed",
+      "It triples",
+      "It grows ninefold"
+    ],
+    "correct": 1,
+    "explanation": "One check per item gives n checks. Substituting 3n gives 3n checks."
+  },
+  "algorithm-analysis.input-size": {
+    "question": "A grid has r rows and c columns. How many entries does a full traversal inspect?",
+    "choices": [
+      "r × c",
+      "r + c",
+      "max(r, c)"
+    ],
+    "correct": 0,
+    "explanation": "Each of the r rows contributes c entries. Both dimensions affect the work."
+  },
+  "algorithm-analysis.operation-counting": {
+    "question": "One loop runs n times, then another runs 3n times. How many total iterations?",
+    "choices": [
+      "4n",
+      "3n²",
+      "n + 3"
+    ],
+    "correct": 0,
+    "explanation": "Sequential loops add their counts. Multiplication would describe a full inner loop for each outer iteration."
+  },
+  "algorithm-analysis.best-average-worst-case": {
+    "question": "A target is equally likely at any of 5 positions. How many comparisons does linear search average?",
+    "choices": [
+      "1",
+      "3",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "The possible counts are 1 through 5. Their sum is 15, so the mean is 15 ÷ 5 = 3."
+  },
+  "algorithm-analysis.asymptotic-notation": {
+    "question": "Which notation states both a matching upper and lower growth bound?",
+    "choices": [
+      "O",
+      "Ω",
+      "Θ"
+    ],
+    "correct": 2,
+    "explanation": "Theta bounds the cost above and below by constant multiples of the same function for large enough inputs."
+  },
+  "algorithm-analysis.recurrence-basics": {
+    "question": "T(n) = T(n/2) + 1 and T(1) = 0. What is T(16)?",
+    "choices": [
+      "5",
+      "4",
+      "8"
+    ],
+    "correct": 1,
+    "explanation": "The chain 16 → 8 → 4 → 2 → 1 has four reductions. The base call adds zero."
+  },
+  "time-complexity.constant-time": {
+    "question": "Which operation takes constant time on a standard array with a known length?",
+    "choices": [
+      "Find the smallest item in unsorted data",
+      "Read the last item",
+      "Copy all items"
+    ],
+    "correct": 1,
+    "explanation": "The address of the last item follows directly from the base address, length and item width."
+  },
+  "time-complexity.linear-time": {
+    "question": "A function performs 5n + 12 unit operations. What is its tight growth class?",
+    "choices": [
+      "Θ(n)",
+      "Θ(1)",
+      "Θ(n²)"
+    ],
+    "correct": 0,
+    "explanation": "For n ≥ 1 the count is between 5n and 17n. Both bounds grow linearly."
+  },
+  "time-complexity.logarithmic-time": {
+    "question": "How many exact halvings reduce 64 candidates to one?",
+    "choices": [
+      "7",
+      "6",
+      "32"
+    ],
+    "correct": 1,
+    "explanation": "Each halving removes one factor of two. Since 64 = 2⁶, six halvings leave one candidate."
+  },
+  "time-complexity.quadratic-time": {
+    "question": "Each of n items is compared with every later item. How many pairs for n = 5?",
+    "choices": [
+      "10",
+      "25",
+      "20"
+    ],
+    "correct": 0,
+    "explanation": "Each unordered pair appears once. The counts are 4 + 3 + 2 + 1 = 10."
+  },
+  "time-complexity.n-log-n-time": {
+    "question": "A merge tree has log₂ n merge levels with n items processed at each. How many item visits for n = 8?",
+    "choices": [
+      "24",
+      "16",
+      "64"
+    ],
+    "correct": 0,
+    "explanation": "There are three merge levels. Each processes all eight items, so 3 × 8 = 24."
+  },
+  "time-complexity.amortized-time": {
+    "question": "A full dynamic array doubles its capacity on growth. What is the amortized append time?",
+    "choices": [
+      "Θ(1)",
+      "Θ(n)",
+      "Θ(log n)"
+    ],
+    "correct": 0,
+    "explanation": "The total number of copies across n appends is bounded by a geometric sum of order n. A single resize can still cost linear time."
+  },
+  "space-complexity.auxiliary-space": {
+    "question": "A scan of n input items keeps only a running maximum and an index. How much auxiliary space?",
+    "choices": [
+      "Θ(n)",
+      "Θ(n²)",
+      "Θ(1)"
+    ],
+    "correct": 2,
+    "explanation": "The two working variables occupy a fixed number of machine words regardless of the input length."
+  },
+  "space-complexity.input-space": {
+    "question": "An algorithm receives an array of n words and uses two counters. What is total space including input?",
+    "choices": [
+      "Θ(n)",
+      "Θ(1)",
+      "Θ(log n)"
+    ],
+    "correct": 0,
+    "explanation": "The input occupies n words. Adding a constant number of counters leaves linear total storage."
+  },
+  "space-complexity.recursion-stack": {
+    "question": "A recursive function halves n until 1. Without tail-call optimization, how many calls coexist at the deepest point for n = 8?",
+    "choices": [
+      "3",
+      "8",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "The live frames hold 8, 4, 2 and 1. Include the base call when counting stack space."
+  },
+  "space-complexity.in-place-algorithms": {
+    "question": "Which reversal of an existing mutable array uses constant extra space?",
+    "choices": [
+      "Build a reversed copy",
+      "Swap opposite elements inward",
+      "Push all values onto a stack"
+    ],
+    "correct": 1,
+    "explanation": "Two indices and one temporary value suffice for every swap. The other approaches store n values."
+  },
+  "space-complexity.space-time-tradeoff": {
+    "question": "Which technique spends linear space to answer repeated static range sums in constant time?",
+    "choices": [
+      "Rescan each interval",
+      "Sort before each query",
+      "Store prefix sums"
+    ],
+    "correct": 2,
+    "explanation": "Two prefix totals cover the same initial portion. Subtracting them cancels it in one operation."
+  },
+  "big-o.definition": {
+    "question": "For n ≥ 1, 3n + 2 ≤ 5n. Which upper bound does this prove directly?",
+    "choices": [
+      "O(1)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "correct": 1,
+    "explanation": "Choose multiplier 5 and threshold 1 in the definition of Big O. The inequality then holds for all larger n."
+  },
+  "big-o.drop-constants": {
+    "question": "Which expression has the same asymptotic order as 900n?",
+    "choices": [
+      "log n",
+      "n²",
+      "n"
+    ],
+    "correct": 2,
+    "explanation": "Dividing by n gives the fixed ratio 900. A constant factor changes runtime without changing the growth class."
+  },
+  "big-o.dominant-term": {
+    "question": "What dominates 7n + n log₂ n + 400 as n grows?",
+    "choices": [
+      "7n",
+      "400",
+      "n log₂ n"
+    ],
+    "correct": 2,
+    "explanation": "Divide by n. The logarithm continues growing while 7 stays fixed and 400/n tends to zero."
+  },
+  "big-o.common-classes": {
+    "question": "Which grows most slowly for large n?",
+    "choices": [
+      "√n",
+      "log n",
+      "n"
+    ],
+    "correct": 1,
+    "explanation": "With n = 2ᵏ the logarithm grows like k. Both the square root and n grow exponentially in k, so the logarithm grows slowest."
+  },
+  "big-o.examples": {
+    "question": "An outer loop runs n times. Its inner loop always runs 6 times. What is the tightest listed upper bound?",
+    "choices": [
+      "O(log n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "correct": 1,
+    "explanation": "There are 6n inner iterations. The inner loop has a fixed bound even as the input grows."
+  },
+  "big-omega.definition": {
+    "question": "For all n ≥ 1, 4n² + n ≥ 4n². Which lower bound follows directly?",
+    "choices": [
+      "Ω(n³)",
+      "Ω(2ⁿ)",
+      "Ω(n²)"
+    ],
+    "correct": 2,
+    "explanation": "The positive multiplier 4 and threshold 1 establish the quadratic lower bound."
+  },
+  "big-omega.lower-bound": {
+    "question": "An exact sum of n arbitrary array values must inspect how many entries in the worst case?",
+    "choices": [
+      "Only the endpoints",
+      "All n",
+      "At most log₂ n"
+    ],
+    "correct": 1,
+    "explanation": "Changing any unread entry can change the sum without changing anything observed. That gives a linear lower bound."
+  },
+  "big-omega.best-case-analysis": {
+    "question": "What is the best-case number of comparisons for a successful linear search in a nonempty list?",
+    "choices": [
+      "0",
+      "1",
+      "n for every input"
+    ],
+    "correct": 1,
+    "explanation": "If the first value matches, one comparison is enough. Best case chooses the easiest input at that size."
+  },
+  "big-omega.examples": {
+    "question": "Which function is a valid lower bound for 6n + 2?",
+    "choices": [
+      "Ω(n log n)",
+      "Ω(n)",
+      "Ω(n²)"
+    ],
+    "correct": 1,
+    "explanation": "For every positive n, 6n + 2 is at least 6n. The other proposed bounds eventually grow too quickly."
+  },
+  "big-omega.big-o-vs-big-omega": {
+    "question": "A cost is O(n²) and Ω(n). Which cost is consistent with both?",
+    "choices": [
+      "1",
+      "n³",
+      "n log₂ n"
+    ],
+    "correct": 2,
+    "explanation": "For n ≥ 2 the logarithm is at least 1 and at most n. The two bounds leave room for intermediate growth."
+  },
+  "big-theta.definition": {
+    "question": "For large n, 2n ≤ T(n) ≤ 9n. What is the tight bound?",
+    "choices": [
+      "Θ(log n)",
+      "Θ(n)",
+      "Θ(n²)"
+    ],
+    "correct": 1,
+    "explanation": "Both sides are positive constant multiples of n, so they pin down linear growth."
+  },
+  "big-theta.tight-bound": {
+    "question": "Which pair proves T(n) = Θ(n²)?",
+    "choices": [
+      "O(n²) and Ω(n)",
+      "O(n²) and Ω(n²)",
+      "O(n³) and Ω(n²)"
+    ],
+    "correct": 1,
+    "explanation": "Matching powers in the upper and lower bounds leave no gap in the growth rate."
+  },
+  "big-theta.sandwich-rule": {
+    "question": "Which inequalities sandwich 3n + 4 between multiples of n for every n ≥ 1?",
+    "choices": [
+      "4n ≤ 3n + 4 ≤ 7n",
+      "3n ≤ 3n + 4 ≤ 4n",
+      "3n ≤ 3n + 4 ≤ 7n"
+    ],
+    "correct": 2,
+    "explanation": "Use 4 ≤ 4n for the upper bound. The other lower bound fails at n = 5 and the tighter upper bound fails at n = 1."
+  },
+  "big-theta.examples": {
+    "question": "A loop runs exactly n(n − 1)/2 times. What is the tight class?",
+    "choices": [
+      "Θ(n)",
+      "Θ(n²)",
+      "Θ(n log n)"
+    ],
+    "correct": 1,
+    "explanation": "Expanding gives n²/2 − n/2. For n ≥ 2 it lies between n²/4 and n²/2."
+  },
+  "big-theta.choosing-notation": {
+    "question": "You have proved only that runtime never exceeds 8n for n ≥ 1. What can you claim?",
+    "choices": [
+      "Θ(n)",
+      "Ω(n)",
+      "O(n)"
+    ],
+    "correct": 2,
+    "explanation": "An upper estimate alone allows a constant runtime too. Proving linear tightness also requires a linear lower bound."
+  },
+  "arrays.memory-layout": {
+    "question": "A zero-based array begins at byte 100. Each element occupies 4 bytes. Where does index 3 start?",
+    "choices": [
+      "108",
+      "116",
+      "112"
+    ],
+    "correct": 2,
+    "explanation": "Three complete elements precede index 3. Add their 12 bytes to the base address."
+  },
+  "arrays.indexing": {
+    "question": "Which index reads the final value in a nonempty zero-based array of length n?",
+    "choices": [
+      "n − 1",
+      "n",
+      "n + 1"
+    ],
+    "correct": 0,
+    "explanation": "There are n valid positions starting at 0. Index n is already one position beyond the array."
+  },
+  "arrays.traversal": {
+    "question": "Start at total = 0 and scan [6, −2, 5]. What is the total after exactly two visits?",
+    "choices": [
+      "4",
+      "9",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "After the first visit the total is 6. Adding −2 gives 4, with 5 still unread."
+  },
+  "arrays.insertion": {
+    "question": "Insert 7 at index 1 in [4, 8, 9] with spare capacity. Which existing value must shift first to avoid overwriting data?",
+    "choices": [
+      "8",
+      "4",
+      "9"
+    ],
+    "correct": 2,
+    "explanation": "Move 9 to the empty slot at index 3 first. Now 8 can move safely into index 2."
+  },
+  "arrays.deletion": {
+    "question": "Delete index 1 from [5, 8, 3, 9] while preserving order. How many values shift left?",
+    "choices": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "Only 3 and 9 follow the removed item. Move each one position left, then reduce the logical length."
+  },
+  "arrays.search": {
+    "question": "Find the first 6 in [8, 6, 4, 6]. Which zero-based index is returned?",
+    "choices": [
+      "1",
+      "3",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "The scan reaches 6 after rejecting 8. The later 6 is another match but cannot improve the first index."
+  },
+  "arrays.two-pointer": {
+    "question": "In [1, 4, 6, 10], the target sum is 9. Which endpoint can you discard first?",
+    "choices": [
+      "1",
+      "Neither",
+      "10"
+    ],
+    "correct": 2,
+    "explanation": "Even the smallest possible partner gives 1 + 10 = 11. Every other partner would increase the sum."
+  },
+  "arrays.prefix-sum": {
+    "question": "For [3, 5, 2, 7], P = [0, 3, 8, 10, 17]. Which difference sums indices 1 through 2 inclusive?",
+    "choices": [
+      "P[2] − P[1]",
+      "P[3] − P[0]",
+      "P[3] − P[1]"
+    ],
+    "correct": 2,
+    "explanation": "P[3] includes 3, 5 and 2. Subtract the first value through P[1] to get 10 − 3 = 7."
+  },
+  "arrays.sliding-window": {
+    "question": "Slide a size-three window in [4, 2, 6, 3] one place right. What is the new sum?",
+    "choices": [
+      "11",
+      "15",
+      "9"
+    ],
+    "correct": 0,
+    "explanation": "Start at 12, remove the outgoing 4 and add the incoming 3. The shared 2 and 6 stay in the window."
+  },
+  "strings.character-arrays": {
+    "question": "Which zero-based index holds the second “a” in “banana”?",
+    "choices": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "The letters occupy b₀, a₁, n₂, a₃, n₄, a₅. Count matching positions from left to right."
+  },
+  "strings.traversal": {
+    "question": "Counting only a, e, i, o, u, how many vowels occur in “queue”?",
+    "choices": [
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": 1,
+    "explanation": "The scan counts both occurrences of u and both occurrences of e. Repeated vowels still contribute."
+  },
+  "strings.frequency-counting": {
+    "question": "After scanning “abaca”, what is the frequency of a?",
+    "choices": [
+      "2",
+      "3",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "Indices 0, 2 and 4 all update the same counter. Other letters keep their own entries."
+  },
+  "strings.two-pointer": {
+    "question": "Reverse “abcd” by swapping endpoints. What is the string after the first swap?",
+    "choices": [
+      "dbca",
+      "dcba",
+      "bacd"
+    ],
+    "correct": 0,
+    "explanation": "Exchange indices 0 and 3 to place d first and a last. The inner pair remains b, c until the next swap."
+  },
+  "strings.sliding-window": {
+    "question": "In “abba”, the second b has moved left to index 2. What happens to left when the final a arrives?",
+    "choices": [
+      "It returns to 1",
+      "It stays at 2",
+      "It moves to 3"
+    ],
+    "correct": 1,
+    "explanation": "The first a is outside the active window. Taking max(2, 0 + 1) prevents the start from moving backward."
+  },
+  "strings.palindrome": {
+    "question": "For “abca”, which comparison proves it is not a palindrome?",
+    "choices": [
+      "a against a",
+      "a against b",
+      "b against c"
+    ],
+    "correct": 2,
+    "explanation": "The endpoints match. Moving both pointers inward exposes the mismatch at indices 1 and 2."
+  },
+  "strings.pattern-matching": {
+    "question": "How many matches of “ana” occur in “banana” when overlaps count?",
+    "choices": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "Matches start at indices 1 and 3. The a at index 3 ends one match and begins the next."
+  },
+  "searching.linear-search": {
+    "question": "How many comparisons does a left-to-right search for 7 make in [4, 7, 7, 2] before returning the first match?",
+    "choices": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "Checking 4 costs one comparison. The next check succeeds, so the scan stops before the second 7."
+  },
+  "searching.binary-search": {
+    "question": "Search [2, 4, 7, 9, 12] for 9. The midpoint is index 2. What is the next inclusive interval?",
+    "choices": [
+      "[2, 4]",
+      "[0, 1]",
+      "[3, 4]"
+    ],
+    "correct": 2,
+    "explanation": "The midpoint holds 7. Sorted order makes every index through 2 too small, so the next left boundary is 3."
+  },
+  "searching.lower-bound": {
+    "question": "What is the lower-bound index of 4 in [1, 4, 4, 4, 9]?",
+    "choices": [
+      "1",
+      "3",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "The first position satisfying value ≥ 4 is index 1. Equality keeps a position eligible while the search moves left."
+  },
+  "searching.upper-bound": {
+    "question": "What is the upper-bound index of 4 in [1, 4, 4, 4, 9]?",
+    "choices": [
+      "1",
+      "4",
+      "3"
+    ],
+    "correct": 1,
+    "explanation": "Upper bound requires a value strictly greater than 4. Skip all three copies to reach 9 at index 4."
+  },
+  "searching.search-in-rotated-array": {
+    "question": "Search [6, 7, 8, 1, 2, 4, 5] for 7. Midpoint index 3 holds 1. Where must you continue?",
+    "choices": [
+      "Indices 0–2",
+      "Indices 4–6",
+      "Only index 3"
+    ],
+    "correct": 0,
+    "explanation": "The right half is ordered from 1 to 5. Since 7 lies outside that range, the candidate lies to the left."
+  },
+  "searching.binary-search-on-answer": {
+    "question": "A capacity test returns no, no, yes, yes for capacities 1 through 4. Which boundary minimizes feasible capacity?",
+    "choices": [
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": 2,
+    "explanation": "Feasibility switches once from false to true. Keep the first true value, even when a larger value also works."
+  },
+  "sorting.bubble-sort": {
+    "question": "After one complete left-to-right bubble pass on [4, 1, 3, 2], which value is fixed at the end?",
+    "choices": [
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": 1,
+    "explanation": "Four exceeds each neighbor it meets. Three exchanges move it to the final position, leaving [1, 3, 2, 4]."
+  },
+  "sorting.selection-sort": {
+    "question": "What is the array after the first selection-sort pass on [5, 2, 4, 1]?",
+    "choices": [
+      "[2, 4, 1, 5]",
+      "[1, 5, 2, 4]",
+      "[1, 2, 4, 5]"
+    ],
+    "correct": 2,
+    "explanation": "The minimum of the full suffix is 1. Swap it directly with 5 at index 0. The middle values stay put."
+  },
+  "sorting.insertion-sort": {
+    "question": "Insert key 3 into the sorted prefix [1, 4, 6, 8]. How many values shift right?",
+    "choices": [
+      "1",
+      "4",
+      "3"
+    ],
+    "correct": 2,
+    "explanation": "Shift 8, 6 and 4. Stop at 1 and write the key into the gap at index 1."
+  },
+  "sorting.merge-sort": {
+    "question": "Merge [2, 5] and [1, 4]. After taking 1, which value comes next?",
+    "choices": [
+      "4",
+      "2",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "The two current heads are 2 and 4. Taking the smaller keeps the merged prefix ordered."
+  },
+  "sorting.quick-sort": {
+    "question": "Partition [7, 2, 5, 1, 4] around pivot 4 in ascending order. Which zero-based index must the pivot occupy after final placement?",
+    "choices": [
+      "3",
+      "4",
+      "2"
+    ],
+    "correct": 2,
+    "explanation": "Exactly two values, 2 and 1, are smaller. They take the first two places, leaving index 2 for the pivot."
+  },
+  "sorting.heap-sort": {
+    "question": "Ascending heap sort uses a max-heap. Which operation fixes the next largest item?",
+    "choices": [
+      "Remove the leftmost leaf",
+      "Swap the two children",
+      "Swap the root with the last active slot"
+    ],
+    "correct": 2,
+    "explanation": "The root is the maximum of the active heap. Move it to the end, shrink the heap and restore heap order."
+  },
+  "sorting.counting-sort": {
+    "question": "Which input makes a direct counting array indexed from 0 expensive despite having only two values?",
+    "choices": [
+      "[2, 2]",
+      "[1, 3]",
+      "[0, 1000000]"
+    ],
+    "correct": 2,
+    "explanation": "The count table must reach the largest key. A sparse range can require far more slots than the input length."
+  },
+  "sorting.radix-sort": {
+    "question": "In least-significant-digit radix sort, why must a later pass be stable?",
+    "choices": [
+      "To preserve earlier digit order on ties",
+      "To avoid reading digits",
+      "To force all digits to be distinct"
+    ],
+    "correct": 0,
+    "explanation": "If two values tie on the new digit, their previous order encodes the lower digits. Reversing them can undo earlier work."
+  },
+  "sorting.stability-and-in-place": {
+    "question": "Records 2A and 2B share key 2 and arrive in that order. Which sorted output demonstrates stability for [2A, 1, 2B]?",
+    "choices": [
+      "[1, 2B, 2A]",
+      "[1, 2A, 2B]",
+      "[2A, 2B, 1]"
+    ],
+    "correct": 1,
+    "explanation": "Both records must follow key 1. Stability keeps A before B because their sort keys tie."
+  },
+  "recursion.call-stack": {
+    "question": "f(3) calls f(2), which calls f(1). Where does control go immediately after f(1) returns?",
+    "choices": [
+      "Back to f(3)",
+      "To a new f(0)",
+      "Back to f(2)"
+    ],
+    "correct": 2,
+    "explanation": "The most recent suspended call resumes first. Its frame is directly below f(1) on the stack."
+  },
+  "recursion.base-case": {
+    "question": "A countdown stops only at 0 and otherwise calls itself with n − 2. Which start misses the base case?",
+    "choices": [
+      "5",
+      "6",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "Starting at 5 gives 3, 1, −1 and smaller odd values. A stop condition of n ≤ 0 would handle the crossing."
+  },
+  "recursion.recursive-case": {
+    "question": "To compute the sum 1 through n for positive n, which recursive rule makes progress toward S(0) = 0?",
+    "choices": [
+      "n + S(n)",
+      "n + S(n − 1)",
+      "n + S(n + 1)"
+    ],
+    "correct": 1,
+    "explanation": "Removing n leaves the smaller sum through n − 1. The argument decreases by one on every call."
+  },
+  "recursion.tree-recursion": {
+    "question": "For n ≥ 2, f(n) calls f(n − 1) and f(n − 2). How many times is f(2) called while computing f(4) without memoization?",
+    "choices": [
+      "1",
+      "3",
+      "2"
+    ],
+    "correct": 2,
+    "explanation": "The children are f(3) and f(2). One f(2) is a direct child of f(4) and another is called by f(3)."
+  },
+  "recursion.tail-recursion": {
+    "question": "Which return expression puts the recursive call in tail position?",
+    "choices": [
+      "return n + f(n − 1, acc)",
+      "return 2 × f(n − 1, acc)",
+      "return f(n − 1, acc + n)"
+    ],
+    "correct": 2,
+    "explanation": "The accumulator is updated before the call. Its result is returned directly with no pending arithmetic."
+  },
+  "recursion.recursion-vs-iteration": {
+    "question": "A recursive DFS becomes iterative. Which structure can preserve the pending calls and their next-neighbor positions?",
+    "choices": [
+      "A FIFO queue",
+      "A counter alone",
+      "A stack of frames"
+    ],
+    "correct": 2,
+    "explanation": "A stack can resume the last suspended vertex and its remaining neighbors in the same order as recursion."
+  },
+  "backtracking.choice-constraint-goal": {
+    "question": "A choice violates a constraint that later choices cannot repair. What should the search do?",
+    "choices": [
+      "Undo it and try the next choice",
+      "Complete every descendant",
+      "Accept the partial solution"
+    ],
+    "correct": 0,
+    "explanation": "Every completion would inherit the violation. Restore the previous state before exploring a sibling."
+  },
+  "backtracking.subsets": {
+    "question": "How many subsets of three distinct items include the first item?",
+    "choices": [
+      "4",
+      "3",
+      "8"
+    ],
+    "correct": 0,
+    "explanation": "Fix the first item as present. Two independent include-or-skip choices remain, giving 2² = 4."
+  },
+  "backtracking.permutations": {
+    "question": "How many full permutations of four distinct letters begin with A?",
+    "choices": [
+      "4",
+      "6",
+      "24"
+    ],
+    "correct": 1,
+    "explanation": "A is fixed. Three letters remain for the second position, two for the third and one for the last."
+  },
+  "backtracking.combination-sum": {
+    "question": "With reusable positive candidates [2, 3], how many unordered combinations sum to 6?",
+    "choices": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correct": 2,
+    "explanation": "The solutions are 2 + 2 + 2 and 3 + 3. A nondecreasing choice order avoids counting rearrangements."
+  },
+  "backtracking.n-queens": {
+    "question": "A queen sits at row 1, column 2. Which square shares its diagonal?",
+    "choices": [
+      "(3, 4)",
+      "(3, 3)",
+      "(2, 4)"
+    ],
+    "correct": 0,
+    "explanation": "The absolute row and column differences must match. Moving two rows and two columns reaches (3, 4)."
+  },
+  "backtracking.sudoku-solver": {
+    "question": "A Sudoku cell allows {2, 5, 9} by row, {5, 9} by column and {2, 5} by box. Which digit fits?",
+    "choices": [
+      "2",
+      "5",
+      "9"
+    ],
+    "correct": 1,
+    "explanation": "Intersect all three candidate sets. Only 5 satisfies every constraint simultaneously."
+  },
+  "backtracking.pruning": {
+    "question": "A partial sum is 12 and the goal is 10. When is it safe to prune because of the overshoot?",
+    "choices": [
+      "A remaining value can be −2",
+      "The partial list is sorted",
+      "All remaining additions are nonnegative"
+    ],
+    "correct": 2,
+    "explanation": "Nonnegative additions can only maintain or increase 12. A negative choice could bring the sum back down."
+  },
+  "stack.lifo-model": {
+    "question": "Push A, push B, pop, then push C. Which item leaves on the next pop?",
+    "choices": [
+      "A",
+      "C",
+      "B"
+    ],
+    "correct": 1,
+    "explanation": "The first pop removes B. C is pushed above A and is the most recent item."
+  },
+  "stack.push": {
+    "question": "An array stack uses top = −1 when empty. What is top after pushing three items?",
+    "choices": [
+      "2",
+      "3",
+      "1"
+    ],
+    "correct": 0,
+    "explanation": "The pushes occupy positions 0, 1 and 2. Top stores an index, while size is 3."
+  },
+  "stack.pop": {
+    "question": "A stack holds [4, 7, 9] from bottom to top. What remains after one pop?",
+    "choices": [
+      "[7, 9]",
+      "[4, 7, 9]",
+      "[4, 7]"
+    ],
+    "correct": 2,
+    "explanation": "Pop returns and removes the top item, 9. The relative order below it is unchanged."
+  },
+  "stack.peek": {
+    "question": "A stack has 8 on top and size 3. After two peeks, what is its size?",
+    "choices": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "Each peek reads the same top value. Neither read removes an item."
+  },
+  "stack.is-empty": {
+    "question": "A stack starts empty. Push 0, then test isEmpty. What is returned?",
+    "choices": [
+      "True",
+      "False",
+      "An underflow error"
+    ],
+    "correct": 1,
+    "explanation": "Zero is a stored value. The stack contains one element, so the emptiness test is false."
+  },
+  "stack.implementation-array": {
+    "question": "A dynamic array stack with capacity 4 is full. If growth doubles capacity, how many slots are available after one more push?",
+    "choices": [
+      "4 free slots",
+      "0 free slots",
+      "3 free slots"
+    ],
+    "correct": 2,
+    "explanation": "Growth creates 8 total slots. Five elements now occupy the array, leaving 3 free."
+  },
+  "stack.implementation-linked-list": {
+    "question": "To push X at the head of a linked stack, what must X.next reference?",
+    "choices": [
+      "The old head",
+      "X itself",
+      "The tail in every case"
+    ],
+    "correct": 0,
+    "explanation": "Link X to the existing top before replacing the head. This keeps the rest of the stack reachable."
+  },
+  "stack.monotonic-stack": {
+    "question": "For [2, 1, 4, 3], what is the next strictly greater value to the right of 2?",
+    "choices": [
+      "3",
+      "1",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "One is smaller. When 4 arrives it resolves both pending values, 1 and 2, before 3 is read."
+  },
+  "queue.fifo-model": {
+    "question": "Enqueue A, B, C and dequeue once. Which item leaves?",
+    "choices": [
+      "C",
+      "B",
+      "A"
+    ],
+    "correct": 2,
+    "explanation": "FIFO serves the earliest arrival. B and C remain in their original order."
+  },
+  "queue.enqueue": {
+    "question": "A queue contains [2, 5] from front to rear. Where does enqueue(8) put 8?",
+    "choices": [
+      "Before 2",
+      "After 5",
+      "Between 2 and 5"
+    ],
+    "correct": 1,
+    "explanation": "Enqueue appends at the rear. Existing arrivals keep their service order."
+  },
+  "queue.dequeue": {
+    "question": "A queue holds [9, 4, 1] from front to rear. After two dequeues, what is the new front?",
+    "choices": [
+      "1",
+      "4",
+      "9"
+    ],
+    "correct": 0,
+    "explanation": "The first removal takes 9 and the second takes 4. Only 1 remains."
+  },
+  "queue.front-rear": {
+    "question": "An empty queue receives X. Which values do its front and rear items hold?",
+    "choices": [
+      "Only the front holds X",
+      "Only the rear holds X",
+      "Both hold X"
+    ],
+    "correct": 2,
+    "explanation": "A one-element queue has the same first and last item, even if an implementation stores a separate next-write index."
+  },
+  "queue.circular-queue": {
+    "question": "A circular buffer has 5 slots indexed 0 through 4. Which index follows 4?",
+    "choices": [
+      "5",
+      "1",
+      "0"
+    ],
+    "correct": 2,
+    "explanation": "The next index is (4 + 1) mod 5. Wrapping allows freed slots at the beginning to be reused."
+  },
+  "queue.implementation-array": {
+    "question": "Why can removing index 0 from a packed array queue take linear time?",
+    "choices": [
+      "Remaining elements shift left",
+      "All values are sorted again",
+      "The rear must be searched by value"
+    ],
+    "correct": 0,
+    "explanation": "Closing the gap moves n − 1 entries. A moving front index avoids those shifts."
+  },
+  "queue.implementation-linked-list": {
+    "question": "A linked queue removes its only node. Which references should become empty?",
+    "choices": [
+      "Both front and rear",
+      "Only front",
+      "Only rear"
+    ],
+    "correct": 0,
+    "explanation": "The queue has no first or last node after the removal. Keeping the old rear would leave a stale reference."
+  },
+  "deque.double-ended-model": {
+    "question": "Which operation distinguishes a deque from an ordinary FIFO queue?",
+    "choices": [
+      "Add to the rear",
+      "Remove from the rear",
+      "Remove from the front"
+    ],
+    "correct": 1,
+    "explanation": "A deque supports removal and insertion at either end. FIFO removal uses the front."
+  },
+  "deque.push-front": {
+    "question": "In a deque ordered front to back as [3, 5], what is the result of pushFront(8)?",
+    "choices": [
+      "[8, 3, 5]",
+      "[3, 5, 8]",
+      "[3, 8, 5]"
+    ],
+    "correct": 0,
+    "explanation": "The new front precedes the old front, 3. The existing items keep their order."
+  },
+  "deque.push-back": {
+    "question": "Start with [3, 5] front to back. Push 8 at the back, then pop the front. What remains?",
+    "choices": [
+      "[3, 5]",
+      "[8, 3]",
+      "[5, 8]"
+    ],
+    "correct": 2,
+    "explanation": "The push creates [3, 5, 8]. Removing the first item drops 3."
+  },
+  "deque.pop-front": {
+    "question": "A deque holds [6, 2, 4] front to back. Which value does popFront return?",
+    "choices": [
+      "4",
+      "6",
+      "2"
+    ],
+    "correct": 1,
+    "explanation": "The front is the left end of this representation. Removing 6 exposes 2."
+  },
+  "deque.pop-back": {
+    "question": "A deque holds [6, 2, 4] front to back. Which value does popBack return?",
+    "choices": [
+      "6",
+      "2",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "The rightmost entry is the back. Removing 4 leaves 2 at that end."
+  },
+  "deque.sliding-window-maximum": {
+    "question": "For maximums in windows of size 3 over [4, 1, 3, 2], what happens when index 3 enters?",
+    "choices": [
+      "Index 0 expires and the maximum becomes 3",
+      "The maximum remains 4",
+      "The maximum becomes 2"
+    ],
+    "correct": 0,
+    "explanation": "The new window covers indices 1 through 3. Drop expired index 0 from the front. Index 2 now supplies the maximum."
+  },
+  "linked-list.node-structure": {
+    "question": "In a singly linked list A → B → C, which field gives direct access to B from A?",
+    "choices": [
+      "B.next",
+      "A.next",
+      "A.value"
+    ],
+    "correct": 1,
+    "explanation": "The link in A points to the next node. Following B.next would already move on to C."
+  },
+  "linked-list.traversal": {
+    "question": "Starting at the head of a singly linked list, how many links reach the fourth node?",
+    "choices": [
+      "4",
+      "1",
+      "3"
+    ],
+    "correct": 2,
+    "explanation": "The head is the first node. Three moves take you through the second and third nodes to the fourth."
+  },
+  "linked-list.insertion": {
+    "question": "Insert X between A and B. Before assigning A.next = X, which assignment preserves the suffix?",
+    "choices": [
+      "X.next = A",
+      "B.next = X",
+      "X.next = A.next"
+    ],
+    "correct": 2,
+    "explanation": "Save the old successor B in X.next first. Replacing A.next now creates A → X → B."
+  },
+  "linked-list.deletion": {
+    "question": "Remove B from A → B → C with a reference to A. Which update bypasses B?",
+    "choices": [
+      "B.next = A",
+      "C.next = B",
+      "A.next = B.next"
+    ],
+    "correct": 2,
+    "explanation": "B.next points to C. Linking A directly to C removes B from the reachable chain."
+  },
+  "linked-list.search": {
+    "question": "A singly linked list has 7 nodes. How many values are inspected in an unsuccessful full search?",
+    "choices": [
+      "6",
+      "1",
+      "7"
+    ],
+    "correct": 2,
+    "explanation": "The search must check every node before the final null link establishes that the target is absent."
+  },
+  "linked-list.reverse-list": {
+    "question": "While reversing a linked list, what must be saved before changing current.next?",
+    "choices": [
+      "Only the head value",
+      "The original successor",
+      "The list length"
+    ],
+    "correct": 1,
+    "explanation": "Reversing the link removes the path to the untouched suffix. Saving the successor lets the scan continue."
+  },
+  "linked-list.slow-fast-pointer": {
+    "question": "Slow and fast pointers start at the head of a five-node list. After two rounds of one and two hops, where is slow?",
+    "choices": [
+      "Second node",
+      "Fifth node",
+      "Third node"
+    ],
+    "correct": 2,
+    "explanation": "Slow advances twice from node 1 to node 3. Fast travels four links to node 5."
+  },
+  "linked-list.cycle-detection": {
+    "question": "In a finite linked list, the fast pointer reaches null. What follows?",
+    "choices": [
+      "The head starts a cycle",
+      "There is no reachable cycle",
+      "The cycle length is two"
+    ],
+    "correct": 1,
+    "explanation": "Once a walk enters a cycle it can never reach a null link. Termination rules out a cycle reachable from the head."
+  },
+  "hashing.hash-function": {
+    "question": "For bucket index key mod 5, which key shares a bucket with 12?",
+    "choices": [
+      "22",
+      "13",
+      "20"
+    ],
+    "correct": 0,
+    "explanation": "Both 12 and 22 leave remainder 2 on division by 5. The full keys still differ."
+  },
+  "hashing.hash-table": {
+    "question": "A table stores 6 entries in 8 buckets. What is its load factor?",
+    "choices": [
+      "0.75",
+      "1.33",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "Divide the entry count by the bucket count. Six divided by eight is three quarters."
+  },
+  "hashing.collision-handling": {
+    "question": "Two different keys map to one bucket. What distinguishes them during lookup?",
+    "choices": [
+      "Compare the original keys",
+      "Compare only the bucket index",
+      "Always choose the newest entry"
+    ],
+    "correct": 0,
+    "explanation": "The bucket index identifies candidates. Full key equality determines which stored value belongs to the query."
+  },
+  "hashing.chaining": {
+    "question": "A chain contains keys [7, 12, 17]. Searching from the front for 17 takes how many key comparisons?",
+    "choices": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "The first two keys differ. The third comparison confirms 17 even though all three share a bucket."
+  },
+  "hashing.open-addressing": {
+    "question": "Linear probing uses a table of size 5. If slots 4 and 0 are occupied, which slot is tried next from home slot 4?",
+    "choices": [
+      "3",
+      "5",
+      "1"
+    ],
+    "correct": 2,
+    "explanation": "Probe 4, wrap to 0 and advance to 1. Every step takes the index modulo 5."
+  },
+  "hashing.frequency-map": {
+    "question": "For [5, 2, 5, 2, 5], what does the frequency map store under key 2?",
+    "choices": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct": 1,
+    "explanation": "Only the second and fourth values increment the counter for key 2."
+  },
+  "hashing.set-usage": {
+    "question": "Insert 3, 3, 7 and 3 into an empty set. What is its size?",
+    "choices": [
+      "4",
+      "2",
+      "3"
+    ],
+    "correct": 1,
+    "explanation": "A set keeps one entry per distinct value. The repeated 3s leave the same two members, 3 and 7."
+  },
+  "tree.terminology": {
+    "question": "A rooted tree has 9 nodes. How many parent-child edges does it have?",
+    "choices": [
+      "9",
+      "10",
+      "8"
+    ],
+    "correct": 2,
+    "explanation": "Every node except the root has exactly one parent edge. Count those eight non-root nodes."
+  },
+  "tree.node-depth-height": {
+    "question": "A three-node tree forms a single chain from root to leaf. Measured in edges, what is the leaf’s height?",
+    "choices": [
+      "2",
+      "1",
+      "0"
+    ],
+    "correct": 2,
+    "explanation": "Height counts the longest downward path from the node. The leaf has no child. Its depth is 2."
+  },
+  "tree.traversals": {
+    "question": "Which traversal visits every descendant before its parent?",
+    "choices": [
+      "Preorder",
+      "Level order",
+      "Postorder"
+    ],
+    "correct": 2,
+    "explanation": "Postorder finishes all child subtrees before emitting the parent. This makes child results available first."
+  },
+  "tree.level-order": {
+    "question": "Root A has children B and C. B has child D. In left-to-right level order, who comes immediately after B?",
+    "choices": [
+      "D",
+      "A",
+      "C"
+    ],
+    "correct": 2,
+    "explanation": "B and C share a depth. The queue processes C before moving down to D."
+  },
+  "tree.binary-tree": {
+    "question": "Which node violates the defining limit of a binary tree?",
+    "choices": [
+      "One with three children",
+      "One with only a right child",
+      "One with no children"
+    ],
+    "correct": 0,
+    "explanation": "Each node has at most two child positions. Either or both positions can be empty."
+  },
+  "tree.tree-recursion": {
+    "question": "A node has a left subtree of size 3 and a right subtree of size 2. How large is the subtree rooted at this node?",
+    "choices": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "The two child results cover five descendants. Include the current node once to obtain six."
+  },
+  "binary-tree.node-structure": {
+    "question": "A binary node has left = null and right pointing to R. How many children does it have?",
+    "choices": [
+      "2",
+      "0",
+      "1"
+    ],
+    "correct": 2,
+    "explanation": "Only nonempty child references count. The right reference contributes one child."
+  },
+  "binary-tree.preorder": {
+    "question": "Root A has left child B and right child C. What is preorder?",
+    "choices": [
+      "B A C",
+      "B C A",
+      "A B C"
+    ],
+    "correct": 2,
+    "explanation": "Preorder visits the root first, followed by the left and then the right subtree."
+  },
+  "binary-tree.inorder": {
+    "question": "Root A has left child B and right child C. What is inorder?",
+    "choices": [
+      "A C B",
+      "B A C",
+      "B C A"
+    ],
+    "correct": 1,
+    "explanation": "Visit the left subtree, emit the root and finish with the right subtree."
+  },
+  "binary-tree.postorder": {
+    "question": "Root A has left child B and right child C. What is postorder?",
+    "choices": [
+      "A B C",
+      "B C A",
+      "C A B"
+    ],
+    "correct": 1,
+    "explanation": "The root is emitted only after its left and right subtrees have finished."
+  },
+  "binary-tree.level-order": {
+    "question": "A has left B and right C. B has children D and E. After visiting A then B, what is the queue from front to back?",
+    "choices": [
+      "D, E, C",
+      "C, D, E",
+      "D, C, E"
+    ],
+    "correct": 1,
+    "explanation": "C was already waiting when B was removed. Append D and E behind it."
+  },
+  "binary-tree.height-diameter": {
+    "question": "The deepest leaves on opposite sides of a root are 3 and 2 edges below it. How long is the longest path through that root?",
+    "choices": [
+      "3 edges",
+      "6 edges",
+      "5 edges"
+    ],
+    "correct": 2,
+    "explanation": "Join the two downward paths at the root. Adding their edge counts gives 3 + 2 = 5."
+  },
+  "binary-tree.lowest-common-ancestor": {
+    "question": "A is parent of B, and B is parent of C and D. What is the lowest common ancestor of C and D?",
+    "choices": [
+      "A",
+      "C",
+      "B"
+    ],
+    "correct": 2,
+    "explanation": "Both paths toward the root first meet at B. A is also common but higher."
+  },
+  "binary-search-tree.bst-property": {
+    "question": "In a strict BST rooted at 8, which key cannot appear anywhere in the left subtree?",
+    "choices": [
+      "9",
+      "3",
+      "7"
+    ],
+    "correct": 0,
+    "explanation": "The root sets an upper bound of 8 on the entire left subtree, including deeper descendants."
+  },
+  "binary-search-tree.search": {
+    "question": "Look for 11 in a BST rooted at 8 with right child 15. Which direction from 15?",
+    "choices": [
+      "Left",
+      "Right",
+      "Back to 8"
+    ],
+    "correct": 0,
+    "explanation": "Eleven exceeds 8 but is below 15. Only the left subtree of 15 can still contain the key."
+  },
+  "binary-search-tree.insertion": {
+    "question": "A BST has root 10 and left child 6 with no children. Where does 8 go?",
+    "choices": [
+      "Right of 6",
+      "Left of 6",
+      "Right of 10"
+    ],
+    "correct": 0,
+    "explanation": "Eight is below 10, then above 6. The first empty slot on that search path is the right child of 6."
+  },
+  "binary-search-tree.deletion": {
+    "question": "Which node is the inorder successor of a BST node with two children?",
+    "choices": [
+      "Rightmost node of its right subtree",
+      "Leftmost node of its right subtree",
+      "Leftmost node of its left subtree"
+    ],
+    "correct": 1,
+    "explanation": "The right subtree contains larger keys. Its minimum is the smallest key that exceeds the deleted key."
+  },
+  "binary-search-tree.inorder-sorted-order": {
+    "question": "A BST contains distinct keys 9, 2, 7 and 5. Which inorder sequence is possible?",
+    "choices": [
+      "9, 7, 5, 2",
+      "2, 5, 7, 9",
+      "5, 2, 9, 7"
+    ],
+    "correct": 1,
+    "explanation": "Recursively visiting left, root and right emits all smaller keys first and all larger keys last."
+  },
+  "binary-search-tree.floor-ceil": {
+    "question": "For stored keys [2, 6, 9, 15], what are floor and ceiling of 7?",
+    "choices": [
+      "6 and 9",
+      "2 and 15",
+      "7 and 7"
+    ],
+    "correct": 0,
+    "explanation": "Six is the greatest stored key at most 7. Nine is the smallest stored key at least 7."
+  },
+  "binary-search-tree.validation": {
+    "question": "Root 10 has left child 5. Node 5 has right child 12. Is this a valid strict BST?",
+    "choices": [
+      "Yes, 12 is larger than 5",
+      "No, 12 violates the root’s bound",
+      "Yes, 5 is smaller than 10"
+    ],
+    "correct": 1,
+    "explanation": "Checking only parent-child pairs misses the violation. Every node under the left of 10 must also be below 10."
+  },
+  "avl-tree.balance-factor": {
+    "question": "Using height(left) − height(right), what is the balance factor if the two heights are 4 and 2?",
+    "choices": [
+      "+2",
+      "−2",
+      "+1"
+    ],
+    "correct": 0,
+    "explanation": "Subtract 2 from 4. The result exceeds the AVL limit of +1, so this node needs rebalancing."
+  },
+  "avl-tree.rotations": {
+    "question": "Which traversal order is preserved by a valid BST rotation?",
+    "choices": [
+      "Preorder in every tree",
+      "Inorder",
+      "Level order in every tree"
+    ],
+    "correct": 1,
+    "explanation": "Rotations change parent-child links while preserving the sorted sequence of keys."
+  },
+  "avl-tree.ll-rr-cases": {
+    "question": "Insert 30, 20, 10 into an empty AVL tree. Which rotation restores balance?",
+    "choices": [
+      "Left rotation at 30",
+      "Left rotation at 20",
+      "Right rotation at 30"
+    ],
+    "correct": 2,
+    "explanation": "The insertion follows two left links. Raising 20 with a right rotation gives children 10 and 30."
+  },
+  "avl-tree.lr-rl-cases": {
+    "question": "Insert 30, 10, 20 into an empty AVL tree. Which rotations repair the imbalance?",
+    "choices": [
+      "Right at 30 only",
+      "Right at 10, then left at 30",
+      "Left at 10, then right at 30"
+    ],
+    "correct": 2,
+    "explanation": "The new key lies in the right subtree of the left child. The first rotation straightens the bend and the second raises 20."
+  },
+  "avl-tree.insertion": {
+    "question": "After inserting an AVL leaf, which nodes can have changed subtree heights?",
+    "choices": [
+      "Only the new leaf",
+      "Every unrelated subtree",
+      "Ancestors on its search path"
+    ],
+    "correct": 2,
+    "explanation": "Only subtrees containing the insertion can change height. Walk back toward the root to update heights and balance."
+  },
+  "avl-tree.deletion": {
+    "question": "Why can AVL deletion require rebalancing at several ancestors?",
+    "choices": [
+      "Every deletion changes every key",
+      "A repaired subtree can become shorter",
+      "Rotations destroy sorted order"
+    ],
+    "correct": 1,
+    "explanation": "A height decrease can propagate to the parent and change its balance factor. Continue checking upward after a repair."
+  },
+  "heap.heap-property": {
+    "question": "In a min-heap of distinct values, which position is guaranteed to hold the minimum?",
+    "choices": [
+      "Last leaf",
+      "Root",
+      "Leftmost leaf"
+    ],
+    "correct": 1,
+    "explanation": "Each parent is smaller than its children. Following parent links upward therefore leads to the minimum."
+  },
+  "heap.array-representation": {
+    "question": "In a zero-based binary heap, which indices are the children of index 3 if both exist?",
+    "choices": [
+      "7 and 8",
+      "6 and 7",
+      "4 and 5"
+    ],
+    "correct": 0,
+    "explanation": "Use 2i + 1 and 2i + 2. Substituting 3 gives 7 and 8."
+  },
+  "heap.insert": {
+    "question": "Append 2 to the min-heap [3, 5, 8]. Where does 2 finish?",
+    "choices": [
+      "Index 1",
+      "Index 3",
+      "Index 0"
+    ],
+    "correct": 2,
+    "explanation": "The new item starts at index 3, rises above 5 and then above 3, reaching the root."
+  },
+  "heap.extract-min-max": {
+    "question": "After removing a heap root, which item normally fills its position before sifting down?",
+    "choices": [
+      "Second item unconditionally",
+      "Any newly allocated value",
+      "Last active item"
+    ],
+    "correct": 2,
+    "explanation": "Moving the last item preserves the complete-tree shape. Sifting down restores parent-child order."
+  },
+  "heap.heapify": {
+    "question": "A min-heap node 9 has children 4 and 2 with valid subheaps. Which child should swap up first?",
+    "choices": [
+      "4",
+      "Neither",
+      "2"
+    ],
+    "correct": 2,
+    "explanation": "Raising 2 makes the parent no greater than either child. Raising 4 would leave 2 below a larger parent."
+  },
+  "heap.priority-queue": {
+    "question": "A min-priority queue receives tasks A(5), B(2), C(4). Which task leaves first?",
+    "choices": [
+      "B",
+      "A",
+      "C"
+    ],
+    "correct": 0,
+    "explanation": "The minimum numerical priority is 2. The priority rule selects B regardless of arrival order."
+  },
+  "heap.heap-sort": {
+    "question": "After two extraction passes of ascending heap sort on distinct keys, what occupies the last two slots?",
+    "choices": [
+      "The two largest keys in ascending order",
+      "The two smallest keys",
+      "Two arbitrary leaves"
+    ],
+    "correct": 0,
+    "explanation": "The largest moves to the final slot first. The next largest moves immediately before it on the second pass."
+  },
+  "trie.node-structure": {
+    "question": "After inserting “car” and “cat”, how many letter nodes lie on their shared prefix path, excluding the root?",
+    "choices": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct": 1,
+    "explanation": "The two paths use the same c and a nodes. They branch at r and t."
+  },
+  "trie.insert": {
+    "question": "A trie already stores “car”. How many new letter nodes does inserting “cart” need?",
+    "choices": [
+      "4",
+      "0",
+      "1"
+    ],
+    "correct": 2,
+    "explanation": "Reuse the path through c, a and r. Add t and mark it as a word ending while retaining the ending at r."
+  },
+  "trie.search": {
+    "question": "Only “cart” is stored. Does an exact lookup for “car” succeed?",
+    "choices": [
+      "No, r lacks an end marker",
+      "Yes, the path exists",
+      "Yes, every prefix is a word"
+    ],
+    "correct": 0,
+    "explanation": "Exact search checks the terminal flag after following the path. A prefix can exist without being a stored word."
+  },
+  "trie.starts-with": {
+    "question": "Only “cart” is stored. What does startsWith(“car”) return?",
+    "choices": [
+      "False",
+      "True",
+      "The word length"
+    ],
+    "correct": 1,
+    "explanation": "All three letters can be followed from the root. Prefix lookup does not require an end marker at r."
+  },
+  "trie.delete-word": {
+    "question": "A trie stores “car” and “cart”. How do you delete only “car”?",
+    "choices": [
+      "Clear the end marker at r",
+      "Remove the r node",
+      "Remove the t node"
+    ],
+    "correct": 0,
+    "explanation": "The r node is shared by the longer word. Clearing its terminal flag keeps the path to “cart” intact."
+  },
+  "trie.autocomplete": {
+    "question": "A trie contains “tea”, “ten” and “toy”. Which results match prefix “te”?",
+    "choices": [
+      "tea and ten",
+      "ten and toy",
+      "All three words"
+    ],
+    "correct": 0,
+    "explanation": "Follow t and e first. Only terminal paths below that node qualify, so the branch through o is skipped."
+  },
+  "trie.word-break": {
+    "question": "With dictionary {cat, cats, and, sand}, which split shows that “catsand” can be segmented?",
+    "choices": [
+      "cat + sand",
+      "cats + an + d",
+      "ca + tsand"
+    ],
+    "correct": 0,
+    "explanation": "The prefix “cat” is a word and the suffix “sand” is also present. One valid split is enough."
+  },
+  "graph.representation": {
+    "question": "An undirected simple graph has 6 edges. How many total neighbor entries are in its adjacency lists?",
+    "choices": [
+      "12",
+      "6",
+      "36"
+    ],
+    "correct": 0,
+    "explanation": "Each edge contributes a neighbor to both endpoints. The degree sum is therefore twice the edge count."
+  },
+  "graph.bfs": {
+    "question": "A is connected to B and C. B and C both lead to D. When should BFS mark D to prevent duplicate queue entries?",
+    "choices": [
+      "After removing D",
+      "When first enqueuing D",
+      "After processing the whole graph"
+    ],
+    "correct": 1,
+    "explanation": "Marking D immediately lets the second parent see it has already been discovered, even while D waits in the queue."
+  },
+  "graph.dfs": {
+    "question": "DFS starts at A. Its neighbors are B then C, and B has an unvisited neighbor D. Who is visited immediately after B?",
+    "choices": [
+      "D",
+      "C",
+      "A"
+    ],
+    "correct": 0,
+    "explanation": "Depth-first traversal follows B’s unfinished branch before returning to the pending choice at A."
+  },
+  "graph.connected-components": {
+    "question": "An undirected graph has vertices A through E and only edges AB and CD. How many connected components?",
+    "choices": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct": 0,
+    "explanation": "The groups are {A, B}, {C, D} and {E}. An isolated vertex forms a component of its own."
+  },
+  "graph.cycle-detection": {
+    "question": "In DFS on a simple undirected graph, why skip the edge back to the parent?",
+    "choices": [
+      "The parent is always a leaf",
+      "It is the same edge used to enter the node",
+      "Every parent has degree one"
+    ],
+    "correct": 1,
+    "explanation": "The reverse adjacency entry represents the same undirected edge. Counting it as a new path would report a cycle in a two-node tree."
+  },
+  "graph.topological-sort": {
+    "question": "A must precede C, and B must precede C. Which topological order works?",
+    "choices": [
+      "B, A, C",
+      "C, A, B",
+      "A, C, B"
+    ],
+    "correct": 0,
+    "explanation": "C has two prerequisites. Both A and B must come before C, but either may appear first."
+  },
+  "graph.shortest-path-unweighted": {
+    "question": "In an unweighted graph, BFS first discovers X from a vertex at distance 3. What is the distance to X?",
+    "choices": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "BFS processes vertices in increasing distance layers. Crossing one more edge from layer 3 first reaches X in layer 4."
+  },
+  "greedy.greedy-choice-property": {
+    "question": "What makes a proposed greedy first choice safe?",
+    "choices": [
+      "Some optimal solution includes it",
+      "It is easy to implement",
+      "It has the largest immediate reward"
+    ],
+    "correct": 0,
+    "explanation": "If an optimal solution can include the choice, committing to it preserves an optimal completion of the remaining problem."
+  },
+  "greedy.activity-selection": {
+    "question": "Two activities are currently available, [0, 5) and [1, 3). To maximize the count of nonoverlapping activities, which comes first by the greedy rule?",
+    "choices": [
+      "[0, 5)",
+      "Choose the longer activity",
+      "[1, 3)"
+    ],
+    "correct": 2,
+    "explanation": "Finishing at 3 leaves every later option available that finishing at 5 would leave, and possibly more."
+  },
+  "greedy.fractional-knapsack": {
+    "question": "Item A has value 12 and weight 3. B has value 15 and weight 5. In fractional knapsack, which do you take first?",
+    "choices": [
+      "B",
+      "A",
+      "Either has the same density"
+    ],
+    "correct": 1,
+    "explanation": "A provides 4 units of value per unit of weight. B provides 3. Fractions allow filling capacity by decreasing density."
+  },
+  "greedy.interval-scheduling": {
+    "question": "With half-open intervals [1, 3), [2, 5), [3, 4), what is the maximum number you can schedule?",
+    "choices": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "The first and last intervals touch at 3 without overlapping. The middle interval conflicts with both."
+  },
+  "greedy.huffman-coding": {
+    "question": "Huffman coding starts with frequencies 2, 3, 7 and 9. What weight is created first?",
+    "choices": [
+      "16",
+      "9",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "Merge the two least frequent nodes, 2 and 3. Put their combined weight 5 back into the priority queue."
+  },
+  "greedy.proof-strategy": {
+    "question": "What must an exchange argument preserve when replacing an optimal solution’s first choice?",
+    "choices": [
+      "Feasibility and objective quality",
+      "Exactly the original order",
+      "Every original choice"
+    ],
+    "correct": 0,
+    "explanation": "The replacement must still satisfy all constraints and be at least as good. Then an optimum exists with the greedy choice."
+  },
+  "dynamic-programming.overlapping-subproblems": {
+    "question": "Which repeated work can memoization remove in the naive recursion for F(5) = F(4) + F(3)?",
+    "choices": [
+      "Reading the initial 5",
+      "Defining the base cases",
+      "Computing F(3) in both branches"
+    ],
+    "correct": 2,
+    "explanation": "F(4) also needs F(3). Once the first branch stores its value, the second branch can reuse it."
+  },
+  "dynamic-programming.optimal-substructure": {
+    "question": "A shortest route from A to C passes through B. Why must its A-to-B portion also be shortest when edge costs are nonnegative?",
+    "choices": [
+      "B must have only one neighbor",
+      "All routes have the same cost",
+      "A cheaper prefix would improve the route"
+    ],
+    "correct": 2,
+    "explanation": "Replacing the prefix by a cheaper one would produce a cheaper walk to C. This contradicts optimality."
+  },
+  "dynamic-programming.memoization": {
+    "question": "A function depends on both item index i and remaining capacity w. Which memoization key is sufficient?",
+    "choices": [
+      "Only i",
+      "Only w",
+      "The pair (i, w)"
+    ],
+    "correct": 2,
+    "explanation": "Different capacities can allow different selections from the same suffix. Different indices can also leave different items available."
+  },
+  "dynamic-programming.tabulation": {
+    "question": "A table uses dp[i] = dp[i − 1] + dp[i − 2] with entries 0 and 1 initialized. Which fill order is valid?",
+    "choices": [
+      "5, 4, 3, 2",
+      "3, 2, 5, 4",
+      "2, 3, 4, 5"
+    ],
+    "correct": 2,
+    "explanation": "Every entry depends on the previous two entries. Increasing indices ensure both values already exist."
+  },
+  "dynamic-programming.knapsack": {
+    "question": "A 0/1 knapsack has capacity 4 and one item of weight 2 and value 3. What is the best value?",
+    "choices": [
+      "6",
+      "3",
+      "0"
+    ],
+    "correct": 1,
+    "explanation": "The item fits once. Taking a second copy would violate the rule that each item is available at most once."
+  },
+  "dynamic-programming.lcs": {
+    "question": "What is the length of a longest common subsequence of “abcde” and “ace”?",
+    "choices": [
+      "3",
+      "1",
+      "5"
+    ],
+    "correct": 0,
+    "explanation": "The characters a, c and e occur in order in both strings. Gaps are allowed and the shorter string has length 3."
+  },
+  "dynamic-programming.lis": {
+    "question": "What is the length of a strictly increasing subsequence of maximum length in [2, 2, 3, 1]?",
+    "choices": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "Choose one 2 and the later 3. Equal values cannot extend a strictly increasing subsequence, and 1 arrives last."
+  },
+  "bit-manipulation.binary-representation": {
+    "question": "What is binary 10110 in decimal?",
+    "choices": [
+      "20",
+      "22",
+      "26"
+    ],
+    "correct": 1,
+    "explanation": "The set bits have weights 16, 4 and 2. Adding them gives 22."
+  },
+  "bit-manipulation.and-or-xor": {
+    "question": "What is 1010 XOR 1100?",
+    "choices": [
+      "0110",
+      "1000",
+      "1110"
+    ],
+    "correct": 0,
+    "explanation": "XOR sets a bit exactly where the two inputs differ. Only the middle two positions differ here."
+  },
+  "bit-manipulation.shifts": {
+    "question": "For nonnegative integers without overflow, what is 5 shifted left by two bits?",
+    "choices": [
+      "10",
+      "7",
+      "20"
+    ],
+    "correct": 2,
+    "explanation": "Binary 101 becomes 10100. Each left shift doubles the value, giving 5 × 4 = 20."
+  },
+  "bit-manipulation.set-clear-toggle-bit": {
+    "question": "Starting with 1010, toggle bit 1, numbering from the right starting at 0. What results?",
+    "choices": [
+      "1011",
+      "1110",
+      "1000"
+    ],
+    "correct": 2,
+    "explanation": "The mask is 0010. XOR flips the second bit from the right and keeps all other positions."
+  },
+  "bit-manipulation.check-power-of-two": {
+    "question": "Why check n > 0 before testing whether n AND (n − 1) equals zero?",
+    "choices": [
+      "One fails the bit test",
+      "Zero also passes the bit test",
+      "All odd numbers pass the bit test"
+    ],
+    "correct": 1,
+    "explanation": "Zero AND any value gives zero. A positive power of two must have exactly one set bit."
+  },
+  "bit-manipulation.bitmasking": {
+    "question": "Which zero-based item indices are included in mask 1011, reading bit 0 from the right?",
+    "choices": [
+      "0, 2, 3",
+      "1, 2",
+      "0, 1, 3"
+    ],
+    "correct": 2,
+    "explanation": "Read the bit weights 1, 2, 4 and 8. The weights 1, 2 and 8 are present."
+  },
+  "segment-tree.range-query-model": {
+    "question": "For a sum segment tree, two disjoint nodes fully cover a query and store 7 and 11. What is the result?",
+    "choices": [
+      "11",
+      "18",
+      "4"
+    ],
+    "correct": 1,
+    "explanation": "Their intervals cover the requested range exactly once, so add their stored sums."
+  },
+  "segment-tree.build": {
+    "question": "A segment tree has 8 leaves and every internal node has two children. How many logical nodes does it have?",
+    "choices": [
+      "8",
+      "16",
+      "15"
+    ],
+    "correct": 2,
+    "explanation": "A full binary tree with 8 leaves has 7 internal nodes. The backing array may reserve more storage."
+  },
+  "segment-tree.range-query": {
+    "question": "A sum query overlaps only part of a segment-tree node. What should happen?",
+    "choices": [
+      "Return the whole stored sum",
+      "Always return zero",
+      "Query its children and combine the overlaps"
+    ],
+    "correct": 2,
+    "explanation": "The stored sum includes values outside the requested range. Descending separates covered and uncovered portions."
+  },
+  "segment-tree.point-update": {
+    "question": "In a sum segment tree, a leaf changes from 4 to 9. By how much does each ancestor sum change?",
+    "choices": [
+      "+5",
+      "+9",
+      "+4"
+    ],
+    "correct": 0,
+    "explanation": "Every ancestor interval contains that leaf once. Replace its previous contribution by adding 9 − 4."
+  },
+  "segment-tree.lazy-propagation": {
+    "question": "A fully covered segment of length 4 has sum 12. Apply a lazy range addition of 3 to each element. What sum should the node store now?",
+    "choices": [
+      "15",
+      "24",
+      "12"
+    ],
+    "correct": 1,
+    "explanation": "Increase the aggregate by 4 × 3 immediately. The pending tag postpones updating the descendants."
+  },
+  "segment-tree.min-max-sum-queries": {
+    "question": "Which identity should a disjoint segment return for a minimum query on arbitrary finite numbers?",
+    "choices": [
+      "Positive infinity",
+      "Zero",
+      "Negative infinity"
+    ],
+    "correct": 0,
+    "explanation": "Taking the minimum with positive infinity preserves every finite result, even when all values are positive."
+  },
+  "fenwick-tree.binary-indexed-tree-model": {
+    "question": "In a one-based Fenwick tree, index 6 has lowbit 2. Which original positions contribute to tree[6]?",
+    "choices": [
+      "1 through 6",
+      "5 and 6",
+      "6 and 7"
+    ],
+    "correct": 1,
+    "explanation": "The bucket ends at 6 and spans two entries. Its first index is 6 − 2 + 1 = 5."
+  },
+  "fenwick-tree.lsb": {
+    "question": "What is lowbit(12) for binary 1100?",
+    "choices": [
+      "2",
+      "8",
+      "4"
+    ],
+    "correct": 2,
+    "explanation": "The least significant 1 sits at bit 2. Its weight is 2² = 4."
+  },
+  "fenwick-tree.prefix-sum-query": {
+    "question": "Which one-based Fenwick indices are read for prefix sum 7?",
+    "choices": [
+      "7, 6, 4",
+      "7, 5, 1",
+      "7, 8"
+    ],
+    "correct": 0,
+    "explanation": "Subtract the lowest set bit after each read. The sequence is 7 → 6 → 4 → 0, and zero ends the loop."
+  },
+  "fenwick-tree.point-update": {
+    "question": "For a one-based Fenwick tree of size 8, which positions change after adding 1 at index 5?",
+    "choices": [
+      "5, 4",
+      "5, 7, 8",
+      "5, 6, 8"
+    ],
+    "correct": 2,
+    "explanation": "Add lowbit to move to the next containing bucket. Five advances to 6 and then 8."
+  },
+  "fenwick-tree.range-sum-query": {
+    "question": "With one-based inclusive prefixes, how do you obtain the sum from 3 through 7?",
+    "choices": [
+      "prefix(7) − prefix(3)",
+      "prefix(7) − prefix(2)",
+      "prefix(6) − prefix(2)"
+    ],
+    "correct": 1,
+    "explanation": "Remove only positions before 3. Subtracting prefix(3) would remove the first requested value as well."
+  },
+  "fenwick-tree.fenwick-vs-segment-tree": {
+    "question": "Which structure naturally handles arbitrary range minimums with both increasing and decreasing point assignments?",
+    "choices": [
+      "One standard prefix-sum Fenwick tree",
+      "Static prefix sums",
+      "Segment tree storing minimums"
+    ],
+    "correct": 2,
+    "explanation": "A node minimum can be recomputed from both children after either kind of change. Prefix sums alone do not encode interval minima by subtraction."
+  },
+  "disjoint-set-union.make-set": {
+    "question": "After make-set for five different elements and no unions, how many components exist?",
+    "choices": [
+      "1",
+      "5",
+      "0"
+    ],
+    "correct": 1,
+    "explanation": "Each element starts as its own parent and sole member of a singleton component."
+  },
+  "disjoint-set-union.find": {
+    "question": "Parent links are 4 → 3 → 1 and 1 → 1. What does find(4) return?",
+    "choices": [
+      "1",
+      "3",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "Follow parents until a node points to itself. Node 3 is an intermediate parent, and 1 is the representative."
+  },
+  "disjoint-set-union.union": {
+    "question": "Two elements already share a representative. How does union change the component count?",
+    "choices": [
+      "It decreases by one",
+      "It increases by one",
+      "It stays the same"
+    ],
+    "correct": 2,
+    "explanation": "Only joining different roots merges two components. A repeated union leaves the partition unchanged."
+  },
+  "disjoint-set-union.path-compression": {
+    "question": "Full path compression runs find(5) on 5 → 4 → 2 → 1, with root 1. What is parent[5] afterward?",
+    "choices": [
+      "4",
+      "2",
+      "1"
+    ],
+    "correct": 2,
+    "explanation": "After finding the root, full compression redirects every node on the search path directly to 1."
+  },
+  "disjoint-set-union.union-by-rank": {
+    "question": "Union by rank merges two distinct roots of rank 2. What is the new root’s rank?",
+    "choices": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "Either root can win a tie. Its rank increases by exactly one because joining equal ranks can increase the height."
+  },
+  "disjoint-set-union.cycle-detection": {
+    "question": "In an undirected graph, a new edge connects distinct vertices that already share a DSU root. What does that indicate?",
+    "choices": [
+      "It joins separate components",
+      "It closes a cycle",
+      "It makes a new isolated vertex"
+    ],
+    "correct": 1,
+    "explanation": "The existing connection gives a path between the endpoints. Adding the edge closes that path into a cycle."
+  },
+  "disjoint-set-union.kruskal-algorithm": {
+    "question": "Kruskal processes a triangle with edge weights 1, 2 and 5. What is the spanning tree’s total weight?",
+    "choices": [
+      "6",
+      "3",
+      "8"
+    ],
+    "correct": 1,
+    "explanation": "The two lightest edges connect all three vertices without a cycle. Adding the weight-5 edge would create a cycle."
+  },
+  "mathematics.gcd-lcm": {
+    "question": "The GCD of 12 and 18 is 6. What is their LCM?",
+    "choices": [
+      "72",
+      "36",
+      "6"
+    ],
+    "correct": 1,
+    "explanation": "For positive integers the product equals GCD times LCM. Divide 12 × 18 by 6 to get 36."
+  },
+  "mathematics.modular-arithmetic": {
+    "question": "On a 12-position dial numbered 0 through 11, move forward 7 places from 9. Where do you land?",
+    "choices": [
+      "4",
+      "5",
+      "16"
+    ],
+    "correct": 0,
+    "explanation": "The total is 16. Wrapping once around the dial subtracts 12, leaving position 4."
+  },
+  "mathematics.prime-checking": {
+    "question": "When testing 49 for primality by trial division, why include the square-root endpoint?",
+    "choices": [
+      "7 divides 49 exactly",
+      "Every odd integer is prime",
+      "The square root is always a divisor"
+    ],
+    "correct": 0,
+    "explanation": "The factors 7 and 7 meet exactly at the square root. A strict cutoff below 7 would miss them."
+  },
+  "mathematics.sieve-of-eratosthenes": {
+    "question": "When sieving multiples of 5 after smaller primes, where can marking begin?",
+    "choices": [
+      "5",
+      "30",
+      "25"
+    ],
+    "correct": 2,
+    "explanation": "Multiples 10, 15 and 20 already have smaller prime factors. Starting at 25 keeps 5 itself unmarked."
+  },
+  "mathematics.combinatorics": {
+    "question": "How many unordered pairs can be selected from 5 distinct students?",
+    "choices": [
+      "10",
+      "20",
+      "25"
+    ],
+    "correct": 0,
+    "explanation": "There are 5 × 4 ordered selections. Divide by two because each pair occurs in both orders."
+  },
+  "mathematics.fast-exponentiation": {
+    "question": "To compute 3⁵ by squaring, which decomposition handles the odd exponent?",
+    "choices": [
+      "3 × (3²)²",
+      "(3²)²",
+      "(3³)²"
+    ],
+    "correct": 0,
+    "explanation": "Squaring 3² produces 3⁴. One extra factor of 3 accounts for the odd exponent."
+  },
+  "number-theory.divisibility": {
+    "question": "Which number is divisible by both 3 and 4?",
+    "choices": [
+      "123",
+      "124",
+      "132"
+    ],
+    "correct": 2,
+    "explanation": "The digit sum of 132 is 6, divisible by 3. Its last two digits form 32, divisible by 4."
+  },
+  "number-theory.gcd-euclid": {
+    "question": "After one Euclidean step on (48, 18), which pair remains?",
+    "choices": [
+      "(18, 6)",
+      "(30, 18)",
+      "(18, 12)"
+    ],
+    "correct": 2,
+    "explanation": "Divide 48 by 18 to get quotient 2 and remainder 12. Use the old divisor and the remainder."
+  },
+  "number-theory.sieve": {
+    "question": "Which numbers remain prime after a sieve through 10?",
+    "choices": [
+      "2, 3, 5, 7",
+      "1, 2, 3, 5, 7",
+      "2, 3, 5, 7, 9"
+    ],
+    "correct": 0,
+    "explanation": "One is outside the primes. Mark multiples of 2 and 3 to remove 4, 6, 8, 9 and 10."
+  },
+  "number-theory.prime-factorization": {
+    "question": "Which product is the complete prime decomposition of 60?",
+    "choices": [
+      "4 × 15",
+      "2² × 3 × 5",
+      "2 × 3 × 5"
+    ],
+    "correct": 1,
+    "explanation": "Divide by 2 twice to leave 15, then split 15 into 3 and 5. Every remaining factor is prime."
+  },
+  "number-theory.modular-inverse": {
+    "question": "Which number multiplied by 3 leaves remainder 1 on division by 7?",
+    "choices": [
+      "2",
+      "3",
+      "5"
+    ],
+    "correct": 2,
+    "explanation": "Three times five is 15. Removing two groups of seven leaves one, which verifies the inverse."
+  },
+  "number-theory.chinese-remainder-theorem": {
+    "question": "Which number between 0 and 14 leaves remainder 2 on division by 3 and remainder 1 on division by 5?",
+    "choices": [
+      "11",
+      "8",
+      "6"
+    ],
+    "correct": 0,
+    "explanation": "The candidates with remainder 1 on division by 5 are 1, 6 and 11. Only 11 also leaves remainder 2 on division by 3."
+  },
+  "competitive-programming.input-output": {
+    "question": "A judge gives tokens “3 9 2 4”, where the first token is the count. What is the sum of the data values?",
+    "choices": [
+      "18",
+      "3",
+      "15"
+    ],
+    "correct": 2,
+    "explanation": "Read 3 as the length. Only the next three tokens contribute to the sum, giving 9 + 2 + 4 = 15."
+  },
+  "competitive-programming.constraints-analysis": {
+    "question": "At n = 100,000, about how many iterations does a full n-by-n loop perform?",
+    "choices": [
+      "10 billion",
+      "100 thousand",
+      "1 million"
+    ],
+    "correct": 0,
+    "explanation": "Squaring 10⁵ gives 10¹⁰. Compare this count with the stated budget before committing to nested loops."
+  },
+  "competitive-programming.common-patterns": {
+    "question": "Which pattern can find a target pair sum in linear time on an already sorted array?",
+    "choices": [
+      "Compare every pair",
+      "Two inward pointers",
+      "A fresh full scan for every item"
+    ],
+    "correct": 1,
+    "explanation": "Sorted order lets each failed sum discard an endpoint. Each pointer crosses the array at most once."
+  },
+  "competitive-programming.debugging-strategy": {
+    "question": "A program fails only on large test cases. Which experiment best helps isolate a logic error?",
+    "choices": [
+      "Rename every variable",
+      "Compare against a simple reference on small random cases",
+      "Remove the failing test"
+    ],
+    "correct": 1,
+    "explanation": "A disagreement gives a concrete input to minimize and trace. The small reference can be slow as long as it is reliable."
+  },
+  "competitive-programming.contest-template": {
+    "question": "A contest has multiple independent test cases. Where should a per-case frequency map be cleared?",
+    "choices": [
+      "Only once before all cases",
+      "At the start of each case",
+      "After every value"
+    ],
+    "correct": 1,
+    "explanation": "Each case needs fresh counts. Clearing per value loses information while clearing only once leaks counts between cases."
+  },
+  "competitive-programming.practice-plan": {
+    "question": "After reading an editorial for a missed problem, which activity checks independent recall?",
+    "choices": [
+      "Copy the solution immediately",
+      "Re-solve later without the editorial",
+      "Record only the problem title"
+    ],
+    "correct": 1,
+    "explanation": "A delayed attempt forces you to reconstruct the idea, implementation and edge cases from memory."
+  },
+  "interview-preparation.problem-clarification": {
+    "question": "An interviewer asks for “two numbers that sum to k”. Which clarification directly affects the return type?",
+    "choices": [
+      "How many tabs are open?",
+      "Return values or indices?",
+      "Which color is the editor?"
+    ],
+    "correct": 1,
+    "explanation": "For [4, 7] and target 11, the values are (4, 7) while the indices are (0, 1). Agree on the output before coding."
+  },
+  "interview-preparation.brute-force-to-optimal": {
+    "question": "For two-sum on unsorted data, what replaces the inner scan in an expected linear-time solution?",
+    "choices": [
+      "Look up the complement in a hash map",
+      "Run another nested loop",
+      "Reverse the array"
+    ],
+    "correct": 0,
+    "explanation": "For each value x, check for target − x among earlier values. Expected constant-time lookups give linear expected total work."
+  },
+  "interview-preparation.communication": {
+    "question": "What statement best explains why a two-pointer move is safe on sorted data?",
+    "choices": [
+      "The smallest partner already makes the sum too large",
+      "The pointer usually moves left",
+      "This is a popular pattern"
+    ],
+    "correct": 0,
+    "explanation": "If even the smallest remaining value overshoots with the right endpoint, every possible partner overshoots. That eliminates the endpoint."
+  },
+  "interview-preparation.dry-run": {
+    "question": "Dry-run a maximum scan initialized to 0 on [−5, −2]. What incorrect result does it return?",
+    "choices": [
+      "0",
+      "−2",
+      "−5"
+    ],
+    "correct": 0,
+    "explanation": "Neither input exceeds 0, so the initial value survives. Initializing from the first item fixes this nonempty example."
+  },
+  "interview-preparation.edge-cases": {
+    "question": "Which input exposes a two-sum implementation that accidentally reuses one index for target 8?",
+    "choices": [
+      "[4, 4]",
+      "[3, 5]",
+      "[4]"
+    ],
+    "correct": 2,
+    "explanation": "A single 4 cannot supply two distinct positions. The other inputs both have legitimate pairs, which could hide the bug."
+  },
+  "interview-preparation.mock-interview-flow": {
+    "question": "After writing a candidate solution in a mock interview, what most directly checks its behavior?",
+    "choices": [
+      "Repeat the problem title",
+      "Trace a normal case and a boundary case",
+      "State the language version"
+    ],
+    "correct": 1,
+    "explanation": "Walking through concrete state changes can reveal missing branches and off-by-one errors before you summarize the complexity."
+  },
+  "advanced-graph-algorithms.dijkstra": {
+    "question": "Dijkstra has distance 2 to B and 9 to C. Relax edge B → C of weight 4. What is the new tentative distance to C?",
+    "choices": [
+      "4",
+      "9",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "Reaching C through B costs 2 + 4 = 6. It improves on 9, so replace the tentative distance."
+  },
+  "advanced-graph-algorithms.bellman-ford": {
+    "question": "After V − 1 full Bellman–Ford passes, a reachable edge can still improve a distance. What does that indicate?",
+    "choices": [
+      "A disconnected vertex alone",
+      "A reachable negative cycle",
+      "Every edge is negative"
+    ],
+    "correct": 1,
+    "explanation": "A simple path uses at most V − 1 edges. Further strict improvement from the source implies a cycle with negative total cost."
+  },
+  "advanced-graph-algorithms.floyd-warshall": {
+    "question": "A to C costs 10, A to B costs 3 and B to C costs 4. What is the updated A-to-C distance when B is allowed as an intermediate?",
+    "choices": [
+      "10",
+      "4",
+      "7"
+    ],
+    "correct": 2,
+    "explanation": "Compare the current 10 with the route through B. Its two parts cost 3 + 4 = 7."
+  },
+  "advanced-graph-algorithms.minimum-spanning-tree": {
+    "question": "How many edges are in a minimum spanning tree of a connected graph with 7 vertices?",
+    "choices": [
+      "7",
+      "21",
+      "6"
+    ],
+    "correct": 2,
+    "explanation": "A spanning tree connects every vertex without a cycle. Every tree on 7 vertices has 6 edges regardless of weights."
+  },
+  "advanced-graph-algorithms.strongly-connected-components": {
+    "question": "A and B have edges both ways. B points to C and C has no outgoing edges. How many strongly connected components are there?",
+    "choices": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "A and B can reach each other. C cannot return to either, so it forms a separate singleton component."
+  },
+  "advanced-graph-algorithms.bridges-and-articulation-points": {
+    "question": "In an undirected path A — B — C, which vertex is an articulation point?",
+    "choices": [
+      "A",
+      "C",
+      "B"
+    ],
+    "correct": 2,
+    "explanation": "Deleting B separates A from C. Removing either endpoint leaves the remaining two vertices connected."
+  },
+  "advanced-dynamic-programming.state-design": {
+    "question": "A grid path may use one obstacle removal. Which state distinguishes future choices at the same cell?",
+    "choices": [
+      "Only row and column",
+      "Only number of moves",
+      "Row, column and removal remaining"
+    ],
+    "correct": 2,
+    "explanation": "Arriving with the removal still available can open paths that are blocked after using it. Preserve that distinction in the state."
+  },
+  "advanced-dynamic-programming.transition-design": {
+    "question": "Paths enter a cell only from above or left. There are 3 paths to the upper neighbor and 4 to the left. How many reach this open cell?",
+    "choices": [
+      "12",
+      "4",
+      "7"
+    ],
+    "correct": 2,
+    "explanation": "Every path has one final move. The two groups are disjoint, so add their counts."
+  },
+  "advanced-dynamic-programming.space-optimization": {
+    "question": "For a 0/1 knapsack compressed to one row, which capacity order prevents reusing the current item?",
+    "choices": [
+      "Increasing capacity",
+      "Decreasing capacity",
+      "Any order"
+    ],
+    "correct": 1,
+    "explanation": "Descending updates read smaller capacities before this item modifies them. An ascending pass could use a newly updated value twice."
+  },
+  "advanced-dynamic-programming.dp-on-trees": {
+    "question": "A tree independent-set DP selects a parent. Which child states may it combine?",
+    "choices": [
+      "Only states selecting each child",
+      "Only states excluding each child",
+      "Any child state"
+    ],
+    "correct": 1,
+    "explanation": "An independent set cannot include adjacent vertices. Selecting the parent forces every direct child out, while grandchildren remain possible."
+  },
+  "advanced-dynamic-programming.dp-on-bitmasks": {
+    "question": "A route DP knows the set of visited cities. What additional state determines the cost of the next edge?",
+    "choices": [
+      "Only the number of visited cities",
+      "Largest city label",
+      "Current city"
+    ],
+    "correct": 2,
+    "explanation": "Two paths can visit the same set and finish in different cities. The next edge cost depends on where each path ends."
+  },
+  "advanced-dynamic-programming.digit-dp": {
+    "question": "Counting numbers up to 527, the chosen hundreds digit is 4. What is the maximum allowed tens digit if there are no other constraints?",
+    "choices": [
+      "2",
+      "9",
+      "5"
+    ],
+    "correct": 1,
+    "explanation": "Any number beginning with 4 is already below 527. The prefix is no longer tight, so the next digit can range from 0 to 9."
+  }
+}
