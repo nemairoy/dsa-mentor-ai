@@ -122,9 +122,9 @@ export class IntelligenceService {
       },
       {
         type: "visualization",
-        title: "Open a matching visualization",
+        title: "Review the lesson step by step",
         reason: "Visual explanations strengthen recall for procedural algorithms.",
-        href: "/visualizations",
+        href: lesson.href + "#visualization",
         priority: 4,
       },
       {

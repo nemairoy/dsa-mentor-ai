@@ -1,6 +1,5 @@
 "use client";
 
-import { Boxes } from "lucide-react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,8 +41,7 @@ type AppShellProps = {
 
 const primaryLinks = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/learn", label: "Learn DSA with AI", icon: BookOpen },
-  { href: "/visualizations", label: "3D Visualizations", icon: Boxes },
+  { href: "/learn", label: "Learn", icon: BookOpen },
   { href: "/practice", label: "Practice", icon: Dumbbell },
   { href: "/marathon", label: "Coding Marathon", icon: TimerReset },
   { href: "/ai-tutor", label: "AI Tutor", icon: Bot },

@@ -49,7 +49,7 @@ The API is not a public client API. Web-to-API requests include a derived or exp
 
 PostgreSQL stores Better Auth tables and application data including profiles, progress, notes, bookmarks, practice attempts, intelligence data, administration records, and distributed rate-limit counters. Application migrations are versioned in `db/migrations`.
 
-The [walkthrough player](VISUALIZATIONS.md) projects 3D scenes from annotated Markdown. Public lessons and the member workspace share one renderer. Search, the AI tutor and RAG receive clean lesson text.
+The [walkthrough player](VISUALIZATIONS.md) renders annotated Markdown as a series of 3D slides with synchronized explanations. Public lessons and the member workspace share one renderer. Search, the AI tutor and RAG receive clean lesson text.
 
 The curriculum in `content/` includes 37 chapters, 385 Markdown lessons, chapter metadata and derived indexes. RAG uses deterministic normalized feature-hashing embeddings. Indexing runs in batches in the background.
 

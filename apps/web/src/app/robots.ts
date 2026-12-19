@@ -23,7 +23,6 @@ export default function robots(): MetadataRoute.Robots {
         "/profile",
         "/settings",
         "/intelligence",
-        "/visualizations",
       ],
     },
     sitemap: `${baseUrl}/sitemap.xml`,

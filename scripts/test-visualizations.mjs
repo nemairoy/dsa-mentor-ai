@@ -70,3 +70,15 @@ test("the final four queens share no row, column or diagonal", async () => {
     assert.equal(new Set(queens.map(([r, c]) => project(r, c))).size, 4);
   }
 });
+
+test("the presentation keeps the chosen concept, captions and calculations together", async () => {
+  const { topics, reuse } = JSON.parse(await readFile(new URL("../content/lesson-briefs.json", import.meta.url), "utf8"));
+  const binary = topics["searching.binary-search"];
+  assert.match(binary.bn, /মাঝের/);
+  assert.match(binary.hi, /बीच/);
+  assert.equal(binary.titles[2], "Discard the left half");
+  assert.match(binary.readouts[2], /left = 3/);
+  assert.equal(topics["graph.bfs"].readouts[2], "queue [E, C]");
+  assert.equal(reuse["sorting.introduction"], "sorting.bubble-sort");
+  assert.equal(topics[reuse["sorting.introduction"]].titles.length, (await example("sorting/introduction")).frames.length);
+});

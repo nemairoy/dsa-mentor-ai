@@ -57,7 +57,7 @@ export function LessonProgressControls({ chapterSlug, lessonSlug, initialProgres
   }
 
   return (
-    <div className="w-full min-w-0 rounded-xl border border-border bg-background/70 p-3 lg:w-[310px]">
+    <div className="w-full min-w-0 rounded-2xl border border-border bg-card p-5">
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="font-semibold">Lesson progress</span>
         <span className="text-muted-foreground">{progress}%</span>
@@ -65,7 +65,7 @@ export function LessonProgressControls({ chapterSlug, lessonSlug, initialProgres
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson progress">
         <div className="h-full rounded-full bg-emerald-500 transition-[width]" style={{ width: `${progress}%` }} />
       </div>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+      <div className="mt-3 flex flex-wrap gap-2">
         {status === "completed" ? (
           <div className="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-700 dark:text-emerald-200"><CheckCircle2 aria-hidden size={15} />Completed</div>
         ) : (

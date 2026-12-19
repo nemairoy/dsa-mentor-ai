@@ -17,7 +17,6 @@ export const config = {
     "/profile-setup",
     "/learn/:path*",
     "/bookmarks",
-    "/visualizations/:path*",
     "/practice",
     "/intelligence",
     "/admin/:path*",

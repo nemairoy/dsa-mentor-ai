@@ -8,6 +8,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentRoot = path.join(root, "content");
 
 export async function buildCatalog() {
+  const briefs = JSON.parse(await readFile(path.join(contentRoot, "lesson-briefs.json"), "utf8"));
+  const traces = new Map();
   const animations = {};
   const ai = {};
   const ids = new Set();
@@ -35,6 +37,18 @@ export async function buildCatalog() {
       assert.ok(trace, "Missing walkthrough for " + expected);
       assert.equal(trace.frames.length, markdown.match(/<!--3d/g)?.length, expected);
       assert.equal(trace.frames.length, example.trim().split(/\r?\n/).filter(Boolean).length, expected);
+      const source = briefs.reuse[expected] ?? expected;
+      const brief = briefs.topics[source];
+      assert.ok(brief && lesson.summary.trim(), "Missing description for " + expected);
+      assert.match(brief.bn, /[\u0980-\u09ff]/u, expected);
+      assert.match(brief.hi, /[\u0900-\u097f]/u, expected);
+      assert.ok(brief.titles.every((title) => title.trim()), expected);
+      assert.equal(brief.titles.length, trace.frames.length, "Slide count for " + expected);
+      if (brief.readouts) {
+        assert.equal(brief.readouts.length, trace.frames.length, "Readout count for " + expected);
+        assert.ok(brief.readouts.every((value) => value.trim()), expected);
+      }
+      traces.set(expected, trace);
       steps += trace.frames.length;
       const snippets = [...markdown.matchAll(/```python\r?\n([\s\S]+?)\r?\n```/g)];
       assert.deepEqual(snippets.map((m) => m[1].replaceAll("\r", "")), lesson.codeExamples.map((s) => s.code), expected);
@@ -69,6 +83,10 @@ export async function buildCatalog() {
     }
   }
 
+  for (const [id, source] of Object.entries(briefs.reuse)) {
+    assert.ok(source.split(".")[0] === id.split(".")[0] && traces.has(source), id);
+    assert.deepEqual(traces.get(id), traces.get(source), "Slide content differs for " + id);
+  }
   const index = {
     totalChapters: roadmap.chapters.length,
     totalLessons: lessons.length,

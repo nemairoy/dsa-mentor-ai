@@ -122,7 +122,10 @@ export type ChapterSummary = {
   lessons: LessonSummary[];
 };
 
+export type Presentation = { en: string; bn: string; hi: string; titles: string[]; readouts?: string[]; topic: string };
+
 export type Lesson = {
+  presentation: Presentation;
   trace: import("@/core/visualization/trace.mjs").Trace | null;
   chapter: ChapterSummary;
   lesson: LessonSummary;

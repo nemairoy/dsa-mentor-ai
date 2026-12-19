@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Bookmark, Bot, Dumbbell, Search, Sparkles, TimerReset } from "lucide-react";
+import { BookOpen, Bookmark, Bot, Dumbbell, Search, TimerReset } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const searchableItems = [
-  { href: "/learn", title: "Learn DSA with AI", type: "Lessons", icon: BookOpen },
+  { href: "/learn", title: "Learn DSA", type: "Lessons", icon: BookOpen },
   { href: "/practice", title: "Practice problems", type: "Practice", icon: Dumbbell },
   { href: "/marathon", title: "Coding Marathon", type: "AI + Compiler", icon: TimerReset },
   { href: "/ai-tutor", title: "AI Tutor", type: "AI", icon: Bot },
   { href: "/bookmarks", title: "Bookmarks", type: "Saved", icon: Bookmark },
-  { href: "/visualizations", title: "Visualizations", type: "Visual", icon: Sparkles },
 ];
 
 export function GlobalSearch() {
@@ -27,7 +26,7 @@ export function GlobalSearch() {
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search lessons, practice, visualizations..."
+          placeholder="Search learning, practice, AI tutor…"
           className="h-9 w-full rounded-xl border border-input bg-background/80 pl-10 pr-4 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>

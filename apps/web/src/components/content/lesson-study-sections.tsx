@@ -1,43 +1,114 @@
 import Link from "next/link";
-import { ArrowUpRight, Lightbulb } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Clock3, Layers3, ListTree } from "lucide-react";
+import type { ReactNode } from "react";
 import type { Lesson } from "@/core/content/domain/content";
-import { LessonVisualizationPanel } from "./lesson-visualization-panel";
+import { AnimationPlayer } from "@/components/visualization/player/animation-player";
+import { StudyTabs } from "@/components/learn/study-tabs";
 import { MarkdownContent } from "./markdown-content";
-import { LessonExampleCard } from "./lesson-example-card";
+import { LessonNavigation } from "./lesson-navigation";
+import styles from "@/components/learn/learn.module.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/noto-sans-bengali";
+import "@fontsource-variable/noto-sans-devanagari";
 
-export function LessonStudySections({ lesson, member = false }: { lesson: Lesson; member?: boolean }) {
-  const { markdown, trace, lesson: part, chapter } = lesson;
+type Props = {
+  lesson: Lesson;
+  workspace?: { tutor: ReactNode; notes: ReactNode; actions: ReactNode; progress: ReactNode };
+};
+
+export function LessonStudySections({ lesson, workspace }: Props) {
+  const { markdown, trace, presentation, lesson: part, chapter } = lesson;
   const body = markdown.replace(/^# [^\n]+\n+/, "");
   if (!trace) return <MarkdownContent markdown={body} />;
 
-  // The player renders the worked example, including a complete text transcript.
   const sections = body.split(/^## /m).filter(Boolean).map((block) => {
     const [heading, ...lines] = block.trim().split("\n");
     return { heading: heading.trim(), text: lines.join("\n").trim() };
   });
-  const idea = sections.find((s) => s.heading === "Key idea");
-  const details = sections.filter((s) => !["Key idea", "Worked example"].includes(s.heading));
-  const state = trace.frames.at(-1)!;
+  const text = (heading: string) => sections.find((s) => s.heading === heading)?.text;
+  const idea = text("Key idea") ?? part.summary;
+  const cost = text("Cost") ?? text("Complexity");
+  const code = text("Python example");
+  const extra = sections.filter(({ heading }) =>
+    !["Key idea", "Cost", "Complexity", "Python example", "Worked example", "Practice"].includes(heading));
+  const home = workspace ? "/learn" : "/topics";
+  const position = chapter.lessons.findIndex((item) => item.slug === part.slug) + 1;
+  const final = trace.frames.at(-1)!;
+  const before = trace.frames.at(-2)!;
+  const lessonLink = (href: string) => workspace ? href : href.replace(/^\/learn\//, "/topics/");
+  const neighbor = (item: Lesson["previousLesson"]) => item && { ...item, href: lessonLink(item.href) };
+
   return (
-    <div className="min-w-0 space-y-5">
-      <LessonVisualizationPanel lesson={lesson} track={member} />
-      {idea && idea.text !== part.summary && <section className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold"><Lightbulb size={18} className="text-primary" />Key idea</h2>
-        <MarkdownContent markdown={idea.text} />
-      </section>}
-      {details.map(({ heading, text }) => (
-        <section id={heading === "Python example" ? "code" : heading === "Complexity" ? "cost" : heading.toLowerCase().replaceAll(" ", "-")}
-          key={heading} className="min-w-0 scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6">
-          <h2 className="text-lg font-bold">{heading}</h2>
-          <MarkdownContent markdown={text} />
-          {member && heading === "Practice" && (
-            <Link href={`/practice?chapterSlug=${chapter.slug}&lessonSlug=${part.slug}`} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
-              Open related practice <ArrowUpRight size={16} />
+    <article key={part.lessonId} className={styles.lesson}>
+      <div className={styles.toolbar}>
+        <nav aria-label="Breadcrumb" className={styles.crumb}>
+          <Link href={home}>Learn</Link><ChevronRight size={14} />
+          <Link href={home + "/" + chapter.slug}>{chapter.title}</Link>
+          <ChevronRight size={14} /><span>Lesson {position} of {chapter.lessons.length}</span>
+        </nav>
+        <details className={styles.outline}>
+          <summary><ListTree size={17} />Chapter lessons<ChevronDown size={15} /></summary>
+          <div>
+            {chapter.lessons.map((item, index) => (
+              <Link key={item.slug} href={lessonLink(item.href)} prefetch={false}
+                aria-current={item.slug === part.slug ? "page" : undefined}>
+                <span>{String(index + 1).padStart(2, "0")}</span>{item.title}
+              </Link>
+            ))}
+          </div>
+        </details>
+      </div>
+
+      <AnimationPlayer key={part.lessonId} trace={trace} presentation={presentation}
+        title={part.slug === "introduction" ? (chapter.slug === "introduction" ? "Introduction to DSA" : chapter.title) : part.title}
+        animationId={workspace ? part.animationId : undefined} lessonId={workspace ? part.lessonId : undefined} />
+
+      <div className={styles.meta}>
+        <div><Layers3 size={16} />{part.difficulty}<Clock3 size={16} />{part.durationMinutes} min</div>
+        {workspace?.actions}
+      </div>
+
+      <StudyTabs panels={{
+        overview: (
+          <>
+            <div className={styles.guide}>
+              <section>
+                <h2>{idea === presentation.en ? "Key decision" : "How it works"}</h2>
+                {idea === presentation.en ? (
+                  <p className={styles.prompt}>{before.explanation} {final.explanation}</p>
+                ) : <MarkdownContent markdown={idea} />}
+              </section>
+              {cost && <section><h2>Time &amp; space</h2><MarkdownContent markdown={cost} /></section>}
+            </div>
+            {extra.map(({ heading, text }) => (
+              <section className={styles.extra} key={heading}>
+                <h2>{heading}</h2><MarkdownContent markdown={text} />
+              </section>
+            ))}
+          </>
+        ),
+        code: code && <MarkdownContent markdown={code} />,
+        practice: (
+          <>
+            <h2>Predict the last step</h2>
+            <p className={styles.prompt}>{before.explanation} What happens next?</p>
+            <details className={styles.answer}>
+              <summary>Check your reasoning</summary>
+              <p>{final.explanation}</p>
+            </details>
+            <MarkdownContent markdown={text("Practice") ?? ""} />
+            <Link className={styles.cta} href={workspace
+              ? "/practice?chapterSlug=" + chapter.slug + "&lessonSlug=" + part.slug : "/sign-in"}>
+              {workspace ? "Open practice" : "Sign in to practice"}<ArrowUpRight size={16} />
             </Link>
-          )}
-        </section>
-      ))}
-      <LessonExampleCard key={part.lessonId} title={part.title} idea={part.aiSummary} before={trace.frames.at(-2)!.explanation} answer={state.explanation} />
-    </div>
+          </>
+        ),
+        tutor: workspace?.tutor,
+        notes: workspace?.notes,
+      }} />
+
+      {workspace && <div className={styles.progress}>{workspace.progress}</div>}
+      <LessonNavigation previousLesson={neighbor(lesson.previousLesson)} nextLesson={neighbor(lesson.nextLesson)} />
+    </article>
   );
 }

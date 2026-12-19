@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     animation: {
       ...animation,
-      href: `/visualizations/${animation.id}`,
+      href: `/learn/${animation.chapterSlug}/${animation.lessonSlug}#visualization`,
     },
   });
 }

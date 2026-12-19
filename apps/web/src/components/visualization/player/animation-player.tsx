@@ -1,16 +1,35 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Box, ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Rotate3D } from "lucide-react";
+import { Box, ListOrdered, ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Rotate3D } from "lucide-react";
+import type { Presentation } from "@/core/content/domain/content";
 import type { Trace } from "@/core/visualization/trace.mjs";
 import { Scene, defaultCamera } from "../scene";
 import styles from "./player.module.css";
 
-type Props = { trace: Trace; title: string; animationId?: string; lessonId?: string };
+type Props = { trace: Trace; title: string; presentation: Presentation; animationId?: string; lessonId?: string };
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(n, high));
 const speeds = [0.5, 1, 1.5, 2];
 
-export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) {
+const languages = { en: "English", bn: "বাংলা", hi: "हिन्दी" };
+type Language = keyof typeof languages;
+
+export function AnimationPlayer({ trace, title, presentation, animationId, lessonId }: Props) {
+  const [language, setLanguage] = useState<Language>("en");
+  const [showSteps, setShowSteps] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("dsa-lesson-language");
+      if (saved === "bn" || saved === "hi") {
+        const frame = requestAnimationFrame(() => setLanguage(saved));
+        return () => cancelAnimationFrame(frame);
+      }
+    } catch { /* Private browsing may disable local storage. */ }
+  }, []);
+  function selectLanguage(value: Language) {
+    setLanguage(value);
+    try { localStorage.setItem("dsa-lesson-language", value); } catch { /* Use session state. */ }
+  }
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -37,7 +56,7 @@ export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) 
 
   useEffect(() => {
     if (!playing || step === last) return;
-    const delay = Math.max(3200, current.explanation.split(/\s+/).length * 310) / speed;
+    const delay = Math.max(4400, 1300 + current.explanation.split(/\s+/).length * 345) / speed;
     const timer = window.setTimeout(() => {
       if (step + 1 === last) setPlaying(false);
       setStep(step + 1);
@@ -85,12 +104,27 @@ export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) 
       + (weight !== undefined ? " weight " + weight : ""),
   );
   const state = current.nodes.map((n,i) => `${i + trace.indexBase}: ${n.label} (${n.state})`).join(", ");
+  const marker = (value: number) => String(value).padStart(2, "0");
   const playLabel = playing ? "Pause" : step === last ? "Replay" : "Play";
   return (
+    <>
+    <div className={styles.overview}>
+      <div className={styles.heading}>
+        <h1>{title}</h1>
+        <div className={styles.languages} role="group" aria-label="Description language">
+          {(Object.keys(languages) as Language[]).map((key) => (
+            <button type="button" key={key} lang={key} aria-pressed={language === key}
+              onClick={() => selectLanguage(key)}>{languages[key]}</button>
+          ))}
+        </div>
+      </div>
+      <p key={language} lang={language} aria-live="polite">{presentation[language]}</p>
+    </div>
     <section ref={panel} id="visualization" className={styles.player} data-expanded={expanded} role={expanded ? "dialog" : "region"} aria-modal={expanded || undefined}
       aria-label={title + " interactive 3D walkthrough"} tabIndex={0}
       onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
+        if ((event.target as HTMLElement).matches("input, select")) return;
+        if (event.key === " " && event.target !== event.currentTarget) return;
         if (event.key === "ArrowLeft") seek(step - 1);
         else if (event.key === "ArrowRight") seek(step + 1);
         else if (event.key === "Home") seek(0);
@@ -101,7 +135,7 @@ export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) 
       }}>
       <div className={styles.stage}>
         <div className={styles.top}>
-          <span className={styles.badge}><Box size={16} />3D walkthrough</span>
+          <span className={styles.badge}><Box size={17} />{presentation.topic}</span>
           <div className={styles.tools}>
             <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoom(-0.1)}><Minus size={16} /></button>
             <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoom(0.1)}><Plus size={16} /></button>
@@ -110,7 +144,25 @@ export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) 
               onClick={() => setExpanded(!expanded)}>{expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button>
           </div>
         </div>
-        <div className={styles.viewport} role="img" aria-label={links.length ? state + ". Connections " + links.join(", ") : state}
+        <div className={styles.slide}>
+          <div className={styles.caption} role="status" aria-atomic="true">
+            <div className={styles.counter}>
+              <span>Step {marker(step+1)}</span>
+              <span aria-hidden="true" className={styles.segments}>{trace.frames.map((_, i) =>
+                <i key={i} data-filled={i <= step} />)}</span>
+              <span>of {marker(last+1)}</span>
+            </div>
+            <div className={styles.lines}>
+              {trace.frames.map((frame, index) => (
+                <div key={index} aria-hidden={step !== index} className={styles.reveal}>
+                  <h2>{presentation.titles[index]}</h2>
+                  <p>{frame.explanation}</p>
+                  {presentation.readouts && <span className={styles.readout}>{presentation.readouts[index]}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={styles.viewport} role="img" aria-label={links.length ? state + ". Connections " + links.join(", ") : state}
           onPointerDown={(e) => {
             if (!e.isPrimary) return;
             drag.current = { x: e.clientX, y: e.clientY, yaw: camera.yaw, pitch: camera.pitch };
@@ -124,42 +176,42 @@ export function AnimationPlayer({ trace, title, animationId, lessonId }: Props) 
             setCamera((prev) => ({ ...prev, yaw, pitch }));
           }}
           onLostPointerCapture={() => { drag.current = null; }}>
-          <Scene trace={trace} step={step} camera={camera} />
+            <Scene trace={trace} step={step} camera={camera} />
+          </div>
         </div>
         <div className={styles.legend}>
-          <span><i />Current</span><span><i />Confirmed</span><span><i />Excluded</span>
+          <span><i />In focus</span><span><i />Confirmed</span><span><i />Excluded</span>
           <span><Rotate3D size={14} />Drag to rotate</span>
         </div>
       </div>
       <div className={styles.controls}>
+        <button type="button" disabled={!step} aria-label="Previous step" onClick={() => seek(step - 1)}><ChevronLeft size={20} /></button>
         <button type="button" className={styles.play} onClick={toggle} aria-label={playLabel}>
           {playing ? <Pause size={15} fill="currentColor" /> : step === last ? <RotateCcw size={16} /> : <Play size={15} fill="currentColor" />}
           {playLabel}
         </button>
-        <button type="button" disabled={!step} aria-label="Previous step" onClick={() => seek(step - 1)}><ChevronLeft size={19} /></button>
         <button type="button" disabled={step === last} aria-label="Next step" onClick={() => seek(step + 1)}><ChevronRight size={19} /></button>
-        <input aria-label="Walkthrough timeline" type="range" min={0} max={last} value={step}
+        <span className={styles.fraction}>{marker(step + 1)} / {marker(last + 1)}</span>
+        <input aria-label="Walkthrough timeline" style={{ "--progress": (step / last) * 100 + "%" } as React.CSSProperties} type="range" min={0} max={last} value={step}
           aria-valuetext={`Step ${step+1} of ${last+1}`} onChange={(e) => seek(Number(e.target.value))} />
         <button type="button" aria-label="Restart walkthrough" title="Restart" onClick={() => seek(0)}><RotateCcw size={16} /></button>
         <select aria-label="Playback speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
           {speeds.map((s) => <option key={s} value={s}>{s}×</option>)}
         </select>
+        <button type="button" className={styles.list} aria-expanded={showSteps} aria-controls="slide-list"
+          aria-label="All steps" onClick={() => setShowSteps(!showSteps)}><ListOrdered size={18} /><span>All steps</span></button>
       </div>
-      <div className={styles.caption} aria-live="polite" aria-atomic="true">
-        <div><strong>Step {step + 1} of {last + 1}</strong><span>{title}</span></div>
-        <p>{current.explanation}</p>
-      </div>
-      <ol className={styles.printSteps}>
-        {trace.frames.map((frame, i) => <li key={i}>{frame.explanation}</li>)}
+      <ol className={styles.steps} id="slide-list" hidden={!showSteps}>
+        {trace.frames.map((frame, i) => (
+          <li key={i}>
+            <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => seek(i)}>
+              <b>{marker(i+1)}</b>
+              <span><strong>{presentation.titles[i]}</strong>{frame.explanation}</span>
+            </button>
+          </li>
+        ))}
       </ol>
-      <details className={styles.steps}>
-        <summary>All steps</summary>
-        <ol>{trace.frames.map((frame, i) => (
-          <li key={i}><button type="button" aria-current={step === i ? "step" : undefined} onClick={() => seek(i)}>
-            <b>{String(i+1).padStart(2,"0")}</b>{frame.explanation}
-          </button></li>
-        ))}</ol>
-      </details>
     </section>
+    </>
   );
 }

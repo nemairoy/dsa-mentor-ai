@@ -1,10 +1,12 @@
 # Interactive 3D walkthroughs
 
-Open a public lesson such as [Binary Search](https://dsamentor-ai.vercel.app/topics/searching/binary-search#visualization) or browse the signed-in gallery at `/visualizations`. The gallery includes each roadmap lesson. Original links such as `/visualizations/bubble-sort` resolve to their current lessons.
+Search the [public course outline](https://dsamentor-ai.vercel.app/topics) or open Learn in the member workspace. Each lesson includes a presentation. The former gallery redirects to Learn, and old links such as `/visualizations/bubble-sort` lead to the corresponding lesson.
 
 The curriculum includes 237 topic examples across 37 chapters. Chapter introductions, practice, interview questions and revision pages reuse selected examples with different study prompts. The scenes show selected decisions and state changes in a worked example. The player does not execute the learner's code.
 
 ## Using the player
+
+Choose English, বাংলা or हिन्दी above the scene for a short description of the concept. The browser remembers that choice across lessons. Slide titles and step explanations are in English.
 
 Drag across the scene to change the view. Use the zoom and reset controls to examine a detail. The timeline and **All steps** jump to any state. Play advances at the chosen speed and pauses on the final step. Expand opens a larger view and Escape closes it.
 
@@ -29,8 +31,10 @@ Edit the lesson in `content/<chapter>/<lesson>.md` and update its chapter metada
 - Chains and trees connect automatically. An explicit edge list overrides automatic links. In `directed A B C@01:4,12:-2`, A points to B with weight 4 and B points to C with weight −2. Edge endpoints are zero-based hexadecimal indices. Use a bare `@` for no links.
 - Keep any fenced Python examples identical to the chapter metadata. Run the example and check its answer before publishing.
 
+Each topic in `content/lesson-briefs.json` supplies a Bengali and Hindi description and one English title for every frame. Optional `readouts` show the working values or calculation at each step. The English description comes from the topic summary in chapter metadata. A review lesson can point to an existing topic through `reuse` when all of its frames and explanations match. Content validation checks these references.
+
 Run `npm run content:generate` from the repository root to refresh the AI map, animation map and search index. This leaves the authored lessons, roadmap and chapter metadata intact. Run `npm run validate:content` to verify the generated files and exercise the parser and algorithm examples. CI runs the same checks.
 
 ## Rendering and retrieval
 
-The content repository parses the scene comments into frames. The client computes 3D vertices, projects them into SVG using the camera angles and interpolates matching items between frames. The lesson page, gallery and AI links use the same frames. Only signed-in views report usage. The web repository, search generator and Python document loader strip scene comments while preserving the explanations.
+Three.js renders rounded blocks and spheres on a WebGL canvas. SVG overlays draw the labels, links and weights using the same orthographic projection. A vector fallback draws the solids on devices without WebGL and while the renderer loads. The player interpolates position and color between steps and respects reduced motion. Only signed-in lessons report usage. Search and the AI document loader receive the explanations without the scene comments.

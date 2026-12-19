@@ -3,9 +3,9 @@
 ## Frontend
 
 - Dynamic lesson pages are generated from content metadata.
-- Each lesson sends only its own walkthrough to the player. The gallery filters lesson summaries without loading the scenes.
+- Each lesson sends only its own walkthrough to the player. The course outline filters titles without loading the scenes.
 - Service worker provides offline shell fallback.
-- The player projects 3D coordinates to SVG and requests animation frames during transitions. Reduced motion skips interpolation.
+- The player loads Three.js on demand when WebGL is available and animates only during transitions. Reduced motion skips interpolation.
 
 ## Backend
 
