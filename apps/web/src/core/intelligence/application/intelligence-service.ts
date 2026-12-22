@@ -183,7 +183,7 @@ export class IntelligenceService {
     }));
   }
 
-  listPracticeProblems(userId: string, filters: { chapterSlug?: string; lessonSlug?: string; difficulty?: string; status?: string }) {
+  listPracticeProblems(userId: string, filters: { chapterSlug?: string; lessonSlug?: string; difficulty?: string; status?: string; archive?: boolean }) {
     return this.repository.listPracticeProblems(userId, filters);
   }
 

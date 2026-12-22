@@ -66,7 +66,7 @@ export type LearningAnalytics = {
 export type PracticeProblem = {
   id: string;
   title: string;
-  difficulty: "Easy" | "Medium" | "Hard";
+  difficulty: "Easy" | "Medium" | "Hard" | "Professional";
   topic: string;
   subtopic: string;
   tags: string[];
@@ -84,6 +84,7 @@ export type PracticeProblem = {
     timeLimitMs?: number;
     memoryLimitMb?: number;
     functionName?: string;
+    signature?: import("@/core/practice/templates").Signature;
   };
   lessonId: string;
   chapterSlug: string;

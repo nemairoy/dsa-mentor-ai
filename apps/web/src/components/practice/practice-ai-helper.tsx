@@ -44,7 +44,8 @@ export function PracticeAiHelper({ problem, validationPrompt, validationNonce }:
       `Function: ${problem.judgeMetadata.functionName ?? "solve"}`,
       `Test cases: ${JSON.stringify(problem.testCases)}`,
       `Hints: ${problem.hints.join(" | ")}`,
-      "When code is requested, return complete runnable code inside a fenced markdown code block with the correct language name.",
+      "Use the specified function name, parameter order and return value in any code. The sample runner supplies main and stdin is unavailable. Python uses a top-level function, Java a static method in class Solution, C++ a top-level function.",
+      "Return complete code in a fenced markdown block with the correct language name.",
       "Format explanations with short paragraphs and bullets. Do not put code in a single inline paragraph.",
     ].join("\n");
 

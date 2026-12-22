@@ -62,7 +62,9 @@ export function AppShell({ children, userName, userImage, showAdmin = false }: A
     .split("/")
     .filter(Boolean)
     .slice(0, 3)
-    .map((segment) => segment.replaceAll("-", " "));
+    .map((segment, index) => pathname.startsWith("/practice/") && index === 1
+      ? "Problem"
+      : segment.replaceAll("-", " "));
 
   return (
     <div className="min-h-screen bg-background text-foreground">

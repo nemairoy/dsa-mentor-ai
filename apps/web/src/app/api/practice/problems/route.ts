@@ -9,6 +9,7 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const problems = await intelligenceService.listPracticeProblems(session.user.id, {
+    archive: url.searchParams.get("archive") === "1",
     chapterSlug: url.searchParams.get("chapterSlug") ?? undefined,
     lessonSlug: url.searchParams.get("lessonSlug") ?? undefined,
     difficulty: url.searchParams.get("difficulty") ?? undefined,

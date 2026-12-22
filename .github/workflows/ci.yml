@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high --fetch-timeout=30000 --fetch-retries=2
       - run: npm run validate:content
+      - run: npm run test:practice
       - run: npm run validate:production
       - run: npm run lint:web
       - run: npm run build:web

@@ -1,3 +1,5 @@
+import { byId, catalog, tasks } from "@/core/practice/catalog";
+import { registration } from "@/core/practice/registration.mjs";
 import type { QueryResultRow } from "pg";
 
 import { pool } from "@/infrastructure/database/postgres";
@@ -25,23 +27,7 @@ function normalizeTestCases(row: QueryResultRow) {
     }))
     .filter((testCase) => testCase.input.trim() && testCase.output.trim() && testCase.explanation.trim());
 
-  if (validTestCases.length >= 2) {
-    return validTestCases.slice(0, 2);
-  }
-
-  return [
-    ...validTestCases,
-    {
-      input: "input = []",
-      output: "[]",
-      explanation: "This edge case verifies that the solution handles empty input safely.",
-    },
-    {
-      input: "input = [1]",
-      output: "[1]",
-      explanation: "This single-item case verifies the smallest non-empty input.",
-    },
-  ].slice(0, 2);
+  return validTestCases.slice(0, 5);
 }
 
 function mapProblem(row: QueryResultRow): PracticeProblem {
@@ -198,8 +184,23 @@ export class PostgresIntelligenceRepository {
     return Array.from(byDate.values());
   }
 
-  async listPracticeProblems(userId: string, filters: { chapterSlug?: string; lessonSlug?: string; difficulty?: string; status?: string }): Promise<PracticeProblem[]> {
-    const clauses: string[] = [];
+  async listPracticeProblems(userId: string, filters: { chapterSlug?: string; lessonSlug?: string; difficulty?: string; status?: string; archive?: boolean }): Promise<PracticeProblem[]> {
+    if (!filters.archive) {
+      const attempts = await pool.query<{ problem_id: string }>(
+        "SELECT DISTINCT problem_id FROM practice_attempts WHERE user_id = $1 AND status = 'solved'", [userId],
+      );
+      const solved = new Set(attempts.rows.map(row => row.problem_id));
+      return catalog.filter(p =>
+        (!filters.chapterSlug || p.chapterSlug === filters.chapterSlug) &&
+        (!filters.lessonSlug || p.lessonSlug === filters.lessonSlug) &&
+        (!filters.difficulty || p.difficulty === filters.difficulty) &&
+        (filters.status !== "solved" || solved.has(p.id)) &&
+        (filters.status !== "unsolved" || !solved.has(p.id))
+      ).map(p => ({ ...p, solved: solved.has(p.id) }));
+    }
+
+    // Keep the previous question bank available separately, including old progress.
+    const clauses: string[] = ["problem_key NOT LIKE 'catalog.%'"];
     const values: string[] = [userId];
 
     if (filters.chapterSlug) {
@@ -238,8 +239,7 @@ export class PostgresIntelligenceRepository {
         ) AS solved
        FROM practice_problems
        ${where}
-       ORDER BY topic, subtopic, difficulty
-       LIMIT 100`,
+       ORDER BY topic, subtopic, difficulty`,
       values,
     );
 
@@ -247,6 +247,9 @@ export class PostgresIntelligenceRepository {
   }
 
   async getPracticeProblem(problemId: string): Promise<PracticeProblem | null> {
+    const task = byId.get(problemId);
+    if (task) return task;
+    if (!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(problemId)) return null;
     const result = await pool.query(
       `SELECT id, title, difficulty, topic, subtopic, tags, company_tags, explanation, hints,
         editorial_placeholder, solution_placeholder, future_test_cases, future_judge_metadata,
@@ -261,6 +264,8 @@ export class PostgresIntelligenceRepository {
   }
 
   async recordPracticeAttempt(userId: string, input: PracticeAttemptInput): Promise<void> {
+    const task = tasks.find(p => p.id === input.problemId);
+    if (task) await pool.query(registration(task));
     await pool.query(
       `INSERT INTO practice_attempts (user_id, problem_id, status, time_spent_seconds, mistakes, notes)
        VALUES ($1, $2, $3, $4, $5, $6)`,

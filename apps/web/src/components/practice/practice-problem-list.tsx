@@ -1,115 +1,275 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Bookmark, Building2, CheckCircle2, Circle, Lightbulb, TestTube2 } from "lucide-react";
-import { useMemo, useState } from "react";
-
-import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronRight, Circle, Search, Shuffle, Trophy } from "lucide-react";
 import type { PracticeProblem } from "@/core/intelligence/domain/intelligence";
 
-export function PracticeProblemList({ problems }: { problems: PracticeProblem[] }) {
-  const initialCompleted = useMemo(() => new Set(problems.filter((problem) => problem.solved).map((problem) => problem.id)), [problems]);
-  const [completed, setCompleted] = useState<Set<string>>(initialCompleted);
-  const [savingProblemId, setSavingProblemId] = useState<string | null>(null);
+type Item = Pick<
+  PracticeProblem,
+  "id" | "title" | "chapterSlug" | "lessonSlug" | "topic" | "subtopic" | "difficulty" | "solved"
+>;
+type Query = Partial<
+  Record<"chapterSlug" | "lessonSlug" | "difficulty" | "status" | "q" | "sort" | "page", string>
+>;
+const colors = {
+  Easy: "text-emerald-700 bg-emerald-500/10 dark:text-emerald-300",
+  Medium: "text-amber-800 bg-amber-500/10 dark:text-amber-300",
+  Hard: "text-rose-700 bg-rose-500/10 dark:text-rose-300",
+  Professional: "text-violet-700 bg-violet-500/10 dark:text-violet-300",
+};
+const levels = Object.keys(colors) as Item["difficulty"][];
+const control = "min-h-10 min-w-0 rounded-lg border border-border bg-background px-3 text-sm";
+const pageSize = 15;
 
-  async function markSolved(problemId: string) {
-    if (savingProblemId || completed.has(problemId)) return;
-    setSavingProblemId(problemId);
+export function PracticeProblemList({
+  items,
+  initial,
+  archive,
+}: {
+  items: Item[];
+  initial: Query;
+  archive: boolean;
+}) {
+  const router = useRouter();
+  const [filters, setFilters] = useState<Query>(initial);
+  const { chapterSlug, lessonSlug, difficulty, status, sort, q } = filters;
+  const chapters = new Map(items.map((item) => [item.chapterSlug, item.topic]));
+  const topics = items.filter((p) => !chapterSlug || p.chapterSlug === chapterSlug);
+  const lessons = new Map(topics.map((item) => [item.lessonSlug, item.subtopic]));
+  const term = String(q ?? "")
+    .toLowerCase()
+    .trim();
+  const matches = topics.filter(
+    (p) =>
+      (!lessonSlug || p.lessonSlug === lessonSlug) &&
+      (!status || (status === "solved" ? p.solved : !p.solved)) &&
+      (p.title + " " + p.topic + " " + p.subtopic).toLowerCase().includes(term),
+  );
+  const visible = matches.filter((p) => !difficulty || p.difficulty === difficulty);
+  if (sort === "alpha") visible.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === "topic") visible.sort((a, b) => a.topic.localeCompare(b.topic));
+  if (sort === "desc") visible.sort((a, b) => levels.indexOf(b.difficulty) - levels.indexOf(a.difficulty));
+  const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+  const page = Math.max(1, Math.min(pages, Math.floor(Number(filters.page)) || 1));
+  const solved = items.filter((p) => p.solved).length;
+  const offset = (page - 1) * pageSize;
 
-    try {
-      const response = await fetch("/api/practice/attempts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          problemId,
-          status: "solved",
-          timeSpentSeconds: 900,
-          mistakes: [],
-        }),
-      });
-
-      if (response.ok) {
-        setCompleted((current) => new Set([...current, problemId]));
-      }
-    } finally {
-      setSavingProblemId(null);
-    }
-  }
-
-  if (!problems.length) {
-    return (
-      <section className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
-        No practice problems match the selected filters.
-      </section>
-    );
+  function set(patch: Query, reset = false) {
+    const next = { ...(reset ? {} : filters), page: undefined, ...patch };
+    const params = new URLSearchParams();
+    if (archive) params.set("archive", "1");
+    for (const [key, value] of Object.entries(next))
+      if (value && typeof value === "string") params.set(key, value);
+    window.history.replaceState(null, "", "/practice" + (params.size ? "?" + params : ""));
+    setFilters(next);
+    if (patch.page) document.getElementById("problems")?.scrollIntoView({ block: "start" });
   }
 
   return (
-    <div className="grid gap-3">
-      {problems.map((problem) => {
-        const solved = completed.has(problem.id);
-        return (
-          <section key={problem.id} className="rounded-xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{problem.topic}</span>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
-                    {problem.difficulty}
+    <div className="min-w-0 space-y-4">
+      <header className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_top_right,#16596a,#12284a_48%,#091529)] p-5 text-white sm:p-7">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-teal-200">
+            {chapters.size} chapters · {items.length} problems
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">
+            {archive ? "Practice archive" : "Coding practice"}
+          </h1>
+          <p className="mt-2 text-sm text-slate-200">
+            {archive
+              ? "Revisit previous problems and saved attempts."
+              : "Build fluency from basic loops to graph algorithms and dynamic programming."}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <Link
+              className="inline-flex items-center gap-2 rounded-lg bg-teal-300 px-4 py-2 text-slate-950 hover:bg-teal-200"
+              href="/marathon"
+            >
+              Coding Marathon <ArrowRight size={16} />
+            </Link>
+            <Link
+              className="text-teal-100 underline-offset-4 hover:underline"
+              href={archive ? "/practice" : "/practice?archive=1"}
+            >
+              {archive ? "Current collection" : "Previous problems"}
+            </Link>
+          </div>
+        </div>
+        <div className="w-full rounded-xl border border-white/15 bg-white/5 p-4 sm:w-52">
+          <div className="flex items-center gap-2 text-xs text-teal-200">
+            <Trophy size={16} /> Problems solved
+          </div>
+          <p className="my-2 font-mono text-2xl font-semibold">
+            {solved} <span className="text-sm text-slate-300">/ {items.length}</span>
+          </p>
+          <progress
+            className="block h-2 w-full overflow-hidden rounded-full accent-teal-400"
+            aria-label="Solved"
+            value={solved}
+            max={items.length || 1}
+          />
+        </div>
+      </header>
+      <section
+        id="problems"
+        className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+      >
+        <div className="space-y-3 border-b border-border p-3 sm:p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {["", ...levels]
+              .filter((level) => !(archive && level === "Professional"))
+              .map((level) => (
+                <button
+                  type="button"
+                  key={level}
+                  aria-pressed={(difficulty || "") === level}
+                  onClick={() => set({ difficulty: level })}
+                  className="rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted aria-pressed:border-emerald-600 aria-pressed:bg-emerald-500/10 aria-pressed:text-emerald-800 dark:aria-pressed:text-emerald-200"
+                >
+                  {level || "All levels"}{" "}
+                  <span className="ml-1 tabular-nums opacity-70">
+                    {level ? matches.filter((p) => p.difficulty === level).length : matches.length}
                   </span>
-                  {solved ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">
-                      <CheckCircle2 aria-hidden={true} size={14} />
-                      Solved
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
-                      <Circle aria-hidden={true} size={14} />
-                      Unsolved
-                    </span>
-                  )}
-                </div>
-                <h2 className="mt-3 text-base font-semibold">{problem.title}</h2>
-                <p className="mt-1.5 max-w-5xl text-sm leading-6 text-muted-foreground">{problem.explanation}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {problem.tags.slice(0, 4).map((tag) => (
-                    <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{tag}</span>
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1">
-                    <Building2 aria-hidden={true} size={14} />
-                    {problem.companyTags.slice(0, 2).join(", ") || "Interview pattern"}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Lightbulb aria-hidden={true} size={14} />
-                    {problem.hints.length} hints
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <TestTube2 aria-hidden={true} size={14} />
-                    {problem.testCases.length} test cases
-                  </span>
-                </div>
-              </div>
-              <div className="flex gap-2 lg:flex-col">
-                <Button asChild type="button" size="sm">
-                  <Link href={`/practice/${problem.id}`} prefetch={false}>
-                    Open problem
-                    <ArrowRight aria-hidden={true} size={16} />
-                  </Link>
-                </Button>
-                <Button type="button" size="sm" disabled={solved || savingProblemId === problem.id} onClick={() => markSolved(problem.id)}>
-                  {solved ? "Solved" : savingProblemId === problem.id ? "Saving..." : "Mark solved"}
-                </Button>
-                <Button type="button" size="sm" variant="outline">
-                  <Bookmark aria-hidden={true} size={16} />
-                  Save
-                </Button>
-              </div>
+                </button>
+              ))}
+          </div>
+          <div className="grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-[2fr_1.3fr_1.3fr_1fr_1.1fr]">
+            <label className="relative">
+              <Search size={16} className="absolute top-3 left-3 text-muted-foreground" />
+              <input
+                type="search"
+                placeholder="Find a problem or topic"
+                aria-label="Find a problem or topic"
+                className={control + " w-full pl-9"}
+                value={q ?? ""}
+                onChange={(e) => set({ q: e.target.value })}
+              />
+            </label>
+            <select
+              aria-label="Chapter"
+              className={control}
+              value={chapterSlug ?? ""}
+              onChange={(e) => set({ chapterSlug: e.target.value, lessonSlug: "" })}
+            >
+              <option value="">All chapters</option>
+              {[...chapters]
+                .sort((a, b) => a[1].localeCompare(b[1]))
+                .map(([key, value]) => (
+                  <option key={key} value={key}>
+                    {value}
+                  </option>
+                ))}
+            </select>
+            <select
+              aria-label="Lesson"
+              className={control}
+              disabled={!chapterSlug}
+              value={lessonSlug ?? ""}
+              onChange={(e) => set({ lessonSlug: e.target.value })}
+            >
+              <option value="">All lessons</option>
+              {chapterSlug &&
+                [...lessons].map(([key, value]) => (
+                  <option key={key} value={key}>
+                    {value}
+                  </option>
+                ))}
+            </select>
+            <select
+              aria-label="Status"
+              className={control}
+              value={status ?? ""}
+              onChange={(e) => set({ status: e.target.value })}
+            >
+              <option value="">All statuses</option>
+              <option value="unsolved">Unsolved</option>
+              <option value="solved">Solved</option>
+            </select>
+            <select
+              aria-label="Sort"
+              className={control}
+              value={sort ?? ""}
+              onChange={(e) => set({ sort: e.target.value })}
+            >
+              <option value="">Easiest first</option>
+              <option value="desc">Hardest first</option>
+              <option value="topic">By chapter</option>
+              <option value="alpha">Title A–Z</option>
+            </select>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-muted-foreground">
+            <span role="status">{visible.length} problems</span>
+            <button type="button" className="underline underline-offset-2" onClick={() => set({}, true)}>
+              Clear filters
+            </button>
+            <button
+              type="button"
+              disabled={!visible.length}
+              className="ml-auto inline-flex items-center gap-2 rounded-md p-1 text-foreground hover:bg-muted disabled:opacity-50"
+              onClick={() =>
+                router.push("/practice/" + visible[Math.floor(Math.random() * visible.length)].id)
+              }
+            >
+              <Shuffle size={14} /> Pick for me
+            </button>
+          </div>
+        </div>
+        {!visible.length && (
+          <p className="p-8 text-center text-sm text-muted-foreground">
+            No matching problems. Clear the filters or choose another topic.
+          </p>
+        )}
+        {visible.slice(offset, offset + pageSize).map((p) => (
+          <Link
+            key={p.id}
+            prefetch={false}
+            className="flex items-center gap-2 border-b border-border px-3 py-3 transition-colors hover:bg-muted/60 sm:gap-4 sm:px-5"
+            href={"/practice/" + p.id}
+          >
+            {p.solved ? (
+              <CheckCircle2 aria-label="Solved" size={18} className="shrink-0 text-emerald-500" />
+            ) : (
+              <Circle aria-label="Unsolved" size={17} className="shrink-0 text-muted-foreground/50" />
+            )}
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-semibold">{p.title}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {p.topic} · {p.subtopic}
+              </p>
             </div>
-          </section>
-        );
-      })}
+            <span className={"rounded-md px-2 py-1 text-[11px] font-semibold " + colors[p.difficulty]}>
+              {p.difficulty}
+            </span>
+            <ChevronRight className="hidden text-muted-foreground sm:inline" size={16} />
+          </Link>
+        ))}
+        {pages > 1 && (
+          <nav
+            aria-label="Problem pages"
+            className="flex items-center justify-center gap-4 p-3 text-xs font-semibold"
+          >
+            <button
+              type="button"
+              disabled={page === 1}
+              className="rounded-lg border border-border p-2 disabled:opacity-40"
+              onClick={() => set({ page: String(page - 1) })}
+            >
+              Previous
+            </button>
+            {page} / {pages}
+            <button
+              type="button"
+              disabled={page === pages}
+              className="rounded-lg border border-border p-2 disabled:opacity-40"
+              onClick={() => set({ page: String(page + 1) })}
+            >
+              Next
+            </button>
+          </nav>
+        )}
+      </section>
     </div>
   );
 }

@@ -7,7 +7,7 @@
 | Web | Vercel | Next.js UI, authentication, application APIs, Judge0 proxy |
 | API | Render | FastAPI health, AI generation, and RAG |
 | Database | Supabase | Better Auth and application PostgreSQL data |
-| Executor | Judge0-compatible endpoint | Isolated Python, Java, and C++ execution |
+| Executor | Judge0 with optional Wandbox backup | Isolated Python, Java, and C++ execution |
 
 Use `.env.production.example`, `apps/web/.env.example`, and `apps/api/.env.example` as the authoritative variable inventories. Store real values in platform secret managers, never in Git.
 
@@ -50,7 +50,7 @@ Also verify:
 
 - Google social sign-in returns a Google authorization URL and redirects to `/dashboard` after callback.
 - `/learn/searching/introduction` and `/marathon` load for an authenticated user.
-- one AI response, one RAG query, and one Judge0 sample execution succeed.
+- one AI response, one RAG query, and one sample execution succeed.
 - the landing page remains theme-independent after sign-out.
 
 ## Rollback
@@ -66,3 +66,13 @@ Also verify:
 - Configure external uptime/error monitoring for both health endpoints and the web origin.
 - Enable Supabase backups and test restoration regularly.
 - Rotate Google, Gemini, database, and internal credentials if exposure is suspected.
+
+## Practice catalog and compiler availability
+
+The web application loads the current collection from `content/practice.json`. Its stable UUIDs allow progress to survive changes to titles or ordering. On the first recorded attempt the app registers the question in PostgreSQL before writing the attempt. The original difficulty constraint stores Professional as Hard with the exact difficulty in judge metadata. Older questions remain accessible under Previous problems. Optional `npm run practice:seed` registers missing rows without removing previous questions or attempts.
+
+Use `npm run test:practice` with Node 22.19+, Python, a JDK and g++ for the driver and outage checks. CI requires all three compilers. Only repository fixtures run locally in this test suite.
+
+Each submission compiles once and runs the visible samples in order with fresh arguments. Write functions without persistent state. A failed compile or a wrong output stays a test result. Service failures, malformed responses and upstream HTML are handled separately.
+
+The default public Judge0 endpoint can retry a failed service request on [Wandbox](https://github.com/melpon/wandbox) with permalink creation disabled. Both services receive source and sample inputs. Avoid private data in submissions. Set `COMPILER_FALLBACK=off` to disable this behavior. Custom endpoints and credentialed Judge0 configurations never use the public fallback. A compiler outage returns HTTP 503 if no service can run the program. Generation can still serve a clearly labeled pretested library challenge. Running a new solution still requires a working compiler.

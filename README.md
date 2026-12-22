@@ -19,9 +19,9 @@ An end-to-end DSA learning platform that combines a structured 138-lesson roadma
 
 - **Structured curriculum:** 6 parts, 27 chapters and 138 lessons with theory, diagrams, guided examples, code, complexity analysis, quizzes, revision, and related practice.
 - **Public learning library:** crawlable topic and lesson pages with unique metadata, canonical URLs, structured data, and a generated sitemap.
-- **Coding Marathon:** an AI problem setter beside a Judge0-backed compiler, with validated test cases, hints, autosaved drafts, and copy-ready solutions.
+- **Coding Marathon** verifies AI-generated solutions against the samples and offers 16 tested library rounds for Python, Java and C++.
 - **AI tutor:** lesson-aware explanations, follow-up help, code review, complete fenced solutions, and retrieval from the indexed knowledge base.
-- **Practice workspace:** Python, Java, and C++ execution with per-test results and AI-assisted validation.
+- **Practice** covers all 138 lessons with 180 distinct problems and 540 sample cases. Search by topic, level or progress, then use hints, a Python reference and three language starters. Older problems remain in the archive.
 - **Interactive 3D walkthroughs** cover 138 lessons in 938 explained steps. [Try binary search](https://dsamentor-ai.vercel.app/topics/searching/binary-search#visualization) or [learn how to author a scene](docs/VISUALIZATIONS.md).
 - **Personal workspace:** Google sign-in, profile, notes, bookmarks, progress, achievements, analytics, and idle-session protection.
 - **Production hardening:** health/readiness endpoints, pooled PostgreSQL connections, distributed rate limiting, internal API authentication, low-memory RAG indexing, CI, and responsive error/loading states.
@@ -42,7 +42,7 @@ flowchart LR
   Web --> Auth[Better Auth and Google OAuth]
   Web --> DB[(Supabase PostgreSQL)]
   Web --> API[FastAPI service on Render]
-  Web --> Judge[Judge0 sandbox]
+  Web --> Judge[Judge0 or Wandbox]
   API --> Gemini[Gemini API]
   API --> RAG[Low-memory hashing RAG index]
   API --> DB
@@ -67,7 +67,7 @@ See [Architecture](docs/ARCHITECTURE.md) and [API documentation](docs/API_DOCUME
 | Database | PostgreSQL / Supabase, `pg`, `asyncpg` |
 | AI | Gemini `gemini-2.5-flash-lite` with key rotation and bounded retries |
 | Retrieval | ChromaDB-compatible collection with deterministic low-memory hashing embeddings |
-| Code execution | Judge0 for Python, Java, and C++ |
+| Code execution | Judge0 with a Wandbox fallback for Python, Java, and C++ |
 | Hosting | Vercel (web), Render (API), Supabase (database) |
 | Quality | GitHub Actions, ESLint, TypeScript build, Python unit tests, content and production validators |
 
@@ -156,7 +156,7 @@ CI runs on every pull request and every push to `main`.
 - Render builds `apps/api` using `render.yaml`.
 - Both services share the PostgreSQL database and internal API credential.
 - RAG indexing starts automatically and uses a low-memory embedding backend suitable for the deployed API instance.
-- Judge0 executes untrusted student code outside the web/API processes.
+- Production submissions run on remote compilers. See the deployment guide for the public Judge0 fallback and the option to turn it off.
 - The web app publishes `/robots.txt`, `/sitemap.xml`, and public `/topics/...` lesson URLs. Set the optional `GOOGLE_SITE_VERIFICATION` Vercel environment variable when using Google Search Console HTML-tag verification, then submit `/sitemap.xml` in Search Console.
 
 Follow the [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) for environment variables, migrations, health checks, and rollback verification.
@@ -167,7 +167,7 @@ Follow the [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) for environment variable
 - Protected routes validate Better Auth sessions.
 - Web-to-API calls use an internal credential.
 - AI, visualization, and other expensive routes are rate-limited through PostgreSQL.
-- Code execution is delegated to Judge0 with CPU, wall-time, memory, and request limits.
+- The public Judge0 configuration can retry unavailable requests on Wandbox. The two services enforce their own resource limits.
 - Production readiness checks cover security files, content integrity, and build configuration.
 
 See [Security Review](docs/SECURITY_REVIEW.md) for threat boundaries and remaining operational recommendations.

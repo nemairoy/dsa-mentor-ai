@@ -8,22 +8,8 @@ import { SmartCodeEditor } from "@/components/code-editor/smart-code-editor";
 import type { PracticeProblem } from "@/core/intelligence/domain/intelligence";
 import { cn } from "@/lib/utils";
 
-type Language = "python" | "java" | "cpp";
-
-type ExecutionResult = {
-  sample: number;
-  input: string;
-  expected: string;
-  actual: string;
-  passed: boolean;
-  error?: string;
-};
-
-type ExecutePayload = {
-  ok: boolean;
-  results: ExecutionResult[];
-  detail?: string;
-};
+import { compilerNotice, postJson, runSamplesRequest, type ExecutionResult } from "@/core/practice/client";
+import { template as typedTemplate, type Language } from "@/core/practice/templates";
 
 type PracticeCodeRunnerProps = {
   problem: PracticeProblem;
@@ -48,7 +34,7 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setCode(window.localStorage.getItem(storageKey) ?? template);
+      setCode(readDraft(storageKey) ?? template);
       setResults([]);
       setRunError("");
       setSavedAt(null);
@@ -59,7 +45,7 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
   useEffect(() => {
     if (!code.trim()) return;
     const timer = window.setTimeout(() => {
-      window.localStorage.setItem(storageKey, code);
+      if (!saveDraft(storageKey, code)) return;
       setSavedAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
     }, 500);
     return () => window.clearTimeout(timer);
@@ -69,36 +55,33 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
     setRunning(true);
     setRunError("");
     setResults([]);
-    window.localStorage.setItem(storageKey, code);
-
     try {
-      const response = await fetch("/api/practice/execute", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          language,
-          code,
-          functionName: problem.judgeMetadata.functionName ?? "solve",
-          testCases: problem.testCases,
-        }),
+      const payload = await runSamplesRequest({
+        language,
+        code,
+        functionName: problem.judgeMetadata.functionName ?? "solve",
+        testCases: problem.testCases,
       });
-      const payload = (await response.json()) as ExecutePayload;
-      if (!response.ok) {
-        setRunError(payload.detail ?? "Execution failed.");
-        return payload;
-      }
-
       setResults(payload.results);
       if (payload.ok) {
-        await fetch("/api/practice/attempts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ problemId: problem.id, status: "solved", timeSpentSeconds: 0, mistakes: [] }),
-        });
+        try {
+          await postJson(
+            "/api/practice/attempts",
+            {
+              problemId: problem.id,
+              status: "solved",
+              timeSpentSeconds: 0,
+              mistakes: [],
+            },
+            12_000,
+          );
+        } catch {
+          setRunError("The samples passed, but progress could not be saved. Run again to retry saving.");
+        }
       }
       return payload;
-    } catch {
-      setRunError("Executor is unavailable right now.");
+    } catch (error) {
+      setRunError(error instanceof Error ? error.message : "The compiler is temporarily unavailable.");
       return null;
     } finally {
       setRunning(false);
@@ -106,10 +89,12 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
   }
 
   function selectLanguage(nextLanguage: Language) {
+    if (running || nextLanguage === language) return;
+    saveDraft(storageKey, code);
     const nextTemplate = buildTemplate(problem, nextLanguage);
     const nextStorageKey = `practice-code:${problem.id}:${nextLanguage}`;
     setLanguage(nextLanguage);
-    setCode(window.localStorage.getItem(nextStorageKey) ?? nextTemplate);
+    setCode(readDraft(nextStorageKey) ?? nextTemplate);
     setResults([]);
     setRunError("");
     setSavedAt(null);
@@ -117,27 +102,35 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
 
   async function validateWithAi() {
     const payload = await runSamples();
+    if (!payload) return;
     const executionSummary = payload?.results?.length
-      ? payload.results.map((result) => `Sample ${result.sample}: ${result.passed ? "passed" : "failed"}; expected ${result.expected}; actual ${result.actual || result.error || "no output"}`).join("\n")
+      ? payload.results
+          .map(
+            (result) =>
+              `Sample ${result.sample}: ${result.passed ? "passed" : "failed"}; expected ${result.expected}; actual ${result.actual || result.error || "no output"}`,
+          )
+          .join("\n")
       : "No execution result was available.";
 
-    onValidateWithAi([
-      "Validate this student's code for the current practice problem.",
-      "Check correctness against the problem statement and sample tests.",
-      "Explain bugs clearly and suggest the smallest useful fix. Do not rewrite the full solution unless necessary.",
-      "",
-      `Language: ${languages.find((item) => item.id === language)?.label}`,
-      `Problem: ${problem.title}`,
-      `Statement: ${problem.explanation}`,
-      `Function: ${problem.judgeMetadata.functionName ?? "solve"}`,
-      `Sample tests: ${JSON.stringify(problem.testCases)}`,
-      `Execution result:\n${executionSummary}`,
-      "",
-      "Student code:",
-      "```" + language,
-      code,
-      "```",
-    ].join("\n"));
+    onValidateWithAi(
+      [
+        "Validate this student's code for the current practice problem.",
+        "Check correctness against the problem statement and sample tests.",
+        "Explain bugs clearly and suggest the smallest useful fix. Do not rewrite the full solution unless necessary.",
+        "",
+        `Language: ${languages.find((item) => item.id === language)?.label}`,
+        `Problem: ${problem.title}`,
+        `Statement: ${problem.explanation}`,
+        `Function: ${problem.judgeMetadata.functionName ?? "solve"}`,
+        `Sample tests: ${JSON.stringify(problem.testCases)}`,
+        `Execution result:\n${executionSummary}`,
+        "",
+        "Student code:",
+        "```" + language,
+        code,
+        "```",
+      ].join("\n"),
+    );
   }
 
   const allPassed = results.length > 0 && results.every((result) => result.passed);
@@ -151,7 +144,9 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
           </span>
           <div>
             <h2 className="text-sm font-semibold">Code Executor</h2>
-            <p className="text-xs text-muted-foreground">Write, autosave, run samples, then validate with AI</p>
+            <p className="text-xs text-muted-foreground">
+              Write, autosave, run samples, then validate with AI
+            </p>
           </div>
         </div>
       </div>
@@ -162,10 +157,14 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
             <button
               key={item.id}
               type="button"
+              disabled={running}
+              aria-pressed={language === item.id}
               onClick={() => selectLanguage(item.id)}
               className={cn(
                 "rounded-lg border border-border px-3 py-2 text-xs font-semibold transition-colors",
-                language === item.id ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-200" : "bg-background text-muted-foreground hover:bg-muted",
+                language === item.id
+                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-200"
+                  : "bg-background text-muted-foreground hover:bg-muted",
               )}
             >
               {item.label}
@@ -181,38 +180,113 @@ export function PracticeCodeRunner({ problem, onValidateWithAi }: PracticeCodeRu
           <span>{problem.testCases.length} samples</span>
         </div>
 
-        <SmartCodeEditor value={code} language={language} onChange={setCode} ariaLabel={`${languages.find((item) => item.id === language)?.label} practice code editor`} minHeight="min(420px, 55vh)" />
+        <SmartCodeEditor
+          value={code}
+          disabled={running}
+          language={language}
+          onChange={(value) => {
+            setCode(value);
+            setRunError("");
+            setResults([]);
+          }}
+          ariaLabel={`${languages.find((item) => item.id === language)?.label} practice code editor`}
+          minHeight="min(420px, 55vh)"
+        />
 
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            className="text-xs font-medium underline"
+            disabled={running}
+            onClick={() => {
+              setCode(template);
+              setResults([]);
+              setRunError("");
+            }}
+          >
+            Reset starter
+          </button>
+          {problem.judgeMetadata.signature && language === "python" && (
+            <button
+              type="button"
+              className="text-xs font-medium underline"
+              disabled={running}
+              onClick={() => {
+                setCode(problem.solution);
+                setResults([]);
+                setRunError("");
+              }}
+            >
+              Load reference solution
+            </button>
+          )}
+        </div>
+        <p className="text-xs leading-5 text-muted-foreground">{compilerNotice}</p>
         <div className="grid gap-2 sm:grid-cols-2">
-          <Button type="button" variant="outline" disabled={running} onClick={() => void runSamples()}>
-            {running ? <Loader2 aria-hidden={true} className="animate-spin" size={15} /> : <Play aria-hidden={true} size={15} />}
-            Run samples
+          <Button
+            type="button"
+            variant="outline"
+            disabled={running || !code.trim() || !problem.testCases.length}
+            onClick={() => void runSamples()}
+          >
+            {running ? (
+              <Loader2 aria-hidden={true} className="animate-spin" size={15} />
+            ) : (
+              <Play aria-hidden={true} size={15} />
+            )}
+            {running ? "Running tests…" : "Run samples"}
           </Button>
-          <Button type="button" disabled={running} onClick={() => void validateWithAi()}>
+          <Button
+            type="button"
+            disabled={running || !code.trim() || !problem.testCases.length}
+            onClick={() => void validateWithAi()}
+          >
             <Bot aria-hidden={true} size={15} />
             Validate with AI
           </Button>
         </div>
 
-        {runError ? <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">{runError}</p> : null}
+        {runError ? (
+          <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+            {runError}
+          </p>
+        ) : null}
 
         {results.length ? (
           <div className="space-y-2">
-            <div className={cn("rounded-lg border p-3 text-xs font-semibold", allPassed ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200" : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-200")}>
+            <div
+              className={cn(
+                "rounded-lg border p-3 text-xs font-semibold",
+                allPassed
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"
+                  : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-200",
+              )}
+            >
               {allPassed ? "All sample tests passed." : "Some sample tests need attention."}
             </div>
             {results.map((result) => (
               <div key={result.sample} className="rounded-xl border border-border bg-background p-3 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold">Sample {result.sample}</p>
-                  <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-1 font-medium", result.passed ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-200" : "bg-destructive/10 text-destructive")}>
-                    {result.passed ? <CheckCircle2 aria-hidden={true} size={13} /> : <XCircle aria-hidden={true} size={13} />}
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full px-2 py-1 font-medium",
+                      result.passed
+                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-200"
+                        : "bg-destructive/10 text-destructive",
+                    )}
+                  >
+                    {result.passed ? (
+                      <CheckCircle2 aria-hidden={true} size={13} />
+                    ) : (
+                      <XCircle aria-hidden={true} size={13} />
+                    )}
                     {result.passed ? "Passed" : "Failed"}
                   </span>
                 </div>
                 <div className="mt-2 grid gap-2">
                   <ResultLine label="Expected" value={result.expected} />
-                  <ResultLine label="Actual" value={result.actual || result.error || "No output"} />
+                  <ResultLine label="Actual" value={result.error ?? (result.actual || '""')} />
                 </div>
               </div>
             ))}
@@ -227,12 +301,15 @@ function ResultLine({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-      <pre className="max-w-full overflow-x-auto rounded-lg bg-muted p-2"><code>{value}</code></pre>
+      <pre className="max-w-full overflow-x-auto rounded-lg bg-muted p-2">
+        <code>{value}</code>
+      </pre>
     </div>
   );
 }
 
 function buildTemplate(problem: PracticeProblem, language: Language) {
+  if (problem.judgeMetadata.signature) return typedTemplate(problem.judgeMetadata.signature, language);
   const functionName = problem.judgeMetadata.functionName ?? "solve";
   const params = parseParams(problem.testCases[0]?.input ?? "");
 
@@ -266,13 +343,15 @@ auto ${functionName}(${params.map((param) => `${cppType(param.value)} ${param.na
 }
 
 function parseParams(input: string) {
-  return splitTopLevel(input).map((part) => {
-    const index = part.indexOf("=");
-    return {
-      name: part.slice(0, index).trim() || "input",
-      value: part.slice(index + 1).trim(),
-    };
-  }).filter((param) => param.name);
+  return splitTopLevel(input)
+    .map((part) => {
+      const index = part.indexOf("=");
+      return {
+        name: part.slice(0, index).trim() || "input",
+        value: part.slice(index + 1).trim(),
+      };
+    })
+    .filter((param) => param.name);
 }
 
 function splitTopLevel(value: string) {
@@ -286,7 +365,7 @@ function splitTopLevel(value: string) {
       if (char === quote && value[index - 1] !== "\\") quote = null;
       continue;
     }
-    if (char === "'" || char === "\"") quote = char;
+    if (char === "'" || char === '"') quote = char;
     if (char === "[" || char === "{" || char === "(") depth += 1;
     if (char === "]" || char === "}" || char === ")") depth -= 1;
     if (char === "," && depth === 0) {
@@ -314,4 +393,20 @@ function cppType(value: string) {
   if (trimmed.startsWith("[[") || trimmed.includes("],[")) return "vector<vector<int>>";
   if (trimmed.startsWith("[")) return "vector<int>";
   return "string";
+}
+
+function readDraft(key: string) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function saveDraft(key: string, code: string) {
+  try {
+    window.localStorage.setItem(key, code);
+    return true;
+  } catch {
+    return false;
+  }
 }
