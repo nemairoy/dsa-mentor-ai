@@ -268,7 +268,10 @@ export function Scene({ trace, step, camera }: { trace: Trace; step: number; cam
         const [u,v] = screen(center(blocks[b]));
         const length = Math.max(1, Math.hypot(x-u, y-v));
         const inset = Math.min(0.48, scale * 0.605 / length);
-        const bothWays = trace.directed && trace.frames[step].edges.some(([i,j]) => i === b && j === a);
+        const reverse = trace.directed && trace.frames[step].edges.find(([i,j]) => i === b && j === a);
+        // Opposite arcs with different costs need two distinct arrowheads and labels.
+        const offset = reverse && reverse[2] !== weight ? Math.min(22, scale * 0.26) : 0;
+        const bothWays = reverse && !offset;
         if (bothWays && a > b) return null;
         const start = bothWays ? [x+(u-x)*inset, y+(v-y)*inset] : [x,y];
         const curve = layout === "chain" && Math.abs(a-b) > 1;
@@ -277,7 +280,7 @@ export function Scene({ trace, step, camera }: { trace: Trace; step: number; cam
         const arrow = "url(#" + id + "arrow)";
         const fraction = Math.abs(a-b) === 2 ? 0.36 : 0.5;
         return (
-          <g key={a + "-" + b}>
+          <g key={a + "-" + b} transform={"translate(" + ((y-v)*offset/length) + " " + ((u-x)*offset/length) + ")"}>
             <path d={path} fill="none" stroke={blocks[b].state === "done" ? "#56e4c1" : "#92b8de"}
               strokeWidth={Math.max(3, scale * 0.052)} strokeLinecap="round"
               markerStart={bothWays ? arrow : undefined} markerEnd={trace.directed ? arrow : undefined} />

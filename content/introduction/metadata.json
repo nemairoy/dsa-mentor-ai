@@ -1,21 +1,16 @@
 {
   "chapterId": "introduction",
-  "title": "Introduction",
-  "description": "Explore What Is Dsa, Problem Solving Process, Pseudocode and more through worked examples.",
+  "title": "Problem solving",
+  "description": "Turn a question into inputs, an algorithm and a result you can verify by hand.",
   "difficulty": "Beginner",
-  "estimatedHours": 4,
+  "estimatedHours": 0.5,
   "tags": [
     "foundation",
     "learning-path"
   ],
   "animationNamespace": "Introduction",
-  "aiContext": "Introduction chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Turn a question into inputs, an algorithm and a result you can verify by hand.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "introduction-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "what-is-dsa": {
       "animationId": "introduction-what-is-dsa",
       "component": "AnimationPlayer",
@@ -26,138 +21,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "pseudocode": {
-      "animationId": "introduction-pseudocode",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "dry-run": {
       "animationId": "introduction-dry-run",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "complexity-preview": {
-      "animationId": "introduction-complexity-preview",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "introduction-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "introduction-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "introduction-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "introduction.introduction",
-      "chapter": "Introduction",
-      "title": "Introduction",
-      "summary": "What Is Dsa — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace What Is Dsa from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Introduction — A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
-      "aiSummary": "A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
-      "aiPromptContext": "Explain the worked example for What Is Dsa using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "introduction",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.introduction",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) additional space for the scan",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-introduction",
-      "futureFlashcardId": "flashcards-introduction-introduction",
-      "futureProjectId": "project-introduction-introduction",
-      "images": [
-        "content/introduction/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "what-is-dsa": {
       "lessonId": "introduction.what-is-dsa",
-      "chapter": "Introduction",
-      "title": "What Is Dsa",
+      "chapter": "Problem solving",
+      "title": "What is DSA?",
       "summary": "A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "foundation",
         "learning-path",
         "what-is-dsa"
       ],
       "learningObjectives": [
-        "Trace What Is Dsa from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
+        "Change the goal to finding the smallest score in [−6, −2, −9]. Which comparison changes?"
       ],
       "animationId": "introduction-what-is-dsa",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / What Is Dsa — A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
-      "aiSummary": "A data structure organizes values. An algorithm specifies the steps for turning those values into an answer.",
-      "aiPromptContext": "Explain the worked example for What Is Dsa using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Problem solving / What is DSA? — A data structure organizes values. An algorithm specifies the steps for turning those values into an answer. At every point in a maximum scan, the saved score is the best of the values already read. One comparison extends that guarantee to the next score. After the last read, it covers the entire list.",
+      "aiSummary": "At every point in a maximum scan, the saved score is the best of the values already read. One comparison extends that guarantee to the next score. After the last read, it covers the entire list.",
+      "aiPromptContext": "Trace both examples for What is DSA?. Explain the change in the second case, negative scores, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "introduction",
         "lessonSlug": "what-is-dsa",
-        "topic": "Introduction",
+        "topic": "Problem solving",
         "contentType": "lesson",
         "phase": 4
       },
@@ -173,14 +70,12 @@
       "timeComplexity": "O(n) time and O(1) additional space for the scan",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "introduction/introduction"
+        "introduction/problem-solving-process"
       ],
       "futureQuizId": "quiz-introduction-what-is-dsa",
       "futureFlashcardId": "flashcards-introduction-what-is-dsa",
       "futureProjectId": "project-introduction-what-is-dsa",
-      "images": [
-        "content/introduction/images/what-is-dsa.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -192,22 +87,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement What Is Dsa from scratch.",
-        "Dry-run What Is Dsa on two edge cases.",
-        "Explain What Is Dsa complexity in one minute."
+        "Change the goal to finding the smallest score in [−6, −2, −9]. Which comparison changes?"
       ],
       "codeExamples": []
     },
     "problem-solving-process": {
       "lessonId": "introduction.problem-solving-process",
-      "chapter": "Introduction",
+      "chapter": "Problem solving",
       "title": "Problem Solving Process",
       "summary": "Turn a problem statement into a precise input, output and rule before writing code.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "What is DSA?"
       ],
       "tags": [
         "foundation",
@@ -215,19 +108,18 @@
         "problem-solving-process"
       ],
       "learningObjectives": [
-        "Trace Problem Solving Process from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Turn a problem statement into a precise input, output and rule before writing code.",
+        "For [7, 2, 7], specify the expected output for the first maximum, the last maximum and all maxima."
       ],
       "animationId": "introduction-problem-solving-process",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Problem Solving Process — Turn a problem statement into a precise input, output and rule before writing code.",
-      "aiSummary": "Turn a problem statement into a precise input, output and rule before writing code.",
-      "aiPromptContext": "Explain the worked example for Problem Solving Process using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Problem solving / Problem Solving Process — Turn a problem statement into a precise input, output and rule before writing code. Decide which outputs count as different answers before choosing a loop. For example, returning a position requires retaining an index, while returning a score only requires the value. A tie is a useful test of that distinction.",
+      "aiSummary": "Decide which outputs count as different answers before choosing a loop. For example, returning a position requires retaining an index, while returning a score only requires the value. A tie is a useful test of that distinction.",
+      "aiPromptContext": "Trace both examples for Problem Solving Process. Explain the change in the second case, a tie for first, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "introduction",
         "lessonSlug": "problem-solving-process",
-        "topic": "Introduction",
+        "topic": "Problem solving",
         "contentType": "lesson",
         "phase": 4
       },
@@ -243,14 +135,13 @@
       "timeComplexity": "O(n) time and O(1) extra space here",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "introduction/introduction"
+        "introduction/what-is-dsa",
+        "introduction/dry-run"
       ],
       "futureQuizId": "quiz-introduction-problem-solving-process",
       "futureFlashcardId": "flashcards-introduction-problem-solving-process",
       "futureProjectId": "project-introduction-problem-solving-process",
-      "images": [
-        "content/introduction/images/problem-solving-process.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -262,92 +153,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Problem Solving Process from scratch.",
-        "Dry-run Problem Solving Process on two edge cases.",
-        "Explain Problem Solving Process complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "pseudocode": {
-      "lessonId": "introduction.pseudocode",
-      "chapter": "Introduction",
-      "title": "Pseudocode",
-      "summary": "Pseudocode describes a computation without the syntax of a particular language.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "pseudocode"
-      ],
-      "learningObjectives": [
-        "Trace Pseudocode from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-pseudocode",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Pseudocode — Pseudocode describes a computation without the syntax of a particular language.",
-      "aiSummary": "Pseudocode describes a computation without the syntax of a particular language.",
-      "aiPromptContext": "Explain the worked example for Pseudocode using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "pseudocode",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.pseudocode",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "pseudocode"
-        ]
-      },
-      "timeComplexity": "O(n) time for n input values",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-pseudocode",
-      "futureFlashcardId": "flashcards-introduction-pseudocode",
-      "futureProjectId": "project-introduction-pseudocode",
-      "images": [
-        "content/introduction/images/pseudocode.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Pseudocode from scratch.",
-        "Dry-run Pseudocode on two edge cases.",
-        "Explain Pseudocode complexity in one minute."
+        "For [7, 2, 7], specify the expected output for the first maximum, the last maximum and all maxima."
       ],
       "codeExamples": []
     },
     "dry-run": {
       "lessonId": "introduction.dry-run",
-      "chapter": "Introduction",
+      "chapter": "Problem solving",
       "title": "Dry Run",
       "summary": "A dry run follows real inputs through each instruction and records the state after the instruction.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Problem Solving Process"
       ],
       "tags": [
         "foundation",
@@ -355,19 +174,18 @@
         "dry-run"
       ],
       "learningObjectives": [
-        "Trace Dry Run from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A dry run follows real inputs through each instruction and records the state after the instruction.",
+        "Make a trace table for a product over [3, −1, 0, 2]. Include the initial accumulator."
       ],
       "animationId": "introduction-dry-run",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Dry Run — A dry run follows real inputs through each instruction and records the state after the instruction.",
-      "aiSummary": "A dry run follows real inputs through each instruction and records the state after the instruction.",
-      "aiPromptContext": "Explain the worked example for Dry Run using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Problem solving / Dry Run — A dry run follows real inputs through each instruction and records the state after the instruction. Use one column per variable and one row per executed instruction. Copy unchanged variables into the next row so that a skipped update is visible. The first row that differs from the expected state locates the mistake.",
+      "aiSummary": "Use one column per variable and one row per executed instruction. Copy unchanged variables into the next row so that a skipped update is visible. The first row that differs from the expected state locates the mistake.",
+      "aiPromptContext": "Trace both examples for Dry Run. Explain the change in the second case, trace a product, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "introduction",
         "lessonSlug": "dry-run",
-        "topic": "Introduction",
+        "topic": "Problem solving",
         "contentType": "lesson",
         "phase": 4
       },
@@ -383,14 +201,12 @@
       "timeComplexity": "O(n) time for one pass",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "introduction/introduction"
+        "introduction/problem-solving-process"
       ],
       "futureQuizId": "quiz-introduction-dry-run",
       "futureFlashcardId": "flashcards-introduction-dry-run",
       "futureProjectId": "project-introduction-dry-run",
-      "images": [
-        "content/introduction/images/dry-run.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -402,289 +218,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Dry Run from scratch.",
-        "Dry-run Dry Run on two edge cases.",
-        "Explain Dry Run complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "complexity-preview": {
-      "lessonId": "introduction.complexity-preview",
-      "chapter": "Introduction",
-      "title": "Complexity Preview",
-      "summary": "Complexity asks how work grows when the input gets larger.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "complexity-preview"
-      ],
-      "learningObjectives": [
-        "Trace Complexity Preview from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-complexity-preview",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Complexity Preview — Complexity asks how work grows when the input gets larger.",
-      "aiSummary": "Complexity asks how work grows when the input gets larger.",
-      "aiPromptContext": "Explain the worked example for Complexity Preview using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "complexity-preview",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.complexity-preview",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "complexity-preview"
-        ]
-      },
-      "timeComplexity": "O(1) indexed read versus O(n) traversal",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-complexity-preview",
-      "futureFlashcardId": "flashcards-introduction-complexity-preview",
-      "futureProjectId": "project-introduction-complexity-preview",
-      "images": [
-        "content/introduction/images/complexity-preview.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Complexity Preview from scratch.",
-        "Dry-run Complexity Preview on two edge cases.",
-        "Explain Complexity Preview complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "introduction.practice",
-      "chapter": "Introduction",
-      "title": "Practice",
-      "summary": "Complexity Preview — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Complexity Preview from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Practice — Complexity asks how work grows when the input gets larger.",
-      "aiSummary": "Complexity asks how work grows when the input gets larger.",
-      "aiPromptContext": "Explain the worked example for Complexity Preview using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "practice",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.practice",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(1) indexed read versus O(n) traversal",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-practice",
-      "futureFlashcardId": "flashcards-introduction-practice",
-      "futureProjectId": "project-introduction-practice",
-      "images": [
-        "content/introduction/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "introduction.interview-questions",
-      "chapter": "Introduction",
-      "title": "Interview Questions",
-      "summary": "Dry Run — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Dry Run from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Interview Questions — A dry run follows real inputs through each instruction and records the state after the instruction.",
-      "aiSummary": "A dry run follows real inputs through each instruction and records the state after the instruction.",
-      "aiPromptContext": "Explain the worked example for Dry Run using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "interview-questions",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.interview-questions",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time for one pass",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-interview-questions",
-      "futureFlashcardId": "flashcards-introduction-interview-questions",
-      "futureProjectId": "project-introduction-interview-questions",
-      "images": [
-        "content/introduction/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "introduction.revision-summary",
-      "chapter": "Introduction",
-      "title": "Revision Summary",
-      "summary": "Problem Solving Process — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "foundation",
-        "learning-path",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Problem Solving Process from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "introduction-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Introduction / Revision Summary — Turn a problem statement into a precise input, output and rule before writing code.",
-      "aiSummary": "Turn a problem statement into a precise input, output and rule before writing code.",
-      "aiPromptContext": "Explain the worked example for Problem Solving Process using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "introduction",
-        "lessonSlug": "revision-summary",
-        "topic": "Introduction",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "introduction.revision-summary",
-        "tags": [
-          "foundation",
-          "learning-path",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space here",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "introduction/introduction"
-      ],
-      "futureQuizId": "quiz-introduction-revision-summary",
-      "futureFlashcardId": "flashcards-introduction-revision-summary",
-      "futureProjectId": "project-introduction-revision-summary",
-      "images": [
-        "content/introduction/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
+        "Make a trace table for a product over [3, −1, 0, 2]. Include the initial accumulator."
       ],
       "codeExamples": []
     }

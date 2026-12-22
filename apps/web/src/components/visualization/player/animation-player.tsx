@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, ListOrdered, ChevronLeft, ChevronRight, Maximize2, Minimize2, Minus, Pause, Play, Plus, RotateCcw, Rotate3D } from "lucide-react";
 import type { Presentation } from "@/core/content/domain/content";
 import type { Trace } from "@/core/visualization/trace.mjs";
 import { exampleForm, type Experiment } from "@/core/visualization/experiments.mjs";
 import { ExampleEditor } from "./example-editor";
+import { StepPreview } from "./step-preview";
 import { Scene, defaultCamera } from "../scene";
 import styles from "./player.module.css";
 
@@ -38,6 +39,13 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
     try { localStorage.setItem("dsa-lesson-language", value); } catch { /* Use session state. */ }
   }
   const [step, setStep] = useState(0);
+  const { start: split, title: secondTitle } = presentation.variation;
+  const second = !run && step >= split;
+  // Fit each example to its own bounds and start a fresh scene at the case change.
+  const example = useMemo(() => run?.trace ?? {
+    ...original,
+    frames: second ? original.frames.slice(split) : original.frames.slice(0, split),
+  }, [run, original, second, split]);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [camera, setCamera] = useState(defaultCamera);
@@ -160,7 +168,15 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
       }}>
       <div className={styles.stage}>
         <div className={styles.top}>
-          <span className={styles.badge}><Box size={17} />{presentation.topic}</span>
+          {run ? <span className={styles.badge}><Box size={17} />Your input</span> :
+            <div role="group" aria-label="Worked examples" className={styles.examples}>
+              <button type="button" aria-pressed={!second} onClick={() => seek(0)}>
+                <b>1</b>Walkthrough
+              </button>
+              <button type="button" aria-pressed={second} onClick={() => seek(split)}>
+                <b>2</b>{secondTitle}
+              </button>
+            </div>}
           {form && <ExampleEditor sourceId={presentation.sourceId} topic={presentation.topic}
             form={form} custom={!!run} pause={() => setPlaying(false)} apply={applyExample} />}
           <div className={styles.tools}>
@@ -176,7 +192,7 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
             <div className={styles.counter}>
               <span>Step {marker(step+1)}</span>
               <span aria-hidden="true" className={styles.segments}>
-                {last < 9 ? trace.frames.map((_, i) => <i key={i} data-filled={i <= step} />) :
+                {last < 9 ? trace.frames.map((_, i) => <i key={i} data-filled={i <= step} data-boundary={!run && i === split} />) :
                   <b style={{ width: ((step + 1) / (last + 1)) * 100 + "%" }} />}
               </span>
               <span>of {marker(last+1)}</span>
@@ -191,7 +207,7 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
               ))}
             </div>
           </div>
-          <div className={styles.viewport} role="img" aria-label={links.length ? state + ". Connections " + links.join(", ") : state}
+          <div className={styles.viewport} role="img" data-example={run ? "custom" : second ? "second" : "first"} aria-label={links.length ? state + ". Connections " + links.join(", ") : state}
           onPointerDown={(e) => {
             if (!e.isPrimary) return;
             drag.current = { x: e.clientX, y: e.clientY, yaw: camera.yaw, pitch: camera.pitch };
@@ -205,7 +221,7 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
             setCamera((prev) => ({ ...prev, yaw, pitch }));
           }}
           onLostPointerCapture={() => { drag.current = null; }}>
-            <Scene trace={trace} step={step} camera={camera} />
+            <Scene trace={example} step={second ? step - split : step} camera={camera} />
           </div>
         </div>
         <div className={styles.legend}>
@@ -233,8 +249,11 @@ export function AnimationPlayer({ trace: original, title, presentation, animatio
       <ol ref={list} className={styles.steps} id="slide-list" hidden={!showSteps}>
         {trace.frames.map((frame, i) => (
           <li key={i}>
+            {!run && (i === 0 || i === split) &&
+              <h3>{i === 0 ? "01 · Walkthrough" : "02 · " + secondTitle}</h3>}
             <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => seek(i)}>
               <b>{marker(i+1)}</b>
+              {showSteps && <StepPreview layout={trace.layout} frame={frame} />}
               <span><strong>{titles[i]}</strong>{frame.explanation}
                 <code>{readouts[i]}</code></span>
             </button>

@@ -1,21 +1,16 @@
 {
   "chapterId": "searching",
   "title": "Searching",
-  "description": "Explore Linear Search, Binary Search, Lower Bound and more through worked examples.",
+  "description": "Identify what makes a range safe to discard, including duplicates and rotated inputs.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 1.3,
   "tags": [
     "search",
     "patterns"
   ],
   "animationNamespace": "Searching",
-  "aiContext": "Searching chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Identify what makes a range safe to discard, including duplicates and rotated inputs.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "searching-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "linear-search": {
       "animationId": "searching-linear-search",
       "component": "AnimationPlayer",
@@ -45,126 +40,32 @@
       "animationId": "searching-binary-search-on-answer",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "searching-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "searching-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "searching-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "searching.introduction",
-      "chapter": "Searching",
-      "title": "Introduction",
-      "summary": "Linear Search — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "search",
-        "patterns",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Linear Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "searching-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Introduction — Linear search checks positions in order, so the first match is also the smallest matching index.",
-      "aiSummary": "Linear search checks positions in order, so the first match is also the smallest matching index.",
-      "aiPromptContext": "Explain the worked example for Linear Search using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "searching",
-        "lessonSlug": "introduction",
-        "topic": "Searching",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "searching.introduction",
-        "tags": [
-          "search",
-          "patterns",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "searching/introduction"
-      ],
-      "futureQuizId": "quiz-searching-introduction",
-      "futureFlashcardId": "flashcards-searching-introduction",
-      "futureProjectId": "project-searching-introduction",
-      "images": [
-        "content/searching/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "linear-search.py",
-          "code": "def linear_search(items, target):\n    for index, value in enumerate(items):\n        if value == target:\n            return index\n    return -1\nprint(linear_search([7, 3, 9, 5], 9))  # 2"
-        }
-      ]
-    },
     "linear-search": {
       "lessonId": "searching.linear-search",
       "chapter": "Searching",
       "title": "Linear Search",
       "summary": "Linear search checks positions in order, so the first match is also the smallest matching index.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "search",
         "patterns",
         "linear-search"
       ],
       "learningObjectives": [
-        "Trace Linear Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Linear search checks positions in order, so the first match is also the smallest matching index.",
+        "Return the first index of 7 in [2, 7, 7], then count the checks for an absent 8."
       ],
       "animationId": "searching-linear-search",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Linear Search — Linear search checks positions in order, so the first match is also the smallest matching index.",
-      "aiSummary": "Linear search checks positions in order, so the first match is also the smallest matching index.",
-      "aiPromptContext": "Explain the worked example for Linear Search using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Linear Search — Linear search checks positions in order, so the first match is also the smallest matching index. A first-match search rules out exactly the positions already checked. When equality succeeds, all earlier positions have failed. If the loop ends normally, every position failed and the missing sentinel is safe.",
+      "aiSummary": "A first-match search rules out exactly the positions already checked. When equality succeeds, all earlier positions have failed. If the loop ends normally, every position failed and the missing sentinel is safe.",
+      "aiPromptContext": "Trace both examples for Linear Search. Explain the change in the second case, a later duplicate, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "linear-search",
@@ -184,14 +85,12 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/binary-search"
       ],
       "futureQuizId": "quiz-searching-linear-search",
       "futureFlashcardId": "flashcards-searching-linear-search",
       "futureProjectId": "project-searching-linear-search",
-      "images": [
-        "content/searching/images/linear-search.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -203,9 +102,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Linear Search from scratch.",
-        "Dry-run Linear Search on two edge cases.",
-        "Explain Linear Search complexity in one minute."
+        "Return the first index of 7 in [2, 7, 7], then count the checks for an absent 8."
       ],
       "codeExamples": [
         {
@@ -221,10 +118,10 @@
       "title": "Binary Search",
       "summary": "Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Linear Search"
       ],
       "tags": [
         "search",
@@ -232,15 +129,14 @@
         "binary-search"
       ],
       "learningObjectives": [
-        "Trace Binary Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
+        "Search [1, 3, 5, 8, 12] for 6. Record left, midpoint and right until the interval is empty."
       ],
       "animationId": "searching-binary-search",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Binary Search — Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
-      "aiSummary": "Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
-      "aiPromptContext": "Explain the worked example for Binary Search using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Binary Search — Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large. Keep all possible matches inside an inclusive interval. Sorted order lets one failed probe remove the midpoint and a whole side. Advancing past the tested position guarantees progress even when the interval contains a single value.",
+      "aiSummary": "Keep all possible matches inside an inclusive interval. Sorted order lets one failed probe remove the midpoint and a whole side. Advancing past the tested position guarantees progress even when the interval contains a single value.",
+      "aiPromptContext": "Trace both examples for Binary Search. Explain the change in the second case, between two values, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "binary-search",
@@ -260,14 +156,13 @@
       "timeComplexity": "O(log n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/linear-search",
+        "searching/lower-bound"
       ],
       "futureQuizId": "quiz-searching-binary-search",
       "futureFlashcardId": "flashcards-searching-binary-search",
       "futureProjectId": "project-searching-binary-search",
-      "images": [
-        "content/searching/images/binary-search.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -279,9 +174,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Binary Search from scratch.",
-        "Dry-run Binary Search on two edge cases.",
-        "Explain Binary Search complexity in one minute."
+        "Search [1, 3, 5, 8, 12] for 6. Record left, midpoint and right until the interval is empty."
       ],
       "codeExamples": [
         {
@@ -297,10 +190,10 @@
       "title": "Lower Bound",
       "summary": "Lower bound finds the first value greater than or equal to a target in a sorted array.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Binary Search"
       ],
       "tags": [
         "search",
@@ -308,15 +201,14 @@
         "lower-bound"
       ],
       "learningObjectives": [
-        "Trace Lower Bound from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Lower bound finds the first value greater than or equal to a target in a sorted array.",
+        "Find the lower bound of 2 in [2, 2, 2, 6]. Explain why an exact-match search might stop later."
       ],
       "animationId": "searching-lower-bound",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Lower Bound — Lower bound finds the first value greater than or equal to a target in a sorted array.",
-      "aiSummary": "Lower bound finds the first value greater than or equal to a target in a sorted array.",
-      "aiPromptContext": "Explain the worked example for Lower Bound using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Lower Bound — Lower bound finds the first value greater than or equal to a target in a sorted array. A lower bound separates values smaller than the target from values at least as large. Equality moves the right boundary to the midpoint, keeping that index eligible while checking whether an earlier one also qualifies.",
+      "aiSummary": "A lower bound separates values smaller than the target from values at least as large. Equality moves the right boundary to the midpoint, keeping that index eligible while checking whether an earlier one also qualifies.",
+      "aiPromptContext": "Trace both examples for Lower Bound. Explain the change in the second case, insert a missing key, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "lower-bound",
@@ -336,14 +228,13 @@
       "timeComplexity": "O(log n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/binary-search",
+        "searching/upper-bound"
       ],
       "futureQuizId": "quiz-searching-lower-bound",
       "futureFlashcardId": "flashcards-searching-lower-bound",
       "futureProjectId": "project-searching-lower-bound",
-      "images": [
-        "content/searching/images/lower-bound.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -355,9 +246,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Lower Bound from scratch.",
-        "Dry-run Lower Bound on two edge cases.",
-        "Explain Lower Bound complexity in one minute."
+        "Find the lower bound of 2 in [2, 2, 2, 6]. Explain why an exact-match search might stop later."
       ],
       "codeExamples": [
         {
@@ -373,10 +262,10 @@
       "title": "Upper Bound",
       "summary": "Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Lower Bound"
       ],
       "tags": [
         "search",
@@ -384,15 +273,14 @@
         "upper-bound"
       ],
       "learningObjectives": [
-        "Trace Upper Bound from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward.",
+        "Use both boundaries to count the copies of 3 in [1, 3, 3, 3, 4]."
       ],
       "animationId": "searching-upper-bound",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Upper Bound — Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward.",
-      "aiSummary": "Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward.",
-      "aiPromptContext": "Explain the worked example for Upper Bound using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Upper Bound — Upper bound finds the first value strictly greater than a target. Equality moves the left boundary forward. An upper bound places equal values on the left of the boundary. Advancing past equality skips every duplicate. Subtracting the lower bound from the upper bound counts copies of the target.",
+      "aiSummary": "An upper bound places equal values on the left of the boundary. Advancing past equality skips every duplicate. Subtracting the lower bound from the upper bound counts copies of the target.",
+      "aiPromptContext": "Trace both examples for Upper Bound. Explain the change in the second case, beyond the last key, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "upper-bound",
@@ -412,14 +300,13 @@
       "timeComplexity": "O(log n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/lower-bound",
+        "searching/search-in-rotated-array"
       ],
       "futureQuizId": "quiz-searching-upper-bound",
       "futureFlashcardId": "flashcards-searching-upper-bound",
       "futureProjectId": "project-searching-upper-bound",
-      "images": [
-        "content/searching/images/upper-bound.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -431,9 +318,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Upper Bound from scratch.",
-        "Dry-run Upper Bound on two edge cases.",
-        "Explain Upper Bound complexity in one minute."
+        "Use both boundaries to count the copies of 3 in [1, 3, 3, 3, 4]."
       ],
       "codeExamples": [
         {
@@ -446,13 +331,13 @@
     "search-in-rotated-array": {
       "lessonId": "searching.search-in-rotated-array",
       "chapter": "Searching",
-      "title": "Search In Rotated Array",
+      "title": "Search in a rotated array",
       "summary": "In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Upper Bound"
       ],
       "tags": [
         "search",
@@ -460,15 +345,14 @@
         "search-in-rotated-array"
       ],
       "learningObjectives": [
-        "Trace Search In Rotated Array from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
+        "Find 1 in [4, 5, 6, 7, 0, 1, 2]. Mark the sorted half at each split."
       ],
       "animationId": "searching-search-in-rotated-array",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Search In Rotated Array — In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
-      "aiSummary": "In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
-      "aiPromptContext": "Explain the worked example for Search In Rotated Array using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Search in a rotated array — In a rotated sorted array with distinct values, at least one half of the current interval is sorted. With distinct keys, at least one side of a rotated sorted array stays ordered at each split. Identify that side and use its endpoints to decide whether it can contain the target. Repeated equal keys can obscure this test.",
+      "aiSummary": "With distinct keys, at least one side of a rotated sorted array stays ordered at each split. Identify that side and use its endpoints to decide whether it can contain the target. Repeated equal keys can obscure this test.",
+      "aiPromptContext": "Trace both examples for Search in a rotated array. Explain the change in the second case, target before the pivot, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "search-in-rotated-array",
@@ -488,14 +372,13 @@
       "timeComplexity": "O(log n) time and O(1) extra space for distinct values",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/upper-bound",
+        "searching/binary-search-on-answer"
       ],
       "futureQuizId": "quiz-searching-search-in-rotated-array",
       "futureFlashcardId": "flashcards-searching-search-in-rotated-array",
       "futureProjectId": "project-searching-search-in-rotated-array",
-      "images": [
-        "content/searching/images/search-in-rotated-array.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -507,9 +390,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Search In Rotated Array from scratch.",
-        "Dry-run Search In Rotated Array on two edge cases.",
-        "Explain Search In Rotated Array complexity in one minute."
+        "Find 1 in [4, 5, 6, 7, 0, 1, 2]. Mark the sorted half at each split."
       ],
       "codeExamples": [
         {
@@ -522,13 +403,13 @@
     "binary-search-on-answer": {
       "lessonId": "searching.binary-search-on-answer",
       "chapter": "Searching",
-      "title": "Binary Search On Answer",
+      "title": "Binary search on the answer",
       "summary": "When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Search in a rotated array"
       ],
       "tags": [
         "search",
@@ -536,15 +417,14 @@
         "binary-search-on-answer"
       ],
       "learningObjectives": [
-        "Trace Binary Search On Answer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
+        "With three days to ship eight identical boxes, find the minimum whole daily capacity."
       ],
       "animationId": "searching-binary-search-on-answer",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Binary Search On Answer — When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
-      "aiSummary": "When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
-      "aiPromptContext": "Explain the worked example for Binary Search On Answer using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Searching / Binary search on the answer — When feasibility changes only once from false to true, binary search can find the smallest feasible answer. Search over candidate answers when feasibility changes once from false to true. A working candidate gives an upper limit. A failed candidate rules out every smaller one, leaving the first feasible value at the boundary.",
+      "aiSummary": "Search over candidate answers when feasibility changes once from false to true. A working candidate gives an upper limit. A failed candidate rules out every smaller one, leaving the first feasible value at the boundary.",
+      "aiPromptContext": "Trace both examples for Binary search on the answer. Explain the change in the second case, round the capacity up, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "searching",
         "lessonSlug": "binary-search-on-answer",
@@ -564,14 +444,12 @@
       "timeComplexity": "O(log R) feasibility checks over R candidate values",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "searching/introduction"
+        "searching/search-in-rotated-array"
       ],
       "futureQuizId": "quiz-searching-binary-search-on-answer",
       "futureFlashcardId": "flashcards-searching-binary-search-on-answer",
       "futureProjectId": "project-searching-binary-search-on-answer",
-      "images": [
-        "content/searching/images/binary-search-on-answer.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -583,243 +461,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Binary Search On Answer from scratch.",
-        "Dry-run Binary Search On Answer on two edge cases.",
-        "Explain Binary Search On Answer complexity in one minute."
+        "With three days to ship eight identical boxes, find the minimum whole daily capacity."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "binary-search-on-answer.py",
           "code": "def minimum_feasible(low, high, is_feasible):\n    \"\"\"Return the smallest value in [low, high] that passes is_feasible.\"\"\"\n    answer = None\n\n    while low <= high:\n        middle = low + (high - low) // 2\n        if is_feasible(middle):\n            answer = middle\n            high = middle - 1\n        else:\n            low = middle + 1\n\n    return answer\nprint(minimum_feasible(1, 6, lambda x: 2 * x >= 6))  # 3"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "searching.practice",
-      "chapter": "Searching",
-      "title": "Practice",
-      "summary": "Binary Search On Answer — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "search",
-        "patterns",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Binary Search On Answer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "searching-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Practice — When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
-      "aiSummary": "When feasibility changes only once from false to true, binary search can find the smallest feasible answer.",
-      "aiPromptContext": "Explain the worked example for Binary Search On Answer using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "searching",
-        "lessonSlug": "practice",
-        "topic": "Searching",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "searching.practice",
-        "tags": [
-          "search",
-          "patterns",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(log R) feasibility checks over R candidate values",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "searching/introduction"
-      ],
-      "futureQuizId": "quiz-searching-practice",
-      "futureFlashcardId": "flashcards-searching-practice",
-      "futureProjectId": "project-searching-practice",
-      "images": [
-        "content/searching/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search-on-answer.py",
-          "code": "def minimum_feasible(low, high, is_feasible):\n    \"\"\"Return the smallest value in [low, high] that passes is_feasible.\"\"\"\n    answer = None\n\n    while low <= high:\n        middle = low + (high - low) // 2\n        if is_feasible(middle):\n            answer = middle\n            high = middle - 1\n        else:\n            low = middle + 1\n\n    return answer\nprint(minimum_feasible(1, 6, lambda x: 2 * x >= 6))  # 3"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "searching.interview-questions",
-      "chapter": "Searching",
-      "title": "Interview Questions",
-      "summary": "Search In Rotated Array — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "search",
-        "patterns",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Search In Rotated Array from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "searching-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Interview Questions — In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
-      "aiSummary": "In a rotated sorted array with distinct values, at least one half of the current interval is sorted.",
-      "aiPromptContext": "Explain the worked example for Search In Rotated Array using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "searching",
-        "lessonSlug": "interview-questions",
-        "topic": "Searching",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "searching.interview-questions",
-        "tags": [
-          "search",
-          "patterns",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(log n) time and O(1) extra space for distinct values",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "searching/introduction"
-      ],
-      "futureQuizId": "quiz-searching-interview-questions",
-      "futureFlashcardId": "flashcards-searching-interview-questions",
-      "futureProjectId": "project-searching-interview-questions",
-      "images": [
-        "content/searching/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "search-in-rotated-array.py",
-          "code": "def search_rotated(items, target):\n    left, right = 0, len(items) - 1\n\n    while left <= right:\n        middle = left + (right - left) // 2\n        if items[middle] == target:\n            return middle\n\n        if items[left] <= items[middle]:  # left half is sorted\n            if items[left] <= target < items[middle]:\n                right = middle - 1\n            else:\n                left = middle + 1\n        else:  # right half is sorted\n            if items[middle] < target <= items[right]:\n                left = middle + 1\n            else:\n                right = middle - 1\n\n    return -1\nprint(search_rotated([6, 7, 1, 2, 3, 4, 5], 7))  # 1"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "searching.revision-summary",
-      "chapter": "Searching",
-      "title": "Revision Summary",
-      "summary": "Binary Search — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "search",
-        "patterns",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Binary Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "searching-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Searching / Revision Summary — Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
-      "aiSummary": "Binary search halves a sorted candidate interval. Every discarded value is provably too small or too large.",
-      "aiPromptContext": "Explain the worked example for Binary Search using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "searching",
-        "lessonSlug": "revision-summary",
-        "topic": "Searching",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "searching.revision-summary",
-        "tags": [
-          "search",
-          "patterns",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(log n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "searching/introduction"
-      ],
-      "futureQuizId": "quiz-searching-revision-summary",
-      "futureFlashcardId": "flashcards-searching-revision-summary",
-      "futureProjectId": "project-searching-revision-summary",
-      "images": [
-        "content/searching/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "binary-search.py",
-          "code": "def binary_search(items, target):\n    left, right = 0, len(items) - 1\n\n    while left <= right:\n        middle = left + (right - left) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return -1\nprint(binary_search([1, 3, 5, 8, 12], 8))  # 3"
         }
       ]
     }

@@ -1,21 +1,16 @@
 {
   "chapterId": "hashing",
-  "title": "Hashing",
-  "description": "Explore Hash Function, Hash Table, Collision Handling and more through worked examples.",
+  "title": "Hash tables & sets",
+  "description": "Map keys to slots, resolve collisions and trade memory for fast membership tests.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.1,
   "tags": [
     "hash-table",
     "lookup"
   ],
   "animationNamespace": "Hashing",
-  "aiContext": "Hashing chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Map keys to slots, resolve collisions and trade memory for fast membership tests.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "hashing-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "hash-function": {
       "animationId": "hashing-hash-function",
       "component": "AnimationPlayer",
@@ -36,11 +31,6 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "open-addressing": {
-      "animationId": "hashing-open-addressing",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "frequency-map": {
       "animationId": "hashing-frequency-map",
       "component": "AnimationPlayer",
@@ -50,130 +40,36 @@
       "animationId": "hashing-set-usage",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "hashing-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "hashing-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "hashing-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "hashing.introduction",
-      "chapter": "Hashing",
-      "title": "Introduction",
-      "summary": "Hash Function — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "hash-table",
-        "lookup",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Hash Function from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "hashing-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Introduction — A hash function maps a key to a bucket. It need not give every key a unique location.",
-      "aiSummary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
-      "aiPromptContext": "Explain the worked example for Hash Function using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "hashing",
-        "lessonSlug": "introduction",
-        "topic": "Hashing",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "hashing.introduction",
-        "tags": [
-          "hash-table",
-          "lookup",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) time for a fixed-width integer key",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "hashing/introduction"
-      ],
-      "futureQuizId": "quiz-hashing-introduction",
-      "futureFlashcardId": "flashcards-hashing-introduction",
-      "futureProjectId": "project-hashing-introduction",
-      "images": [
-        "content/hashing/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "hash-function.py",
-          "code": "print(12 % 5, 17 % 5)  # 2 2"
-        }
-      ]
-    },
     "hash-function": {
       "lessonId": "hashing.hash-function",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Hash Function",
       "summary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "hash-table",
         "lookup",
         "hash-function"
       ],
       "learningObjectives": [
-        "Trace Hash Function from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A hash function maps a key to a bucket. It need not give every key a unique location.",
+        "Compute the home buckets for 4, 9 and 14 with capacities 5 and 6."
       ],
       "animationId": "hashing-hash-function",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Hash Function — A hash function maps a key to a bucket. It need not give every key a unique location.",
-      "aiSummary": "A hash function maps a key to a bucket. It need not give every key a unique location.",
-      "aiPromptContext": "Explain the worked example for Hash Function using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Hash Function — A hash function maps a key to a bucket. It need not give every key a unique location. A hash turns a key into a bucket location. Reducing an integer modulo the capacity makes the result fit the table. Many possible keys share a small set of buckets, so every lookup must still establish key equality.",
+      "aiSummary": "A hash turns a key into a bucket location. Reducing an integer modulo the capacity makes the result fit the table. Many possible keys share a small set of buckets, so every lookup must still establish key equality.",
+      "aiPromptContext": "Trace both examples for Hash Function. Explain the change in the second case, change the bucket count, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "hash-function",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -189,14 +85,12 @@
       "timeComplexity": "O(1) time for a fixed-width integer key",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/hash-table"
       ],
       "futureQuizId": "quiz-hashing-hash-function",
       "futureFlashcardId": "flashcards-hashing-hash-function",
       "futureProjectId": "project-hashing-hash-function",
-      "images": [
-        "content/hashing/images/hash-function.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -208,9 +102,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Hash Function from scratch.",
-        "Dry-run Hash Function on two edge cases.",
-        "Explain Hash Function complexity in one minute."
+        "Compute the home buckets for 4, 9 and 14 with capacities 5 and 6."
       ],
       "codeExamples": [
         {
@@ -222,33 +114,32 @@
     },
     "hash-table": {
       "lessonId": "hashing.hash-table",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Hash Table",
       "summary": "A hash table combines bucket selection with a key equality check.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Hash Function"
       ],
       "tags": [
         "hash-table",
         "lookup"
       ],
       "learningObjectives": [
-        "Trace Hash Table from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A hash table combines bucket selection with a key equality check.",
+        "Insert (6, 10) and (8, 12), then update 6 to 15. How many entries should remain?"
       ],
       "animationId": "hashing-hash-table",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Hash Table — A hash table combines bucket selection with a key equality check.",
-      "aiSummary": "A hash table combines bucket selection with a key equality check.",
-      "aiPromptContext": "Explain the worked example for Hash Table using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Hash Table — A hash table combines bucket selection with a key equality check. Store each key with its value. A lookup first narrows the candidates using the hash and then compares actual keys. Updating a matching entry changes its value while inserting a new key increases the count.",
+      "aiSummary": "Store each key with its value. A lookup first narrows the candidates using the hash and then compares actual keys. Updating a matching entry changes its value while inserting a new key increases the count.",
+      "aiPromptContext": "Trace both examples for Hash Table. Explain the change in the second case, update an existing key, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "hash-table",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -263,14 +154,13 @@
       "timeComplexity": "O(1) expected lookup and O(n) worst case",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/hash-function",
+        "hashing/collision-handling"
       ],
       "futureQuizId": "quiz-hashing-hash-table",
       "futureFlashcardId": "flashcards-hashing-hash-table",
       "futureProjectId": "project-hashing-hash-table",
-      "images": [
-        "content/hashing/images/hash-table.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -282,22 +172,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Hash Table from scratch.",
-        "Dry-run Hash Table on two edge cases.",
-        "Explain Hash Table complexity in one minute."
+        "Insert (6, 10) and (8, 12), then update 6 to 15. How many entries should remain?"
       ],
       "codeExamples": []
     },
     "collision-handling": {
       "lessonId": "hashing.collision-handling",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Collision Handling",
       "summary": "A collision occurs when different keys choose the same initial bucket.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Hash Table"
       ],
       "tags": [
         "hash-table",
@@ -305,19 +193,18 @@
         "collision-handling"
       ],
       "learningObjectives": [
-        "Trace Collision Handling from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A collision occurs when different keys choose the same initial bucket.",
+        "In a table of size five, insert 4, 9 and 14. Which probes find 14 after 9 is deleted?"
       ],
       "animationId": "hashing-collision-handling",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Collision Handling — A collision occurs when different keys choose the same initial bucket.",
-      "aiSummary": "A collision occurs when different keys choose the same initial bucket.",
-      "aiPromptContext": "Explain the worked example for Collision Handling using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Collision Handling — A collision occurs when different keys choose the same initial bucket. Linear probing checks consecutive slots from the home bucket, wrapping at the end. Insertion and lookup must follow the same sequence. A deleted slot needs a marker so a search can continue to keys displaced beyond it.",
+      "aiSummary": "Linear probing checks consecutive slots from the home bucket, wrapping at the end. Insertion and lookup must follow the same sequence. A deleted slot needs a marker so a search can continue to keys displaced beyond it.",
+      "aiPromptContext": "Trace both examples for Collision Handling. Explain the change in the second case, wrap a probe, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "collision-handling",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -333,14 +220,13 @@
       "timeComplexity": "O(1) expected insertion at low load and O(n) worst case",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/hash-table",
+        "hashing/chaining"
       ],
       "futureQuizId": "quiz-hashing-collision-handling",
       "futureFlashcardId": "flashcards-hashing-collision-handling",
       "futureProjectId": "project-hashing-collision-handling",
-      "images": [
-        "content/hashing/images/collision-handling.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -352,22 +238,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Collision Handling from scratch.",
-        "Dry-run Collision Handling on two edge cases.",
-        "Explain Collision Handling complexity in one minute."
+        "In a table of size five, insert 4, 9 and 14. Which probes find 14 after 9 is deleted?"
       ],
       "codeExamples": []
     },
     "chaining": {
       "lessonId": "hashing.chaining",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Chaining",
       "summary": "Separate chaining keeps colliding entries in a list attached to one bucket.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Collision Handling"
       ],
       "tags": [
         "hash-table",
@@ -375,19 +259,18 @@
         "chaining"
       ],
       "learningObjectives": [
-        "Trace Chaining from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Separate chaining keeps colliding entries in a list attached to one bucket.",
+        "Given a chain 16 → 11 → 6, count key checks for a hit on 6 and a miss on 21."
       ],
       "animationId": "hashing-chaining",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Chaining — Separate chaining keeps colliding entries in a list attached to one bucket.",
-      "aiSummary": "Separate chaining keeps colliding entries in a list attached to one bucket.",
-      "aiPromptContext": "Explain the worked example for Chaining using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Chaining — Separate chaining keeps colliding entries in a list attached to one bucket. With chaining, every bucket holds a collection of entries. Search visits only the selected chain. A short chain gives few comparisons, but concentrating all keys into one bucket makes a miss as expensive as a full scan.",
+      "aiSummary": "With chaining, every bucket holds a collection of entries. Search visits only the selected chain. A short chain gives few comparisons, but concentrating all keys into one bucket makes a miss as expensive as a full scan.",
+      "aiPromptContext": "Trace both examples for Chaining. Explain the change in the second case, an unsuccessful lookup, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "chaining",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -403,14 +286,13 @@
       "timeComplexity": "O(1 + α) expected search time at load factor α",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/collision-handling",
+        "hashing/frequency-map"
       ],
       "futureQuizId": "quiz-hashing-chaining",
       "futureFlashcardId": "flashcards-hashing-chaining",
       "futureProjectId": "project-hashing-chaining",
-      "images": [
-        "content/hashing/images/chaining.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -422,92 +304,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Chaining from scratch.",
-        "Dry-run Chaining on two edge cases.",
-        "Explain Chaining complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "open-addressing": {
-      "lessonId": "hashing.open-addressing",
-      "chapter": "Hashing",
-      "title": "Open Addressing",
-      "summary": "Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "hash-table",
-        "lookup",
-        "open-addressing"
-      ],
-      "learningObjectives": [
-        "Trace Open Addressing from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "hashing-open-addressing",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Open Addressing — Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
-      "aiSummary": "Open addressing keeps keys in the table itself and follows a repeatable probe sequence.",
-      "aiPromptContext": "Explain the worked example for Open Addressing using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "hashing",
-        "lessonSlug": "open-addressing",
-        "topic": "Hashing",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "hashing.open-addressing",
-        "tags": [
-          "hash-table",
-          "lookup",
-          "open-addressing"
-        ]
-      },
-      "timeComplexity": "O(n) worst-case probes and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "hashing/introduction"
-      ],
-      "futureQuizId": "quiz-hashing-open-addressing",
-      "futureFlashcardId": "flashcards-hashing-open-addressing",
-      "futureProjectId": "project-hashing-open-addressing",
-      "images": [
-        "content/hashing/images/open-addressing.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Open Addressing from scratch.",
-        "Dry-run Open Addressing on two edge cases.",
-        "Explain Open Addressing complexity in one minute."
+        "Given a chain 16 → 11 → 6, count key checks for a hit on 6 and a miss on 21."
       ],
       "codeExamples": []
     },
     "frequency-map": {
       "lessonId": "hashing.frequency-map",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Frequency Map",
       "summary": "A frequency map records how many times each key has appeared.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Chaining"
       ],
       "tags": [
         "hash-table",
@@ -515,19 +325,18 @@
         "frequency-map"
       ],
       "learningObjectives": [
-        "Trace Frequency Map from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A frequency map records how many times each key has appeared.",
+        "Build the counts for [2, 8, 2, 8, 2] and verify their sum."
       ],
       "animationId": "hashing-frequency-map",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Frequency Map — A frequency map records how many times each key has appeared.",
-      "aiSummary": "A frequency map records how many times each key has appeared.",
-      "aiPromptContext": "Explain the worked example for Frequency Map using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Frequency Map — A frequency map records how many times each key has appeared. A frequency map groups repeated values by key. Reading a value adds one to exactly one counter. The sum of the counters must equal the number of processed items, which gives a quick check for lost updates.",
+      "aiSummary": "A frequency map groups repeated values by key. Reading a value adds one to exactly one counter. The sum of the counters must equal the number of processed items, which gives a quick check for lost updates.",
+      "aiPromptContext": "Trace both examples for Frequency Map. Explain the change in the second case, decrement a count, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "frequency-map",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -543,14 +352,13 @@
       "timeComplexity": "O(n) expected time and O(k) space for k distinct keys",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/chaining",
+        "hashing/set-usage"
       ],
       "futureQuizId": "quiz-hashing-frequency-map",
       "futureFlashcardId": "flashcards-hashing-frequency-map",
       "futureProjectId": "project-hashing-frequency-map",
-      "images": [
-        "content/hashing/images/frequency-map.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -562,9 +370,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Frequency Map from scratch.",
-        "Dry-run Frequency Map on two edge cases.",
-        "Explain Frequency Map complexity in one minute."
+        "Build the counts for [2, 8, 2, 8, 2] and verify their sum."
       ],
       "codeExamples": [
         {
@@ -576,14 +382,14 @@
     },
     "set-usage": {
       "lessonId": "hashing.set-usage",
-      "chapter": "Hashing",
+      "chapter": "Hash tables & sets",
       "title": "Set Usage",
       "summary": "A set represents membership. Checking before insertion detects the first repeated item.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Frequency Map"
       ],
       "tags": [
         "hash-table",
@@ -591,19 +397,18 @@
         "set-usage"
       ],
       "learningObjectives": [
-        "Trace Set Usage from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A set represents membership. Checking before insertion detects the first repeated item.",
+        "Find the first repeated value in [3, 8, 5, 8, 3] and list the set immediately before the repeat."
       ],
       "animationId": "hashing-set-usage",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Set Usage — A set represents membership. Checking before insertion detects the first repeated item.",
-      "aiSummary": "A set represents membership. Checking before insertion detects the first repeated item.",
-      "aiPromptContext": "Explain the worked example for Set Usage using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Hash tables & sets / Set Usage — A set represents membership. Checking before insertion detects the first repeated item. A set represents membership. Before reading position i, the set contains precisely the distinct values at earlier positions. Test first and insert second so a value cannot count as its own earlier occurrence.",
+      "aiSummary": "A set represents membership. Before reading position i, the set contains precisely the distinct values at earlier positions. Test first and insert second so a value cannot count as its own earlier occurrence.",
+      "aiPromptContext": "Trace both examples for Set Usage. Explain the change in the second case, all values distinct, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "hashing",
         "lessonSlug": "set-usage",
-        "topic": "Hashing",
+        "topic": "Hash tables & sets",
         "contentType": "lesson",
         "phase": 4
       },
@@ -619,14 +424,12 @@
       "timeComplexity": "O(n) expected time and O(n) space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "hashing/introduction"
+        "hashing/frequency-map"
       ],
       "futureQuizId": "quiz-hashing-set-usage",
       "futureFlashcardId": "flashcards-hashing-set-usage",
       "futureProjectId": "project-hashing-set-usage",
-      "images": [
-        "content/hashing/images/set-usage.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -638,9 +441,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Set Usage from scratch.",
-        "Dry-run Set Usage on two edge cases.",
-        "Explain Set Usage complexity in one minute."
+        "Find the first repeated value in [3, 8, 5, 8, 3] and list the set immediately before the repeat."
       ],
       "codeExamples": [
         {
@@ -649,228 +450,6 @@
           "code": "seen = set()\nfor x in [4, 2, 7, 2]:\n    if x in seen:\n        break\n    seen.add(x)\nprint(x)  # 2"
         }
       ]
-    },
-    "practice": {
-      "lessonId": "hashing.practice",
-      "chapter": "Hashing",
-      "title": "Practice",
-      "summary": "Set Usage — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "hash-table",
-        "lookup",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Set Usage from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "hashing-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Practice — A set represents membership. Checking before insertion detects the first repeated item.",
-      "aiSummary": "A set represents membership. Checking before insertion detects the first repeated item.",
-      "aiPromptContext": "Explain the worked example for Set Usage using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "hashing",
-        "lessonSlug": "practice",
-        "topic": "Hashing",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "hashing.practice",
-        "tags": [
-          "hash-table",
-          "lookup",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) expected time and O(n) space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "hashing/introduction"
-      ],
-      "futureQuizId": "quiz-hashing-practice",
-      "futureFlashcardId": "flashcards-hashing-practice",
-      "futureProjectId": "project-hashing-practice",
-      "images": [
-        "content/hashing/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "set-usage.py",
-          "code": "seen = set()\nfor x in [4, 2, 7, 2]:\n    if x in seen:\n        break\n    seen.add(x)\nprint(x)  # 2"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "hashing.interview-questions",
-      "chapter": "Hashing",
-      "title": "Interview Questions",
-      "summary": "Frequency Map — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "hash-table",
-        "lookup",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Frequency Map from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "hashing-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Interview Questions — A frequency map records how many times each key has appeared.",
-      "aiSummary": "A frequency map records how many times each key has appeared.",
-      "aiPromptContext": "Explain the worked example for Frequency Map using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "hashing",
-        "lessonSlug": "interview-questions",
-        "topic": "Hashing",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "hashing.interview-questions",
-        "tags": [
-          "hash-table",
-          "lookup",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) expected time and O(k) space for k distinct keys",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "hashing/introduction"
-      ],
-      "futureQuizId": "quiz-hashing-interview-questions",
-      "futureFlashcardId": "flashcards-hashing-interview-questions",
-      "futureProjectId": "project-hashing-interview-questions",
-      "images": [
-        "content/hashing/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "frequency-map.py",
-          "code": "counts = {}\nfor value in [4, 2, 4, 7]:\n    counts[value] = counts.get(value, 0) + 1\nprint(counts)  # {4: 2, 2: 1, 7: 1}"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "hashing.revision-summary",
-      "chapter": "Hashing",
-      "title": "Revision Summary",
-      "summary": "Hash Table — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "hash-table",
-        "lookup",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Hash Table from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "hashing-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Hashing / Revision Summary — A hash table combines bucket selection with a key equality check.",
-      "aiSummary": "A hash table combines bucket selection with a key equality check.",
-      "aiPromptContext": "Explain the worked example for Hash Table using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "hashing",
-        "lessonSlug": "revision-summary",
-        "topic": "Hashing",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "hashing.revision-summary",
-        "tags": [
-          "hash-table",
-          "lookup",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) expected lookup and O(n) worst case",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "hashing/introduction"
-      ],
-      "futureQuizId": "quiz-hashing-revision-summary",
-      "futureFlashcardId": "flashcards-hashing-revision-summary",
-      "futureProjectId": "project-hashing-revision-summary",
-      "images": [
-        "content/hashing/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": []
     }
   }
 }

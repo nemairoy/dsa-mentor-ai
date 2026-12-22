@@ -47,11 +47,14 @@ export class IntelligenceService {
   }
 
   private async computeAnalytics(userId: string, roadmap: ChapterSummary[], totalLessons: number): Promise<LearningAnalytics> {
+    // Retired lessons remain in the user's history but are outside this course.
+    const lessonIds = roadmap.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.lessonId));
     const [snapshot, topicMastery] = await Promise.all([
-      this.repository.getSnapshot(userId, totalLessons),
+      this.repository.getSnapshot(userId, lessonIds),
       this.repository.getTopicMastery(
         userId,
         roadmap.map((chapter) => ({ slug: chapter.slug, title: chapter.title, total: chapter.lessons.length })),
+        lessonIds,
       ),
     ]);
     const completionRate = totalLessons ? (snapshot.completedLessons / totalLessons) * 100 : 0;

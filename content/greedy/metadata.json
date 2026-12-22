@@ -1,21 +1,16 @@
 {
   "chapterId": "greedy",
-  "title": "Greedy",
-  "description": "Explore Greedy Choice Property, Activity Selection, Fractional Knapsack and more through worked examples.",
+  "title": "Greedy algorithms",
+  "description": "Decide when a local choice preserves an optimal answer and justify it with an exchange argument.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 0.7,
   "tags": [
     "optimization",
     "strategy"
   ],
   "animationNamespace": "Greedy",
-  "aiContext": "Greedy chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Decide when a local choice preserves an optimal answer and justify it with an exchange argument.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "greedy-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "greedy-choice-property": {
       "animationId": "greedy-greedy-choice-property",
       "component": "AnimationPlayer",
@@ -31,138 +26,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "interval-scheduling": {
-      "animationId": "greedy-interval-scheduling",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "huffman-coding": {
-      "animationId": "greedy-huffman-coding",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "proof-strategy": {
       "animationId": "greedy-proof-strategy",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "greedy-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "greedy-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "greedy-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "greedy.introduction",
-      "chapter": "Greedy",
-      "title": "Introduction",
-      "summary": "Greedy Choice Property — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Greedy Choice Property from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Introduction — A greedy rule needs a proof that its local decision preserves an optimal solution.",
-      "aiSummary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
-      "aiPromptContext": "Explain the worked example for Greedy Choice Property using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "introduction",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.introduction",
-        "tags": [
-          "optimization",
-          "strategy",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n log n) time to sort and O(n) time to scan",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-introduction",
-      "futureFlashcardId": "flashcards-greedy-introduction",
-      "futureProjectId": "project-greedy-introduction",
-      "images": [
-        "content/greedy/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "greedy-choice-property": {
       "lessonId": "greedy.greedy-choice-property",
-      "chapter": "Greedy",
+      "chapter": "Greedy algorithms",
       "title": "Greedy Choice Property",
       "summary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "optimization",
         "strategy",
         "greedy-choice-property"
       ],
       "learningObjectives": [
-        "Trace Greedy Choice Property from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A greedy rule needs a proof that its local decision preserves an optimal solution.",
+        "Construct three intervals where taking the longest first prevents selecting two shorter activities."
       ],
       "animationId": "greedy-greedy-choice-property",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Greedy Choice Property — A greedy rule needs a proof that its local decision preserves an optimal solution.",
-      "aiSummary": "A greedy rule needs a proof that its local decision preserves an optimal solution.",
-      "aiPromptContext": "Explain the worked example for Greedy Choice Property using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Greedy algorithms / Greedy Choice Property — A greedy rule needs a proof that its local decision preserves an optimal solution. A greedy choice is safe when committing to it leaves at least one optimal completion. For interval count, swapping in the earliest finish cannot take time away from later compatible activities.",
+      "aiSummary": "A greedy choice is safe when committing to it leaves at least one optimal completion. For interval count, swapping in the earliest finish cannot take time away from later compatible activities.",
+      "aiPromptContext": "Trace both examples for Greedy Choice Property. Explain the change in the second case, earliest start fails, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "greedy-choice-property",
-        "topic": "Greedy",
+        "topic": "Greedy algorithms",
         "contentType": "lesson",
         "phase": 4
       },
@@ -178,14 +75,12 @@
       "timeComplexity": "O(n log n) time to sort and O(n) time to scan",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "greedy/introduction"
+        "greedy/activity-selection"
       ],
       "futureQuizId": "quiz-greedy-greedy-choice-property",
       "futureFlashcardId": "flashcards-greedy-greedy-choice-property",
       "futureProjectId": "project-greedy-greedy-choice-property",
-      "images": [
-        "content/greedy/images/greedy-choice-property.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -197,22 +92,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Greedy Choice Property from scratch.",
-        "Dry-run Greedy Choice Property on two edge cases.",
-        "Explain Greedy Choice Property complexity in one minute."
+        "Construct three intervals where taking the longest first prevents selecting two shorter activities."
       ],
       "codeExamples": []
     },
     "activity-selection": {
       "lessonId": "greedy.activity-selection",
-      "chapter": "Greedy",
+      "chapter": "Greedy algorithms",
       "title": "Activity Selection",
       "summary": "Select the maximum number of non-overlapping activities by increasing finish time.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Greedy Choice Property"
       ],
       "tags": [
         "optimization",
@@ -220,19 +113,18 @@
         "activity-selection"
       ],
       "learningObjectives": [
-        "Trace Activity Selection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Select the maximum number of non-overlapping activities by increasing finish time.",
+        "Schedule [0, 2), [1, 3), [2, 5) and [4, 6). Show the free time after each accepted activity."
       ],
       "animationId": "greedy-activity-selection",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Activity Selection — Select the maximum number of non-overlapping activities by increasing finish time.",
-      "aiSummary": "Select the maximum number of non-overlapping activities by increasing finish time.",
-      "aiPromptContext": "Explain the worked example for Activity Selection using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Greedy algorithms / Activity Selection — Select the maximum number of non-overlapping activities by increasing finish time. Sort activities by increasing finish time. Keep the end of the last accepted interval and accept the next compatible start. With half-open intervals, equality at a shared endpoint is compatible.",
+      "aiSummary": "Sort activities by increasing finish time. Keep the end of the last accepted interval and accept the next compatible start. With half-open intervals, equality at a shared endpoint is compatible.",
+      "aiPromptContext": "Trace both examples for Activity Selection. Explain the change in the second case, unsorted requests, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "activity-selection",
-        "topic": "Greedy",
+        "topic": "Greedy algorithms",
         "contentType": "lesson",
         "phase": 4
       },
@@ -248,14 +140,13 @@
       "timeComplexity": "O(n log n) time including sorting",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "greedy/introduction"
+        "greedy/greedy-choice-property",
+        "greedy/fractional-knapsack"
       ],
       "futureQuizId": "quiz-greedy-activity-selection",
       "futureFlashcardId": "flashcards-greedy-activity-selection",
       "futureProjectId": "project-greedy-activity-selection",
-      "images": [
-        "content/greedy/images/activity-selection.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -267,9 +158,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Activity Selection from scratch.",
-        "Dry-run Activity Selection on two edge cases.",
-        "Explain Activity Selection complexity in one minute."
+        "Schedule [0, 2), [1, 3), [2, 5) and [4, 6). Show the free time after each accepted activity."
       ],
       "codeExamples": [
         {
@@ -281,14 +170,14 @@
     },
     "fractional-knapsack": {
       "lessonId": "greedy.fractional-knapsack",
-      "chapter": "Greedy",
+      "chapter": "Greedy algorithms",
       "title": "Fractional Knapsack",
       "summary": "When items can be divided, taking the highest value per unit weight first maximizes value.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Activity Selection"
       ],
       "tags": [
         "optimization",
@@ -296,19 +185,18 @@
         "fractional-knapsack"
       ],
       "learningObjectives": [
-        "Trace Fractional Knapsack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "When items can be divided, taking the highest value per unit weight first maximizes value.",
+        "With capacity 3, compare taking from items worth 8 for 2 kg and 9 for 3 kg. Compute the best fractional value."
       ],
       "animationId": "greedy-fractional-knapsack",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Fractional Knapsack — When items can be divided, taking the highest value per unit weight first maximizes value.",
-      "aiSummary": "When items can be divided, taking the highest value per unit weight first maximizes value.",
-      "aiPromptContext": "Explain the worked example for Fractional Knapsack using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Greedy algorithms / Fractional Knapsack — When items can be divided, taking the highest value per unit weight first maximizes value. Compare value per unit weight. If an allocation keeps lower-density material while higher-density material is still available, exchanging equal weights improves the value. Divisibility makes this exchange possible.",
+      "aiSummary": "Compare value per unit weight. If an allocation keeps lower-density material while higher-density material is still available, exchanging equal weights improves the value. Divisibility makes this exchange possible.",
+      "aiPromptContext": "Trace both examples for Fractional Knapsack. Explain the change in the second case, partial last item, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "fractional-knapsack",
-        "topic": "Greedy",
+        "topic": "Greedy algorithms",
         "contentType": "lesson",
         "phase": 4
       },
@@ -324,14 +212,13 @@
       "timeComplexity": "O(n log n) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "greedy/introduction"
+        "greedy/activity-selection",
+        "greedy/proof-strategy"
       ],
       "futureQuizId": "quiz-greedy-fractional-knapsack",
       "futureFlashcardId": "flashcards-greedy-fractional-knapsack",
       "futureProjectId": "project-greedy-fractional-knapsack",
-      "images": [
-        "content/greedy/images/fractional-knapsack.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -343,168 +230,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Fractional Knapsack from scratch.",
-        "Dry-run Fractional Knapsack on two edge cases.",
-        "Explain Fractional Knapsack complexity in one minute."
+        "With capacity 3, compare taking from items worth 8 for 2 kg and 9 for 3 kg. Compute the best fractional value."
       ],
       "codeExamples": []
-    },
-    "interval-scheduling": {
-      "lessonId": "greedy.interval-scheduling",
-      "chapter": "Greedy",
-      "title": "Interval Scheduling",
-      "summary": "For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "interval-scheduling"
-      ],
-      "learningObjectives": [
-        "Trace Interval Scheduling from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-interval-scheduling",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Interval Scheduling — For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
-      "aiSummary": "For unweighted scheduling, sort by finish time and keep the last accepted finish as a boundary.",
-      "aiPromptContext": "Explain the worked example for Interval Scheduling using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "interval-scheduling",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.interval-scheduling",
-        "tags": [
-          "optimization",
-          "strategy",
-          "interval-scheduling"
-        ]
-      },
-      "timeComplexity": "O(n log n) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-interval-scheduling",
-      "futureFlashcardId": "flashcards-greedy-interval-scheduling",
-      "futureProjectId": "project-greedy-interval-scheduling",
-      "images": [
-        "content/greedy/images/interval-scheduling.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interval Scheduling from scratch.",
-        "Dry-run Interval Scheduling on two edge cases.",
-        "Explain Interval Scheduling complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "huffman-coding": {
-      "lessonId": "greedy.huffman-coding",
-      "chapter": "Greedy",
-      "title": "Huffman Coding",
-      "summary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "huffman-coding"
-      ],
-      "learningObjectives": [
-        "Trace Huffman Coding from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-huffman-coding",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Huffman Coding — Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
-      "aiSummary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
-      "aiPromptContext": "Explain the worked example for Huffman Coding using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "huffman-coding",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.huffman-coding",
-        "tags": [
-          "optimization",
-          "strategy",
-          "huffman-coding"
-        ]
-      },
-      "timeComplexity": "O(k log k) time and O(k) space for k symbols",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-huffman-coding",
-      "futureFlashcardId": "flashcards-greedy-huffman-coding",
-      "futureProjectId": "project-greedy-huffman-coding",
-      "images": [
-        "content/greedy/images/huffman-coding.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Huffman Coding from scratch.",
-        "Dry-run Huffman Coding on two edge cases.",
-        "Explain Huffman Coding complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "huffman-coding.py",
-          "code": "from heapq import heapify, heappop, heappush\nweights, cost = [2, 3, 7, 8], 0\nheapify(weights)\nwhile len(weights) > 1:\n    merged = heappop(weights) + heappop(weights)\n    cost += merged\n    heappush(weights, merged)\nprint(cost)  # 37"
-        }
-      ]
     },
     "proof-strategy": {
       "lessonId": "greedy.proof-strategy",
-      "chapter": "Greedy",
+      "chapter": "Greedy algorithms",
       "title": "Proof Strategy",
       "summary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Fractional Knapsack"
       ],
       "tags": [
         "optimization",
@@ -512,19 +251,18 @@
         "proof-strategy"
       ],
       "learningObjectives": [
-        "Trace Proof Strategy from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
+        "Exchange [0, 4) for [1, 3) in a schedule followed by [4, 6). Explain which properties survive."
       ],
       "animationId": "greedy-proof-strategy",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Proof Strategy — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
-      "aiSummary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
-      "aiPromptContext": "Explain the worked example for Proof Strategy using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Greedy algorithms / Proof Strategy — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility. Start with any optimal schedule. Replace its first choice with the greedy choice and show that the remaining schedule is still feasible and just as good. Repeat on the smaller problem left after this choice.",
+      "aiSummary": "Start with any optimal schedule. Replace its first choice with the greedy choice and show that the remaining schedule is still feasible and just as good. Repeat on the smaller problem left after this choice.",
+      "aiPromptContext": "Trace both examples for Proof Strategy. Explain the change in the second case, exchange on a tie, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "greedy",
         "lessonSlug": "proof-strategy",
-        "topic": "Greedy",
+        "topic": "Greedy algorithms",
         "contentType": "lesson",
         "phase": 4
       },
@@ -540,14 +278,12 @@
       "timeComplexity": "O(n) time to check a sorted interval schedule",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "greedy/introduction"
+        "greedy/fractional-knapsack"
       ],
       "futureQuizId": "quiz-greedy-proof-strategy",
       "futureFlashcardId": "flashcards-greedy-proof-strategy",
       "futureProjectId": "project-greedy-proof-strategy",
-      "images": [
-        "content/greedy/images/proof-strategy.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -559,233 +295,9 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Proof Strategy from scratch.",
-        "Dry-run Proof Strategy on two edge cases.",
-        "Explain Proof Strategy complexity in one minute."
+        "Exchange [0, 4) for [1, 3) in a schedule followed by [4, 6). Explain which properties survive."
       ],
       "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "greedy.practice",
-      "chapter": "Greedy",
-      "title": "Practice",
-      "summary": "Proof Strategy — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Proof Strategy from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Practice — An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
-      "aiSummary": "An exchange argument replaces the first decision of an optimal solution with a greedy choice while preserving feasibility.",
-      "aiPromptContext": "Explain the worked example for Proof Strategy using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "practice",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.practice",
-        "tags": [
-          "optimization",
-          "strategy",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time to check a sorted interval schedule",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-practice",
-      "futureFlashcardId": "flashcards-greedy-practice",
-      "futureProjectId": "project-greedy-practice",
-      "images": [
-        "content/greedy/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "greedy.interview-questions",
-      "chapter": "Greedy",
-      "title": "Interview Questions",
-      "summary": "Huffman Coding — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Huffman Coding from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Interview Questions — Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
-      "aiSummary": "Huffman coding merges the two least frequent nodes so rare symbols can sit deeper in a prefix tree.",
-      "aiPromptContext": "Explain the worked example for Huffman Coding using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "interview-questions",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.interview-questions",
-        "tags": [
-          "optimization",
-          "strategy",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(k log k) time and O(k) space for k symbols",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-interview-questions",
-      "futureFlashcardId": "flashcards-greedy-interview-questions",
-      "futureProjectId": "project-greedy-interview-questions",
-      "images": [
-        "content/greedy/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "huffman-coding.py",
-          "code": "from heapq import heapify, heappop, heappush\nweights, cost = [2, 3, 7, 8], 0\nheapify(weights)\nwhile len(weights) > 1:\n    merged = heappop(weights) + heappop(weights)\n    cost += merged\n    heappush(weights, merged)\nprint(cost)  # 37"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "greedy.revision-summary",
-      "chapter": "Greedy",
-      "title": "Revision Summary",
-      "summary": "Activity Selection — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "optimization",
-        "strategy",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Activity Selection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "greedy-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Greedy / Revision Summary — Select the maximum number of non-overlapping activities by increasing finish time.",
-      "aiSummary": "Select the maximum number of non-overlapping activities by increasing finish time.",
-      "aiPromptContext": "Explain the worked example for Activity Selection using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "greedy",
-        "lessonSlug": "revision-summary",
-        "topic": "Greedy",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "greedy.revision-summary",
-        "tags": [
-          "optimization",
-          "strategy",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n log n) time including sorting",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "greedy/introduction"
-      ],
-      "futureQuizId": "quiz-greedy-revision-summary",
-      "futureFlashcardId": "flashcards-greedy-revision-summary",
-      "futureProjectId": "project-greedy-revision-summary",
-      "images": [
-        "content/greedy/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "activity-selection.py",
-          "code": "activities = [(1, 2), (1, 4), (3, 5), (5, 6)]\nend, count = -float(\"inf\"), 0\nfor start, finish in sorted(activities, key=lambda a: a[1]):\n    if start >= end:\n        count += 1\n        end = finish\nprint(count)  # 3"
-        }
-      ]
     }
   }
 }

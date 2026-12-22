@@ -1,21 +1,16 @@
 {
   "chapterId": "time-complexity",
-  "title": "Time Complexity",
-  "description": "Explore Constant Time, Linear Time, Logarithmic Time and more through worked examples.",
+  "title": "Time complexity",
+  "description": "Recognize growth from constant lookups to nested loops and divide-and-conquer algorithms.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 0.9,
   "tags": [
     "complexity",
     "runtime"
   ],
   "animationNamespace": "TimeComplexity",
-  "aiContext": "Time Complexity chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Recognize growth from constant lookups to nested loops and divide-and-conquer algorithms.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "time-complexity-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "constant-time": {
       "animationId": "time-complexity-constant-time",
       "component": "AnimationPlayer",
@@ -45,124 +40,36 @@
       "animationId": "time-complexity-amortized-time",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "time-complexity-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "time-complexity-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "time-complexity-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "time-complexity.introduction",
-      "chapter": "Time Complexity",
-      "title": "Introduction",
-      "summary": "Constant Time — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "complexity",
-        "runtime",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Constant Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "time-complexity-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Introduction — Constant time means the number of operations stays bounded as input grows.",
-      "aiSummary": "Constant time means the number of operations stays bounded as input grows.",
-      "aiPromptContext": "Explain the worked example for Constant Time using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "time-complexity",
-        "lessonSlug": "introduction",
-        "topic": "Time Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "time-complexity.introduction",
-        "tags": [
-          "complexity",
-          "runtime",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "Θ(1) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "time-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-time-complexity-introduction",
-      "futureFlashcardId": "flashcards-time-complexity-introduction",
-      "futureProjectId": "project-time-complexity-introduction",
-      "images": [
-        "content/time-complexity/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "constant-time": {
       "lessonId": "time-complexity.constant-time",
-      "chapter": "Time Complexity",
+      "chapter": "Time complexity",
       "title": "Constant Time",
       "summary": "Constant time means the number of operations stays bounded as input grows.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "complexity",
         "runtime",
         "constant-time"
       ],
       "learningObjectives": [
-        "Trace Constant Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Constant time means the number of operations stays bounded as input grows.",
+        "If the base address is 200 and each item occupies 8 bytes, find the address of slot 5."
       ],
       "animationId": "time-complexity-constant-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Constant Time — Constant time means the number of operations stays bounded as input grows.",
-      "aiSummary": "Constant time means the number of operations stays bounded as input grows.",
-      "aiPromptContext": "Explain the worked example for Constant Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / Constant Time — Constant time means the number of operations stays bounded as input grows. With fixed-width cells, the address of slot i is the base address plus i times the cell width. The calculation uses the same number of operations at any valid index. Finding i from a value could be a separate search.",
+      "aiSummary": "With fixed-width cells, the address of slot i is the base address plus i times the cell width. The calculation uses the same number of operations at any valid index. Finding i from a value could be a separate search.",
+      "aiPromptContext": "Trace both examples for Constant Time. Explain the change in the second case, look up the tail, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "constant-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -178,14 +85,12 @@
       "timeComplexity": "Θ(1) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/linear-time"
       ],
       "futureQuizId": "quiz-time-complexity-constant-time",
       "futureFlashcardId": "flashcards-time-complexity-constant-time",
       "futureProjectId": "project-time-complexity-constant-time",
-      "images": [
-        "content/time-complexity/images/constant-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -197,22 +102,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Constant Time from scratch.",
-        "Dry-run Constant Time on two edge cases.",
-        "Explain Constant Time complexity in one minute."
+        "If the base address is 200 and each item occupies 8 bytes, find the address of slot 5."
       ],
       "codeExamples": []
     },
     "linear-time": {
       "lessonId": "time-complexity.linear-time",
-      "chapter": "Time Complexity",
+      "chapter": "Time complexity",
       "title": "Linear Time",
       "summary": "A full scan performs a bounded amount of work per element.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Constant Time"
       ],
       "tags": [
         "complexity",
@@ -220,19 +123,18 @@
         "linear-time"
       ],
       "learningObjectives": [
-        "Trace Linear Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A full scan performs a bounded amount of work per element.",
+        "Count visits for three successive scans over eight values."
       ],
       "animationId": "time-complexity-linear-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Linear Time — A full scan performs a bounded amount of work per element.",
-      "aiSummary": "A full scan performs a bounded amount of work per element.",
-      "aiPromptContext": "Explain the worked example for Linear Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / Linear Time — A full scan performs a bounded amount of work per element. A constant amount of work repeated n times gives a linear cost. Consecutive passes add their counts. A second full scan changes the multiplier but still adds only a fixed amount of work per item.",
+      "aiSummary": "A constant amount of work repeated n times gives a linear cost. Consecutive passes add their counts. A second full scan changes the multiplier but still adds only a fixed amount of work per item.",
+      "aiPromptContext": "Trace both examples for Linear Time. Explain the change in the second case, two full scans, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "linear-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -248,14 +150,13 @@
       "timeComplexity": "Θ(n) time and Θ(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/constant-time",
+        "time-complexity/logarithmic-time"
       ],
       "futureQuizId": "quiz-time-complexity-linear-time",
       "futureFlashcardId": "flashcards-time-complexity-linear-time",
       "futureProjectId": "project-time-complexity-linear-time",
-      "images": [
-        "content/time-complexity/images/linear-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -267,22 +168,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Linear Time from scratch.",
-        "Dry-run Linear Time on two edge cases.",
-        "Explain Linear Time complexity in one minute."
+        "Count visits for three successive scans over eight values."
       ],
       "codeExamples": []
     },
     "logarithmic-time": {
       "lessonId": "time-complexity.logarithmic-time",
-      "chapter": "Time Complexity",
+      "chapter": "Time complexity",
       "title": "Logarithmic Time",
       "summary": "Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Linear Time"
       ],
       "tags": [
         "complexity",
@@ -290,19 +189,18 @@
         "logarithmic-time"
       ],
       "learningObjectives": [
-        "Trace Logarithmic Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
+        "Compare the number of halvings needed to reduce 16 and 32 candidates to one."
       ],
       "animationId": "time-complexity-logarithmic-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Logarithmic Time — Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
-      "aiSummary": "Repeatedly dividing a positive size by two creates a logarithmic number of levels.",
-      "aiPromptContext": "Explain the worked example for Logarithmic Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / Logarithmic Time — Repeatedly dividing a positive size by two creates a logarithmic number of levels. Count how often a quantity can shrink by a fixed factor before it reaches one. Doubling the starting size adds only one more halving. This is why a search that safely discards half its candidates scales well.",
+      "aiSummary": "Count how often a quantity can shrink by a fixed factor before it reaches one. Doubling the starting size adds only one more halving. This is why a search that safely discards half its candidates scales well.",
+      "aiPromptContext": "Trace both examples for Logarithmic Time. Explain the change in the second case, an odd size, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "logarithmic-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -318,14 +216,13 @@
       "timeComplexity": "Θ(log n) time for repeated halving",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/linear-time",
+        "time-complexity/quadratic-time"
       ],
       "futureQuizId": "quiz-time-complexity-logarithmic-time",
       "futureFlashcardId": "flashcards-time-complexity-logarithmic-time",
       "futureProjectId": "project-time-complexity-logarithmic-time",
-      "images": [
-        "content/time-complexity/images/logarithmic-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -337,22 +234,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Logarithmic Time from scratch.",
-        "Dry-run Logarithmic Time on two edge cases.",
-        "Explain Logarithmic Time complexity in one minute."
+        "Compare the number of halvings needed to reduce 16 and 32 candidates to one."
       ],
       "codeExamples": []
     },
     "quadratic-time": {
       "lessonId": "time-complexity.quadratic-time",
-      "chapter": "Time Complexity",
+      "chapter": "Time complexity",
       "title": "Quadratic Time",
       "summary": "A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Logarithmic Time"
       ],
       "tags": [
         "complexity",
@@ -360,19 +255,18 @@
         "quadratic-time"
       ],
       "learningObjectives": [
-        "Trace Quadratic Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
+        "List all unordered pairs of four distinct items and compare the count with the full square."
       ],
       "animationId": "time-complexity-quadratic-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Quadratic Time — A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
-      "aiSummary": "A nested loop that visits every ordered pair performs n operations for each of n outer iterations.",
-      "aiPromptContext": "Explain the worked example for Quadratic Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / Quadratic Time — A nested loop that visits every ordered pair performs n operations for each of n outer iterations. For each outer iteration, count how many inner iterations actually run. A full square gives n × n. A triangular scan visits fewer pairs, but summing its shrinking row lengths still gives a quadratic leading term.",
+      "aiSummary": "For each outer iteration, count how many inner iterations actually run. A full square gives n × n. A triangular scan visits fewer pairs, but summing its shrinking row lengths still gives a quadratic leading term.",
+      "aiPromptContext": "Trace both examples for Quadratic Time. Explain the change in the second case, unique pairs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "quadratic-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -388,14 +282,13 @@
       "timeComplexity": "Θ(n²) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/logarithmic-time",
+        "time-complexity/n-log-n-time"
       ],
       "futureQuizId": "quiz-time-complexity-quadratic-time",
       "futureFlashcardId": "flashcards-time-complexity-quadratic-time",
       "futureProjectId": "project-time-complexity-quadratic-time",
-      "images": [
-        "content/time-complexity/images/quadratic-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -407,22 +300,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Quadratic Time from scratch.",
-        "Dry-run Quadratic Time on two edge cases.",
-        "Explain Quadratic Time complexity in one minute."
+        "List all unordered pairs of four distinct items and compare the count with the full square."
       ],
       "codeExamples": []
     },
     "n-log-n-time": {
       "lessonId": "time-complexity.n-log-n-time",
-      "chapter": "Time Complexity",
-      "title": "N Log N Time",
+      "chapter": "Time complexity",
+      "title": "O(n log n) time",
       "summary": "Linear work repeated across logarithmically many levels gives n log n growth.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Quadratic Time"
       ],
       "tags": [
         "complexity",
@@ -430,19 +321,18 @@
         "n-log-n-time"
       ],
       "learningObjectives": [
-        "Trace N Log N Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Linear work repeated across logarithmically many levels gives n log n growth.",
+        "Calculate total merge visits for 16 values when each merge level visits every item once."
       ],
       "animationId": "time-complexity-n-log-n-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / N Log N Time — Linear work repeated across logarithmically many levels gives n log n growth.",
-      "aiSummary": "Linear work repeated across logarithmically many levels gives n log n growth.",
-      "aiPromptContext": "Explain the worked example for N Log N Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / O(n log n) time — Linear work repeated across logarithmically many levels gives n log n growth. A balanced split produces about log₂ n levels. At each level the disjoint subproblems contain n items altogether. If each item needs one operation per level, multiply the level cost by the depth.",
+      "aiSummary": "A balanced split produces about log₂ n levels. At each level the disjoint subproblems contain n items altogether. If each item needs one operation per level, multiply the level cost by the depth.",
+      "aiPromptContext": "Trace both examples for O(n log n) time. Explain the change in the second case, double the input, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "n-log-n-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -458,14 +348,13 @@
       "timeComplexity": "Θ(n log n) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/quadratic-time",
+        "time-complexity/amortized-time"
       ],
       "futureQuizId": "quiz-time-complexity-n-log-n-time",
       "futureFlashcardId": "flashcards-time-complexity-n-log-n-time",
       "futureProjectId": "project-time-complexity-n-log-n-time",
-      "images": [
-        "content/time-complexity/images/n-log-n-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -477,22 +366,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement N Log N Time from scratch.",
-        "Dry-run N Log N Time on two edge cases.",
-        "Explain N Log N Time complexity in one minute."
+        "Calculate total merge visits for 16 values when each merge level visits every item once."
       ],
       "codeExamples": []
     },
     "amortized-time": {
       "lessonId": "time-complexity.amortized-time",
-      "chapter": "Time Complexity",
+      "chapter": "Time complexity",
       "title": "Amortized Time",
       "summary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "O(n log n) time"
       ],
       "tags": [
         "complexity",
@@ -500,19 +387,18 @@
         "amortized-time"
       ],
       "learningObjectives": [
-        "Trace Amortized Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
+        "Start with capacity one and count how many old entries are copied during nine appends."
       ],
       "animationId": "time-complexity-amortized-time",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Amortized Time — A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
-      "aiSummary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
-      "aiPromptContext": "Explain the worked example for Amortized Time using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Time complexity / Amortized Time — A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum. When capacity doubles, old arrays copied during growth have sizes 1, 2, 4 and so on. Their total is less than twice the final number of items. Spread that work over all appends to obtain a constant amortized cost.",
+      "aiSummary": "When capacity doubles, old arrays copied during growth have sizes 1, 2, 4 and so on. Their total is less than twice the final number of items. Spread that work over all appends to obtain a constant amortized cost.",
+      "aiPromptContext": "Trace both examples for Amortized Time. Explain the change in the second case, cross a capacity limit, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "time-complexity",
         "lessonSlug": "amortized-time",
-        "topic": "Time Complexity",
+        "topic": "Time complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -528,14 +414,12 @@
       "timeComplexity": "O(1) amortized append and O(n) worst-case append",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "time-complexity/introduction"
+        "time-complexity/n-log-n-time"
       ],
       "futureQuizId": "quiz-time-complexity-amortized-time",
       "futureFlashcardId": "flashcards-time-complexity-amortized-time",
       "futureProjectId": "project-time-complexity-amortized-time",
-      "images": [
-        "content/time-complexity/images/amortized-time.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -547,219 +431,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Amortized Time from scratch.",
-        "Dry-run Amortized Time on two edge cases.",
-        "Explain Amortized Time complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "time-complexity.practice",
-      "chapter": "Time Complexity",
-      "title": "Practice",
-      "summary": "Amortized Time — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "runtime",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Amortized Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "time-complexity-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Practice — A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
-      "aiSummary": "A dynamic array pays for occasional copying by doubling its capacity. The total copies form a geometric sum.",
-      "aiPromptContext": "Explain the worked example for Amortized Time using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "time-complexity",
-        "lessonSlug": "practice",
-        "topic": "Time Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "time-complexity.practice",
-        "tags": [
-          "complexity",
-          "runtime",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(1) amortized append and O(n) worst-case append",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "time-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-time-complexity-practice",
-      "futureFlashcardId": "flashcards-time-complexity-practice",
-      "futureProjectId": "project-time-complexity-practice",
-      "images": [
-        "content/time-complexity/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "time-complexity.interview-questions",
-      "chapter": "Time Complexity",
-      "title": "Interview Questions",
-      "summary": "N Log N Time — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "runtime",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace N Log N Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "time-complexity-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Interview Questions — Linear work repeated across logarithmically many levels gives n log n growth.",
-      "aiSummary": "Linear work repeated across logarithmically many levels gives n log n growth.",
-      "aiPromptContext": "Explain the worked example for N Log N Time using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "time-complexity",
-        "lessonSlug": "interview-questions",
-        "topic": "Time Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "time-complexity.interview-questions",
-        "tags": [
-          "complexity",
-          "runtime",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "Θ(n log n) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "time-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-time-complexity-interview-questions",
-      "futureFlashcardId": "flashcards-time-complexity-interview-questions",
-      "futureProjectId": "project-time-complexity-interview-questions",
-      "images": [
-        "content/time-complexity/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "time-complexity.revision-summary",
-      "chapter": "Time Complexity",
-      "title": "Revision Summary",
-      "summary": "Linear Time — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "runtime",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Linear Time from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "time-complexity-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Time Complexity / Revision Summary — A full scan performs a bounded amount of work per element.",
-      "aiSummary": "A full scan performs a bounded amount of work per element.",
-      "aiPromptContext": "Explain the worked example for Linear Time using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "time-complexity",
-        "lessonSlug": "revision-summary",
-        "topic": "Time Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "time-complexity.revision-summary",
-        "tags": [
-          "complexity",
-          "runtime",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "Θ(n) time and Θ(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "time-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-time-complexity-revision-summary",
-      "futureFlashcardId": "flashcards-time-complexity-revision-summary",
-      "futureProjectId": "project-time-complexity-revision-summary",
-      "images": [
-        "content/time-complexity/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
+        "Start with capacity one and count how many old entries are copied during nine appends."
       ],
       "codeExamples": []
     }

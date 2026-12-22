@@ -11,7 +11,7 @@ Last reviewed: August 2026.
 - Distributed PostgreSQL rate limiting; no per-instance in-memory limiter.
 - Internally authenticated web-to-API communication.
 - Low-memory deterministic RAG embeddings and batched background indexing.
-- The current curriculum produces 1,812 chunks from 385 lessons with the default settings.
+- The current curriculum produces 912 chunks from 138 lessons with the default settings.
 - Judge0-backed Python, Java, and C++ execution with resource limits.
 - Mobile-responsive protected layout, idle logout, error boundaries, and theme-safe sign-out.
 - Content, production, lint, TypeScript/build, Python test, and dependency-audit checks.

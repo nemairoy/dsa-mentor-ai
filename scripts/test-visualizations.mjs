@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { parseTrace, lessonText } from "../apps/web/src/core/visualization/trace.mjs";
 
-const example = async (name) => parseTrace(await readFile(new URL("../content/" + name + ".md", import.meta.url), "utf8"));
+const example = async (name) => parseTrace((await readFile(new URL("../content/" + name + ".md", import.meta.url), "utf8")).split("## Second example")[0]);
 const trace = (scene) => [1, 2, 3].map((i) => i + ". Inspect the state. <!--3d " + scene + "-->").join("\r\n");
 const labels = (frame) => frame.nodes.map((node) => node.label);
 
@@ -37,7 +37,7 @@ test("binary search narrows the interval and returns the right index", async () 
   const { frames } = await example("searching/binary-search");
   assert.deepEqual(frames[2].nodes.map((n) => n.state), ["muted", "muted", "muted", "focus", "focus"]);
   assert.deepEqual(frames.at(-1).nodes[3], { label: "8", state: "done" });
-  assert.equal((await example("fenwick-tree/point-update")).indexBase, 1);
+  assert.equal(parseTrace(trace("row1 4 5 6")).indexBase, 1);
 });
 
 test("sorting frames preserve all values and finish in order", async () => {
@@ -72,13 +72,60 @@ test("the final four queens share no row, column or diagonal", async () => {
 });
 
 test("the presentation keeps the chosen concept, captions and calculations together", async () => {
-  const { topics, reuse } = JSON.parse(await readFile(new URL("../content/lesson-briefs.json", import.meta.url), "utf8"));
+  const { topics } = JSON.parse(await readFile(new URL("../content/lesson-briefs.json", import.meta.url), "utf8"));
   const binary = topics["searching.binary-search"];
   assert.match(binary.bn, /মাঝের/);
   assert.match(binary.hi, /बीच/);
   assert.equal(binary.titles[2], "Discard the left half");
   assert.match(binary.readouts[2], /left = 3/);
   assert.equal(topics["graph.bfs"].readouts[2], "queue [E, C]");
-  assert.equal(reuse["sorting.introduction"], "sorting.bubble-sort");
-  assert.equal(topics[reuse["sorting.introduction"]].titles.length, (await example("sorting/introduction")).frames.length);
+  const lesson = await readFile(new URL("../content/searching/binary-search.md", import.meta.url), "utf8");
+  const all = parseTrace(lesson).frames;
+  assert.equal(binary.variation.start, (await example("searching/binary-search")).frames.length);
+  assert.equal(all.length, binary.titles.length);
+  assert.ok(all.length > binary.variation.start);
+  assert.match(binary.readouts.at(-1), /return −1/);
+});
+
+const variation = async (name) => {
+  const { topics } = JSON.parse(await readFile(new URL("../content/lesson-briefs.json", import.meta.url), "utf8"));
+  const info = topics[name.replace("/", ".")].variation;
+  const text = await readFile(new URL("../content/" + name + ".md", import.meta.url), "utf8");
+  return parseTrace(text).frames.slice(info.start);
+};
+
+test("second sorting examples use their own input and preserve the multiset", async () => {
+  for (const name of ["bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quick-sort"]) {
+    const frames = await variation("sorting/" + name);
+    const sorted = labels(frames[0]).sort((a, b) => a - b);
+    for (const frame of frames) assert.deepEqual(labels(frame).sort((a, b) => a - b), sorted, name);
+    assert.deepEqual(labels(frames.at(-1)), sorted);
+  }
+});
+
+test("alternate graph examples retain both directed costs and the shorter detour", async () => {
+  const cycle = await variation("advanced-graph-algorithms/bellman-ford");
+  for (const frame of cycle) assert.deepEqual(frame.edges, [[0, 1, 2], [1, 2, -3], [2, 1, 1]]);
+  const shortest = await variation("advanced-graph-algorithms/dijkstra");
+  const path = shortest.at(-1).edges;
+  assert.deepEqual(path, [[0, 2, 2], [2, 1, 1], [1, 3, 2]]);
+  assert.equal(path.reduce((sum, [, , cost]) => sum + cost, 0), 5);
+});
+
+test("every course part has an independent written guide, example and exercise in each lesson", async () => {
+  const roadmap = JSON.parse(await readFile(new URL("../content/roadmap.json", import.meta.url), "utf8"));
+  const prompts = new Set();
+  const guides = new Set();
+  for (const { slug, lessons } of roadmap.chapters) {
+    for (const lesson of lessons) {
+      const path = "../content/" + slug + "/" + lesson.slug + ".md";
+      const source = await readFile(new URL(path, import.meta.url), "utf8");
+      const guide = source.split("## Reasoning")[1].split("## Worked example")[0].trim();
+      const prompt = source.split("## Practice")[1].trim();
+      assert.ok(guide.length > 90 && !guides.has(guide), path);
+      assert.ok(prompt.length > 30 && !prompts.has(prompt), path);
+      guides.add(guide);
+      prompts.add(prompt);
+    }
+  }
 });

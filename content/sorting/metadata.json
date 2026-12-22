@@ -1,21 +1,16 @@
 {
   "chapterId": "sorting",
   "title": "Sorting",
-  "description": "Explore Bubble Sort, Selection Sort, Insertion Sort and more through worked examples.",
+  "description": "Compare swaps, selection, insertion, merging and partitioning side by side.",
   "difficulty": "Beginner",
-  "estimatedHours": 6,
+  "estimatedHours": 1.5,
   "tags": [
     "sorting",
     "ordering"
   ],
   "animationNamespace": "Sorting",
-  "aiContext": "Sorting chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Compare swaps, selection, insertion, merging and partitioning side by side.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "sorting-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "bubble-sort": {
       "animationId": "sorting-bubble-sort",
       "component": "AnimationPlayer",
@@ -41,145 +36,36 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "heap-sort": {
-      "animationId": "sorting-heap-sort",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "counting-sort": {
-      "animationId": "sorting-counting-sort",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "radix-sort": {
-      "animationId": "sorting-radix-sort",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "stability-and-in-place": {
       "animationId": "sorting-stability-and-in-place",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "sorting-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "sorting-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "sorting-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "sorting.introduction",
-      "chapter": "Sorting",
-      "title": "Introduction",
-      "summary": "Bubble Sort — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Bubble Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Introduction — Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
-      "aiSummary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
-      "aiPromptContext": "Explain the worked example for Bubble Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "introduction",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.introduction",
-        "tags": [
-          "sorting",
-          "ordering",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n²) worst case, O(n) best case with early exit and O(n) space for a copy",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-introduction",
-      "futureFlashcardId": "flashcards-sorting-introduction",
-      "futureProjectId": "project-sorting-introduction",
-      "images": [
-        "content/sorting/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bubble-sort.py",
-          "code": "def bubble_sort(items):\n    values = list(items)\n    n = len(values)\n\n    for end in range(n - 1, 0, -1):\n        swapped = False\n\n        for i in range(end):\n            if values[i] > values[i + 1]:\n                values[i], values[i + 1] = values[i + 1], values[i]\n                swapped = True\n\n        if not swapped:\n            break\n\n    return values\nprint(bubble_sort([5, 1, 4, 2]))  # [1, 2, 4, 5]"
-        }
-      ]
-    },
     "bubble-sort": {
       "lessonId": "sorting.bubble-sort",
       "chapter": "Sorting",
       "title": "Bubble Sort",
       "summary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Understand basic arrays and ascending order."
-      ],
+      "estimatedTimeMinutes": 17,
+      "durationMinutes": 17,
+      "prerequisites": [],
       "tags": [
         "sorting",
         "ordering",
         "bubble-sort"
       ],
       "learningObjectives": [
-        "Trace Bubble Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
+        "Sort [3, 2, 1, 4] with early stopping. Record the last index compared in each pass."
       ],
       "animationId": "sorting-bubble-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Bubble Sort — Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
-      "aiSummary": "Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary.",
-      "aiPromptContext": "Explain the worked example for Bubble Sort using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Bubble Sort — Bubble sort swaps adjacent inversions. Each pass fixes the largest remaining value at the right boundary. During a pass, the larger neighbor moves toward the right. The end of that pass fixes the greatest active value, so later passes can stop one slot earlier. A pass with no exchanges certifies the remaining order.",
+      "aiSummary": "During a pass, the larger neighbor moves toward the right. The end of that pass fixes the greatest active value, so later passes can stop one slot earlier. A pass with no exchanges certifies the remaining order.",
+      "aiPromptContext": "Trace both examples for Bubble Sort. Explain the change in the second case, an ordered input, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "bubble-sort",
@@ -199,14 +85,12 @@
       "timeComplexity": "O(n²) worst case, O(n) best case with early exit and O(n) space for a copy",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/selection-sort"
       ],
       "futureQuizId": "quiz-sorting-bubble-sort",
       "futureFlashcardId": "flashcards-sorting-bubble-sort",
       "futureProjectId": "project-sorting-bubble-sort",
-      "images": [
-        "content/sorting/images/bubble-sort.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Comparing non-adjacent values instead of neighboring values.",
         "Forgetting that the sorted region grows from the right side.",
@@ -222,10 +106,7 @@
         "Explain that Bubble Sort is educational, not a good choice for large production data."
       ],
       "practiceProblems": [
-        "Dry-run [4, 1, 3, 2] and write the array after every comparison.",
-        "Implement Bubble Sort with the no-swap optimization.",
-        "Modify the condition to sort in descending order.",
-        "Count comparisons and swaps for [3, 2, 1]."
+        "Sort [3, 2, 1, 4] with early stopping. Record the last index compared in each pass."
       ],
       "codeExamples": [
         {
@@ -241,10 +122,10 @@
       "title": "Selection Sort",
       "summary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 15,
+      "durationMinutes": 15,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Bubble Sort"
       ],
       "tags": [
         "sorting",
@@ -252,15 +133,14 @@
         "selection-sort"
       ],
       "learningObjectives": [
-        "Trace Selection Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
+        "Compare the swap counts for [1, 2, 3] and [3, 2, 1]. Also count comparisons."
       ],
       "animationId": "sorting-selection-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Selection Sort — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
-      "aiSummary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
-      "aiPromptContext": "Explain the worked example for Selection Sort using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Selection Sort — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position. At position i, the prefix already contains the i smallest values in sorted order. Scan the remaining suffix to locate its minimum and place it at i. The number of comparisons is independent of the initial arrangement.",
+      "aiSummary": "At position i, the prefix already contains the i smallest values in sorted order. Scan the remaining suffix to locate its minimum and place it at i. The number of comparisons is independent of the initial arrangement.",
+      "aiPromptContext": "Trace both examples for Selection Sort. Explain the change in the second case, minimum already placed, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "selection-sort",
@@ -280,14 +160,13 @@
       "timeComplexity": "O(n²) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/bubble-sort",
+        "sorting/insertion-sort"
       ],
       "futureQuizId": "quiz-sorting-selection-sort",
       "futureFlashcardId": "flashcards-sorting-selection-sort",
       "futureProjectId": "project-sorting-selection-sort",
-      "images": [
-        "content/sorting/images/selection-sort.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -299,9 +178,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Selection Sort from scratch.",
-        "Dry-run Selection Sort on two edge cases.",
-        "Explain Selection Sort complexity in one minute."
+        "Compare the swap counts for [1, 2, 3] and [3, 2, 1]. Also count comparisons."
       ],
       "codeExamples": [
         {
@@ -317,10 +194,10 @@
       "title": "Insertion Sort",
       "summary": "Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Selection Sort"
       ],
       "tags": [
         "sorting",
@@ -328,15 +205,14 @@
         "insertion-sort"
       ],
       "learningObjectives": [
-        "Trace Insertion Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
+        "Insert the second 4 into the sorted prefix [1, 4, 6]. Label the two copies to check stability."
       ],
       "animationId": "sorting-insertion-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Insertion Sort — Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
-      "aiSummary": "Insertion sort grows a sorted prefix by shifting larger values right to make room for each key.",
-      "aiPromptContext": "Explain the worked example for Insertion Sort using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Insertion Sort — Insertion sort grows a sorted prefix by shifting larger values right to make room for each key. Save the next key, then move larger prefix values one position right. Stop after the last smaller or equal key. This inserts the saved value without reversing the order of equal keys.",
+      "aiSummary": "Save the next key, then move larger prefix values one position right. Stop after the last smaller or equal key. This inserts the saved value without reversing the order of equal keys.",
+      "aiPromptContext": "Trace both examples for Insertion Sort. Explain the change in the second case, insert at the beginning, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "insertion-sort",
@@ -356,14 +232,13 @@
       "timeComplexity": "O(n²) worst-case time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/selection-sort",
+        "sorting/merge-sort"
       ],
       "futureQuizId": "quiz-sorting-insertion-sort",
       "futureFlashcardId": "flashcards-sorting-insertion-sort",
       "futureProjectId": "project-sorting-insertion-sort",
-      "images": [
-        "content/sorting/images/insertion-sort.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -375,9 +250,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Insertion Sort from scratch.",
-        "Dry-run Insertion Sort on two edge cases.",
-        "Explain Insertion Sort complexity in one minute."
+        "Insert the second 4 into the sorted prefix [1, 4, 6]. Label the two copies to check stability."
       ],
       "codeExamples": [
         {
@@ -393,10 +266,10 @@
       "title": "Merge Sort",
       "summary": "Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 17,
+      "durationMinutes": 17,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Insertion Sort"
       ],
       "tags": [
         "sorting",
@@ -404,15 +277,14 @@
         "merge-sort"
       ],
       "learningObjectives": [
-        "Trace Merge Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
+        "Merge [1, 4, 7] with [2, 4]. Record which run supplies each output position."
       ],
       "animationId": "sorting-merge-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Merge Sort — Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
-      "aiSummary": "Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.",
-      "aiPromptContext": "Explain the worked example for Merge Sort using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Merge Sort — Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element. Split until each run holds at most one element. During a merge, the smallest remaining element has to be at the head of one run. Taking the left item on equality preserves the order of ties.",
+      "aiSummary": "Split until each run holds at most one element. During a merge, the smallest remaining element has to be at the head of one run. Taking the left item on equality preserves the order of ties.",
+      "aiPromptContext": "Trace both examples for Merge Sort. Explain the change in the second case, merge unequal runs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "merge-sort",
@@ -432,14 +304,13 @@
       "timeComplexity": "O(n log n) time and O(n) peak auxiliary space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/insertion-sort",
+        "sorting/quick-sort"
       ],
       "futureQuizId": "quiz-sorting-merge-sort",
       "futureFlashcardId": "flashcards-sorting-merge-sort",
       "futureProjectId": "project-sorting-merge-sort",
-      "images": [
-        "content/sorting/images/merge-sort.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -451,9 +322,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Merge Sort from scratch.",
-        "Dry-run Merge Sort on two edge cases.",
-        "Explain Merge Sort complexity in one minute."
+        "Merge [1, 4, 7] with [2, 4]. Record which run supplies each output position."
       ],
       "codeExamples": [
         {
@@ -469,10 +338,10 @@
       "title": "Quick Sort",
       "summary": "Quicksort partitions around a pivot before sorting the two resulting sides.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 15,
+      "durationMinutes": 15,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Merge Sort"
       ],
       "tags": [
         "sorting",
@@ -480,15 +349,14 @@
         "quick-sort"
       ],
       "learningObjectives": [
-        "Trace Quick Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Quicksort partitions around a pivot before sorting the two resulting sides.",
+        "Use the last element of [4, 2, 6, 3] as pivot. Identify the two groups and the final pivot index."
       ],
       "animationId": "sorting-quick-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Quick Sort — Quicksort partitions around a pivot before sorting the two resulting sides.",
-      "aiSummary": "Quicksort partitions around a pivot before sorting the two resulting sides.",
-      "aiPromptContext": "Explain the worked example for Quick Sort using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Quick Sort — Quicksort partitions around a pivot before sorting the two resulting sides. A partition places a pivot between values assigned to the lower and upper groups. Recurse only on the unfinished groups. Repeatedly choosing an extreme pivot leaves nearly the whole input for the next call, creating quadratic work.",
+      "aiSummary": "A partition places a pivot between values assigned to the lower and upper groups. Recurse only on the unfinished groups. Repeatedly choosing an extreme pivot leaves nearly the whole input for the next call, creating quadratic work.",
+      "aiPromptContext": "Trace both examples for Quick Sort. Explain the change in the second case, a poor pivot, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "quick-sort",
@@ -508,14 +376,13 @@
       "timeComplexity": "O(n log n) average time and O(n²) worst case, with O(log n) average recursion depth",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/merge-sort",
+        "sorting/stability-and-in-place"
       ],
       "futureQuizId": "quiz-sorting-quick-sort",
       "futureFlashcardId": "flashcards-sorting-quick-sort",
       "futureProjectId": "project-sorting-quick-sort",
-      "images": [
-        "content/sorting/images/quick-sort.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -527,9 +394,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Quick Sort from scratch.",
-        "Dry-run Quick Sort on two edge cases.",
-        "Explain Quick Sort complexity in one minute."
+        "Use the last element of [4, 2, 6, 3] as pivot. Identify the two groups and the final pivot index."
       ],
       "codeExamples": [
         {
@@ -539,244 +404,16 @@
         }
       ]
     },
-    "heap-sort": {
-      "lessonId": "sorting.heap-sort",
-      "chapter": "Sorting",
-      "title": "Heap Sort",
-      "summary": "Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "heap-sort"
-      ],
-      "learningObjectives": [
-        "Trace Heap Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-heap-sort",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Heap Sort — Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
-      "aiSummary": "Heap sort places the root of a max-heap at the end, then repairs the shortened heap.",
-      "aiPromptContext": "Explain the worked example for Heap Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "heap-sort",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.heap-sort",
-        "tags": [
-          "sorting",
-          "ordering",
-          "heap-sort"
-        ]
-      },
-      "timeComplexity": "O(n log n) time and O(1) auxiliary space with iterative sift-down",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-heap-sort",
-      "futureFlashcardId": "flashcards-sorting-heap-sort",
-      "futureProjectId": "project-sorting-heap-sort",
-      "images": [
-        "content/sorting/images/heap-sort.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Heap Sort from scratch.",
-        "Dry-run Heap Sort on two edge cases.",
-        "Explain Heap Sort complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "heap-sort.py",
-          "code": "def sift(a, i, end):\n    while 2 * i + 1 < end:\n        child = 2 * i + 1\n        if child + 1 < end and a[child + 1] > a[child]:\n            child += 1\n        if a[i] >= a[child]:\n            break\n        a[i], a[child] = a[child], a[i]\n        i = child\na = [9, 5, 7, 2]\nfor i in reversed(range(len(a) // 2)):\n    sift(a, i, len(a))\nfor end in range(len(a) - 1, 0, -1):\n    a[0], a[end] = a[end], a[0]\n    sift(a, 0, end)\nprint(a)  # [2, 5, 7, 9]"
-        }
-      ]
-    },
-    "counting-sort": {
-      "lessonId": "sorting.counting-sort",
-      "chapter": "Sorting",
-      "title": "Counting Sort",
-      "summary": "Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "counting-sort"
-      ],
-      "learningObjectives": [
-        "Trace Counting Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-counting-sort",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Counting Sort — Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
-      "aiSummary": "Counting sort tallies occurrences of small integer keys, then emits each key according to its frequency.",
-      "aiPromptContext": "Explain the worked example for Counting Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "counting-sort",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.counting-sort",
-        "tags": [
-          "sorting",
-          "ordering",
-          "counting-sort"
-        ]
-      },
-      "timeComplexity": "O(n + k) time and O(k) counter space for k possible keys",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-counting-sort",
-      "futureFlashcardId": "flashcards-sorting-counting-sort",
-      "futureProjectId": "project-sorting-counting-sort",
-      "images": [
-        "content/sorting/images/counting-sort.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Counting Sort from scratch.",
-        "Dry-run Counting Sort on two edge cases.",
-        "Explain Counting Sort complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "counting-sort.py",
-          "code": "a = [2, 0, 2, 1]\ncounts = [0] * (max(a) + 1)\nfor x in a:\n    counts[x] += 1\nprint([x for x, count in enumerate(counts) for _ in range(count)])  # [0, 1, 2, 2]"
-        }
-      ]
-    },
-    "radix-sort": {
-      "lessonId": "sorting.radix-sort",
-      "chapter": "Sorting",
-      "title": "Radix Sort",
-      "summary": "Least-significant-digit radix sort groups by each digit using stable passes.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "radix-sort"
-      ],
-      "learningObjectives": [
-        "Trace Radix Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-radix-sort",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Radix Sort — Least-significant-digit radix sort groups by each digit using stable passes.",
-      "aiSummary": "Least-significant-digit radix sort groups by each digit using stable passes.",
-      "aiPromptContext": "Explain the worked example for Radix Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "radix-sort",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.radix-sort",
-        "tags": [
-          "sorting",
-          "ordering",
-          "radix-sort"
-        ]
-      },
-      "timeComplexity": "O(d(n + b)) time and O(n + b) space for d digits in base b",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-radix-sort",
-      "futureFlashcardId": "flashcards-sorting-radix-sort",
-      "futureProjectId": "project-sorting-radix-sort",
-      "images": [
-        "content/sorting/images/radix-sort.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Radix Sort from scratch.",
-        "Dry-run Radix Sort on two edge cases.",
-        "Explain Radix Sort complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "radix-sort.py",
-          "code": "a = [21, 13, 12, 23]\nplace = 1\nwhile max(a) >= place:\n    buckets = [[] for _ in range(10)]\n    for x in a:\n        buckets[x // place % 10].append(x)\n    a = [x for bucket in buckets for x in bucket]\n    place *= 10\nprint(a)  # [12, 13, 21, 23]"
-        }
-      ]
-    },
     "stability-and-in-place": {
       "lessonId": "sorting.stability-and-in-place",
       "chapter": "Sorting",
-      "title": "Stability And In Place",
+      "title": "Stability and in-place sorting",
       "summary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Quick Sort"
       ],
       "tags": [
         "sorting",
@@ -784,15 +421,14 @@
         "stability-and-in-place"
       ],
       "learningObjectives": [
-        "Trace Stability And In Place from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
+        "Label the keys in [2a, 2b, 1]. Compare insertion sort with a long-distance selection swap."
       ],
       "animationId": "sorting-stability-and-in-place",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Stability And In Place — Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
-      "aiSummary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
-      "aiPromptContext": "Explain the worked example for Stability And In Place using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Sorting / Stability and in-place sorting — Stability preserves the order of equal keys. In-place describes memory usage, a separate property. Stability asks whether equal keys keep their input order. In-place sorting asks how much additional storage the implementation needs. You can check the first by labeling tied records and the second by listing temporary buffers.",
+      "aiSummary": "Stability asks whether equal keys keep their input order. In-place sorting asks how much additional storage the implementation needs. You can check the first by labeling tied records and the second by listing temporary buffers.",
+      "aiPromptContext": "Trace both examples for Stability and in-place sorting. Explain the change in the second case, break a tie, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "sorting",
         "lessonSlug": "stability-and-in-place",
@@ -812,14 +448,12 @@
       "timeComplexity": "O(n) extra space for a typical buffered merge, O(1) for in-place insertion",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "sorting/introduction"
+        "sorting/quick-sort"
       ],
       "futureQuizId": "quiz-sorting-stability-and-in-place",
       "futureFlashcardId": "flashcards-sorting-stability-and-in-place",
       "futureProjectId": "project-sorting-stability-and-in-place",
-      "images": [
-        "content/sorting/images/stability-and-in-place.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -831,243 +465,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Stability And In Place from scratch.",
-        "Dry-run Stability And In Place on two edge cases.",
-        "Explain Stability And In Place complexity in one minute."
+        "Label the keys in [2a, 2b, 1]. Compare insertion sort with a long-distance selection swap."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "stability-and-in-place.py",
           "code": "records = [(2, \"a\"), (1, \"x\"), (2, \"b\")]\nrecords.sort(key=lambda record: record[0])\nprint(records)  # [(1, 'x'), (2, 'a'), (2, 'b')]"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "sorting.practice",
-      "chapter": "Sorting",
-      "title": "Practice",
-      "summary": "Stability And In Place — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Stability And In Place from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Practice — Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
-      "aiSummary": "Stability preserves the order of equal keys. In-place describes memory usage, a separate property.",
-      "aiPromptContext": "Explain the worked example for Stability And In Place using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "practice",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.practice",
-        "tags": [
-          "sorting",
-          "ordering",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) extra space for a typical buffered merge, O(1) for in-place insertion",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-practice",
-      "futureFlashcardId": "flashcards-sorting-practice",
-      "futureProjectId": "project-sorting-practice",
-      "images": [
-        "content/sorting/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "stability-and-in-place.py",
-          "code": "records = [(2, \"a\"), (1, \"x\"), (2, \"b\")]\nrecords.sort(key=lambda record: record[0])\nprint(records)  # [(1, 'x'), (2, 'a'), (2, 'b')]"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "sorting.interview-questions",
-      "chapter": "Sorting",
-      "title": "Interview Questions",
-      "summary": "Radix Sort — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Radix Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Interview Questions — Least-significant-digit radix sort groups by each digit using stable passes.",
-      "aiSummary": "Least-significant-digit radix sort groups by each digit using stable passes.",
-      "aiPromptContext": "Explain the worked example for Radix Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "interview-questions",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.interview-questions",
-        "tags": [
-          "sorting",
-          "ordering",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(d(n + b)) time and O(n + b) space for d digits in base b",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-interview-questions",
-      "futureFlashcardId": "flashcards-sorting-interview-questions",
-      "futureProjectId": "project-sorting-interview-questions",
-      "images": [
-        "content/sorting/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "radix-sort.py",
-          "code": "a = [21, 13, 12, 23]\nplace = 1\nwhile max(a) >= place:\n    buckets = [[] for _ in range(10)]\n    for x in a:\n        buckets[x // place % 10].append(x)\n    a = [x for bucket in buckets for x in bucket]\n    place *= 10\nprint(a)  # [12, 13, 21, 23]"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "sorting.revision-summary",
-      "chapter": "Sorting",
-      "title": "Revision Summary",
-      "summary": "Selection Sort — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "sorting",
-        "ordering",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Selection Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "sorting-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Sorting / Revision Summary — Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
-      "aiSummary": "Selection sort finds the minimum of the unsorted suffix and swaps it into the next open position.",
-      "aiPromptContext": "Explain the worked example for Selection Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "sorting",
-        "lessonSlug": "revision-summary",
-        "topic": "Sorting",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "sorting.revision-summary",
-        "tags": [
-          "sorting",
-          "ordering",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n²) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "sorting/introduction"
-      ],
-      "futureQuizId": "quiz-sorting-revision-summary",
-      "futureFlashcardId": "flashcards-sorting-revision-summary",
-      "futureProjectId": "project-sorting-revision-summary",
-      "images": [
-        "content/sorting/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "selection-sort.py",
-          "code": "a = [4, 2, 7, 3]\nfor i in range(len(a) - 1):\n    smallest = min(range(i, len(a)), key=a.__getitem__)\n    a[i], a[smallest] = a[smallest], a[i]\nprint(a)  # [2, 3, 4, 7]"
         }
       ]
     }

@@ -1,21 +1,16 @@
 {
   "chapterId": "binary-search-tree",
-  "title": "Binary Search Tree",
-  "description": "Explore BST Property, Search, Insertion and more through worked examples.",
+  "title": "Binary search trees",
+  "description": "Use inherited bounds to find, update and validate ordered keys.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.0,
   "tags": [
     "tree",
     "ordered-data"
   ],
   "animationNamespace": "BinarySearchTree",
-  "aiContext": "Binary Search Tree chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Use inherited bounds to find, update and validate ordered keys.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "binary-search-tree-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "bst-property": {
       "animationId": "binary-search-tree-bst-property",
       "component": "AnimationPlayer",
@@ -36,11 +31,6 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "inorder-sorted-order": {
-      "animationId": "binary-search-tree-inorder-sorted-order",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "floor-ceil": {
       "animationId": "binary-search-tree-floor-ceil",
       "component": "AnimationPlayer",
@@ -50,124 +40,36 @@
       "animationId": "binary-search-tree-validation",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "binary-search-tree-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "binary-search-tree-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "binary-search-tree-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "binary-search-tree.introduction",
-      "chapter": "Binary Search Tree",
-      "title": "Introduction",
-      "summary": "BST Property — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "tree",
-        "ordered-data",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace BST Property from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "binary-search-tree-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Introduction — In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
-      "aiSummary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
-      "aiPromptContext": "Explain the worked example for BST Property using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "binary-search-tree",
-        "lessonSlug": "introduction",
-        "topic": "Binary Search Tree",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "binary-search-tree.introduction",
-        "tags": [
-          "tree",
-          "ordered-data",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(h) time for a search in a tree of height h",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "binary-search-tree/introduction"
-      ],
-      "futureQuizId": "quiz-binary-search-tree-introduction",
-      "futureFlashcardId": "flashcards-binary-search-tree-introduction",
-      "futureProjectId": "project-binary-search-tree-introduction",
-      "images": [
-        "content/binary-search-tree/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "bst-property": {
       "lessonId": "binary-search-tree.bst-property",
-      "chapter": "Binary Search Tree",
-      "title": "BST Property",
+      "chapter": "Binary search trees",
+      "title": "The BST property",
       "summary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "tree",
         "ordered-data",
         "bst-property"
       ],
       "learningObjectives": [
-        "Trace BST Property from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
+        "At root 20, move left to 8 and then right. Give the open interval of allowed keys at that position."
       ],
       "animationId": "binary-search-tree-bst-property",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / BST Property — In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
-      "aiSummary": "In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger.",
-      "aiPromptContext": "Explain the worked example for BST Property using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / The BST property — In a strict BST every value in the left subtree is smaller than the root and every value on the right is larger. In a strict search tree, all keys on the left are smaller than the node and all keys on the right are larger. Each ancestor contributes a bound. A locally valid parent-child comparison can still violate an earlier bound.",
+      "aiSummary": "In a strict search tree, all keys on the left are smaller than the node and all keys on the right are larger. Each ancestor contributes a bound. A locally valid parent-child comparison can still violate an earlier bound.",
+      "aiPromptContext": "Trace both examples for The BST property. Explain the change in the second case, a duplicate key, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "bst-property",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -183,14 +85,12 @@
       "timeComplexity": "O(h) time for a search in a tree of height h",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/search"
       ],
       "futureQuizId": "quiz-binary-search-tree-bst-property",
       "futureFlashcardId": "flashcards-binary-search-tree-bst-property",
       "futureProjectId": "project-binary-search-tree-bst-property",
-      "images": [
-        "content/binary-search-tree/images/bst-property.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -202,22 +102,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement BST Property from scratch.",
-        "Dry-run BST Property on two edge cases.",
-        "Explain BST Property complexity in one minute."
+        "At root 20, move left to 8 and then right. Give the open interval of allowed keys at that position."
       ],
       "codeExamples": []
     },
     "search": {
       "lessonId": "binary-search-tree.search",
-      "chapter": "Binary Search Tree",
+      "chapter": "Binary search trees",
       "title": "Search",
       "summary": "Each comparison selects the only BST subtree that could contain the target.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "The BST property"
       ],
       "tags": [
         "tree",
@@ -225,19 +123,18 @@
         "search"
       ],
       "learningObjectives": [
-        "Trace Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Each comparison selects the only BST subtree that could contain the target.",
+        "Insert 1, 2, 3 and 4 in order into a plain search tree. Count probes when searching for 4."
       ],
       "animationId": "binary-search-tree-search",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Search — Each comparison selects the only BST subtree that could contain the target.",
-      "aiSummary": "Each comparison selects the only BST subtree that could contain the target.",
-      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / Search — Each comparison selects the only BST subtree that could contain the target. Each comparison either finds the key or selects the only child subtree where it could exist. Search cost follows the height. A balanced tree gives short paths, while a one-sided chain can require a full scan.",
+      "aiSummary": "Each comparison either finds the key or selects the only child subtree where it could exist. Search cost follows the height. A balanced tree gives short paths, while a one-sided chain can require a full scan.",
+      "aiPromptContext": "Trace both examples for Search. Explain the change in the second case, search misses, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "search",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -253,14 +150,13 @@
       "timeComplexity": "O(h) time and O(1) iterative space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/bst-property",
+        "binary-search-tree/insertion"
       ],
       "futureQuizId": "quiz-binary-search-tree-search",
       "futureFlashcardId": "flashcards-binary-search-tree-search",
       "futureProjectId": "project-binary-search-tree-search",
-      "images": [
-        "content/binary-search-tree/images/search.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,9 +168,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Search from scratch.",
-        "Dry-run Search on two edge cases.",
-        "Explain Search complexity in one minute."
+        "Insert 1, 2, 3 and 4 in order into a plain search tree. Count probes when searching for 4."
       ],
       "codeExamples": [
         {
@@ -286,14 +180,14 @@
     },
     "insertion": {
       "lessonId": "binary-search-tree.insertion",
-      "chapter": "Binary Search Tree",
+      "chapter": "Binary search trees",
       "title": "Insertion",
       "summary": "Insertion follows a search path until it finds an empty child slot.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Search"
       ],
       "tags": [
         "tree",
@@ -301,19 +195,18 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Trace Insertion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Insertion follows a search path until it finds an empty child slot.",
+        "Insert 9, 5, 11, 7 and 6 into an empty search tree. Draw the final position of 6."
       ],
       "animationId": "binary-search-tree-insertion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Insertion — Insertion follows a search path until it finds an empty child slot.",
-      "aiSummary": "Insertion follows a search path until it finds an empty child slot.",
-      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / Insertion — Insertion follows a search path until it finds an empty child slot. Insertion follows the same comparisons as search until it reaches a vacant child slot. That slot satisfies every bound encountered along the path. Specify the duplicate-key policy before treating an equal comparison as a direction.",
+      "aiSummary": "Insertion follows the same comparisons as search until it reaches a vacant child slot. That slot satisfies every bound encountered along the path. Specify the duplicate-key policy before treating an equal comparison as a direction.",
+      "aiPromptContext": "Trace both examples for Insertion. Explain the change in the second case, extend the right branch, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "insertion",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -329,14 +222,13 @@
       "timeComplexity": "O(h) time and O(1) iterative space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/search",
+        "binary-search-tree/deletion"
       ],
       "futureQuizId": "quiz-binary-search-tree-insertion",
       "futureFlashcardId": "flashcards-binary-search-tree-insertion",
       "futureProjectId": "project-binary-search-tree-insertion",
-      "images": [
-        "content/binary-search-tree/images/insertion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -348,22 +240,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Insertion from scratch.",
-        "Dry-run Insertion on two edge cases.",
-        "Explain Insertion complexity in one minute."
+        "Insert 9, 5, 11, 7 and 6 into an empty search tree. Draw the final position of 6."
       ],
       "codeExamples": []
     },
     "deletion": {
       "lessonId": "binary-search-tree.deletion",
-      "chapter": "Binary Search Tree",
+      "chapter": "Binary search trees",
       "title": "Deletion",
       "summary": "Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Insertion"
       ],
       "tags": [
         "tree",
@@ -371,19 +261,18 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Trace Deletion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
+        "Delete root 8 from a tree with left child 3 and right child 12 whose left child is 10. Identify the successor."
       ],
       "animationId": "binary-search-tree-deletion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Deletion — Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
-      "aiSummary": "Delete a two-child node by replacing it with its inorder successor and removing the original successor.",
-      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / Deletion — Delete a two-child node by replacing it with its inorder successor and removing the original successor. A leaf can be detached, and a node with one child can be bypassed. For two children, use the smallest key in the right subtree. That successor has no left child, making its original position easier to remove.",
+      "aiSummary": "A leaf can be detached, and a node with one child can be bypassed. For two children, use the smallest key in the right subtree. That successor has no left child, making its original position easier to remove.",
+      "aiPromptContext": "Trace both examples for Deletion. Explain the change in the second case, delete a one-child node, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "deletion",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -399,14 +288,13 @@
       "timeComplexity": "O(h) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/insertion",
+        "binary-search-tree/floor-ceil"
       ],
       "futureQuizId": "quiz-binary-search-tree-deletion",
       "futureFlashcardId": "flashcards-binary-search-tree-deletion",
       "futureProjectId": "project-binary-search-tree-deletion",
-      "images": [
-        "content/binary-search-tree/images/deletion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -418,98 +306,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Deletion from scratch.",
-        "Dry-run Deletion on two edge cases.",
-        "Explain Deletion complexity in one minute."
+        "Delete root 8 from a tree with left child 3 and right child 12 whose left child is 10. Identify the successor."
       ],
       "codeExamples": []
     },
-    "inorder-sorted-order": {
-      "lessonId": "binary-search-tree.inorder-sorted-order",
-      "chapter": "Binary Search Tree",
-      "title": "Inorder Sorted Order",
-      "summary": "Inorder yields ascending values because the entire left subtree precedes each root.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "ordered-data",
-        "inorder-sorted-order"
-      ],
-      "learningObjectives": [
-        "Trace Inorder Sorted Order from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "binary-search-tree-inorder-sorted-order",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Inorder Sorted Order — Inorder yields ascending values because the entire left subtree precedes each root.",
-      "aiSummary": "Inorder yields ascending values because the entire left subtree precedes each root.",
-      "aiPromptContext": "Explain the worked example for Inorder Sorted Order using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "binary-search-tree",
-        "lessonSlug": "inorder-sorted-order",
-        "topic": "Binary Search Tree",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "binary-search-tree.inorder-sorted-order",
-        "tags": [
-          "tree",
-          "ordered-data",
-          "inorder-sorted-order"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(h) stack space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "binary-search-tree/introduction"
-      ],
-      "futureQuizId": "quiz-binary-search-tree-inorder-sorted-order",
-      "futureFlashcardId": "flashcards-binary-search-tree-inorder-sorted-order",
-      "futureProjectId": "project-binary-search-tree-inorder-sorted-order",
-      "images": [
-        "content/binary-search-tree/images/inorder-sorted-order.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Inorder Sorted Order from scratch.",
-        "Dry-run Inorder Sorted Order on two edge cases.",
-        "Explain Inorder Sorted Order complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "inorder-sorted-order.py",
-          "code": "tree = {8: (3, 10), 3: (1, 6)}\ndef walk(node):\n    if node is None:\n        return\n    left, right = tree.get(node, (None, None))\n    yield from walk(left)\n    yield node\n    yield from walk(right)\nprint(*walk(8))  # 1 3 6 8 10"
-        }
-      ]
-    },
     "floor-ceil": {
       "lessonId": "binary-search-tree.floor-ceil",
-      "chapter": "Binary Search Tree",
-      "title": "Floor Ceil",
+      "chapter": "Binary search trees",
+      "title": "Floor and ceiling",
       "summary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Deletion"
       ],
       "tags": [
         "tree",
@@ -517,19 +327,18 @@
         "floor-ceil"
       ],
       "learningObjectives": [
-        "Trace Floor Ceil from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
+        "For stored keys 4, 9 and 12, find both bounds of 2, 9 and 11."
       ],
       "animationId": "binary-search-tree-floor-ceil",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Floor Ceil — Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
-      "aiSummary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
-      "aiPromptContext": "Explain the worked example for Floor Ceil using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / Floor and ceiling — Floor is the largest key at most the target. Ceiling is the smallest key at least the target. Keep the best known key on each side of the query. A smaller current key can improve the floor before going right, while a larger key can improve the ceiling before going left. Equality settles both bounds at once.",
+      "aiSummary": "Keep the best known key on each side of the query. A smaller current key can improve the floor before going right, while a larger key can improve the ceiling before going left. Equality settles both bounds at once.",
+      "aiPromptContext": "Trace both examples for Floor and ceiling. Explain the change in the second case, missing ceiling, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "floor-ceil",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -545,14 +354,13 @@
       "timeComplexity": "O(h) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/deletion",
+        "binary-search-tree/validation"
       ],
       "futureQuizId": "quiz-binary-search-tree-floor-ceil",
       "futureFlashcardId": "flashcards-binary-search-tree-floor-ceil",
       "futureProjectId": "project-binary-search-tree-floor-ceil",
-      "images": [
-        "content/binary-search-tree/images/floor-ceil.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -564,22 +372,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Floor Ceil from scratch.",
-        "Dry-run Floor Ceil on two edge cases.",
-        "Explain Floor Ceil complexity in one minute."
+        "For stored keys 4, 9 and 12, find both bounds of 2, 9 and 11."
       ],
       "codeExamples": []
     },
     "validation": {
       "lessonId": "binary-search-tree.validation",
-      "chapter": "Binary Search Tree",
+      "chapter": "Binary search trees",
       "title": "Validation",
       "summary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Floor and ceiling"
       ],
       "tags": [
         "tree",
@@ -587,19 +393,18 @@
         "validation"
       ],
       "learningObjectives": [
-        "Trace Validation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
+        "A root 12 has a right child 18 whose left child is 10. State the two bounds that expose the error."
       ],
       "animationId": "binary-search-tree-validation",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Validation — Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
-      "aiSummary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
-      "aiPromptContext": "Explain the worked example for Validation using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Binary search trees / Validation — Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations. Pass an open interval down the tree. A left child inherits its parent’s lower limit and takes the parent key as the new upper limit. A right child gets the opposite update. Validate each key against both limits.",
+      "aiSummary": "Pass an open interval down the tree. A left child inherits its parent’s lower limit and takes the parent key as the new upper limit. A right child gets the opposite update. Validate each key against both limits.",
+      "aiPromptContext": "Trace both examples for Validation. Explain the change in the second case, the opposite violation, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "binary-search-tree",
         "lessonSlug": "validation",
-        "topic": "Binary Search Tree",
+        "topic": "Binary search trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -615,14 +420,12 @@
       "timeComplexity": "O(n) time and O(h) stack space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "binary-search-tree/introduction"
+        "binary-search-tree/floor-ceil"
       ],
       "futureQuizId": "quiz-binary-search-tree-validation",
       "futureFlashcardId": "flashcards-binary-search-tree-validation",
       "futureProjectId": "project-binary-search-tree-validation",
-      "images": [
-        "content/binary-search-tree/images/validation.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -634,237 +437,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Validation from scratch.",
-        "Dry-run Validation on two edge cases.",
-        "Explain Validation complexity in one minute."
+        "A root 12 has a right child 18 whose left child is 10. State the two bounds that expose the error."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "validation.py",
           "code": "tree = {8: (3, 10), 3: (1, 9)}\ndef valid(node, low, high):\n    if node is None:\n        return True\n    left, right = tree.get(node, (None, None))\n    return (low < node < high and valid(left, low, node)\n            and valid(right, node, high))\nprint(valid(8, -float(\"inf\"), float(\"inf\")))  # False"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "binary-search-tree.practice",
-      "chapter": "Binary Search Tree",
-      "title": "Practice",
-      "summary": "Validation — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "ordered-data",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Validation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "binary-search-tree-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Practice — Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
-      "aiSummary": "Validation propagates an allowed interval from all ancestors. A local parent check alone can miss violations.",
-      "aiPromptContext": "Explain the worked example for Validation using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "binary-search-tree",
-        "lessonSlug": "practice",
-        "topic": "Binary Search Tree",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "binary-search-tree.practice",
-        "tags": [
-          "tree",
-          "ordered-data",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(h) stack space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "binary-search-tree/introduction"
-      ],
-      "futureQuizId": "quiz-binary-search-tree-practice",
-      "futureFlashcardId": "flashcards-binary-search-tree-practice",
-      "futureProjectId": "project-binary-search-tree-practice",
-      "images": [
-        "content/binary-search-tree/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "validation.py",
-          "code": "tree = {8: (3, 10), 3: (1, 9)}\ndef valid(node, low, high):\n    if node is None:\n        return True\n    left, right = tree.get(node, (None, None))\n    return (low < node < high and valid(left, low, node)\n            and valid(right, node, high))\nprint(valid(8, -float(\"inf\"), float(\"inf\")))  # False"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "binary-search-tree.interview-questions",
-      "chapter": "Binary Search Tree",
-      "title": "Interview Questions",
-      "summary": "Floor Ceil — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "ordered-data",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Floor Ceil from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "binary-search-tree-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Interview Questions — Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
-      "aiSummary": "Floor is the largest key at most the target. Ceiling is the smallest key at least the target.",
-      "aiPromptContext": "Explain the worked example for Floor Ceil using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "binary-search-tree",
-        "lessonSlug": "interview-questions",
-        "topic": "Binary Search Tree",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "binary-search-tree.interview-questions",
-        "tags": [
-          "tree",
-          "ordered-data",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(h) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "binary-search-tree/introduction"
-      ],
-      "futureQuizId": "quiz-binary-search-tree-interview-questions",
-      "futureFlashcardId": "flashcards-binary-search-tree-interview-questions",
-      "futureProjectId": "project-binary-search-tree-interview-questions",
-      "images": [
-        "content/binary-search-tree/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "binary-search-tree.revision-summary",
-      "chapter": "Binary Search Tree",
-      "title": "Revision Summary",
-      "summary": "Search — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "ordered-data",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "binary-search-tree-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Binary Search Tree / Revision Summary — Each comparison selects the only BST subtree that could contain the target.",
-      "aiSummary": "Each comparison selects the only BST subtree that could contain the target.",
-      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "binary-search-tree",
-        "lessonSlug": "revision-summary",
-        "topic": "Binary Search Tree",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "binary-search-tree.revision-summary",
-        "tags": [
-          "tree",
-          "ordered-data",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(h) time and O(1) iterative space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "binary-search-tree/introduction"
-      ],
-      "futureQuizId": "quiz-binary-search-tree-revision-summary",
-      "futureFlashcardId": "flashcards-binary-search-tree-revision-summary",
-      "futureProjectId": "project-binary-search-tree-revision-summary",
-      "images": [
-        "content/binary-search-tree/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "search.py",
-          "code": "tree = {8: (3, 10), 3: (1, 6)}\nnode, target = 8, 6\nwhile node is not None and node != target:\n    left, right = tree.get(node, (None, None))\n    node = left if target < node else right\nprint(node)  # 6"
         }
       ]
     }

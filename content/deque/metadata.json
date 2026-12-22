@@ -1,43 +1,18 @@
 {
   "chapterId": "deque",
-  "title": "Deque",
-  "description": "Explore Double Ended Model, Push Front, Push Back and more through worked examples.",
+  "title": "Double-ended queues",
+  "description": "Choose which end to update and keep only useful candidates for a moving maximum.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 0.4,
   "tags": [
     "linear-data-structure",
     "double-ended"
   ],
   "animationNamespace": "Deque",
-  "aiContext": "Deque chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Choose which end to update and keep only useful candidates for a moving maximum.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "deque-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "double-ended-model": {
       "animationId": "deque-double-ended-model",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "push-front": {
-      "animationId": "deque-push-front",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "push-back": {
-      "animationId": "deque-push-back",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "pop-front": {
-      "animationId": "deque-pop-front",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "pop-back": {
-      "animationId": "deque-pop-back",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
@@ -45,130 +20,36 @@
       "animationId": "deque-sliding-window-maximum",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "deque-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "deque-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "deque-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "deque.introduction",
-      "chapter": "Deque",
-      "title": "Introduction",
-      "summary": "Double Ended Model — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Double Ended Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Introduction — A deque permits insertions and removals at both ends.",
-      "aiSummary": "A deque permits insertions and removals at both ends.",
-      "aiPromptContext": "Explain the worked example for Double Ended Model using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "introduction",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.introduction",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) amortized time at either end",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-introduction",
-      "futureFlashcardId": "flashcards-deque-introduction",
-      "futureProjectId": "project-deque-introduction",
-      "images": [
-        "content/deque/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "double-ended-model.py",
-          "code": "from collections import deque\nq = deque(\"BC\")\nq.appendleft(\"A\")\nq.append(\"D\")\nq.popleft()\nq.pop()\nprint(list(q))  # ['B', 'C']"
-        }
-      ]
-    },
     "double-ended-model": {
       "lessonId": "deque.double-ended-model",
-      "chapter": "Deque",
-      "title": "Double Ended Model",
+      "chapter": "Double-ended queues",
+      "title": "Operations at both ends",
       "summary": "A deque permits insertions and removals at both ends.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
+      "prerequisites": [],
       "tags": [
         "linear-data-structure",
         "double-ended",
         "double-ended-model"
       ],
       "learningObjectives": [
-        "Trace Double Ended Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A deque permits insertions and removals at both ends.",
+        "Start with [B, C], add A to the front and D to the back, then remove twice from the rear."
       ],
       "animationId": "deque-double-ended-model",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Double Ended Model — A deque permits insertions and removals at both ends.",
-      "aiSummary": "A deque permits insertions and removals at both ends.",
-      "aiPromptContext": "Explain the worked example for Double Ended Model using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Double-ended queues / Operations at both ends — A deque permits insertions and removals at both ends. Treat the deque as one ordered sequence with two accessible endpoints. Adding or removing at one end preserves the relative order of all other items. With one remaining element both ends identify the same value.",
+      "aiSummary": "Treat the deque as one ordered sequence with two accessible endpoints. Adding or removing at one end preserves the relative order of all other items. With one remaining element both ends identify the same value.",
+      "aiPromptContext": "Trace both examples for Operations at both ends. Explain the change in the second case, schedule urgent work, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "double-ended-model",
-        "topic": "Deque",
+        "topic": "Double-ended queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -184,14 +65,12 @@
       "timeComplexity": "O(1) amortized time at either end",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "deque/introduction"
+        "deque/sliding-window-maximum"
       ],
       "futureQuizId": "quiz-deque-double-ended-model",
       "futureFlashcardId": "flashcards-deque-double-ended-model",
       "futureProjectId": "project-deque-double-ended-model",
-      "images": [
-        "content/deque/images/double-ended-model.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -203,9 +82,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Double Ended Model from scratch.",
-        "Dry-run Double Ended Model on two edge cases.",
-        "Explain Double Ended Model complexity in one minute."
+        "Start with [B, C], add A to the front and D to the back, then remove twice from the rear."
       ],
       "codeExamples": [
         {
@@ -215,296 +92,16 @@
         }
       ]
     },
-    "push-front": {
-      "lessonId": "deque.push-front",
-      "chapter": "Deque",
-      "title": "Push Front",
-      "summary": "Push-front moves the head backward before writing.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "push-front"
-      ],
-      "learningObjectives": [
-        "Trace Push Front from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-push-front",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Push Front — Push-front moves the head backward before writing.",
-      "aiSummary": "Push-front moves the head backward before writing.",
-      "aiPromptContext": "Explain the worked example for Push Front using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "push-front",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.push-front",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "push-front"
-        ]
-      },
-      "timeComplexity": "O(1) time in a ring with free space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-push-front",
-      "futureFlashcardId": "flashcards-deque-push-front",
-      "futureProjectId": "project-deque-push-front",
-      "images": [
-        "content/deque/images/push-front.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Push Front from scratch.",
-        "Dry-run Push Front on two edge cases.",
-        "Explain Push Front complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "push-back": {
-      "lessonId": "deque.push-back",
-      "chapter": "Deque",
-      "title": "Push Back",
-      "summary": "Push-back extends the deque at its rear.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "push-back"
-      ],
-      "learningObjectives": [
-        "Trace Push Back from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-push-back",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Push Back — Push-back extends the deque at its rear.",
-      "aiSummary": "Push-back extends the deque at its rear.",
-      "aiPromptContext": "Explain the worked example for Push Back using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "push-back",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.push-back",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "push-back"
-        ]
-      },
-      "timeComplexity": "O(1) amortized time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-push-back",
-      "futureFlashcardId": "flashcards-deque-push-back",
-      "futureProjectId": "project-deque-push-back",
-      "images": [
-        "content/deque/images/push-back.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Push Back from scratch.",
-        "Dry-run Push Back on two edge cases.",
-        "Explain Push Back complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "pop-front": {
-      "lessonId": "deque.pop-front",
-      "chapter": "Deque",
-      "title": "Pop Front",
-      "summary": "Pop-front returns the oldest item when insertions happen at the back.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "pop-front"
-      ],
-      "learningObjectives": [
-        "Trace Pop Front from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-pop-front",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Pop Front — Pop-front returns the oldest item when insertions happen at the back.",
-      "aiSummary": "Pop-front returns the oldest item when insertions happen at the back.",
-      "aiPromptContext": "Explain the worked example for Pop Front using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "pop-front",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.pop-front",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "pop-front"
-        ]
-      },
-      "timeComplexity": "O(1) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-pop-front",
-      "futureFlashcardId": "flashcards-deque-pop-front",
-      "futureProjectId": "project-deque-pop-front",
-      "images": [
-        "content/deque/images/pop-front.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Pop Front from scratch.",
-        "Dry-run Pop Front on two edge cases.",
-        "Explain Pop Front complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "pop-back": {
-      "lessonId": "deque.pop-back",
-      "chapter": "Deque",
-      "title": "Pop Back",
-      "summary": "Pop-back removes the rear without moving the other items.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "pop-back"
-      ],
-      "learningObjectives": [
-        "Trace Pop Back from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-pop-back",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Pop Back — Pop-back removes the rear without moving the other items.",
-      "aiSummary": "Pop-back removes the rear without moving the other items.",
-      "aiPromptContext": "Explain the worked example for Pop Back using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "pop-back",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.pop-back",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "pop-back"
-        ]
-      },
-      "timeComplexity": "O(1) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-pop-back",
-      "futureFlashcardId": "flashcards-deque-pop-back",
-      "futureProjectId": "project-deque-pop-back",
-      "images": [
-        "content/deque/images/pop-back.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Pop Back from scratch.",
-        "Dry-run Pop Back on two edge cases.",
-        "Explain Pop Back complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "sliding-window-maximum": {
       "lessonId": "deque.sliding-window-maximum",
-      "chapter": "Deque",
+      "chapter": "Double-ended queues",
       "title": "Sliding Window Maximum",
       "summary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Operations at both ends"
       ],
       "tags": [
         "linear-data-structure",
@@ -512,19 +109,18 @@
         "sliding-window-maximum"
       ],
       "learningObjectives": [
-        "Trace Sliding Window Maximum from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
+        "Find the maximum of every width-three window of [2, 5, 5, 1, 3]. Show where the older 5 expires."
       ],
       "animationId": "deque-sliding-window-maximum",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Sliding Window Maximum — Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
-      "aiSummary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
-      "aiPromptContext": "Explain the worked example for Sliding Window Maximum using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Double-ended queues / Sliding Window Maximum — Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front. Store indices in order of arrival and keep their values decreasing. Expire old indices from the front and discard weaker candidates from the back. The newest equally large value can survive longer than an older copy.",
+      "aiSummary": "Store indices in order of arrival and keep their values decreasing. Expire old indices from the front and discard weaker candidates from the back. The newest equally large value can survive longer than an older copy.",
+      "aiPromptContext": "Trace both examples for Sliding Window Maximum. Explain the change in the second case, tied maxima, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "deque",
         "lessonSlug": "sliding-window-maximum",
-        "topic": "Deque",
+        "topic": "Double-ended queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -540,14 +136,12 @@
       "timeComplexity": "O(n) time and O(k) space for window width k",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "deque/introduction"
+        "deque/double-ended-model"
       ],
       "futureQuizId": "quiz-deque-sliding-window-maximum",
       "futureFlashcardId": "flashcards-deque-sliding-window-maximum",
       "futureProjectId": "project-deque-sliding-window-maximum",
-      "images": [
-        "content/deque/images/sliding-window-maximum.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -559,9 +153,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Sliding Window Maximum from scratch.",
-        "Dry-run Sliding Window Maximum on two edge cases.",
-        "Explain Sliding Window Maximum complexity in one minute."
+        "Find the maximum of every width-three window of [2, 5, 5, 1, 3]. Show where the older 5 expires."
       ],
       "codeExamples": [
         {
@@ -570,222 +162,6 @@
           "code": "from collections import deque\na, k, q, answer = [4, 2, 3, 1, 5], 3, deque(), []\nfor i, value in enumerate(a):\n    while q and q[0] <= i - k:\n        q.popleft()\n    while q and a[q[-1]] <= value:\n        q.pop()\n    q.append(i)\n    if i >= k - 1:\n        answer.append(a[q[0]])\nprint(answer)  # [4, 3, 5]"
         }
       ]
-    },
-    "practice": {
-      "lessonId": "deque.practice",
-      "chapter": "Deque",
-      "title": "Practice",
-      "summary": "Sliding Window Maximum — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Sliding Window Maximum from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Practice — Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
-      "aiSummary": "Keep candidate indices in decreasing value order. The front gives the maximum and expired indices leave from the front.",
-      "aiPromptContext": "Explain the worked example for Sliding Window Maximum using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "practice",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.practice",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(k) space for window width k",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-practice",
-      "futureFlashcardId": "flashcards-deque-practice",
-      "futureProjectId": "project-deque-practice",
-      "images": [
-        "content/deque/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "sliding-window-maximum.py",
-          "code": "from collections import deque\na, k, q, answer = [4, 2, 3, 1, 5], 3, deque(), []\nfor i, value in enumerate(a):\n    while q and q[0] <= i - k:\n        q.popleft()\n    while q and a[q[-1]] <= value:\n        q.pop()\n    q.append(i)\n    if i >= k - 1:\n        answer.append(a[q[0]])\nprint(answer)  # [4, 3, 5]"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "deque.interview-questions",
-      "chapter": "Deque",
-      "title": "Interview Questions",
-      "summary": "Pop Back — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Pop Back from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Interview Questions — Pop-back removes the rear without moving the other items.",
-      "aiSummary": "Pop-back removes the rear without moving the other items.",
-      "aiPromptContext": "Explain the worked example for Pop Back using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "interview-questions",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.interview-questions",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(1) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-interview-questions",
-      "futureFlashcardId": "flashcards-deque-interview-questions",
-      "futureProjectId": "project-deque-interview-questions",
-      "images": [
-        "content/deque/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "deque.revision-summary",
-      "chapter": "Deque",
-      "title": "Revision Summary",
-      "summary": "Push Front — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "double-ended",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Push Front from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "deque-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Deque / Revision Summary — Push-front moves the head backward before writing.",
-      "aiSummary": "Push-front moves the head backward before writing.",
-      "aiPromptContext": "Explain the worked example for Push Front using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "deque",
-        "lessonSlug": "revision-summary",
-        "topic": "Deque",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "deque.revision-summary",
-        "tags": [
-          "linear-data-structure",
-          "double-ended",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) time in a ring with free space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "deque/introduction"
-      ],
-      "futureQuizId": "quiz-deque-revision-summary",
-      "futureFlashcardId": "flashcards-deque-revision-summary",
-      "futureProjectId": "project-deque-revision-summary",
-      "images": [
-        "content/deque/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": []
     }
   }
 }

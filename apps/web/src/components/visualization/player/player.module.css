@@ -101,7 +101,7 @@
 .controls .list { padding: 0 12px; }
 .list[aria-expanded=true] { background: #a2dbff20; color: var(--aqua); }
 .steps { position: relative; max-height: min(55dvh, 540px); overflow-y: auto; scrollbar-color: #466588 #0a1120; padding: 14px; background: #0a1120; }
-.steps button { width: 100%; text-align: left; justify-content: start; gap: 16px; padding: 14px 18px; align-items: baseline; color: #c5d4ec; font-size: 14px; font-weight: 450; line-height: 1.6; }
+.steps button { width: 100%; text-align: left; justify-content: start; gap: 16px; padding: 14px 18px; align-items: center; color: #c5d4ec; font-size: 14px; font-weight: 450; line-height: 1.6; }
 .steps b { color: var(--aqua); font-variant-numeric: tabular-nums; }
 .steps strong { color: white; display: block; margin-bottom: 2px; }
 .steps button[aria-current=step] { background: #27477277; }
@@ -187,6 +187,38 @@
 @media (prefers-reduced-motion: no-preference) {
   .segments b { transition: width .3s; }
   .editor[open] { animation: arrival .2s ease-out; }
+}
+ .examples { display: flex; align-items: stretch; padding: 4px; gap: 3px; min-width: 0; background: #060f2399; border-radius: 15px; border: 1px solid #afcfff26; }
+.examples button { padding: 8px 12px; color: #adc2de; justify-content: start; min-height: 35px; font-weight: 700; text-align: left; line-height: 1.4; }
+.examples button b { display: grid; place-items: center; min-width: 20px; height: 20px; background: #c1d7ff18; border-radius: 7px; font-size: 11px; }
+.examples button[aria-pressed=true] { color: white; background: #253c5b; box-shadow: inset 0 0 0 1px #bddeff19; }
+.examples button[aria-pressed=true] b { color: #072c2a; background: var(--aqua); }
+.segments i[data-boundary=true] { margin-left: 5px; }
+.steps h3 { font-size: 12px; font-weight: 750; letter-spacing: .075em; color: #8decd8; text-transform: uppercase; padding: 16px 18px; }
+.steps button > svg { flex: none; width: 120px; background: #091124; border: 1px solid #b5d6ff30; border-radius: 10px; }
+.steps code { white-space: pre-wrap; }
+.caption h2 { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewport[data-example=second] { animation: secondScene .52s cubic-bezier(.15,.7,.25,1) both; }
+  @keyframes secondScene { from { transform: translateX(14px) scale(.96); opacity: .25; } }
+}
+@container (max-width: 760px) {
+  .examples { flex: 1 0 100%; }
+  .examples button { font-size: 12px; gap: 6px; padding: 7px 10px; }
+  .examples button + button { flex: 1; }
+  .top .experiment { order: 0; flex-basis: auto; gap: 4px; }
+  .top .tools { margin-left: auto; }
+  .top:has(.badge) .experiment { order: 2; flex-basis: 100%; }
+  .steps button { flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .steps button > svg { width: 102px; }
+  .steps button span { flex-basis: 100%; }
+}
+@container (max-width: 380px) {
+  .examples button { padding-inline: 6px; font-size: 11px; gap: 5px; }
+  .examples button b { min-width: 17px; height: 17px; }
+  .top .experiment > button { font-size: 11px; gap: 5px; padding-inline: 7px; }
+  .top { padding-inline: 12px; gap: 7px; }
+  .counter { gap: 6px; }
 }
 @media print {
   .player { background: white; color: black; box-shadow: none; }

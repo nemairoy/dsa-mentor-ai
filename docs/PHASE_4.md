@@ -4,7 +4,9 @@
 
 Phase 4 expands the dynamic Markdown content system into a complete DSA syllabus. It does not add RAG, embeddings, ChromaDB, LangChain, animations, recommendations, or admin tooling.
 
-## Totals
+## Original Phase 4 totals
+
+The current course replaces this original outline. See [the walkthrough guide](VISUALIZATIONS.md) for the active curriculum.
 
 - Chapters: 37
 - Lessons: 385

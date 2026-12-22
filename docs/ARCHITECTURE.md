@@ -51,7 +51,7 @@ PostgreSQL stores Better Auth tables and application data including profiles, pr
 
 The [walkthrough player](VISUALIZATIONS.md) renders annotated Markdown as a series of 3D slides with synchronized explanations. Public lessons and the member workspace share one renderer. Search, the AI tutor and RAG receive clean lesson text.
 
-The curriculum in `content/` includes 37 chapters, 385 Markdown lessons, chapter metadata and derived indexes. RAG uses deterministic normalized feature-hashing embeddings. Indexing runs in batches in the background.
+The curriculum in `content/` includes 6 parts, 27 chapters, 138 Markdown lessons, chapter metadata and derived indexes. RAG uses deterministic normalized feature-hashing embeddings. Indexing runs in batches in the background.
 
 ## Failure boundaries
 

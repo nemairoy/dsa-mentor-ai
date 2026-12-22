@@ -15,32 +15,6 @@ import { logger } from "@/infrastructure/logging/logger";
 
 import briefs from "../../../../../../content/lesson-briefs.json";
 
-const displayTitles: Record<string, string> = {
-  "What Is Dsa": "What Is DSA?",
-  "And Or Xor": "AND, OR and XOR",
-  "Bellman Ford": "Bellman–Ford",
-  "Big O Vs Big Omega": "Big O vs. Big Omega",
-  "Binary Search On Answer": "Binary Search on the Answer",
-  "Bridges And Articulation Points": "Bridges and Articulation Points",
-  "Brute Force To Optimal": "From Brute Force to an Optimal Solution",
-  "Check Power Of Two": "Powers of Two",
-  "DP On Bitmasks": "DP on Bitmasks",
-  "DP On Trees": "DP on Trees",
-  "Fenwick Vs Segment Tree": "Fenwick Tree vs. Segment Tree",
-  "Floyd Warshall": "Floyd–Warshall",
-  "Gcd Euclid": "Euclid’s GCD Algorithm",
-  "Gcd Lcm": "GCD and LCM",
-  "In Place Algorithms": "In-Place Algorithms",
-  "Ll Rr Cases": "LL and RR Rotations",
-  "Lr Rl Cases": "LR and RL Rotations",
-  "Lsb": "Least Significant Bit",
-  "N Log N Time": "O(n log n) Time",
-  "N Queens": "N-Queens",
-  "Recursion Vs Iteration": "Recursion vs. Iteration",
-  "Search In Rotated Array": "Search in a Rotated Array",
-  "Sieve Of Eratosthenes": "Sieve of Eratosthenes",
-  "Stability And In Place": "Stability and In-Place Sorting",
-};
 const contentRoot = path.resolve(process.cwd(), "..", "..", "content");
 
 export class FileContentRepository implements ContentRepository {
@@ -62,6 +36,8 @@ export class FileContentRepository implements ContentRepository {
       roadmap.chapters
         .toSorted((left, right) => left.order - right.order)
         .map(async (chapterRef) => {
+          const number = roadmap.parts.findIndex((part) => part.slug === chapterRef.part) + 1;
+          if (!number) throw new Error("Unknown part for " + chapterRef.slug);
           const metadata = await this.readChapterMetadata(chapterRef.slug);
 
           const lessons = chapterRef.lessons
@@ -77,7 +53,7 @@ export class FileContentRepository implements ContentRepository {
                 lessonId: lessonMetadata.lessonId ?? `${chapterRef.slug}.${lessonRef.slug}`,
                 slug: lessonRef.slug,
                 chapter: lessonMetadata.chapter ?? metadata.title,
-                title: displayTitles[lessonMetadata.title] ?? lessonMetadata.title,
+                title: lessonMetadata.title,
                 summary: lessonMetadata.summary,
                 difficulty: lessonMetadata.difficulty ?? metadata.difficulty,
                 estimatedTimeMinutes: lessonMetadata.estimatedTimeMinutes ?? lessonMetadata.durationMinutes,
@@ -126,6 +102,7 @@ export class FileContentRepository implements ContentRepository {
             });
 
           return {
+            part: { ...roadmap.parts[number - 1], number },
             chapterId: metadata.chapterId ?? chapterRef.slug,
             slug: chapterRef.slug,
             title: metadata.title,
@@ -158,14 +135,12 @@ export class FileContentRepository implements ContentRepository {
       const current = flatLessons[currentIndex];
       const markdown = await this.readLessonMarkdown(chapterSlug, lessonSlug);
 
-      const id = current.lesson.lessonId;
-      const sourceId = briefs.reuse[id as keyof typeof briefs.reuse] ?? id;
+      const sourceId = current.lesson.lessonId;
       const localized = briefs.topics[sourceId as keyof typeof briefs.topics];
-      const source = current.chapter.lessons.find((item) => item.lessonId === sourceId);
-      if (!localized || !source) throw new Error("Missing lesson description for " + id);
+      if (!localized) throw new Error("Missing lesson description for " + sourceId);
 
       return {
-        presentation: { ...localized, sourceId, en: source.summary, topic: source.title },
+        presentation: { ...localized, sourceId, en: current.lesson.summary, topic: current.lesson.title },
         chapter: current.chapter,
         lesson: current.lesson,
         markdown: lessonText(markdown),

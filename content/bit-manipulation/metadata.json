@@ -1,21 +1,16 @@
 {
   "chapterId": "bit-manipulation",
-  "title": "Bit Manipulation",
-  "description": "Explore Binary Representation, And Or Xor, Shifts and more through worked examples.",
+  "title": "Bit manipulation",
+  "description": "Read binary positions and use masks to test flags, toggle bits and represent subsets.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.1,
   "tags": [
     "bits",
     "operators"
   ],
   "animationNamespace": "BitManipulation",
-  "aiContext": "Bit Manipulation chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Read binary positions and use masks to test flags, toggle bits and represent subsets.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "bit-manipulation-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "binary-representation": {
       "animationId": "bit-manipulation-binary-representation",
       "component": "AnimationPlayer",
@@ -45,124 +40,36 @@
       "animationId": "bit-manipulation-bitmasking",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "bit-manipulation-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "bit-manipulation-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "bit-manipulation-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "bit-manipulation.introduction",
-      "chapter": "Bit Manipulation",
-      "title": "Introduction",
-      "summary": "Binary Representation — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "bits",
-        "operators",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Binary Representation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "bit-manipulation-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Introduction — Binary place values double from right to left.",
-      "aiSummary": "Binary place values double from right to left.",
-      "aiPromptContext": "Explain the worked example for Binary Representation using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "bit-manipulation",
-        "lessonSlug": "introduction",
-        "topic": "Bit Manipulation",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "bit-manipulation.introduction",
-        "tags": [
-          "bits",
-          "operators",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(log n) digits for a positive integer",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "bit-manipulation/introduction"
-      ],
-      "futureQuizId": "quiz-bit-manipulation-introduction",
-      "futureFlashcardId": "flashcards-bit-manipulation-introduction",
-      "futureProjectId": "project-bit-manipulation-introduction",
-      "images": [
-        "content/bit-manipulation/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "binary-representation": {
       "lessonId": "bit-manipulation.binary-representation",
-      "chapter": "Bit Manipulation",
+      "chapter": "Bit manipulation",
       "title": "Binary Representation",
       "summary": "Binary place values double from right to left.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "bits",
         "operators",
         "binary-representation"
       ],
       "learningObjectives": [
-        "Trace Binary Representation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Binary place values double from right to left.",
+        "Convert 11001₂ to decimal and list the weights of its set bits."
       ],
       "animationId": "bit-manipulation-binary-representation",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Binary Representation — Binary place values double from right to left.",
-      "aiSummary": "Binary place values double from right to left.",
-      "aiPromptContext": "Explain the worked example for Binary Representation using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / Binary Representation — Binary place values double from right to left. Each binary position contributes its digit multiplied by a power of two. Start with weight one at the rightmost position and double the weight moving left. Leading zeros add nothing to the value.",
+      "aiSummary": "Each binary position contributes its digit multiplied by a power of two. Start with weight one at the rightmost position and double the weight moving left. Leading zeros add nothing to the value.",
+      "aiPromptContext": "Trace both examples for Binary Representation. Explain the change in the second case, read a single bit, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "binary-representation",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -178,14 +85,12 @@
       "timeComplexity": "O(log n) digits for a positive integer",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/and-or-xor"
       ],
       "futureQuizId": "quiz-bit-manipulation-binary-representation",
       "futureFlashcardId": "flashcards-bit-manipulation-binary-representation",
       "futureProjectId": "project-bit-manipulation-binary-representation",
-      "images": [
-        "content/bit-manipulation/images/binary-representation.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -197,22 +102,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Binary Representation from scratch.",
-        "Dry-run Binary Representation on two edge cases.",
-        "Explain Binary Representation complexity in one minute."
+        "Convert 11001₂ to decimal and list the weights of its set bits."
       ],
       "codeExamples": []
     },
     "and-or-xor": {
       "lessonId": "bit-manipulation.and-or-xor",
-      "chapter": "Bit Manipulation",
-      "title": "And Or Xor",
+      "chapter": "Bit manipulation",
+      "title": "AND, OR and XOR",
       "summary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Binary Representation"
       ],
       "tags": [
         "bits",
@@ -220,19 +123,18 @@
         "and-or-xor"
       ],
       "learningObjectives": [
-        "Trace And Or Xor from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "AND requires both bits, OR requires either bit and XOR requires different bits.",
+        "Calculate AND, OR and XOR for 1100 and 0101. Mark the columns that differ."
       ],
       "animationId": "bit-manipulation-and-or-xor",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / And Or Xor — AND requires both bits, OR requires either bit and XOR requires different bits.",
-      "aiSummary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
-      "aiPromptContext": "Explain the worked example for And Or Xor using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / AND, OR and XOR — AND requires both bits, OR requires either bit and XOR requires different bits. Work one column at a time. AND selects bits set in both inputs, OR selects bits present in either input, and XOR selects positions where the inputs differ. Combining the column results gives the output word.",
+      "aiSummary": "Work one column at a time. AND selects bits set in both inputs, OR selects bits present in either input, and XOR selects positions where the inputs differ. Combining the column results gives the output word.",
+      "aiPromptContext": "Trace both examples for AND, OR and XOR. Explain the change in the second case, xor cancels a pair, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "and-or-xor",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -248,14 +150,13 @@
       "timeComplexity": "O(1) per fixed-width word",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/binary-representation",
+        "bit-manipulation/shifts"
       ],
       "futureQuizId": "quiz-bit-manipulation-and-or-xor",
       "futureFlashcardId": "flashcards-bit-manipulation-and-or-xor",
       "futureProjectId": "project-bit-manipulation-and-or-xor",
-      "images": [
-        "content/bit-manipulation/images/and-or-xor.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -267,9 +168,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement And Or Xor from scratch.",
-        "Dry-run And Or Xor on two edge cases.",
-        "Explain And Or Xor complexity in one minute."
+        "Calculate AND, OR and XOR for 1100 and 0101. Mark the columns that differ."
       ],
       "codeExamples": [
         {
@@ -281,14 +180,14 @@
     },
     "shifts": {
       "lessonId": "bit-manipulation.shifts",
-      "chapter": "Bit Manipulation",
+      "chapter": "Bit manipulation",
       "title": "Shifts",
       "summary": "A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "AND, OR and XOR"
       ],
       "tags": [
         "bits",
@@ -296,19 +195,18 @@
         "shifts"
       ],
       "learningObjectives": [
-        "Trace Shifts from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
+        "Shift 13 right twice, then left twice. Which original bits were lost?"
       ],
       "animationId": "bit-manipulation-shifts",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Shifts — A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
-      "aiSummary": "A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down.",
-      "aiPromptContext": "Explain the worked example for Shifts using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / Shifts — A left shift multiplies by two when no high bit is lost. Unsigned right shift divides by two and rounds down. For nonnegative integers without overflow, shifting left k places multiplies by 2ᵏ. Shifting right drops k low bits and gives the floor of division by 2ᵏ. Dropped bits cannot be reconstructed from the result alone.",
+      "aiSummary": "For nonnegative integers without overflow, shifting left k places multiplies by 2ᵏ. Shifting right drops k low bits and gives the floor of division by 2ᵏ. Dropped bits cannot be reconstructed from the result alone.",
+      "aiPromptContext": "Trace both examples for Shifts. Explain the change in the second case, drop a low bit, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "shifts",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -324,14 +222,13 @@
       "timeComplexity": "O(1) for a fixed-width word",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/and-or-xor",
+        "bit-manipulation/set-clear-toggle-bit"
       ],
       "futureQuizId": "quiz-bit-manipulation-shifts",
       "futureFlashcardId": "flashcards-bit-manipulation-shifts",
       "futureProjectId": "project-bit-manipulation-shifts",
-      "images": [
-        "content/bit-manipulation/images/shifts.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -343,22 +240,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Shifts from scratch.",
-        "Dry-run Shifts on two edge cases.",
-        "Explain Shifts complexity in one minute."
+        "Shift 13 right twice, then left twice. Which original bits were lost?"
       ],
       "codeExamples": []
     },
     "set-clear-toggle-bit": {
       "lessonId": "bit-manipulation.set-clear-toggle-bit",
-      "chapter": "Bit Manipulation",
-      "title": "Set Clear Toggle Bit",
+      "chapter": "Bit manipulation",
+      "title": "Set, clear and toggle bits",
       "summary": "A one-bit mask isolates the position to change while preserving other bits.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Shifts"
       ],
       "tags": [
         "bits",
@@ -366,19 +261,18 @@
         "set-clear-toggle-bit"
       ],
       "learningObjectives": [
-        "Trace Set Clear Toggle Bit from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A one-bit mask isolates the position to change while preserving other bits.",
+        "Starting from 0110, set bit 0, clear bit 2 and toggle bit 1. Record the result after each operation."
       ],
       "animationId": "bit-manipulation-set-clear-toggle-bit",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Set Clear Toggle Bit — A one-bit mask isolates the position to change while preserving other bits.",
-      "aiSummary": "A one-bit mask isolates the position to change while preserving other bits.",
-      "aiPromptContext": "Explain the worked example for Set Clear Toggle Bit using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / Set, clear and toggle bits — A one-bit mask isolates the position to change while preserving other bits. A one-bit mask isolates a chosen position. OR with the mask sets it, AND with the inverted mask clears it, and XOR flips it. All other positions retain their original values.",
+      "aiSummary": "A one-bit mask isolates a chosen position. OR with the mask sets it, AND with the inverted mask clears it, and XOR flips it. All other positions retain their original values.",
+      "aiPromptContext": "Trace both examples for Set, clear and toggle bits. Explain the change in the second case, set twice or toggle twice, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "set-clear-toggle-bit",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -394,14 +288,13 @@
       "timeComplexity": "O(1) for a fixed-width word",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/shifts",
+        "bit-manipulation/check-power-of-two"
       ],
       "futureQuizId": "quiz-bit-manipulation-set-clear-toggle-bit",
       "futureFlashcardId": "flashcards-bit-manipulation-set-clear-toggle-bit",
       "futureProjectId": "project-bit-manipulation-set-clear-toggle-bit",
-      "images": [
-        "content/bit-manipulation/images/set-clear-toggle-bit.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -413,9 +306,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Set Clear Toggle Bit from scratch.",
-        "Dry-run Set Clear Toggle Bit on two edge cases.",
-        "Explain Set Clear Toggle Bit complexity in one minute."
+        "Starting from 0110, set bit 0, clear bit 2 and toggle bit 1. Record the result after each operation."
       ],
       "codeExamples": [
         {
@@ -427,14 +318,14 @@
     },
     "check-power-of-two": {
       "lessonId": "bit-manipulation.check-power-of-two",
-      "chapter": "Bit Manipulation",
-      "title": "Check Power Of Two",
+      "chapter": "Bit manipulation",
+      "title": "Powers of two",
       "summary": "A positive power of two contains exactly one set bit.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Set, clear and toggle bits"
       ],
       "tags": [
         "bits",
@@ -442,19 +333,18 @@
         "check-power-of-two"
       ],
       "learningObjectives": [
-        "Trace Check Power Of Two from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A positive power of two contains exactly one set bit.",
+        "Compare 16 and 18 using n AND (n − 1). Which set bit survives for 18?"
       ],
       "animationId": "bit-manipulation-check-power-of-two",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Check Power Of Two — A positive power of two contains exactly one set bit.",
-      "aiSummary": "A positive power of two contains exactly one set bit.",
-      "aiPromptContext": "Explain the worked example for Check Power Of Two using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / Powers of two — A positive power of two contains exactly one set bit. A positive power of two has exactly one set bit. Subtracting one flips that bit and fills lower positions with ones. Taking AND with the original therefore gives zero. Check positivity first to exclude zero itself.",
+      "aiSummary": "A positive power of two has exactly one set bit. Subtracting one flips that bit and fills lower positions with ones. Taking AND with the original therefore gives zero. Check positivity first to exclude zero itself.",
+      "aiPromptContext": "Trace both examples for Powers of two. Explain the change in the second case, two set bits, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "check-power-of-two",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -470,14 +360,13 @@
       "timeComplexity": "O(1) for a fixed-width word",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/set-clear-toggle-bit",
+        "bit-manipulation/bitmasking"
       ],
       "futureQuizId": "quiz-bit-manipulation-check-power-of-two",
       "futureFlashcardId": "flashcards-bit-manipulation-check-power-of-two",
       "futureProjectId": "project-bit-manipulation-check-power-of-two",
-      "images": [
-        "content/bit-manipulation/images/check-power-of-two.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -489,9 +378,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Check Power Of Two from scratch.",
-        "Dry-run Check Power Of Two on two edge cases.",
-        "Explain Check Power Of Two complexity in one minute."
+        "Compare 16 and 18 using n AND (n − 1). Which set bit survives for 18?"
       ],
       "codeExamples": [
         {
@@ -503,14 +390,14 @@
     },
     "bitmasking": {
       "lessonId": "bit-manipulation.bitmasking",
-      "chapter": "Bit Manipulation",
+      "chapter": "Bit manipulation",
       "title": "Bitmasking",
       "summary": "A bitmask represents membership using one bit per item.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Powers of two"
       ],
       "tags": [
         "bits",
@@ -518,19 +405,18 @@
         "bitmasking"
       ],
       "learningObjectives": [
-        "Trace Bitmasking from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A bitmask represents membership using one bit per item.",
+        "Represent the subset {0, 2, 4} as a five-bit mask, then remove item 2."
       ],
       "animationId": "bit-manipulation-bitmasking",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Bitmasking — A bitmask represents membership using one bit per item.",
-      "aiSummary": "A bitmask represents membership using one bit per item.",
-      "aiPromptContext": "Explain the worked example for Bitmasking using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Bit manipulation / Bitmasking — A bitmask represents membership using one bit per item. Assign one bit to each possible member. Each mask uniquely describes a subset, including zero for the empty set. Testing a member requires an AND with its single-bit mask. For k possible items there are 2ᵏ masks.",
+      "aiSummary": "Assign one bit to each possible member. Each mask uniquely describes a subset, including zero for the empty set. Testing a member requires an AND with its single-bit mask. For k possible items there are 2ᵏ masks.",
+      "aiPromptContext": "Trace both examples for Bitmasking. Explain the change in the second case, remove one member, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "bit-manipulation",
         "lessonSlug": "bitmasking",
-        "topic": "Bit Manipulation",
+        "topic": "Bit manipulation",
         "contentType": "lesson",
         "phase": 4
       },
@@ -546,14 +432,12 @@
       "timeComplexity": "O(1) membership test within a machine word",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "bit-manipulation/introduction"
+        "bit-manipulation/check-power-of-two"
       ],
       "futureQuizId": "quiz-bit-manipulation-bitmasking",
       "futureFlashcardId": "flashcards-bit-manipulation-bitmasking",
       "futureProjectId": "project-bit-manipulation-bitmasking",
-      "images": [
-        "content/bit-manipulation/images/bitmasking.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -565,233 +449,9 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Bitmasking from scratch.",
-        "Dry-run Bitmasking on two edge cases.",
-        "Explain Bitmasking complexity in one minute."
+        "Represent the subset {0, 2, 4} as a five-bit mask, then remove item 2."
       ],
       "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "bit-manipulation.practice",
-      "chapter": "Bit Manipulation",
-      "title": "Practice",
-      "summary": "Bitmasking — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "bits",
-        "operators",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Bitmasking from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "bit-manipulation-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Practice — A bitmask represents membership using one bit per item.",
-      "aiSummary": "A bitmask represents membership using one bit per item.",
-      "aiPromptContext": "Explain the worked example for Bitmasking using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "bit-manipulation",
-        "lessonSlug": "practice",
-        "topic": "Bit Manipulation",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "bit-manipulation.practice",
-        "tags": [
-          "bits",
-          "operators",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(1) membership test within a machine word",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "bit-manipulation/introduction"
-      ],
-      "futureQuizId": "quiz-bit-manipulation-practice",
-      "futureFlashcardId": "flashcards-bit-manipulation-practice",
-      "futureProjectId": "project-bit-manipulation-practice",
-      "images": [
-        "content/bit-manipulation/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "bit-manipulation.interview-questions",
-      "chapter": "Bit Manipulation",
-      "title": "Interview Questions",
-      "summary": "Check Power Of Two — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "bits",
-        "operators",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Check Power Of Two from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "bit-manipulation-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Interview Questions — A positive power of two contains exactly one set bit.",
-      "aiSummary": "A positive power of two contains exactly one set bit.",
-      "aiPromptContext": "Explain the worked example for Check Power Of Two using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "bit-manipulation",
-        "lessonSlug": "interview-questions",
-        "topic": "Bit Manipulation",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "bit-manipulation.interview-questions",
-        "tags": [
-          "bits",
-          "operators",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(1) for a fixed-width word",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "bit-manipulation/introduction"
-      ],
-      "futureQuizId": "quiz-bit-manipulation-interview-questions",
-      "futureFlashcardId": "flashcards-bit-manipulation-interview-questions",
-      "futureProjectId": "project-bit-manipulation-interview-questions",
-      "images": [
-        "content/bit-manipulation/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "check-power-of-two.py",
-          "code": "def power_of_two(n):\n    return n > 0 and (n & (n - 1)) == 0\nprint(power_of_two(8))  # True"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "bit-manipulation.revision-summary",
-      "chapter": "Bit Manipulation",
-      "title": "Revision Summary",
-      "summary": "And Or Xor — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "bits",
-        "operators",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace And Or Xor from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "bit-manipulation-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Bit Manipulation / Revision Summary — AND requires both bits, OR requires either bit and XOR requires different bits.",
-      "aiSummary": "AND requires both bits, OR requires either bit and XOR requires different bits.",
-      "aiPromptContext": "Explain the worked example for And Or Xor using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "bit-manipulation",
-        "lessonSlug": "revision-summary",
-        "topic": "Bit Manipulation",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "bit-manipulation.revision-summary",
-        "tags": [
-          "bits",
-          "operators",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) per fixed-width word",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "bit-manipulation/introduction"
-      ],
-      "futureQuizId": "quiz-bit-manipulation-revision-summary",
-      "futureFlashcardId": "flashcards-bit-manipulation-revision-summary",
-      "futureProjectId": "project-bit-manipulation-revision-summary",
-      "images": [
-        "content/bit-manipulation/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "and-or-xor.py",
-          "code": "a, b = 0b1100, 0b1010\nprint(a & b, a | b, a ^ b)  # 8 14 6"
-        }
-      ]
     }
   }
 }

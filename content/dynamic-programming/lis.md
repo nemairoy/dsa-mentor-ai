@@ -1,8 +1,12 @@
-# Dynamic Programming — LIS
+# Dynamic programming — Longest increasing subsequence (LIS)
 
 ## Key idea
 
 For each length keep the smallest possible tail of an increasing subsequence.
+
+## Reasoning
+
+Store the smallest tail found for each increasing length. Replacing a tail by a smaller value leaves more room for later growth. For a strictly increasing answer, replace the first tail greater than or equal to the new value.
 
 ## Worked example
 
@@ -11,6 +15,14 @@ For each length keep the smallest possible tail of an increasing subsequence.
 3. Five extends the tail list to length two. <!--3d row 1 *5-->
 4. Two lowers the second tail without changing its length. <!--3d row 1 *2-->
 5. Six extends the list again. The longest strictly increasing length is three. <!--3d row +1 +2 +6-->
+
+## Second example
+
+### A repeated value
+
+6. Scan 2, 2, 3 for a strictly increasing subsequence. Two is the first possible tail. <!--3d row *2-->
+7. The next 2 cannot extend a strict increase. It replaces the equal tail without adding a slot. <!--3d row +2 *2-->
+8. Three exceeds the only tail, so append it. The longest strictly increasing length is two. <!--3d row +2 ~2 +3-->
 
 ## Python example
 
@@ -32,5 +44,4 @@ O(n log n) time and O(n) space with binary search.
 
 ## Practice
 
-- Repeat the LIS example with one changed input. Which step changes first?
-- Explain why the final state follows from the previous one.
+Process [4, 1, 3, 2, 5] and write the tails after each input. Which update preserves the length?

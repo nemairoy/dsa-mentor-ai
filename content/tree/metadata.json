@@ -1,21 +1,16 @@
 {
   "chapterId": "tree",
-  "title": "Tree Fundamentals",
-  "description": "Explore Terminology, Node Depth Height, Traversals and more through worked examples.",
+  "title": "Tree fundamentals",
+  "description": "Locate roots, leaves and subtrees. Use child results to build a recursive answer.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 0.7,
   "tags": [
     "tree",
     "hierarchy"
   ],
   "animationNamespace": "Tree",
-  "aiContext": "Tree Fundamentals chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Locate roots, leaves and subtrees. Use child results to build a recursive answer.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "tree-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "terminology": {
       "animationId": "tree-terminology",
       "component": "AnimationPlayer",
@@ -23,16 +18,6 @@
     },
     "node-depth-height": {
       "animationId": "tree-node-depth-height",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "traversals": {
-      "animationId": "tree-traversals",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "level-order": {
-      "animationId": "tree-level-order",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
@@ -45,124 +30,36 @@
       "animationId": "tree-tree-recursion",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "tree-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "tree-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "tree-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "tree.introduction",
-      "chapter": "Tree Fundamentals",
-      "title": "Introduction",
-      "summary": "Terminology — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Terminology from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Introduction — A tree links a root to subtrees. Each non-root node has exactly one parent.",
-      "aiSummary": "A tree links a root to subtrees. Each non-root node has exactly one parent.",
-      "aiPromptContext": "Explain the worked example for Terminology using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "introduction",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.introduction",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time to visit all n nodes",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-introduction",
-      "futureFlashcardId": "flashcards-tree-introduction",
-      "futureProjectId": "project-tree-introduction",
-      "images": [
-        "content/tree/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "terminology": {
       "lessonId": "tree.terminology",
-      "chapter": "Tree Fundamentals",
+      "chapter": "Tree fundamentals",
       "title": "Terminology",
       "summary": "A tree links a root to subtrees. Each non-root node has exactly one parent.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "tree",
         "hierarchy",
         "terminology"
       ],
       "learningObjectives": [
-        "Trace Terminology from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A tree links a root to subtrees. Each non-root node has exactly one parent.",
+        "Draw a root A with children B and C and give B one child D. Label every leaf and the subtree at B."
       ],
       "animationId": "tree-terminology",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Terminology — A tree links a root to subtrees. Each non-root node has exactly one parent.",
-      "aiSummary": "A tree links a root to subtrees. Each non-root node has exactly one parent.",
-      "aiPromptContext": "Explain the worked example for Terminology using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Tree fundamentals / Terminology — A tree links a root to subtrees. Each non-root node has exactly one parent. A rooted tree gives every node except the root exactly one parent. Following parent links leads to the root. A leaf has no children, and each node together with all its descendants forms a subtree.",
+      "aiSummary": "A rooted tree gives every node except the root exactly one parent. Following parent links leads to the root. A leaf has no children, and each node together with all its descendants forms a subtree.",
+      "aiPromptContext": "Trace both examples for Terminology. Explain the change in the second case, a new root, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "tree",
         "lessonSlug": "terminology",
-        "topic": "Tree Fundamentals",
+        "topic": "Tree fundamentals",
         "contentType": "lesson",
         "phase": 4
       },
@@ -178,14 +75,12 @@
       "timeComplexity": "O(n) time to visit all n nodes",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "tree/introduction"
+        "tree/node-depth-height"
       ],
       "futureQuizId": "quiz-tree-terminology",
       "futureFlashcardId": "flashcards-tree-terminology",
       "futureProjectId": "project-tree-terminology",
-      "images": [
-        "content/tree/images/terminology.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -197,22 +92,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Terminology from scratch.",
-        "Dry-run Terminology on two edge cases.",
-        "Explain Terminology complexity in one minute."
+        "Draw a root A with children B and C and give B one child D. Label every leaf and the subtree at B."
       ],
       "codeExamples": []
     },
     "node-depth-height": {
       "lessonId": "tree.node-depth-height",
-      "chapter": "Tree Fundamentals",
+      "chapter": "Tree fundamentals",
       "title": "Node Depth Height",
       "summary": "Depth counts edges from the root. Height counts edges on the longest downward path.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Terminology"
       ],
       "tags": [
         "tree",
@@ -220,19 +113,18 @@
         "node-depth-height"
       ],
       "learningObjectives": [
-        "Trace Node Depth Height from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Depth counts edges from the root. Height counts edges on the longest downward path.",
+        "Build two leaves of different depths and compare both their depths and their heights."
       ],
       "animationId": "tree-node-depth-height",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Node Depth Height — Depth counts edges from the root. Height counts edges on the longest downward path.",
-      "aiSummary": "Depth counts edges from the root. Height counts edges on the longest downward path.",
-      "aiPromptContext": "Explain the worked example for Node Depth Height using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Tree fundamentals / Node Depth Height — Depth counts edges from the root. Height counts edges on the longest downward path. Depth measures edges upward to the root. Height measures the longest downward path to a leaf. The root has depth zero, and a leaf has height zero even when it is far from the root.",
+      "aiSummary": "Depth measures edges upward to the root. Height measures the longest downward path to a leaf. The root has depth zero, and a leaf has height zero even when it is far from the root.",
+      "aiPromptContext": "Trace both examples for Node Depth Height. Explain the change in the second case, uneven branches, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "tree",
         "lessonSlug": "node-depth-height",
-        "topic": "Tree Fundamentals",
+        "topic": "Tree fundamentals",
         "contentType": "lesson",
         "phase": 4
       },
@@ -248,14 +140,13 @@
       "timeComplexity": "O(n) time and O(h) recursive space to compute height",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "tree/introduction"
+        "tree/terminology",
+        "tree/binary-tree"
       ],
       "futureQuizId": "quiz-tree-node-depth-height",
       "futureFlashcardId": "flashcards-tree-node-depth-height",
       "futureProjectId": "project-tree-node-depth-height",
-      "images": [
-        "content/tree/images/node-depth-height.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -267,9 +158,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Node Depth Height from scratch.",
-        "Dry-run Node Depth Height on two edge cases.",
-        "Explain Node Depth Height complexity in one minute."
+        "Build two leaves of different depths and compare both their depths and their heights."
       ],
       "codeExamples": [
         {
@@ -279,156 +168,16 @@
         }
       ]
     },
-    "traversals": {
-      "lessonId": "tree.traversals",
-      "chapter": "Tree Fundamentals",
-      "title": "Traversals",
-      "summary": "Traversal order depends on when the parent is visited relative to its children.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "traversals"
-      ],
-      "learningObjectives": [
-        "Trace Traversals from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-traversals",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Traversals — Traversal order depends on when the parent is visited relative to its children.",
-      "aiSummary": "Traversal order depends on when the parent is visited relative to its children.",
-      "aiPromptContext": "Explain the worked example for Traversals using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "traversals",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.traversals",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "traversals"
-        ]
-      },
-      "timeComplexity": "O(n) time for a full traversal",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-traversals",
-      "futureFlashcardId": "flashcards-tree-traversals",
-      "futureProjectId": "project-tree-traversals",
-      "images": [
-        "content/tree/images/traversals.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Traversals from scratch.",
-        "Dry-run Traversals on two edge cases.",
-        "Explain Traversals complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "level-order": {
-      "lessonId": "tree.level-order",
-      "chapter": "Tree Fundamentals",
-      "title": "Level Order",
-      "summary": "A FIFO queue visits all nodes of one depth before the next.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "level-order"
-      ],
-      "learningObjectives": [
-        "Trace Level Order from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-level-order",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Level Order — A FIFO queue visits all nodes of one depth before the next.",
-      "aiSummary": "A FIFO queue visits all nodes of one depth before the next.",
-      "aiPromptContext": "Explain the worked example for Level Order using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "level-order",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.level-order",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "level-order"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(w) queue space for maximum width w",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-level-order",
-      "futureFlashcardId": "flashcards-tree-level-order",
-      "futureProjectId": "project-tree-level-order",
-      "images": [
-        "content/tree/images/level-order.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Level Order from scratch.",
-        "Dry-run Level Order on two edge cases.",
-        "Explain Level Order complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "binary-tree": {
       "lessonId": "tree.binary-tree",
-      "chapter": "Tree Fundamentals",
-      "title": "Binary Tree",
+      "chapter": "Tree fundamentals",
+      "title": "What makes a tree binary?",
       "summary": "A binary tree distinguishes left and right child positions and allows either to be empty.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Node Depth Height"
       ],
       "tags": [
         "tree",
@@ -436,19 +185,18 @@
         "binary-tree"
       ],
       "learningObjectives": [
-        "Trace Binary Tree from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A binary tree distinguishes left and right child positions and allows either to be empty.",
+        "Draw the two distinct binary trees with root A and one child B."
       ],
       "animationId": "tree-binary-tree",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Binary Tree — A binary tree distinguishes left and right child positions and allows either to be empty.",
-      "aiSummary": "A binary tree distinguishes left and right child positions and allows either to be empty.",
-      "aiPromptContext": "Explain the worked example for Binary Tree using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Tree fundamentals / What makes a tree binary? — A binary tree distinguishes left and right child positions and allows either to be empty. Each position has a left slot and a right slot. Either can be empty independently. Two trees with a single child can therefore differ in shape depending on which slot is occupied.",
+      "aiSummary": "Each position has a left slot and a right slot. Either can be empty independently. Two trees with a single child can therefore differ in shape depending on which slot is occupied.",
+      "aiPromptContext": "Trace both examples for What makes a tree binary?. Explain the change in the second case, a missing left child, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "tree",
         "lessonSlug": "binary-tree",
-        "topic": "Tree Fundamentals",
+        "topic": "Tree fundamentals",
         "contentType": "lesson",
         "phase": 4
       },
@@ -464,14 +212,13 @@
       "timeComplexity": "O(n) time to inspect n nodes",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "tree/introduction"
+        "tree/node-depth-height",
+        "tree/tree-recursion"
       ],
       "futureQuizId": "quiz-tree-binary-tree",
       "futureFlashcardId": "flashcards-tree-binary-tree",
       "futureProjectId": "project-tree-binary-tree",
-      "images": [
-        "content/tree/images/binary-tree.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -483,22 +230,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Binary Tree from scratch.",
-        "Dry-run Binary Tree on two edge cases.",
-        "Explain Binary Tree complexity in one minute."
+        "Draw the two distinct binary trees with root A and one child B."
       ],
       "codeExamples": []
     },
     "tree-recursion": {
       "lessonId": "tree.tree-recursion",
-      "chapter": "Tree Fundamentals",
-      "title": "Tree Recursion",
+      "chapter": "Tree fundamentals",
+      "title": "Tree recursion",
       "summary": "A recursive tree algorithm combines answers returned by smaller subtrees.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "What makes a tree binary?"
       ],
       "tags": [
         "tree",
@@ -506,19 +251,18 @@
         "tree-recursion"
       ],
       "learningObjectives": [
-        "Trace Tree Recursion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A recursive tree algorithm combines answers returned by smaller subtrees.",
+        "Write a subtree-size rule. Apply it at each node of a tree with three leaves and two internal nodes."
       ],
       "animationId": "tree-tree-recursion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Tree Recursion — A recursive tree algorithm combines answers returned by smaller subtrees.",
-      "aiSummary": "A recursive tree algorithm combines answers returned by smaller subtrees.",
-      "aiPromptContext": "Explain the worked example for Tree Recursion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Tree fundamentals / Tree recursion — A recursive tree algorithm combines answers returned by smaller subtrees. Define a result for an empty child, recursively compute each child’s answer, then combine them with the current node. Choosing zero for empty sums or sizes lets the same rule handle a leaf or a missing sibling.",
+      "aiSummary": "Define a result for an empty child, recursively compute each child’s answer, then combine them with the current node. Choosing zero for empty sums or sizes lets the same rule handle a leaf or a missing sibling.",
+      "aiPromptContext": "Trace both examples for Tree recursion. Explain the change in the second case, count the nodes, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "tree",
         "lessonSlug": "tree-recursion",
-        "topic": "Tree Fundamentals",
+        "topic": "Tree fundamentals",
         "contentType": "lesson",
         "phase": 4
       },
@@ -534,14 +278,12 @@
       "timeComplexity": "O(n) time and O(h) recursive space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "tree/introduction"
+        "tree/binary-tree"
       ],
       "futureQuizId": "quiz-tree-tree-recursion",
       "futureFlashcardId": "flashcards-tree-tree-recursion",
       "futureProjectId": "project-tree-tree-recursion",
-      "images": [
-        "content/tree/images/tree-recursion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -553,237 +295,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Tree Recursion from scratch.",
-        "Dry-run Tree Recursion on two edge cases.",
-        "Explain Tree Recursion complexity in one minute."
+        "Write a subtree-size rule. Apply it at each node of a tree with three leaves and two internal nodes."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "tree-recursion.py",
           "code": "children = {8: [3, 10], 3: [1, 6]}\ndef subtree_sum(node):\n    return node + sum(subtree_sum(c) for c in children.get(node, []))\nprint(subtree_sum(8))  # 28"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "tree.practice",
-      "chapter": "Tree Fundamentals",
-      "title": "Practice",
-      "summary": "Tree Recursion — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Tree Recursion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Practice — A recursive tree algorithm combines answers returned by smaller subtrees.",
-      "aiSummary": "A recursive tree algorithm combines answers returned by smaller subtrees.",
-      "aiPromptContext": "Explain the worked example for Tree Recursion using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "practice",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.practice",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(h) recursive space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-practice",
-      "futureFlashcardId": "flashcards-tree-practice",
-      "futureProjectId": "project-tree-practice",
-      "images": [
-        "content/tree/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "tree-recursion.py",
-          "code": "children = {8: [3, 10], 3: [1, 6]}\ndef subtree_sum(node):\n    return node + sum(subtree_sum(c) for c in children.get(node, []))\nprint(subtree_sum(8))  # 28"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "tree.interview-questions",
-      "chapter": "Tree Fundamentals",
-      "title": "Interview Questions",
-      "summary": "Binary Tree — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Binary Tree from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Interview Questions — A binary tree distinguishes left and right child positions and allows either to be empty.",
-      "aiSummary": "A binary tree distinguishes left and right child positions and allows either to be empty.",
-      "aiPromptContext": "Explain the worked example for Binary Tree using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "interview-questions",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.interview-questions",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time to inspect n nodes",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-interview-questions",
-      "futureFlashcardId": "flashcards-tree-interview-questions",
-      "futureProjectId": "project-tree-interview-questions",
-      "images": [
-        "content/tree/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "tree.revision-summary",
-      "chapter": "Tree Fundamentals",
-      "title": "Revision Summary",
-      "summary": "Node Depth Height — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "tree",
-        "hierarchy",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Node Depth Height from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "tree-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Tree Fundamentals / Revision Summary — Depth counts edges from the root. Height counts edges on the longest downward path.",
-      "aiSummary": "Depth counts edges from the root. Height counts edges on the longest downward path.",
-      "aiPromptContext": "Explain the worked example for Node Depth Height using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "tree",
-        "lessonSlug": "revision-summary",
-        "topic": "Tree Fundamentals",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "tree.revision-summary",
-        "tags": [
-          "tree",
-          "hierarchy",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(h) recursive space to compute height",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "tree/introduction"
-      ],
-      "futureQuizId": "quiz-tree-revision-summary",
-      "futureFlashcardId": "flashcards-tree-revision-summary",
-      "futureProjectId": "project-tree-revision-summary",
-      "images": [
-        "content/tree/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "node-depth-height.py",
-          "code": "children = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"]}\ndef height(node):\n    return 1 + max((height(c) for c in children.get(node, [])), default=-1)\nprint(height(\"A\"))  # 2"
         }
       ]
     }

@@ -6,6 +6,7 @@ export const lessonRefSchema = z.object({
 });
 
 export const chapterRefSchema = z.object({
+  part: z.string().min(1),
   slug: z.string().min(1),
   order: z.number().int().positive(),
   lessons: z.array(lessonRefSchema).min(1),
@@ -13,6 +14,11 @@ export const chapterRefSchema = z.object({
 
 export const roadmapSchema = z.object({
   version: z.number().int().positive(),
+  parts: z.array(z.object({
+    slug: z.string().min(1),
+    title: z.string().min(1),
+    summary: z.string().min(1),
+  })).min(1),
   chapters: z.array(chapterRefSchema).min(1),
 });
 
@@ -108,7 +114,10 @@ export type LessonSummary = {
   href: string;
 };
 
+export type CoursePart = Roadmap["parts"][number] & { number: number };
+
 export type ChapterSummary = {
+  part: CoursePart;
   chapterId: string;
   slug: string;
   title: string;
@@ -122,7 +131,9 @@ export type ChapterSummary = {
   lessons: LessonSummary[];
 };
 
-export type Presentation = { sourceId: string; en: string; bn: string; hi: string; titles: string[]; readouts: string[]; topic: string };
+export type Presentation = {
+  variation: { start: number; title: string };
+  sourceId: string; en: string; bn: string; hi: string; titles: string[]; readouts: string[]; topic: string };
 
 export type Lesson = {
   presentation: Presentation;

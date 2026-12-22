@@ -1,21 +1,16 @@
 {
   "chapterId": "recursion",
   "title": "Recursion",
-  "description": "Explore Call Stack, Base Case, Recursive Case and more through worked examples.",
+  "description": "Separate the stopping condition from the smaller call and track results on the return path.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 1.2,
   "tags": [
     "recursion",
     "call-stack"
   ],
   "animationNamespace": "Recursion",
-  "aiContext": "Recursion chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Separate the stopping condition from the smaller call and track results on the return path.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "recursion-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "call-stack": {
       "animationId": "recursion-call-stack",
       "component": "AnimationPlayer",
@@ -36,134 +31,35 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "tail-recursion": {
-      "animationId": "recursion-tail-recursion",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "recursion-vs-iteration": {
       "animationId": "recursion-recursion-vs-iteration",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "recursion-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "recursion-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "recursion-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "recursion.introduction",
-      "chapter": "Recursion",
-      "title": "Introduction",
-      "summary": "Call Stack — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "recursion",
-        "call-stack",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Call Stack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "recursion-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Introduction — Each unfinished call keeps its arguments and return point on a stack.",
-      "aiSummary": "Each unfinished call keeps its arguments and return point on a stack.",
-      "aiPromptContext": "Explain the worked example for Call Stack using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "recursion",
-        "lessonSlug": "introduction",
-        "topic": "Recursion",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "recursion.introduction",
-        "tags": [
-          "recursion",
-          "call-stack",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) call frames for depth n",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "recursion/introduction"
-      ],
-      "futureQuizId": "quiz-recursion-introduction",
-      "futureFlashcardId": "flashcards-recursion-introduction",
-      "futureProjectId": "project-recursion-introduction",
-      "images": [
-        "content/recursion/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "call-stack.py",
-          "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(3))  # 6"
-        }
-      ]
-    },
     "call-stack": {
       "lessonId": "recursion.call-stack",
       "chapter": "Recursion",
       "title": "Call Stack",
       "summary": "Each unfinished call keeps its arguments and return point on a stack.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 16,
+      "durationMinutes": 16,
+      "prerequisites": [],
       "tags": [
         "recursion",
         "call-stack"
       ],
       "learningObjectives": [
-        "Trace Call Stack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Each unfinished call keeps its arguments and return point on a stack.",
+        "For a sum through 4, draw the live frames when the base case is reached."
       ],
       "animationId": "recursion-call-stack",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Call Stack — Each unfinished call keeps its arguments and return point on a stack.",
-      "aiSummary": "Each unfinished call keeps its arguments and return point on a stack.",
-      "aiPromptContext": "Explain the worked example for Call Stack using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Recursion / Call Stack — Each unfinished call keeps its arguments and return point on a stack. A call frame holds local values and the point where execution will resume. The most recent unfinished call must finish first. Separate the downward sequence of calls from the upward sequence of returned values.",
+      "aiSummary": "A call frame holds local values and the point where execution will resume. The most recent unfinished call must finish first. Separate the downward sequence of calls from the upward sequence of returned values.",
+      "aiPromptContext": "Trace both examples for Call Stack. Explain the change in the second case, two suspended additions, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "call-stack",
@@ -182,14 +78,12 @@
       "timeComplexity": "O(n) call frames for depth n",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "recursion/introduction"
+        "recursion/base-case"
       ],
       "futureQuizId": "quiz-recursion-call-stack",
       "futureFlashcardId": "flashcards-recursion-call-stack",
       "futureProjectId": "project-recursion-call-stack",
-      "images": [
-        "content/recursion/images/call-stack.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -201,9 +95,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Call Stack from scratch.",
-        "Dry-run Call Stack on two edge cases.",
-        "Explain Call Stack complexity in one minute."
+        "For a sum through 4, draw the live frames when the base case is reached."
       ],
       "codeExamples": [
         {
@@ -219,10 +111,10 @@
       "title": "Base Case",
       "summary": "A base case returns a known answer before making another recursive call.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Call Stack"
       ],
       "tags": [
         "recursion",
@@ -230,15 +122,14 @@
         "base-case"
       ],
       "learningObjectives": [
-        "Trace Base Case from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A base case returns a known answer before making another recursive call.",
+        "Trace a countdown by three from 5. Compare stopping at exactly zero with stopping at or below zero."
       ],
       "animationId": "recursion-base-case",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Base Case — A base case returns a known answer before making another recursive call.",
-      "aiSummary": "A base case returns a known answer before making another recursive call.",
-      "aiPromptContext": "Explain the worked example for Base Case using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Recursion / Base Case — A base case returns a known answer before making another recursive call. A stopping rule must be reachable from every valid starting state. Check the smallest inputs and consider whether a recursive step can jump over the boundary. The value returned at that boundary anchors all later combinations.",
+      "aiSummary": "A stopping rule must be reachable from every valid starting state. Check the smallest inputs and consider whether a recursive step can jump over the boundary. The value returned at that boundary anchors all later combinations.",
+      "aiPromptContext": "Trace both examples for Base Case. Explain the change in the second case, a skipped zero, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "base-case",
@@ -258,14 +149,13 @@
       "timeComplexity": "O(1) time at the stopping condition",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "recursion/introduction"
+        "recursion/call-stack",
+        "recursion/recursive-case"
       ],
       "futureQuizId": "quiz-recursion-base-case",
       "futureFlashcardId": "flashcards-recursion-base-case",
       "futureProjectId": "project-recursion-base-case",
-      "images": [
-        "content/recursion/images/base-case.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -277,9 +167,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Base Case from scratch.",
-        "Dry-run Base Case on two edge cases.",
-        "Explain Base Case complexity in one minute."
+        "Trace a countdown by three from 5. Compare stopping at exactly zero with stopping at or below zero."
       ],
       "codeExamples": [
         {
@@ -295,10 +183,10 @@
       "title": "Recursive Case",
       "summary": "A recursive case reduces the input and explains how to combine the smaller answer.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 16,
+      "durationMinutes": 16,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Base Case"
       ],
       "tags": [
         "recursion",
@@ -306,15 +194,14 @@
         "recursive-case"
       ],
       "learningObjectives": [
-        "Trace Recursive Case from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A recursive case reduces the input and explains how to combine the smaller answer.",
+        "Write the chain of calls and returned values for the sum 1 through 4."
       ],
       "animationId": "recursion-recursive-case",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Recursive Case — A recursive case reduces the input and explains how to combine the smaller answer.",
-      "aiSummary": "A recursive case reduces the input and explains how to combine the smaller answer.",
-      "aiPromptContext": "Explain the worked example for Recursive Case using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Recursion / Recursive Case — A recursive case reduces the input and explains how to combine the smaller answer. Express the answer using a smaller instance of the same problem. Each call must shrink a quantity that cannot decrease forever. On return, combine the smaller answer with the part held by the caller.",
+      "aiSummary": "Express the answer using a smaller instance of the same problem. Each call must shrink a quantity that cannot decrease forever. On return, combine the smaller answer with the part held by the caller.",
+      "aiPromptContext": "Trace both examples for Recursive Case. Explain the change in the second case, multiply on return, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "recursive-case",
@@ -334,14 +221,13 @@
       "timeComplexity": "O(n) time and stack space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "recursion/introduction"
+        "recursion/base-case",
+        "recursion/tree-recursion"
       ],
       "futureQuizId": "quiz-recursion-recursive-case",
       "futureFlashcardId": "flashcards-recursion-recursive-case",
       "futureProjectId": "project-recursion-recursive-case",
-      "images": [
-        "content/recursion/images/recursive-case.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -353,9 +239,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Recursive Case from scratch.",
-        "Dry-run Recursive Case on two edge cases.",
-        "Explain Recursive Case complexity in one minute."
+        "Write the chain of calls and returned values for the sum 1 through 4."
       ],
       "codeExamples": [
         {
@@ -368,13 +252,13 @@
     "tree-recursion": {
       "lessonId": "recursion.tree-recursion",
       "chapter": "Recursion",
-      "title": "Tree Recursion",
+      "title": "Tree recursion",
       "summary": "Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Recursive Case"
       ],
       "tags": [
         "recursion",
@@ -382,15 +266,14 @@
         "tree-recursion"
       ],
       "learningObjectives": [
-        "Trace Tree Recursion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
+        "Draw the call tree for F(4). Count all calls and the number of distinct arguments separately."
       ],
       "animationId": "recursion-tree-recursion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Tree Recursion — Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
-      "aiSummary": "Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once.",
-      "aiPromptContext": "Explain the worked example for Tree Recursion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Recursion / Tree recursion — Multiple recursive calls create a branching call tree. Identical subproblems may appear more than once. A branching recurrence creates several child calls from a single frame. Different branches may ask for the same result. Tree depth measures peak nesting, while the total node count measures overall call volume.",
+      "aiSummary": "A branching recurrence creates several child calls from a single frame. Different branches may ask for the same result. Tree depth measures peak nesting, while the total node count measures overall call volume.",
+      "aiPromptContext": "Trace both examples for Tree recursion. Explain the change in the second case, count repeated calls, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "tree-recursion",
@@ -410,14 +293,13 @@
       "timeComplexity": "O(2ⁿ) upper bound on time and O(n) stack space for naive Fibonacci",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "recursion/introduction"
+        "recursion/recursive-case",
+        "recursion/recursion-vs-iteration"
       ],
       "futureQuizId": "quiz-recursion-tree-recursion",
       "futureFlashcardId": "flashcards-recursion-tree-recursion",
       "futureProjectId": "project-recursion-tree-recursion",
-      "images": [
-        "content/recursion/images/tree-recursion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -429,9 +311,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Tree Recursion from scratch.",
-        "Dry-run Tree Recursion on two edge cases.",
-        "Explain Tree Recursion complexity in one minute."
+        "Draw the call tree for F(4). Count all calls and the number of distinct arguments separately."
       ],
       "codeExamples": [
         {
@@ -441,92 +321,16 @@
         }
       ]
     },
-    "tail-recursion": {
-      "lessonId": "recursion.tail-recursion",
-      "chapter": "Recursion",
-      "title": "Tail Recursion",
-      "summary": "A tail call returns the next call directly. An accumulator holds the work already done.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "call-stack",
-        "tail-recursion"
-      ],
-      "learningObjectives": [
-        "Trace Tail Recursion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "recursion-tail-recursion",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Tail Recursion — A tail call returns the next call directly. An accumulator holds the work already done.",
-      "aiSummary": "A tail call returns the next call directly. An accumulator holds the work already done.",
-      "aiPromptContext": "Explain the worked example for Tail Recursion using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "recursion",
-        "lessonSlug": "tail-recursion",
-        "topic": "Recursion",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "recursion.tail-recursion",
-        "tags": [
-          "recursion",
-          "call-stack",
-          "tail-recursion"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(n) stack space in Python",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "recursion/introduction"
-      ],
-      "futureQuizId": "quiz-recursion-tail-recursion",
-      "futureFlashcardId": "flashcards-recursion-tail-recursion",
-      "futureProjectId": "project-recursion-tail-recursion",
-      "images": [
-        "content/recursion/images/tail-recursion.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Tail Recursion from scratch.",
-        "Dry-run Tail Recursion on two edge cases.",
-        "Explain Tail Recursion complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "tail-recursion.py",
-          "code": "def factorial(n, acc=1):\n    if n <= 1:\n        return acc\n    return factorial(n - 1, n * acc)\nprint(factorial(3))  # 6"
-        }
-      ]
-    },
     "recursion-vs-iteration": {
       "lessonId": "recursion.recursion-vs-iteration",
       "chapter": "Recursion",
-      "title": "Recursion Vs Iteration",
+      "title": "Recursion vs. iteration",
       "summary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Tree recursion"
       ],
       "tags": [
         "recursion",
@@ -534,15 +338,14 @@
         "recursion-vs-iteration"
       ],
       "learningObjectives": [
-        "Trace Recursion Vs Iteration from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
+        "Trace the loop and recursive versions for n = 4 and compare their maximum number of active frames."
       ],
       "animationId": "recursion-recursion-vs-iteration",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Recursion Vs Iteration — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
-      "aiSummary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
-      "aiPromptContext": "Explain the worked example for Recursion Vs Iteration using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Recursion / Recursion vs. iteration — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly. An iterative loop can store changing arguments and an accumulator explicitly. A recursive implementation may also keep pending work on the call stack. Compare both results on a base case before comparing their storage costs.",
+      "aiSummary": "An iterative loop can store changing arguments and an accumulator explicitly. A recursive implementation may also keep pending work on the call stack. Compare both results on a base case before comparing their storage costs.",
+      "aiPromptContext": "Trace both examples for Recursion vs. iteration. Explain the change in the second case, a loop with no work, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "recursion",
         "lessonSlug": "recursion-vs-iteration",
@@ -562,14 +365,12 @@
       "timeComplexity": "O(n) time for either approach and O(1) extra space for the loop",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "recursion/introduction"
+        "recursion/tree-recursion"
       ],
       "futureQuizId": "quiz-recursion-recursion-vs-iteration",
       "futureFlashcardId": "flashcards-recursion-recursion-vs-iteration",
       "futureProjectId": "project-recursion-recursion-vs-iteration",
-      "images": [
-        "content/recursion/images/recursion-vs-iteration.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -581,243 +382,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Recursion Vs Iteration from scratch.",
-        "Dry-run Recursion Vs Iteration on two edge cases.",
-        "Explain Recursion Vs Iteration complexity in one minute."
+        "Trace the loop and recursive versions for n = 4 and compare their maximum number of active frames."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "recursion-vs-iteration.py",
           "code": "n, total = 3, 0\nwhile n:\n    total += n\n    n -= 1\nprint(total)  # 6"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "recursion.practice",
-      "chapter": "Recursion",
-      "title": "Practice",
-      "summary": "Recursion Vs Iteration — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "call-stack",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Recursion Vs Iteration from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "recursion-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Practice — An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
-      "aiSummary": "An iterative loop can replace a linear chain of recursive calls by keeping the evolving state explicitly.",
-      "aiPromptContext": "Explain the worked example for Recursion Vs Iteration using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "recursion",
-        "lessonSlug": "practice",
-        "topic": "Recursion",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "recursion.practice",
-        "tags": [
-          "recursion",
-          "call-stack",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time for either approach and O(1) extra space for the loop",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "recursion/introduction"
-      ],
-      "futureQuizId": "quiz-recursion-practice",
-      "futureFlashcardId": "flashcards-recursion-practice",
-      "futureProjectId": "project-recursion-practice",
-      "images": [
-        "content/recursion/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "recursion-vs-iteration.py",
-          "code": "n, total = 3, 0\nwhile n:\n    total += n\n    n -= 1\nprint(total)  # 6"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "recursion.interview-questions",
-      "chapter": "Recursion",
-      "title": "Interview Questions",
-      "summary": "Tail Recursion — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "call-stack",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Tail Recursion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "recursion-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Interview Questions — A tail call returns the next call directly. An accumulator holds the work already done.",
-      "aiSummary": "A tail call returns the next call directly. An accumulator holds the work already done.",
-      "aiPromptContext": "Explain the worked example for Tail Recursion using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "recursion",
-        "lessonSlug": "interview-questions",
-        "topic": "Recursion",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "recursion.interview-questions",
-        "tags": [
-          "recursion",
-          "call-stack",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(n) stack space in Python",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "recursion/introduction"
-      ],
-      "futureQuizId": "quiz-recursion-interview-questions",
-      "futureFlashcardId": "flashcards-recursion-interview-questions",
-      "futureProjectId": "project-recursion-interview-questions",
-      "images": [
-        "content/recursion/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "tail-recursion.py",
-          "code": "def factorial(n, acc=1):\n    if n <= 1:\n        return acc\n    return factorial(n - 1, n * acc)\nprint(factorial(3))  # 6"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "recursion.revision-summary",
-      "chapter": "Recursion",
-      "title": "Revision Summary",
-      "summary": "Base Case — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "call-stack",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Base Case from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "recursion-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Recursion / Revision Summary — A base case returns a known answer before making another recursive call.",
-      "aiSummary": "A base case returns a known answer before making another recursive call.",
-      "aiPromptContext": "Explain the worked example for Base Case using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "recursion",
-        "lessonSlug": "revision-summary",
-        "topic": "Recursion",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "recursion.revision-summary",
-        "tags": [
-          "recursion",
-          "call-stack",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) time at the stopping condition",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "recursion/introduction"
-      ],
-      "futureQuizId": "quiz-recursion-revision-summary",
-      "futureFlashcardId": "flashcards-recursion-revision-summary",
-      "futureProjectId": "project-recursion-revision-summary",
-      "images": [
-        "content/recursion/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "base-case.py",
-          "code": "def countdown(n):\n    if n == 0:\n        return 0\n    return countdown(n - 1)\nprint(countdown(2))  # 0"
         }
       ]
     }

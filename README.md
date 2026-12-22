@@ -7,7 +7,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/license-Proprietary-b91c1c)](LICENSE)
 
-An end-to-end DSA learning platform that combines a structured 385-lesson roadmap, visual explanations, personalized progress, AI tutoring, interview practice, and sandboxed Python/Java/C++ execution.
+An end-to-end DSA learning platform that combines a structured 138-lesson roadmap, visual explanations, personalized progress, AI tutoring, interview practice, and sandboxed Python/Java/C++ execution.
 
 **Live application:** [dsamentor-ai.vercel.app](https://dsamentor-ai.vercel.app)
 
@@ -17,12 +17,12 @@ An end-to-end DSA learning platform that combines a structured 385-lesson roadma
 
 ## Product highlights
 
-- **Structured curriculum:** 37 chapters and 385 lessons with theory, diagrams, guided examples, code, complexity analysis, quizzes, revision, and related practice.
+- **Structured curriculum:** 6 parts, 27 chapters and 138 lessons with theory, diagrams, guided examples, code, complexity analysis, quizzes, revision, and related practice.
 - **Public learning library:** crawlable topic and lesson pages with unique metadata, canonical URLs, structured data, and a generated sitemap.
 - **Coding Marathon:** an AI problem setter beside a Judge0-backed compiler, with validated test cases, hints, autosaved drafts, and copy-ready solutions.
 - **AI tutor:** lesson-aware explanations, follow-up help, code review, complete fenced solutions, and retrieval from the indexed knowledge base.
 - **Practice workspace:** Python, Java, and C++ execution with per-test results and AI-assisted validation.
-- **Interactive 3D walkthroughs** cover 385 lessons in 1,286 explained steps. [Try binary search](https://dsamentor-ai.vercel.app/topics/searching/binary-search#visualization) or [learn how to author a scene](docs/VISUALIZATIONS.md).
+- **Interactive 3D walkthroughs** cover 138 lessons in 938 explained steps. [Try binary search](https://dsamentor-ai.vercel.app/topics/searching/binary-search#visualization) or [learn how to author a scene](docs/VISUALIZATIONS.md).
 - **Personal workspace:** Google sign-in, profile, notes, bookmarks, progress, achievements, analytics, and idle-session protection.
 - **Production hardening:** health/readiness endpoints, pooled PostgreSQL connections, distributed rate limiting, internal API authentication, low-memory RAG indexing, CI, and responsive error/loading states.
 
@@ -46,7 +46,7 @@ flowchart LR
   API --> Gemini[Gemini API]
   API --> RAG[Low-memory hashing RAG index]
   API --> DB
-  RAG --> Content[385 Markdown lessons]
+  RAG --> Content[138 Markdown lessons]
 ```
 
 - `apps/web` — Next.js 16 App Router application, Better Auth, UI, server routes, repositories, and Judge0 proxy.
@@ -188,7 +188,7 @@ See [Security Review](docs/SECURITY_REVIEW.md) for threat boundaries and remaini
 
 ## Repository status
 
-The current curriculum produces 1,812 retrieval chunks from 385 lessons with the default settings. After deployment, check API readiness and index status, then smoke-test Google sign-in and AI generation. See [Production Readiness](docs/PRODUCTION_READINESS_REPORT.md) for operational limitations.
+The current curriculum produces 912 retrieval chunks from 138 lessons with the default settings. After deployment, check API readiness and index status, then smoke-test Google sign-in and AI generation. See [Production Readiness](docs/PRODUCTION_READINESS_REPORT.md) for operational limitations.
 
 ## Ownership and license
 

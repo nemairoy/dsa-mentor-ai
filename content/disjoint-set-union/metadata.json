@@ -1,26 +1,16 @@
 {
   "chapterId": "disjoint-set-union",
-  "title": "Disjoint Set Union",
-  "description": "Explore Make Set, Find, Union and more through worked examples.",
+  "title": "Union–find",
+  "description": "Track connected groups as edges arrive and accelerate repeated representative lookups.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 0.8,
   "tags": [
     "union-find",
     "graph"
   ],
   "animationNamespace": "DisjointSetUnion",
-  "aiContext": "Disjoint Set Union chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Track connected groups as edges arrive and accelerate repeated representative lookups.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "disjoint-set-union-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "make-set": {
-      "animationId": "disjoint-set-union-make-set",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "find": {
       "animationId": "disjoint-set-union-find",
       "component": "AnimationPlayer",
@@ -41,203 +31,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "cycle-detection": {
-      "animationId": "disjoint-set-union-cycle-detection",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "kruskal-algorithm": {
       "animationId": "disjoint-set-union-kruskal-algorithm",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "disjoint-set-union-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "disjoint-set-union-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "disjoint-set-union-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "disjoint-set-union.introduction",
-      "chapter": "Disjoint Set Union",
-      "title": "Introduction",
-      "summary": "Make Set — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Make Set from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Introduction — Make-set starts each item in a separate component with itself as parent.",
-      "aiSummary": "Make-set starts each item in a separate component with itself as parent.",
-      "aiPromptContext": "Explain the worked example for Make Set using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "introduction",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.introduction",
-        "tags": [
-          "union-find",
-          "graph",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) initialization time and space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-introduction",
-      "futureFlashcardId": "flashcards-disjoint-set-union-introduction",
-      "futureProjectId": "project-disjoint-set-union-introduction",
-      "images": [
-        "content/disjoint-set-union/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "make-set": {
-      "lessonId": "disjoint-set-union.make-set",
-      "chapter": "Disjoint Set Union",
-      "title": "Make Set",
-      "summary": "Make-set starts each item in a separate component with itself as parent.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "make-set"
-      ],
-      "learningObjectives": [
-        "Trace Make Set from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-make-set",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Make Set — Make-set starts each item in a separate component with itself as parent.",
-      "aiSummary": "Make-set starts each item in a separate component with itself as parent.",
-      "aiPromptContext": "Explain the worked example for Make Set using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "make-set",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.make-set",
-        "tags": [
-          "union-find",
-          "graph",
-          "make-set"
-        ]
-      },
-      "timeComplexity": "O(n) initialization time and space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-make-set",
-      "futureFlashcardId": "flashcards-disjoint-set-union-make-set",
-      "futureProjectId": "project-disjoint-set-union-make-set",
-      "images": [
-        "content/disjoint-set-union/images/make-set.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Make Set from scratch.",
-        "Dry-run Make Set on two edge cases.",
-        "Explain Make Set complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "find": {
       "lessonId": "disjoint-set-union.find",
-      "chapter": "Disjoint Set Union",
+      "chapter": "Union–find",
       "title": "Find",
       "summary": "Find follows parent links until a representative points to itself.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "union-find",
         "graph",
         "find"
       ],
       "learningObjectives": [
-        "Trace Find from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Find follows parent links until a representative points to itself.",
+        "For parent array [0, 0, 1, 2], trace find(3) and count the links."
       ],
       "animationId": "disjoint-set-union-find",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Find — Find follows parent links until a representative points to itself.",
-      "aiSummary": "Find follows parent links until a representative points to itself.",
-      "aiPromptContext": "Explain the worked example for Find using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Union–find / Find — Find follows parent links until a representative points to itself. The representative is a node that points to itself. Following parent links reaches that root for every member of the same set. Two members are connected exactly when their representatives agree.",
+      "aiSummary": "The representative is a node that points to itself. Following parent links reaches that root for every member of the same set. Two members are connected exactly when their representatives agree.",
+      "aiPromptContext": "Trace both examples for Find. Explain the change in the second case, find an existing root, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "find",
-        "topic": "Disjoint Set Union",
+        "topic": "Union–find",
         "contentType": "lesson",
         "phase": 4
       },
@@ -253,14 +80,12 @@
       "timeComplexity": "O(h) time along a parent chain of height h",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "disjoint-set-union/introduction"
+        "disjoint-set-union/union"
       ],
       "futureQuizId": "quiz-disjoint-set-union-find",
       "futureFlashcardId": "flashcards-disjoint-set-union-find",
       "futureProjectId": "project-disjoint-set-union-find",
-      "images": [
-        "content/disjoint-set-union/images/find.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,22 +97,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Find from scratch.",
-        "Dry-run Find on two edge cases.",
-        "Explain Find complexity in one minute."
+        "For parent array [0, 0, 1, 2], trace find(3) and count the links."
       ],
       "codeExamples": []
     },
     "union": {
       "lessonId": "disjoint-set-union.union",
-      "chapter": "Disjoint Set Union",
+      "chapter": "Union–find",
       "title": "Union",
       "summary": "Union connects two different representatives, never arbitrary interior nodes.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Find"
       ],
       "tags": [
         "union-find",
@@ -295,19 +118,18 @@
         "union"
       ],
       "learningObjectives": [
-        "Trace Union from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Union connects two different representatives, never arbitrary interior nodes.",
+        "Starting with four singletons, perform union(0, 1), union(2, 3) and union(1, 3). Count the components after each."
       ],
       "animationId": "disjoint-set-union-union",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Union — Union connects two different representatives, never arbitrary interior nodes.",
-      "aiSummary": "Union connects two different representatives, never arbitrary interior nodes.",
-      "aiPromptContext": "Explain the worked example for Union using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Union–find / Union — Union connects two different representatives, never arbitrary interior nodes. Union starts by finding both representatives. Link one root to the other only when they differ. Updating an arbitrary non-root could detach only part of a group and corrupt the partition.",
+      "aiSummary": "Union starts by finding both representatives. Link one root to the other only when they differ. Updating an arbitrary non-root could detach only part of a group and corrupt the partition.",
+      "aiPromptContext": "Trace both examples for Union. Explain the change in the second case, a redundant union, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "union",
-        "topic": "Disjoint Set Union",
+        "topic": "Union–find",
         "contentType": "lesson",
         "phase": 4
       },
@@ -323,14 +145,13 @@
       "timeComplexity": "O(α(n)) amortized time with rank and path compression",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "disjoint-set-union/introduction"
+        "disjoint-set-union/find",
+        "disjoint-set-union/path-compression"
       ],
       "futureQuizId": "quiz-disjoint-set-union-union",
       "futureFlashcardId": "flashcards-disjoint-set-union-union",
       "futureProjectId": "project-disjoint-set-union-union",
-      "images": [
-        "content/disjoint-set-union/images/union.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -342,22 +163,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Union from scratch.",
-        "Dry-run Union on two edge cases.",
-        "Explain Union complexity in one minute."
+        "Starting with four singletons, perform union(0, 1), union(2, 3) and union(1, 3). Count the components after each."
       ],
       "codeExamples": []
     },
     "path-compression": {
       "lessonId": "disjoint-set-union.path-compression",
-      "chapter": "Disjoint Set Union",
+      "chapter": "Union–find",
       "title": "Path Compression",
       "summary": "Path compression rewires visited nodes to the root found during a lookup.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Union"
       ],
       "tags": [
         "union-find",
@@ -365,19 +184,18 @@
         "path-compression"
       ],
       "learningObjectives": [
-        "Trace Path Compression from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Path compression rewires visited nodes to the root found during a lookup.",
+        "Compress a chain 4 → 3 → 2 → 1. Compare the first and second finds of 4."
       ],
       "animationId": "disjoint-set-union-path-compression",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Path Compression — Path compression rewires visited nodes to the root found during a lookup.",
-      "aiSummary": "Path compression rewires visited nodes to the root found during a lookup.",
-      "aiPromptContext": "Explain the worked example for Path Compression using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Union–find / Path Compression — Path compression rewires visited nodes to the root found during a lookup. After a find discovers the root, send the visited nodes directly to it. The groups stay the same while later operations follow fewer links. Unvisited branches may also benefit if they join a compressed path.",
+      "aiSummary": "After a find discovers the root, send the visited nodes directly to it. The groups stay the same while later operations follow fewer links. Unvisited branches may also benefit if they join a compressed path.",
+      "aiPromptContext": "Trace both examples for Path Compression. Explain the change in the second case, compress one branch, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "path-compression",
-        "topic": "Disjoint Set Union",
+        "topic": "Union–find",
         "contentType": "lesson",
         "phase": 4
       },
@@ -393,14 +211,13 @@
       "timeComplexity": "O(α(n)) amortized time in combination with rank",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "disjoint-set-union/introduction"
+        "disjoint-set-union/union",
+        "disjoint-set-union/union-by-rank"
       ],
       "futureQuizId": "quiz-disjoint-set-union-path-compression",
       "futureFlashcardId": "flashcards-disjoint-set-union-path-compression",
       "futureProjectId": "project-disjoint-set-union-path-compression",
-      "images": [
-        "content/disjoint-set-union/images/path-compression.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -412,9 +229,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Path Compression from scratch.",
-        "Dry-run Path Compression on two edge cases.",
-        "Explain Path Compression complexity in one minute."
+        "Compress a chain 4 → 3 → 2 → 1. Compare the first and second finds of 4."
       ],
       "codeExamples": [
         {
@@ -426,14 +241,14 @@
     },
     "union-by-rank": {
       "lessonId": "disjoint-set-union.union-by-rank",
-      "chapter": "Disjoint Set Union",
+      "chapter": "Union–find",
       "title": "Union By Rank",
       "summary": "Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Path Compression"
       ],
       "tags": [
         "union-find",
@@ -441,19 +256,18 @@
         "union-by-rank"
       ],
       "learningObjectives": [
-        "Trace Union By Rank from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
+        "Merge two rank-one trees, then join a singleton. What rank should the final root hold?"
       ],
       "animationId": "disjoint-set-union-union-by-rank",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Union By Rank — Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
-      "aiSummary": "Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one.",
-      "aiPromptContext": "Explain the worked example for Union By Rank using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Union–find / Union By Rank — Attach the lower-rank root under the higher-rank root. Equal ranks increase the winning rank by one. Rank estimates a root’s potential height. Attaching a lower-rank root below a higher one needs no rank increase. Increase rank on a tie. After path compression, the saved rank can exceed the current height.",
+      "aiSummary": "Rank estimates a root’s potential height. Attaching a lower-rank root below a higher one needs no rank increase. Increase rank on a tie. After path compression, the saved rank can exceed the current height.",
+      "aiPromptContext": "Trace both examples for Union By Rank. Explain the change in the second case, equal ranks, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "union-by-rank",
-        "topic": "Disjoint Set Union",
+        "topic": "Union–find",
         "contentType": "lesson",
         "phase": 4
       },
@@ -469,14 +283,13 @@
       "timeComplexity": "O(log n) maximum height without path compression",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "disjoint-set-union/introduction"
+        "disjoint-set-union/path-compression",
+        "disjoint-set-union/kruskal-algorithm"
       ],
       "futureQuizId": "quiz-disjoint-set-union-union-by-rank",
       "futureFlashcardId": "flashcards-disjoint-set-union-union-by-rank",
       "futureProjectId": "project-disjoint-set-union-union-by-rank",
-      "images": [
-        "content/disjoint-set-union/images/union-by-rank.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -488,92 +301,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Union By Rank from scratch.",
-        "Dry-run Union By Rank on two edge cases.",
-        "Explain Union By Rank complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "cycle-detection": {
-      "lessonId": "disjoint-set-union.cycle-detection",
-      "chapter": "Disjoint Set Union",
-      "title": "Cycle Detection",
-      "summary": "An undirected edge creates a cycle when its endpoints already share a representative.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "cycle-detection"
-      ],
-      "learningObjectives": [
-        "Trace Cycle Detection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-cycle-detection",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Cycle Detection — An undirected edge creates a cycle when its endpoints already share a representative.",
-      "aiSummary": "An undirected edge creates a cycle when its endpoints already share a representative.",
-      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "cycle-detection",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.cycle-detection",
-        "tags": [
-          "union-find",
-          "graph",
-          "cycle-detection"
-        ]
-      },
-      "timeComplexity": "O(E α(V)) amortized time after initialization",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-cycle-detection",
-      "futureFlashcardId": "flashcards-disjoint-set-union-cycle-detection",
-      "futureProjectId": "project-disjoint-set-union-cycle-detection",
-      "images": [
-        "content/disjoint-set-union/images/cycle-detection.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Cycle Detection from scratch.",
-        "Dry-run Cycle Detection on two edge cases.",
-        "Explain Cycle Detection complexity in one minute."
+        "Merge two rank-one trees, then join a singleton. What rank should the final root hold?"
       ],
       "codeExamples": []
     },
     "kruskal-algorithm": {
       "lessonId": "disjoint-set-union.kruskal-algorithm",
-      "chapter": "Disjoint Set Union",
-      "title": "Kruskal Algorithm",
+      "chapter": "Union–find",
+      "title": "Kruskal’s algorithm",
       "summary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 11,
+      "durationMinutes": 11,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Union By Rank"
       ],
       "tags": [
         "union-find",
@@ -581,19 +322,18 @@
         "kruskal-algorithm"
       ],
       "learningObjectives": [
-        "Trace Kruskal Algorithm from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
+        "For a triangle with weights 2, 3 and 7, trace the accepted edges and count the remaining components."
       ],
       "animationId": "disjoint-set-union-kruskal-algorithm",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Kruskal Algorithm — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
-      "aiSummary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
-      "aiPromptContext": "Explain the worked example for Kruskal Algorithm using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Union–find / Kruskal’s algorithm — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components. Process edges from lightest to heaviest. Accept an edge only when its endpoints are in different components. This joins two groups without a cycle. A connected graph is complete after V − 1 accepted edges.",
+      "aiSummary": "Process edges from lightest to heaviest. Accept an edge only when its endpoints are in different components. This joins two groups without a cycle. A connected graph is complete after V − 1 accepted edges.",
+      "aiPromptContext": "Trace both examples for Kruskal’s algorithm. Explain the change in the second case, skip a cheap cycle, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "disjoint-set-union",
         "lessonSlug": "kruskal-algorithm",
-        "topic": "Disjoint Set Union",
+        "topic": "Union–find",
         "contentType": "lesson",
         "phase": 4
       },
@@ -609,14 +349,12 @@
       "timeComplexity": "O(E log E) time dominated by sorting",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "disjoint-set-union/introduction"
+        "disjoint-set-union/union-by-rank"
       ],
       "futureQuizId": "quiz-disjoint-set-union-kruskal-algorithm",
       "futureFlashcardId": "flashcards-disjoint-set-union-kruskal-algorithm",
       "futureProjectId": "project-disjoint-set-union-kruskal-algorithm",
-      "images": [
-        "content/disjoint-set-union/images/kruskal-algorithm.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -628,219 +366,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Kruskal Algorithm from scratch.",
-        "Dry-run Kruskal Algorithm on two edge cases.",
-        "Explain Kruskal Algorithm complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "disjoint-set-union.practice",
-      "chapter": "Disjoint Set Union",
-      "title": "Practice",
-      "summary": "Kruskal Algorithm — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Kruskal Algorithm from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Practice — Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
-      "aiSummary": "Kruskal’s algorithm processes edges by increasing weight and accepts only those joining different components.",
-      "aiPromptContext": "Explain the worked example for Kruskal Algorithm using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "practice",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.practice",
-        "tags": [
-          "union-find",
-          "graph",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(E log E) time dominated by sorting",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-practice",
-      "futureFlashcardId": "flashcards-disjoint-set-union-practice",
-      "futureProjectId": "project-disjoint-set-union-practice",
-      "images": [
-        "content/disjoint-set-union/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "disjoint-set-union.interview-questions",
-      "chapter": "Disjoint Set Union",
-      "title": "Interview Questions",
-      "summary": "Cycle Detection — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Cycle Detection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Interview Questions — An undirected edge creates a cycle when its endpoints already share a representative.",
-      "aiSummary": "An undirected edge creates a cycle when its endpoints already share a representative.",
-      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "interview-questions",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.interview-questions",
-        "tags": [
-          "union-find",
-          "graph",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(E α(V)) amortized time after initialization",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-interview-questions",
-      "futureFlashcardId": "flashcards-disjoint-set-union-interview-questions",
-      "futureProjectId": "project-disjoint-set-union-interview-questions",
-      "images": [
-        "content/disjoint-set-union/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "disjoint-set-union.revision-summary",
-      "chapter": "Disjoint Set Union",
-      "title": "Revision Summary",
-      "summary": "Find — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "union-find",
-        "graph",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Find from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "disjoint-set-union-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Disjoint Set Union / Revision Summary — Find follows parent links until a representative points to itself.",
-      "aiSummary": "Find follows parent links until a representative points to itself.",
-      "aiPromptContext": "Explain the worked example for Find using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "disjoint-set-union",
-        "lessonSlug": "revision-summary",
-        "topic": "Disjoint Set Union",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "disjoint-set-union.revision-summary",
-        "tags": [
-          "union-find",
-          "graph",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(h) time along a parent chain of height h",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "disjoint-set-union/introduction"
-      ],
-      "futureQuizId": "quiz-disjoint-set-union-revision-summary",
-      "futureFlashcardId": "flashcards-disjoint-set-union-revision-summary",
-      "futureProjectId": "project-disjoint-set-union-revision-summary",
-      "images": [
-        "content/disjoint-set-union/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
+        "For a triangle with weights 2, 3 and 7, trace the accepted edges and count the remaining components."
       ],
       "codeExamples": []
     }

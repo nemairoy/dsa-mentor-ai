@@ -1,9 +1,4 @@
 {
-  "introduction.introduction": {
-    "animationId": "introduction-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "introduction.what-is-dsa": {
     "animationId": "introduction-what-is-dsa",
     "component": "AnimationPlayer",
@@ -14,38 +9,8 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "introduction.pseudocode": {
-    "animationId": "introduction-pseudocode",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "introduction.dry-run": {
     "animationId": "introduction-dry-run",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "introduction.complexity-preview": {
-    "animationId": "introduction-complexity-preview",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "introduction.practice": {
-    "animationId": "introduction-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "introduction.interview-questions": {
-    "animationId": "introduction-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "introduction.revision-summary": {
-    "animationId": "introduction-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "algorithm-analysis.introduction": {
-    "animationId": "algorithm-analysis-introduction",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -66,31 +31,6 @@
   },
   "algorithm-analysis.asymptotic-notation": {
     "animationId": "algorithm-analysis-asymptotic-notation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "algorithm-analysis.recurrence-basics": {
-    "animationId": "algorithm-analysis-recurrence-basics",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "algorithm-analysis.practice": {
-    "animationId": "algorithm-analysis-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "algorithm-analysis.interview-questions": {
-    "animationId": "algorithm-analysis-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "algorithm-analysis.revision-summary": {
-    "animationId": "algorithm-analysis-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "time-complexity.introduction": {
-    "animationId": "time-complexity-introduction",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -124,38 +64,8 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "time-complexity.practice": {
-    "animationId": "time-complexity-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "time-complexity.interview-questions": {
-    "animationId": "time-complexity-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "time-complexity.revision-summary": {
-    "animationId": "time-complexity-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "space-complexity.introduction": {
-    "animationId": "space-complexity-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "space-complexity.auxiliary-space": {
     "animationId": "space-complexity-auxiliary-space",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "space-complexity.input-space": {
-    "animationId": "space-complexity-input-space",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "space-complexity.recursion-stack": {
-    "animationId": "space-complexity-recursion-stack",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -164,168 +74,43 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
+  "space-complexity.recursion-stack": {
+    "animationId": "space-complexity-recursion-stack",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
   "space-complexity.space-time-tradeoff": {
     "animationId": "space-complexity-space-time-tradeoff",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "space-complexity.practice": {
-    "animationId": "space-complexity-practice",
+  "bit-manipulation.binary-representation": {
+    "animationId": "bit-manipulation-binary-representation",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "space-complexity.interview-questions": {
-    "animationId": "space-complexity-interview-questions",
+  "bit-manipulation.and-or-xor": {
+    "animationId": "bit-manipulation-and-or-xor",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "space-complexity.revision-summary": {
-    "animationId": "space-complexity-revision-summary",
+  "bit-manipulation.shifts": {
+    "animationId": "bit-manipulation-shifts",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "big-o.introduction": {
-    "animationId": "big-o-introduction",
+  "bit-manipulation.set-clear-toggle-bit": {
+    "animationId": "bit-manipulation-set-clear-toggle-bit",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "big-o.definition": {
-    "animationId": "big-o-definition",
+  "bit-manipulation.check-power-of-two": {
+    "animationId": "bit-manipulation-check-power-of-two",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "big-o.drop-constants": {
-    "animationId": "big-o-drop-constants",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.dominant-term": {
-    "animationId": "big-o-dominant-term",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.common-classes": {
-    "animationId": "big-o-common-classes",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.examples": {
-    "animationId": "big-o-examples",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.practice": {
-    "animationId": "big-o-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.interview-questions": {
-    "animationId": "big-o-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-o.revision-summary": {
-    "animationId": "big-o-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.introduction": {
-    "animationId": "big-omega-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.definition": {
-    "animationId": "big-omega-definition",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.lower-bound": {
-    "animationId": "big-omega-lower-bound",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.best-case-analysis": {
-    "animationId": "big-omega-best-case-analysis",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.examples": {
-    "animationId": "big-omega-examples",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.big-o-vs-big-omega": {
-    "animationId": "big-omega-big-o-vs-big-omega",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.practice": {
-    "animationId": "big-omega-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.interview-questions": {
-    "animationId": "big-omega-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-omega.revision-summary": {
-    "animationId": "big-omega-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.introduction": {
-    "animationId": "big-theta-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.definition": {
-    "animationId": "big-theta-definition",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.tight-bound": {
-    "animationId": "big-theta-tight-bound",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.sandwich-rule": {
-    "animationId": "big-theta-sandwich-rule",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.examples": {
-    "animationId": "big-theta-examples",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.choosing-notation": {
-    "animationId": "big-theta-choosing-notation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.practice": {
-    "animationId": "big-theta-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.interview-questions": {
-    "animationId": "big-theta-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "big-theta.revision-summary": {
-    "animationId": "big-theta-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "arrays.introduction": {
-    "animationId": "arrays-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "arrays.memory-layout": {
-    "animationId": "arrays-memory-layout",
+  "bit-manipulation.bitmasking": {
+    "animationId": "bit-manipulation-bitmasking",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -349,11 +134,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "arrays.search": {
-    "animationId": "arrays-search",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "arrays.two-pointer": {
     "animationId": "arrays-two-pointer",
     "component": "AnimationPlayer",
@@ -369,28 +149,33 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "arrays.practice": {
-    "animationId": "arrays-practice",
+  "hashing.hash-function": {
+    "animationId": "hashing-hash-function",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "arrays.interview-questions": {
-    "animationId": "arrays-interview-questions",
+  "hashing.hash-table": {
+    "animationId": "hashing-hash-table",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "arrays.revision-summary": {
-    "animationId": "arrays-revision-summary",
+  "hashing.collision-handling": {
+    "animationId": "hashing-collision-handling",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "strings.introduction": {
-    "animationId": "strings-introduction",
+  "hashing.chaining": {
+    "animationId": "hashing-chaining",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "strings.character-arrays": {
-    "animationId": "strings-character-arrays",
+  "hashing.frequency-map": {
+    "animationId": "hashing-frequency-map",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "hashing.set-usage": {
+    "animationId": "hashing-set-usage",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -409,38 +194,18 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "strings.sliding-window": {
-    "animationId": "strings-sliding-window",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "strings.palindrome": {
     "animationId": "strings-palindrome",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
+  "strings.sliding-window": {
+    "animationId": "strings-sliding-window",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
   "strings.pattern-matching": {
     "animationId": "strings-pattern-matching",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "strings.practice": {
-    "animationId": "strings-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "strings.interview-questions": {
-    "animationId": "strings-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "strings.revision-summary": {
-    "animationId": "strings-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "searching.introduction": {
-    "animationId": "searching-introduction",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -474,23 +239,118 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "searching.practice": {
-    "animationId": "searching-practice",
+  "linked-list.node-structure": {
+    "animationId": "linked-list-node-structure",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "searching.interview-questions": {
-    "animationId": "searching-interview-questions",
+  "linked-list.traversal": {
+    "animationId": "linked-list-traversal",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "searching.revision-summary": {
-    "animationId": "searching-revision-summary",
+  "linked-list.insertion": {
+    "animationId": "linked-list-insertion",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "sorting.introduction": {
-    "animationId": "sorting-introduction",
+  "linked-list.deletion": {
+    "animationId": "linked-list-deletion",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "linked-list.reverse-list": {
+    "animationId": "linked-list-reverse-list",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "linked-list.slow-fast-pointer": {
+    "animationId": "linked-list-slow-fast-pointer",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "linked-list.cycle-detection": {
+    "animationId": "linked-list-cycle-detection",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "stack.lifo-model": {
+    "animationId": "stack-lifo-model",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "stack.push": {
+    "animationId": "stack-push",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "stack.pop": {
+    "animationId": "stack-pop",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "stack.peek": {
+    "animationId": "stack-peek",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "stack.monotonic-stack": {
+    "animationId": "stack-monotonic-stack",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "queue.fifo-model": {
+    "animationId": "queue-fifo-model",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "queue.enqueue": {
+    "animationId": "queue-enqueue",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "queue.dequeue": {
+    "animationId": "queue-dequeue",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "queue.circular-queue": {
+    "animationId": "queue-circular-queue",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "deque.double-ended-model": {
+    "animationId": "deque-double-ended-model",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "deque.sliding-window-maximum": {
+    "animationId": "deque-sliding-window-maximum",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "recursion.call-stack": {
+    "animationId": "recursion-call-stack",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "recursion.base-case": {
+    "animationId": "recursion-base-case",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "recursion.recursive-case": {
+    "animationId": "recursion-recursive-case",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "recursion.tree-recursion": {
+    "animationId": "recursion-tree-recursion",
+    "component": "AnimationPlayer",
+    "status": "implemented"
+  },
+  "recursion.recursion-vs-iteration": {
+    "animationId": "recursion-recursion-vs-iteration",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -519,98 +379,8 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "sorting.heap-sort": {
-    "animationId": "sorting-heap-sort",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "sorting.counting-sort": {
-    "animationId": "sorting-counting-sort",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "sorting.radix-sort": {
-    "animationId": "sorting-radix-sort",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "sorting.stability-and-in-place": {
     "animationId": "sorting-stability-and-in-place",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "sorting.practice": {
-    "animationId": "sorting-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "sorting.interview-questions": {
-    "animationId": "sorting-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "sorting.revision-summary": {
-    "animationId": "sorting-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.introduction": {
-    "animationId": "recursion-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.call-stack": {
-    "animationId": "recursion-call-stack",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.base-case": {
-    "animationId": "recursion-base-case",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.recursive-case": {
-    "animationId": "recursion-recursive-case",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.tree-recursion": {
-    "animationId": "recursion-tree-recursion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.tail-recursion": {
-    "animationId": "recursion-tail-recursion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.recursion-vs-iteration": {
-    "animationId": "recursion-recursion-vs-iteration",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.practice": {
-    "animationId": "recursion-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.interview-questions": {
-    "animationId": "recursion-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "recursion.revision-summary": {
-    "animationId": "recursion-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "backtracking.introduction": {
-    "animationId": "backtracking-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "backtracking.choice-constraint-goal": {
-    "animationId": "backtracking-choice-constraint-goal",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -634,313 +404,28 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "backtracking.sudoku-solver": {
-    "animationId": "backtracking-sudoku-solver",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "backtracking.pruning": {
     "animationId": "backtracking-pruning",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "backtracking.practice": {
-    "animationId": "backtracking-practice",
+  "greedy.greedy-choice-property": {
+    "animationId": "greedy-greedy-choice-property",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "backtracking.interview-questions": {
-    "animationId": "backtracking-interview-questions",
+  "greedy.activity-selection": {
+    "animationId": "greedy-activity-selection",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "backtracking.revision-summary": {
-    "animationId": "backtracking-revision-summary",
+  "greedy.fractional-knapsack": {
+    "animationId": "greedy-fractional-knapsack",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "stack.introduction": {
-    "animationId": "stack-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.lifo-model": {
-    "animationId": "stack-lifo-model",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.push": {
-    "animationId": "stack-push",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.pop": {
-    "animationId": "stack-pop",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.peek": {
-    "animationId": "stack-peek",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.is-empty": {
-    "animationId": "stack-is-empty",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.implementation-array": {
-    "animationId": "stack-implementation-array",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.implementation-linked-list": {
-    "animationId": "stack-implementation-linked-list",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.monotonic-stack": {
-    "animationId": "stack-monotonic-stack",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.practice": {
-    "animationId": "stack-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.interview-questions": {
-    "animationId": "stack-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "stack.revision-summary": {
-    "animationId": "stack-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.introduction": {
-    "animationId": "queue-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.fifo-model": {
-    "animationId": "queue-fifo-model",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.enqueue": {
-    "animationId": "queue-enqueue",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.dequeue": {
-    "animationId": "queue-dequeue",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.front-rear": {
-    "animationId": "queue-front-rear",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.circular-queue": {
-    "animationId": "queue-circular-queue",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.implementation-array": {
-    "animationId": "queue-implementation-array",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.implementation-linked-list": {
-    "animationId": "queue-implementation-linked-list",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.practice": {
-    "animationId": "queue-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.interview-questions": {
-    "animationId": "queue-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "queue.revision-summary": {
-    "animationId": "queue-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.introduction": {
-    "animationId": "deque-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.double-ended-model": {
-    "animationId": "deque-double-ended-model",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.push-front": {
-    "animationId": "deque-push-front",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.push-back": {
-    "animationId": "deque-push-back",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.pop-front": {
-    "animationId": "deque-pop-front",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.pop-back": {
-    "animationId": "deque-pop-back",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.sliding-window-maximum": {
-    "animationId": "deque-sliding-window-maximum",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.practice": {
-    "animationId": "deque-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.interview-questions": {
-    "animationId": "deque-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "deque.revision-summary": {
-    "animationId": "deque-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.introduction": {
-    "animationId": "linked-list-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.node-structure": {
-    "animationId": "linked-list-node-structure",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.traversal": {
-    "animationId": "linked-list-traversal",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.insertion": {
-    "animationId": "linked-list-insertion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.deletion": {
-    "animationId": "linked-list-deletion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.search": {
-    "animationId": "linked-list-search",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.reverse-list": {
-    "animationId": "linked-list-reverse-list",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.slow-fast-pointer": {
-    "animationId": "linked-list-slow-fast-pointer",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.cycle-detection": {
-    "animationId": "linked-list-cycle-detection",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.practice": {
-    "animationId": "linked-list-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.interview-questions": {
-    "animationId": "linked-list-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "linked-list.revision-summary": {
-    "animationId": "linked-list-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.introduction": {
-    "animationId": "hashing-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.hash-function": {
-    "animationId": "hashing-hash-function",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.hash-table": {
-    "animationId": "hashing-hash-table",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.collision-handling": {
-    "animationId": "hashing-collision-handling",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.chaining": {
-    "animationId": "hashing-chaining",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.open-addressing": {
-    "animationId": "hashing-open-addressing",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.frequency-map": {
-    "animationId": "hashing-frequency-map",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.set-usage": {
-    "animationId": "hashing-set-usage",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.practice": {
-    "animationId": "hashing-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.interview-questions": {
-    "animationId": "hashing-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "hashing.revision-summary": {
-    "animationId": "hashing-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "tree.introduction": {
-    "animationId": "tree-introduction",
+  "greedy.proof-strategy": {
+    "animationId": "greedy-proof-strategy",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -954,16 +439,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "tree.traversals": {
-    "animationId": "tree-traversals",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "tree.level-order": {
-    "animationId": "tree-level-order",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "tree.binary-tree": {
     "animationId": "tree-binary-tree",
     "component": "AnimationPlayer",
@@ -971,31 +446,6 @@
   },
   "tree.tree-recursion": {
     "animationId": "tree-tree-recursion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "tree.practice": {
-    "animationId": "tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "tree.interview-questions": {
-    "animationId": "tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "tree.revision-summary": {
-    "animationId": "tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-tree.introduction": {
-    "animationId": "binary-tree-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-tree.node-structure": {
-    "animationId": "binary-tree-node-structure",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -1029,26 +479,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "binary-tree.practice": {
-    "animationId": "binary-tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-tree.interview-questions": {
-    "animationId": "binary-tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-tree.revision-summary": {
-    "animationId": "binary-tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-search-tree.introduction": {
-    "animationId": "binary-search-tree-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "binary-search-tree.bst-property": {
     "animationId": "binary-search-tree-bst-property",
     "component": "AnimationPlayer",
@@ -1069,11 +499,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "binary-search-tree.inorder-sorted-order": {
-    "animationId": "binary-search-tree-inorder-sorted-order",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "binary-search-tree.floor-ceil": {
     "animationId": "binary-search-tree-floor-ceil",
     "component": "AnimationPlayer",
@@ -1081,76 +506,6 @@
   },
   "binary-search-tree.validation": {
     "animationId": "binary-search-tree-validation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-search-tree.practice": {
-    "animationId": "binary-search-tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-search-tree.interview-questions": {
-    "animationId": "binary-search-tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "binary-search-tree.revision-summary": {
-    "animationId": "binary-search-tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.introduction": {
-    "animationId": "avl-tree-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.balance-factor": {
-    "animationId": "avl-tree-balance-factor",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.rotations": {
-    "animationId": "avl-tree-rotations",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.ll-rr-cases": {
-    "animationId": "avl-tree-ll-rr-cases",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.lr-rl-cases": {
-    "animationId": "avl-tree-lr-rl-cases",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.insertion": {
-    "animationId": "avl-tree-insertion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.deletion": {
-    "animationId": "avl-tree-deletion",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.practice": {
-    "animationId": "avl-tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.interview-questions": {
-    "animationId": "avl-tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "avl-tree.revision-summary": {
-    "animationId": "avl-tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "heap.introduction": {
-    "animationId": "heap-introduction",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -1189,31 +544,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "heap.practice": {
-    "animationId": "heap-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "heap.interview-questions": {
-    "animationId": "heap-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "heap.revision-summary": {
-    "animationId": "heap-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.introduction": {
-    "animationId": "trie-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.node-structure": {
-    "animationId": "trie-node-structure",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "trie.insert": {
     "animationId": "trie-insert",
     "component": "AnimationPlayer",
@@ -1229,38 +559,8 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "trie.delete-word": {
-    "animationId": "trie-delete-word",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "trie.autocomplete": {
     "animationId": "trie-autocomplete",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.word-break": {
-    "animationId": "trie-word-break",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.practice": {
-    "animationId": "trie-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.interview-questions": {
-    "animationId": "trie-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "trie.revision-summary": {
-    "animationId": "trie-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "graph.introduction": {
-    "animationId": "graph-introduction",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -1289,83 +589,53 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "graph.topological-sort": {
-    "animationId": "graph-topological-sort",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "graph.shortest-path-unweighted": {
     "animationId": "graph-shortest-path-unweighted",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "graph.practice": {
-    "animationId": "graph-practice",
+  "graph.topological-sort": {
+    "animationId": "graph-topological-sort",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "graph.interview-questions": {
-    "animationId": "graph-interview-questions",
+  "disjoint-set-union.find": {
+    "animationId": "disjoint-set-union-find",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "graph.revision-summary": {
-    "animationId": "graph-revision-summary",
+  "disjoint-set-union.union": {
+    "animationId": "disjoint-set-union-union",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.introduction": {
-    "animationId": "greedy-introduction",
+  "disjoint-set-union.path-compression": {
+    "animationId": "disjoint-set-union-path-compression",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.greedy-choice-property": {
-    "animationId": "greedy-greedy-choice-property",
+  "disjoint-set-union.union-by-rank": {
+    "animationId": "disjoint-set-union-union-by-rank",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.activity-selection": {
-    "animationId": "greedy-activity-selection",
+  "disjoint-set-union.kruskal-algorithm": {
+    "animationId": "disjoint-set-union-kruskal-algorithm",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.fractional-knapsack": {
-    "animationId": "greedy-fractional-knapsack",
+  "advanced-graph-algorithms.dijkstra": {
+    "animationId": "advanced-graph-algorithms-dijkstra",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.interval-scheduling": {
-    "animationId": "greedy-interval-scheduling",
+  "advanced-graph-algorithms.bellman-ford": {
+    "animationId": "advanced-graph-algorithms-bellman-ford",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "greedy.huffman-coding": {
-    "animationId": "greedy-huffman-coding",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "greedy.proof-strategy": {
-    "animationId": "greedy-proof-strategy",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "greedy.practice": {
-    "animationId": "greedy-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "greedy.interview-questions": {
-    "animationId": "greedy-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "greedy.revision-summary": {
-    "animationId": "greedy-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "dynamic-programming.introduction": {
-    "animationId": "dynamic-programming-introduction",
+  "advanced-graph-algorithms.minimum-spanning-tree": {
+    "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
     "component": "AnimationPlayer",
     "status": "implemented"
   },
@@ -1404,481 +674,6 @@
     "component": "AnimationPlayer",
     "status": "implemented"
   },
-  "dynamic-programming.practice": {
-    "animationId": "dynamic-programming-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "dynamic-programming.interview-questions": {
-    "animationId": "dynamic-programming-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "dynamic-programming.revision-summary": {
-    "animationId": "dynamic-programming-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.introduction": {
-    "animationId": "bit-manipulation-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.binary-representation": {
-    "animationId": "bit-manipulation-binary-representation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.and-or-xor": {
-    "animationId": "bit-manipulation-and-or-xor",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.shifts": {
-    "animationId": "bit-manipulation-shifts",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.set-clear-toggle-bit": {
-    "animationId": "bit-manipulation-set-clear-toggle-bit",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.check-power-of-two": {
-    "animationId": "bit-manipulation-check-power-of-two",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.bitmasking": {
-    "animationId": "bit-manipulation-bitmasking",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.practice": {
-    "animationId": "bit-manipulation-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.interview-questions": {
-    "animationId": "bit-manipulation-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "bit-manipulation.revision-summary": {
-    "animationId": "bit-manipulation-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.introduction": {
-    "animationId": "segment-tree-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.range-query-model": {
-    "animationId": "segment-tree-range-query-model",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.build": {
-    "animationId": "segment-tree-build",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.range-query": {
-    "animationId": "segment-tree-range-query",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.point-update": {
-    "animationId": "segment-tree-point-update",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.lazy-propagation": {
-    "animationId": "segment-tree-lazy-propagation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.min-max-sum-queries": {
-    "animationId": "segment-tree-min-max-sum-queries",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.practice": {
-    "animationId": "segment-tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.interview-questions": {
-    "animationId": "segment-tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "segment-tree.revision-summary": {
-    "animationId": "segment-tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.introduction": {
-    "animationId": "fenwick-tree-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.binary-indexed-tree-model": {
-    "animationId": "fenwick-tree-binary-indexed-tree-model",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.lsb": {
-    "animationId": "fenwick-tree-lsb",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.prefix-sum-query": {
-    "animationId": "fenwick-tree-prefix-sum-query",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.point-update": {
-    "animationId": "fenwick-tree-point-update",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.range-sum-query": {
-    "animationId": "fenwick-tree-range-sum-query",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.fenwick-vs-segment-tree": {
-    "animationId": "fenwick-tree-fenwick-vs-segment-tree",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.practice": {
-    "animationId": "fenwick-tree-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.interview-questions": {
-    "animationId": "fenwick-tree-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "fenwick-tree.revision-summary": {
-    "animationId": "fenwick-tree-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.introduction": {
-    "animationId": "disjoint-set-union-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.make-set": {
-    "animationId": "disjoint-set-union-make-set",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.find": {
-    "animationId": "disjoint-set-union-find",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.union": {
-    "animationId": "disjoint-set-union-union",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.path-compression": {
-    "animationId": "disjoint-set-union-path-compression",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.union-by-rank": {
-    "animationId": "disjoint-set-union-union-by-rank",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.cycle-detection": {
-    "animationId": "disjoint-set-union-cycle-detection",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.kruskal-algorithm": {
-    "animationId": "disjoint-set-union-kruskal-algorithm",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.practice": {
-    "animationId": "disjoint-set-union-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.interview-questions": {
-    "animationId": "disjoint-set-union-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "disjoint-set-union.revision-summary": {
-    "animationId": "disjoint-set-union-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.introduction": {
-    "animationId": "mathematics-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.gcd-lcm": {
-    "animationId": "mathematics-gcd-lcm",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.modular-arithmetic": {
-    "animationId": "mathematics-modular-arithmetic",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.prime-checking": {
-    "animationId": "mathematics-prime-checking",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.sieve-of-eratosthenes": {
-    "animationId": "mathematics-sieve-of-eratosthenes",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.combinatorics": {
-    "animationId": "mathematics-combinatorics",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.fast-exponentiation": {
-    "animationId": "mathematics-fast-exponentiation",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.practice": {
-    "animationId": "mathematics-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.interview-questions": {
-    "animationId": "mathematics-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "mathematics.revision-summary": {
-    "animationId": "mathematics-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.introduction": {
-    "animationId": "number-theory-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.divisibility": {
-    "animationId": "number-theory-divisibility",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.gcd-euclid": {
-    "animationId": "number-theory-gcd-euclid",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.sieve": {
-    "animationId": "number-theory-sieve",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.prime-factorization": {
-    "animationId": "number-theory-prime-factorization",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.modular-inverse": {
-    "animationId": "number-theory-modular-inverse",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.chinese-remainder-theorem": {
-    "animationId": "number-theory-chinese-remainder-theorem",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.practice": {
-    "animationId": "number-theory-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.interview-questions": {
-    "animationId": "number-theory-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "number-theory.revision-summary": {
-    "animationId": "number-theory-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.introduction": {
-    "animationId": "competitive-programming-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.input-output": {
-    "animationId": "competitive-programming-input-output",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.constraints-analysis": {
-    "animationId": "competitive-programming-constraints-analysis",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.common-patterns": {
-    "animationId": "competitive-programming-common-patterns",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.debugging-strategy": {
-    "animationId": "competitive-programming-debugging-strategy",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.contest-template": {
-    "animationId": "competitive-programming-contest-template",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.practice-plan": {
-    "animationId": "competitive-programming-practice-plan",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.practice": {
-    "animationId": "competitive-programming-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.interview-questions": {
-    "animationId": "competitive-programming-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "competitive-programming.revision-summary": {
-    "animationId": "competitive-programming-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.introduction": {
-    "animationId": "interview-preparation-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.problem-clarification": {
-    "animationId": "interview-preparation-problem-clarification",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.brute-force-to-optimal": {
-    "animationId": "interview-preparation-brute-force-to-optimal",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.communication": {
-    "animationId": "interview-preparation-communication",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.dry-run": {
-    "animationId": "interview-preparation-dry-run",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.edge-cases": {
-    "animationId": "interview-preparation-edge-cases",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.mock-interview-flow": {
-    "animationId": "interview-preparation-mock-interview-flow",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.practice": {
-    "animationId": "interview-preparation-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.interview-questions": {
-    "animationId": "interview-preparation-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "interview-preparation.revision-summary": {
-    "animationId": "interview-preparation-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.introduction": {
-    "animationId": "advanced-graph-algorithms-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.dijkstra": {
-    "animationId": "advanced-graph-algorithms-dijkstra",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.bellman-ford": {
-    "animationId": "advanced-graph-algorithms-bellman-ford",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.floyd-warshall": {
-    "animationId": "advanced-graph-algorithms-floyd-warshall",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.minimum-spanning-tree": {
-    "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.strongly-connected-components": {
-    "animationId": "advanced-graph-algorithms-strongly-connected-components",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.bridges-and-articulation-points": {
-    "animationId": "advanced-graph-algorithms-bridges-and-articulation-points",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.practice": {
-    "animationId": "advanced-graph-algorithms-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.interview-questions": {
-    "animationId": "advanced-graph-algorithms-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-graph-algorithms.revision-summary": {
-    "animationId": "advanced-graph-algorithms-revision-summary",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.introduction": {
-    "animationId": "advanced-dynamic-programming-introduction",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
   "advanced-dynamic-programming.state-design": {
     "animationId": "advanced-dynamic-programming-state-design",
     "component": "AnimationPlayer",
@@ -1891,36 +686,6 @@
   },
   "advanced-dynamic-programming.space-optimization": {
     "animationId": "advanced-dynamic-programming-space-optimization",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.dp-on-trees": {
-    "animationId": "advanced-dynamic-programming-dp-on-trees",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.dp-on-bitmasks": {
-    "animationId": "advanced-dynamic-programming-dp-on-bitmasks",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.digit-dp": {
-    "animationId": "advanced-dynamic-programming-digit-dp",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.practice": {
-    "animationId": "advanced-dynamic-programming-practice",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.interview-questions": {
-    "animationId": "advanced-dynamic-programming-interview-questions",
-    "component": "AnimationPlayer",
-    "status": "implemented"
-  },
-  "advanced-dynamic-programming.revision-summary": {
-    "animationId": "advanced-dynamic-programming-revision-summary",
     "component": "AnimationPlayer",
     "status": "implemented"
   }

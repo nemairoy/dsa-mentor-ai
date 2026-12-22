@@ -1,8 +1,12 @@
-# Time Complexity — Logarithmic Time
+# Time complexity — Logarithmic Time
 
 ## Key idea
 
 Repeatedly dividing a positive size by two creates a logarithmic number of levels.
+
+## Reasoning
+
+Count how often a quantity can shrink by a fixed factor before it reaches one. Doubling the starting size adds only one more halving. This is why a search that safely discards half its candidates scales well.
 
 ## Worked example
 
@@ -11,11 +15,18 @@ Repeatedly dividing a positive size by two creates a logarithmic number of level
 3. Another halves four to two. <!--3d bars ~8 ~4 *2 1-->
 4. Three halvings reach one, because 2³ = 8. <!--3d bars ~8 ~4 ~2 +1-->
 
+## Second example
+
+### An odd size
+
+5. A failed binary-search comparison discards the midpoint and one side. At most four of nine values remain. <!--3d bars *9 4 2 1-->
+6. An even interval can leave unequal sides. Continue with the larger possible side to estimate the worst case. <!--3d bars 9 *4 2 1-->
+7. One final probe checks the singleton. An unsuccessful search uses at most four probes here. <!--3d bars 9 4 *2 +1-->
+
 ## Cost
 
 Θ(log n) time for repeated halving.
 
 ## Practice
 
-- Repeat the Logarithmic Time example with one changed input. Which step changes first?
-- Explain why the final state follows from the previous one.
+Compare the number of halvings needed to reduce 16 and 32 candidates to one.

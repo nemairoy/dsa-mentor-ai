@@ -1,26 +1,16 @@
 {
   "chapterId": "trie",
-  "title": "Trie",
-  "description": "Explore Node Structure, Insert, Search and more through worked examples.",
+  "title": "Prefix trees",
+  "description": "Share common prefixes while distinguishing a complete word from an unfinished path.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 0.7,
   "tags": [
     "prefix-tree",
     "strings"
   ],
   "animationNamespace": "Trie",
-  "aiContext": "Trie chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Share common prefixes while distinguishing a complete word from an unfinished path.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "trie-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "node-structure": {
-      "animationId": "trie-node-structure",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "insert": {
       "animationId": "trie-insert",
       "component": "AnimationPlayer",
@@ -36,208 +26,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "delete-word": {
-      "animationId": "trie-delete-word",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "autocomplete": {
       "animationId": "trie-autocomplete",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "word-break": {
-      "animationId": "trie-word-break",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "trie-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "trie-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "trie-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "trie.introduction",
-      "chapter": "Trie",
-      "title": "Introduction",
-      "summary": "Node Structure — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Node Structure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Introduction — Each trie edge consumes a character. A terminal flag marks a complete word.",
-      "aiSummary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
-      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "introduction",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.introduction",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(L) lookup for a word of length L with constant-time transitions",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-introduction",
-      "futureFlashcardId": "flashcards-trie-introduction",
-      "futureProjectId": "project-trie-introduction",
-      "images": [
-        "content/trie/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "node-structure": {
-      "lessonId": "trie.node-structure",
-      "chapter": "Trie",
-      "title": "Node Structure",
-      "summary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "node-structure"
-      ],
-      "learningObjectives": [
-        "Trace Node Structure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-node-structure",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Node Structure — Each trie edge consumes a character. A terminal flag marks a complete word.",
-      "aiSummary": "Each trie edge consumes a character. A terminal flag marks a complete word.",
-      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "node-structure",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.node-structure",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "node-structure"
-        ]
-      },
-      "timeComplexity": "O(L) lookup for a word of length L with constant-time transitions",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-node-structure",
-      "futureFlashcardId": "flashcards-trie-node-structure",
-      "futureProjectId": "project-trie-node-structure",
-      "images": [
-        "content/trie/images/node-structure.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Node Structure from scratch.",
-        "Dry-run Node Structure on two edge cases.",
-        "Explain Node Structure complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "insert": {
       "lessonId": "trie.insert",
-      "chapter": "Trie",
+      "chapter": "Prefix trees",
       "title": "Insert",
       "summary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "prefix-tree",
         "strings",
         "insert"
       ],
       "learningObjectives": [
-        "Trace Insert from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
+        "Insert “car”, “cart” and “cat” in order. Count the new nodes created for each word."
       ],
       "animationId": "trie-insert",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Insert — Trie insertion reuses the longest existing prefix before allocating missing nodes.",
-      "aiSummary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
-      "aiPromptContext": "Explain the worked example for Insert using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Prefix trees / Insert — Trie insertion reuses the longest existing prefix before allocating missing nodes. A trie stores one character per edge. Reuse a matching path and allocate only missing links. A terminal marker allows a complete word to end at a node that also leads to longer words.",
+      "aiSummary": "A trie stores one character per edge. Reuse a matching path and allocate only missing links. A terminal marker allows a complete word to end at a node that also leads to longer words.",
+      "aiPromptContext": "Trace both examples for Insert. Explain the change in the second case, insert a shorter word, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "insert",
-        "topic": "Trie",
+        "topic": "Prefix trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -253,14 +75,12 @@
       "timeComplexity": "O(L) time and up to O(L) new nodes",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "trie/introduction"
+        "trie/search"
       ],
       "futureQuizId": "quiz-trie-insert",
       "futureFlashcardId": "flashcards-trie-insert",
       "futureProjectId": "project-trie-insert",
-      "images": [
-        "content/trie/images/insert.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,9 +92,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Insert from scratch.",
-        "Dry-run Insert on two edge cases.",
-        "Explain Insert complexity in one minute."
+        "Insert “car”, “cart” and “cat” in order. Count the new nodes created for each word."
       ],
       "codeExamples": [
         {
@@ -286,14 +104,14 @@
     },
     "search": {
       "lessonId": "trie.search",
-      "chapter": "Trie",
+      "chapter": "Prefix trees",
       "title": "Search",
       "summary": "Exact lookup must reach a terminal node after consuming every character.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Insert"
       ],
       "tags": [
         "prefix-tree",
@@ -301,19 +119,18 @@
         "search"
       ],
       "learningObjectives": [
-        "Trace Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Exact lookup must reach a terminal node after consuming every character.",
+        "Store “stone” and “stove”. Compare exact lookups of “sto”, “stone” and “store”."
       ],
       "animationId": "trie-search",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Search — Exact lookup must reach a terminal node after consuming every character.",
-      "aiSummary": "Exact lookup must reach a terminal node after consuming every character.",
-      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Prefix trees / Search — Exact lookup must reach a terminal node after consuming every character. Exact lookup requires both a matching path and a terminal flag on the final node. Stop at the first missing edge. A successful path alone proves only that at least one word begins with those letters.",
+      "aiSummary": "Exact lookup requires both a matching path and a terminal flag on the final node. Stop at the first missing edge. A successful path alone proves only that at least one word begins with those letters.",
+      "aiPromptContext": "Trace both examples for Search. Explain the change in the second case, missing branch, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "search",
-        "topic": "Trie",
+        "topic": "Prefix trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -329,14 +146,13 @@
       "timeComplexity": "O(L) time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "trie/introduction"
+        "trie/insert",
+        "trie/starts-with"
       ],
       "futureQuizId": "quiz-trie-search",
       "futureFlashcardId": "flashcards-trie-search",
       "futureProjectId": "project-trie-search",
-      "images": [
-        "content/trie/images/search.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -348,22 +164,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Search from scratch.",
-        "Dry-run Search on two edge cases.",
-        "Explain Search complexity in one minute."
+        "Store “stone” and “stove”. Compare exact lookups of “sto”, “stone” and “store”."
       ],
       "codeExamples": []
     },
     "starts-with": {
       "lessonId": "trie.starts-with",
-      "chapter": "Trie",
-      "title": "Starts With",
+      "chapter": "Prefix trees",
+      "title": "Prefix lookup",
       "summary": "A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Search"
       ],
       "tags": [
         "prefix-tree",
@@ -371,19 +185,18 @@
         "starts-with"
       ],
       "learningObjectives": [
-        "Trace Starts With from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
+        "For “art” and “artist”, compare the prefix queries “ar”, “art” and “arts”."
       ],
       "animationId": "trie-starts-with",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Starts With — A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
-      "aiSummary": "A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node.",
-      "aiPromptContext": "Explain the worked example for Starts With using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Prefix trees / Prefix lookup — A prefix search succeeds when all prefix characters are consumed, even at a nonterminal node. Prefix lookup succeeds once every input character has followed an existing edge. Any stored word below that point is a completion, and the prefix itself can be a complete word too.",
+      "aiSummary": "Prefix lookup succeeds once every input character has followed an existing edge. Any stored word below that point is a completion, and the prefix itself can be a complete word too.",
+      "aiPromptContext": "Trace both examples for Prefix lookup. Explain the change in the second case, the whole word as prefix, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "starts-with",
-        "topic": "Trie",
+        "topic": "Prefix trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -399,14 +212,13 @@
       "timeComplexity": "O(p) time for prefix length p",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "trie/introduction"
+        "trie/search",
+        "trie/autocomplete"
       ],
       "futureQuizId": "quiz-trie-starts-with",
       "futureFlashcardId": "flashcards-trie-starts-with",
       "futureProjectId": "project-trie-starts-with",
-      "images": [
-        "content/trie/images/starts-with.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -418,92 +230,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Starts With from scratch.",
-        "Dry-run Starts With on two edge cases.",
-        "Explain Starts With complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "delete-word": {
-      "lessonId": "trie.delete-word",
-      "chapter": "Trie",
-      "title": "Delete Word",
-      "summary": "Deleting a word clears its terminal flag and removes only unused branches.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "delete-word"
-      ],
-      "learningObjectives": [
-        "Trace Delete Word from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-delete-word",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Delete Word — Deleting a word clears its terminal flag and removes only unused branches.",
-      "aiSummary": "Deleting a word clears its terminal flag and removes only unused branches.",
-      "aiPromptContext": "Explain the worked example for Delete Word using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "delete-word",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.delete-word",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "delete-word"
-        ]
-      },
-      "timeComplexity": "O(L) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-delete-word",
-      "futureFlashcardId": "flashcards-trie-delete-word",
-      "futureProjectId": "project-trie-delete-word",
-      "images": [
-        "content/trie/images/delete-word.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Delete Word from scratch.",
-        "Dry-run Delete Word on two edge cases.",
-        "Explain Delete Word complexity in one minute."
+        "For “art” and “artist”, compare the prefix queries “ar”, “art” and “arts”."
       ],
       "codeExamples": []
     },
     "autocomplete": {
       "lessonId": "trie.autocomplete",
-      "chapter": "Trie",
+      "chapter": "Prefix trees",
       "title": "Autocomplete",
       "summary": "Autocomplete follows the prefix and enumerates terminal descendants.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Prefix lookup"
       ],
       "tags": [
         "prefix-tree",
@@ -511,19 +251,18 @@
         "autocomplete"
       ],
       "learningObjectives": [
-        "Trace Autocomplete from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Autocomplete follows the prefix and enumerates terminal descendants.",
+        "For “car”, “cart”, “cat” and “dog”, list the first two alphabetical suggestions for “ca”."
       ],
       "animationId": "trie-autocomplete",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Autocomplete — Autocomplete follows the prefix and enumerates terminal descendants.",
-      "aiSummary": "Autocomplete follows the prefix and enumerates terminal descendants.",
-      "aiPromptContext": "Explain the worked example for Autocomplete using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Prefix trees / Autocomplete — Autocomplete follows the prefix and enumerates terminal descendants. First navigate to the prefix node, then visit only its descendants. Emit a result at each terminal marker. Visiting branches alphabetically gives alphabetical completions and lets you stop once a requested limit is reached.",
+      "aiSummary": "First navigate to the prefix node, then visit only its descendants. Emit a result at each terminal marker. Visiting branches alphabetically gives alphabetical completions and lets you stop once a requested limit is reached.",
+      "aiPromptContext": "Trace both examples for Autocomplete. Explain the change in the second case, a suggestion limit, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "trie",
         "lessonSlug": "autocomplete",
-        "topic": "Trie",
+        "topic": "Prefix trees",
         "contentType": "lesson",
         "phase": 4
       },
@@ -539,14 +278,12 @@
       "timeComplexity": "O(p + v) node visits for prefix length p and v visited descendants",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "trie/introduction"
+        "trie/starts-with"
       ],
       "futureQuizId": "quiz-trie-autocomplete",
       "futureFlashcardId": "flashcards-trie-autocomplete",
       "futureProjectId": "project-trie-autocomplete",
-      "images": [
-        "content/trie/images/autocomplete.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -558,297 +295,9 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Autocomplete from scratch.",
-        "Dry-run Autocomplete on two edge cases.",
-        "Explain Autocomplete complexity in one minute."
+        "For “car”, “cart”, “cat” and “dog”, list the first two alphabetical suggestions for “ca”."
       ],
       "codeExamples": []
-    },
-    "word-break": {
-      "lessonId": "trie.word-break",
-      "chapter": "Trie",
-      "title": "Word Break",
-      "summary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "word-break"
-      ],
-      "learningObjectives": [
-        "Trace Word Break from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-word-break",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Word Break — Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
-      "aiSummary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
-      "aiPromptContext": "Explain the worked example for Word Break using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "word-break",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.word-break",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "word-break"
-        ]
-      },
-      "timeComplexity": "O(nL) time with maximum word length L and O(n) extra space besides the trie",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-word-break",
-      "futureFlashcardId": "flashcards-trie-word-break",
-      "futureProjectId": "project-trie-word-break",
-      "images": [
-        "content/trie/images/word-break.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Word Break from scratch.",
-        "Dry-run Word Break on two edge cases.",
-        "Explain Word Break complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "trie.practice",
-      "chapter": "Trie",
-      "title": "Practice",
-      "summary": "Word Break — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Word Break from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Practice — Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
-      "aiSummary": "Word break marks a boundary reachable when a dictionary word starts at a reachable boundary and ends there.",
-      "aiPromptContext": "Explain the worked example for Word Break using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "practice",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.practice",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(nL) time with maximum word length L and O(n) extra space besides the trie",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-practice",
-      "futureFlashcardId": "flashcards-trie-practice",
-      "futureProjectId": "project-trie-practice",
-      "images": [
-        "content/trie/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "trie.interview-questions",
-      "chapter": "Trie",
-      "title": "Interview Questions",
-      "summary": "Autocomplete — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Autocomplete from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Interview Questions — Autocomplete follows the prefix and enumerates terminal descendants.",
-      "aiSummary": "Autocomplete follows the prefix and enumerates terminal descendants.",
-      "aiPromptContext": "Explain the worked example for Autocomplete using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "interview-questions",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.interview-questions",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(p + v) node visits for prefix length p and v visited descendants",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-interview-questions",
-      "futureFlashcardId": "flashcards-trie-interview-questions",
-      "futureProjectId": "project-trie-interview-questions",
-      "images": [
-        "content/trie/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "trie.revision-summary",
-      "chapter": "Trie",
-      "title": "Revision Summary",
-      "summary": "Insert — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "prefix-tree",
-        "strings",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Insert from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "trie-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Trie / Revision Summary — Trie insertion reuses the longest existing prefix before allocating missing nodes.",
-      "aiSummary": "Trie insertion reuses the longest existing prefix before allocating missing nodes.",
-      "aiPromptContext": "Explain the worked example for Insert using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "trie",
-        "lessonSlug": "revision-summary",
-        "topic": "Trie",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "trie.revision-summary",
-        "tags": [
-          "prefix-tree",
-          "strings",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(L) time and up to O(L) new nodes",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "trie/introduction"
-      ],
-      "futureQuizId": "quiz-trie-revision-summary",
-      "futureFlashcardId": "flashcards-trie-revision-summary",
-      "futureProjectId": "project-trie-revision-summary",
-      "images": [
-        "content/trie/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "insert.py",
-          "code": "root = {}\nfor word in (\"car\", \"cat\"):\n    node = root\n    for ch in word:\n        node = node.setdefault(ch, {})\n    node[\"$\"] = True\nprint(sorted(root[\"c\"][\"a\"]))  # ['r', 't']"
-        }
-      ]
     }
   }
 }

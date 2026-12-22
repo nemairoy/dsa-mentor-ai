@@ -1,21 +1,16 @@
 {
   "chapterId": "algorithm-analysis",
-  "title": "Algorithm Analysis",
-  "description": "Explore Input Size, Operation Counting, Best Average Worst Case and more through worked examples.",
+  "title": "Algorithm analysis",
+  "description": "Count the operations that matter and separate the best case from the worst.",
   "difficulty": "Beginner",
-  "estimatedHours": 4,
+  "estimatedHours": 0.6,
   "tags": [
     "analysis",
     "complexity"
   ],
   "animationNamespace": "AlgorithmAnalysis",
-  "aiContext": "Algorithm Analysis chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Count the operations that matter and separate the best case from the worst.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "algorithm-analysis-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "input-size": {
       "animationId": "algorithm-analysis-input-size",
       "component": "AnimationPlayer",
@@ -35,129 +30,36 @@
       "animationId": "algorithm-analysis-asymptotic-notation",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "recurrence-basics": {
-      "animationId": "algorithm-analysis-recurrence-basics",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "algorithm-analysis-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "algorithm-analysis-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "algorithm-analysis-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "algorithm-analysis.introduction",
-      "chapter": "Algorithm Analysis",
-      "title": "Introduction",
-      "summary": "Input Size — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "analysis",
-        "complexity",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Input Size from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "algorithm-analysis-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Introduction — Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
-      "aiSummary": "Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
-      "aiPromptContext": "Explain the worked example for Input Size using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "algorithm-analysis",
-        "lessonSlug": "introduction",
-        "topic": "Algorithm Analysis",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "algorithm-analysis.introduction",
-        "tags": [
-          "analysis",
-          "complexity",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time to scan n entries",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "algorithm-analysis/introduction"
-      ],
-      "futureQuizId": "quiz-algorithm-analysis-introduction",
-      "futureFlashcardId": "flashcards-algorithm-analysis-introduction",
-      "futureProjectId": "project-algorithm-analysis-introduction",
-      "images": [
-        "content/algorithm-analysis/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "input-size": {
       "lessonId": "algorithm-analysis.input-size",
-      "chapter": "Algorithm Analysis",
+      "chapter": "Algorithm analysis",
       "title": "Input Size",
       "summary": "Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "analysis",
         "complexity",
         "input-size"
       ],
       "learningObjectives": [
-        "Trace Input Size from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
+        "Compare the work to read lists of lengths 3 and 20 with the work to read just the first list."
       ],
       "animationId": "algorithm-analysis-input-size",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Input Size — Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
-      "aiSummary": "Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count.",
-      "aiPromptContext": "Explain the worked example for Input Size using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Algorithm analysis / Input Size — Input size counts the units of work an algorithm receives. The largest stored number may be unrelated to that count. Count what the algorithm actually reads. An array of fixed-width integers is usually measured in elements, a text file in characters or bytes, and a graph in vertices and edges. Using two variables can explain work that one size hides.",
+      "aiSummary": "Count what the algorithm actually reads. An array of fixed-width integers is usually measured in elements, a text file in characters or bytes, and a graph in vertices and edges. Using two variables can explain work that one size hides.",
+      "aiPromptContext": "Trace both examples for Input Size. Explain the change in the second case, count two inputs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "algorithm-analysis",
         "lessonSlug": "input-size",
-        "topic": "Algorithm Analysis",
+        "topic": "Algorithm analysis",
         "contentType": "lesson",
         "phase": 4
       },
@@ -173,14 +75,12 @@
       "timeComplexity": "O(n) time to scan n entries",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "algorithm-analysis/introduction"
+        "algorithm-analysis/operation-counting"
       ],
       "futureQuizId": "quiz-algorithm-analysis-input-size",
       "futureFlashcardId": "flashcards-algorithm-analysis-input-size",
       "futureProjectId": "project-algorithm-analysis-input-size",
-      "images": [
-        "content/algorithm-analysis/images/input-size.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -192,22 +92,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Input Size from scratch.",
-        "Dry-run Input Size on two edge cases.",
-        "Explain Input Size complexity in one minute."
+        "Compare the work to read lists of lengths 3 and 20 with the work to read just the first list."
       ],
       "codeExamples": []
     },
     "operation-counting": {
       "lessonId": "algorithm-analysis.operation-counting",
-      "chapter": "Algorithm Analysis",
+      "chapter": "Algorithm analysis",
       "title": "Operation Counting",
       "summary": "Counting one repeatable operation gives a machine-independent measure of work.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Input Size"
       ],
       "tags": [
         "analysis",
@@ -215,19 +113,18 @@
         "operation-counting"
       ],
       "learningObjectives": [
-        "Trace Operation Counting from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Counting one repeatable operation gives a machine-independent measure of work.",
+        "Count comparisons and replacements separately when finding the maximum in [8, 3, 5, 9]."
       ],
       "animationId": "algorithm-analysis-operation-counting",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Operation Counting — Counting one repeatable operation gives a machine-independent measure of work.",
-      "aiSummary": "Counting one repeatable operation gives a machine-independent measure of work.",
-      "aiPromptContext": "Explain the worked example for Operation Counting using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Algorithm analysis / Operation Counting — Counting one repeatable operation gives a machine-independent measure of work. Pick one operation, such as a comparison, and count every execution, including failed tests. Keep different types of work separate until you know how often each runs. A branch can reduce writes without reducing comparisons.",
+      "aiSummary": "Pick one operation, such as a comparison, and count every execution, including failed tests. Keep different types of work separate until you know how often each runs. A branch can reduce writes without reducing comparisons.",
+      "aiPromptContext": "Trace both examples for Operation Counting. Explain the change in the second case, count comparisons, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "algorithm-analysis",
         "lessonSlug": "operation-counting",
-        "topic": "Algorithm Analysis",
+        "topic": "Algorithm analysis",
         "contentType": "lesson",
         "phase": 4
       },
@@ -243,14 +140,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "algorithm-analysis/introduction"
+        "algorithm-analysis/input-size",
+        "algorithm-analysis/best-average-worst-case"
       ],
       "futureQuizId": "quiz-algorithm-analysis-operation-counting",
       "futureFlashcardId": "flashcards-algorithm-analysis-operation-counting",
       "futureProjectId": "project-algorithm-analysis-operation-counting",
-      "images": [
-        "content/algorithm-analysis/images/operation-counting.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -262,22 +158,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Operation Counting from scratch.",
-        "Dry-run Operation Counting on two edge cases.",
-        "Explain Operation Counting complexity in one minute."
+        "Count comparisons and replacements separately when finding the maximum in [8, 3, 5, 9]."
       ],
       "codeExamples": []
     },
     "best-average-worst-case": {
       "lessonId": "algorithm-analysis.best-average-worst-case",
-      "chapter": "Algorithm Analysis",
-      "title": "Best Average Worst Case",
+      "chapter": "Algorithm analysis",
+      "title": "Best, average and worst case",
       "summary": "Best, average and worst cases compare inputs of the same size under a chosen cost model.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Operation Counting"
       ],
       "tags": [
         "analysis",
@@ -285,19 +179,18 @@
         "best-average-worst-case"
       ],
       "learningObjectives": [
-        "Trace Best Average Worst Case from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Best, average and worst cases compare inputs of the same size under a chosen cost model.",
+        "Compute the mean number of checks when a target is equally likely to appear in any of four positions."
       ],
       "animationId": "algorithm-analysis-best-average-worst-case",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Best Average Worst Case — Best, average and worst cases compare inputs of the same size under a chosen cost model.",
-      "aiSummary": "Best, average and worst cases compare inputs of the same size under a chosen cost model.",
-      "aiPromptContext": "Explain the worked example for Best Average Worst Case using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Algorithm analysis / Best, average and worst case — Best, average and worst cases compare inputs of the same size under a chosen cost model. Fix the input size first. Then compare how different arrangements affect a single algorithm. A mean also requires a distribution of inputs, so averaging only the fastest and slowest cases can mislead.",
+      "aiSummary": "Fix the input size first. Then compare how different arrangements affect a single algorithm. A mean also requires a distribution of inputs, so averaging only the fastest and slowest cases can mislead.",
+      "aiPromptContext": "Trace both examples for Best, average and worst case. Explain the change in the second case, a missing key, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "algorithm-analysis",
         "lessonSlug": "best-average-worst-case",
-        "topic": "Algorithm Analysis",
+        "topic": "Algorithm analysis",
         "contentType": "lesson",
         "phase": 4
       },
@@ -313,14 +206,13 @@
       "timeComplexity": "O(1) best case and O(n) worst case for linear search",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "algorithm-analysis/introduction"
+        "algorithm-analysis/operation-counting",
+        "algorithm-analysis/asymptotic-notation"
       ],
       "futureQuizId": "quiz-algorithm-analysis-best-average-worst-case",
       "futureFlashcardId": "flashcards-algorithm-analysis-best-average-worst-case",
       "futureProjectId": "project-algorithm-analysis-best-average-worst-case",
-      "images": [
-        "content/algorithm-analysis/images/best-average-worst-case.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -332,22 +224,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Best Average Worst Case from scratch.",
-        "Dry-run Best Average Worst Case on two edge cases.",
-        "Explain Best Average Worst Case complexity in one minute."
+        "Compute the mean number of checks when a target is equally likely to appear in any of four positions."
       ],
       "codeExamples": []
     },
     "asymptotic-notation": {
       "lessonId": "algorithm-analysis.asymptotic-notation",
-      "chapter": "Algorithm Analysis",
-      "title": "Asymptotic Notation",
+      "chapter": "Algorithm analysis",
+      "title": "Big O, Ω and Θ",
       "summary": "Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Best, average and worst case"
       ],
       "tags": [
         "analysis",
@@ -355,19 +245,18 @@
         "asymptotic-notation"
       ],
       "learningObjectives": [
-        "Trace Asymptotic Notation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
+        "Find constants that bound 4n + 3 above and below by multiples of n for n ≥ 1."
       ],
       "animationId": "algorithm-analysis-asymptotic-notation",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Asymptotic Notation — Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
-      "aiSummary": "Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
-      "aiPromptContext": "Explain the worked example for Asymptotic Notation using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Algorithm analysis / Big O, Ω and Θ — Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class. Big O places an eventual upper bound on work. Big Ω places a lower bound. When the same growth function works on both sides, Θ describes the tight rate. None of these symbols alone decides whether the cost is best-case or worst-case.",
+      "aiSummary": "Big O places an eventual upper bound on work. Big Ω places a lower bound. When the same growth function works on both sides, Θ describes the tight rate. None of these symbols alone decides whether the cost is best-case or worst-case.",
+      "aiPromptContext": "Trace both examples for Big O, Ω and Θ. Explain the change in the second case, compare growth rates, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "algorithm-analysis",
         "lessonSlug": "asymptotic-notation",
-        "topic": "Algorithm Analysis",
+        "topic": "Algorithm analysis",
         "contentType": "lesson",
         "phase": 4
       },
@@ -383,14 +272,12 @@
       "timeComplexity": "Θ(n) growth for 3n + 2 operations",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "algorithm-analysis/introduction"
+        "algorithm-analysis/best-average-worst-case"
       ],
       "futureQuizId": "quiz-algorithm-analysis-asymptotic-notation",
       "futureFlashcardId": "flashcards-algorithm-analysis-asymptotic-notation",
       "futureProjectId": "project-algorithm-analysis-asymptotic-notation",
-      "images": [
-        "content/algorithm-analysis/images/asymptotic-notation.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -402,289 +289,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Asymptotic Notation from scratch.",
-        "Dry-run Asymptotic Notation on two edge cases.",
-        "Explain Asymptotic Notation complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "recurrence-basics": {
-      "lessonId": "algorithm-analysis.recurrence-basics",
-      "chapter": "Algorithm Analysis",
-      "title": "Recurrence Basics",
-      "summary": "A recurrence adds the cost of recursive calls to the work done within the current call.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "analysis",
-        "complexity",
-        "recurrence-basics"
-      ],
-      "learningObjectives": [
-        "Trace Recurrence Basics from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "algorithm-analysis-recurrence-basics",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Recurrence Basics — A recurrence adds the cost of recursive calls to the work done within the current call.",
-      "aiSummary": "A recurrence adds the cost of recursive calls to the work done within the current call.",
-      "aiPromptContext": "Explain the worked example for Recurrence Basics using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "algorithm-analysis",
-        "lessonSlug": "recurrence-basics",
-        "topic": "Algorithm Analysis",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "algorithm-analysis.recurrence-basics",
-        "tags": [
-          "analysis",
-          "complexity",
-          "recurrence-basics"
-        ]
-      },
-      "timeComplexity": "Θ(n log n) time for two equal recursive halves and linear merging",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "algorithm-analysis/introduction"
-      ],
-      "futureQuizId": "quiz-algorithm-analysis-recurrence-basics",
-      "futureFlashcardId": "flashcards-algorithm-analysis-recurrence-basics",
-      "futureProjectId": "project-algorithm-analysis-recurrence-basics",
-      "images": [
-        "content/algorithm-analysis/images/recurrence-basics.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Recurrence Basics from scratch.",
-        "Dry-run Recurrence Basics on two edge cases.",
-        "Explain Recurrence Basics complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "algorithm-analysis.practice",
-      "chapter": "Algorithm Analysis",
-      "title": "Practice",
-      "summary": "Recurrence Basics — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "analysis",
-        "complexity",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Recurrence Basics from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "algorithm-analysis-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Practice — A recurrence adds the cost of recursive calls to the work done within the current call.",
-      "aiSummary": "A recurrence adds the cost of recursive calls to the work done within the current call.",
-      "aiPromptContext": "Explain the worked example for Recurrence Basics using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "algorithm-analysis",
-        "lessonSlug": "practice",
-        "topic": "Algorithm Analysis",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "algorithm-analysis.practice",
-        "tags": [
-          "analysis",
-          "complexity",
-          "practice"
-        ]
-      },
-      "timeComplexity": "Θ(n log n) time for two equal recursive halves and linear merging",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "algorithm-analysis/introduction"
-      ],
-      "futureQuizId": "quiz-algorithm-analysis-practice",
-      "futureFlashcardId": "flashcards-algorithm-analysis-practice",
-      "futureProjectId": "project-algorithm-analysis-practice",
-      "images": [
-        "content/algorithm-analysis/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "algorithm-analysis.interview-questions",
-      "chapter": "Algorithm Analysis",
-      "title": "Interview Questions",
-      "summary": "Asymptotic Notation — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "analysis",
-        "complexity",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Asymptotic Notation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "algorithm-analysis-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Interview Questions — Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
-      "aiSummary": "Asymptotic notation describes how a cost grows beyond a threshold. Constants can change the measured time without changing the growth class.",
-      "aiPromptContext": "Explain the worked example for Asymptotic Notation using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "algorithm-analysis",
-        "lessonSlug": "interview-questions",
-        "topic": "Algorithm Analysis",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "algorithm-analysis.interview-questions",
-        "tags": [
-          "analysis",
-          "complexity",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "Θ(n) growth for 3n + 2 operations",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "algorithm-analysis/introduction"
-      ],
-      "futureQuizId": "quiz-algorithm-analysis-interview-questions",
-      "futureFlashcardId": "flashcards-algorithm-analysis-interview-questions",
-      "futureProjectId": "project-algorithm-analysis-interview-questions",
-      "images": [
-        "content/algorithm-analysis/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "algorithm-analysis.revision-summary",
-      "chapter": "Algorithm Analysis",
-      "title": "Revision Summary",
-      "summary": "Operation Counting — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "analysis",
-        "complexity",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Operation Counting from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "algorithm-analysis-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Algorithm Analysis / Revision Summary — Counting one repeatable operation gives a machine-independent measure of work.",
-      "aiSummary": "Counting one repeatable operation gives a machine-independent measure of work.",
-      "aiPromptContext": "Explain the worked example for Operation Counting using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "algorithm-analysis",
-        "lessonSlug": "revision-summary",
-        "topic": "Algorithm Analysis",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "algorithm-analysis.revision-summary",
-        "tags": [
-          "analysis",
-          "complexity",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "algorithm-analysis/introduction"
-      ],
-      "futureQuizId": "quiz-algorithm-analysis-revision-summary",
-      "futureFlashcardId": "flashcards-algorithm-analysis-revision-summary",
-      "futureProjectId": "project-algorithm-analysis-revision-summary",
-      "images": [
-        "content/algorithm-analysis/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
+        "Find constants that bound 4n + 3 above and below by multiples of n for n ≥ 1."
       ],
       "codeExamples": []
     }

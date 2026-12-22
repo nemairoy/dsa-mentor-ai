@@ -75,12 +75,14 @@ function dayLabel(date: Date) {
 }
 
 export class PostgresIntelligenceRepository {
-  async getSnapshot(userId: string, totalLessons: number): Promise<IntelligenceSnapshot> {
+  async getSnapshot(userId: string, lessonIds: string[]): Promise<IntelligenceSnapshot> {
     const [result, currentStreak] = await Promise.all([
       pool.query(
       `SELECT
-        (SELECT COUNT(*) FROM lesson_progress WHERE user_id = $1 AND status = 'completed') AS completed_lessons,
-        (SELECT COUNT(*) FROM lesson_progress WHERE user_id = $1) AS started_lessons,
+        (SELECT COUNT(*) FROM lesson_progress WHERE user_id = $1 AND status = 'completed'
+          AND (chapter_slug || '.' || lesson_slug) = ANY($2::text[])) AS completed_lessons,
+        (SELECT COUNT(*) FROM lesson_progress WHERE user_id = $1
+          AND (chapter_slug || '.' || lesson_slug) = ANY($2::text[])) AS started_lessons,
         (SELECT COUNT(*) FROM lesson_bookmarks WHERE user_id = $1) AS bookmarks,
         (SELECT COUNT(*) FROM lesson_notes WHERE user_id = $1 AND LENGTH(TRIM(body)) > 0) AS notes,
         (SELECT COUNT(*) FROM ai_chat_history WHERE user_id = $1) AS ai_conversations,
@@ -89,7 +91,7 @@ export class PostgresIntelligenceRepository {
         (SELECT COUNT(*) FROM practice_attempts WHERE user_id = $1) AS attempted_problems,
         (SELECT COUNT(DISTINCT DATE(last_read_at)) FROM lesson_progress WHERE user_id = $1) AS study_days,
         (SELECT COALESCE(SUM(time_spent_seconds), 0) FROM practice_attempts WHERE user_id = $1) AS practice_seconds`,
-      [userId],
+      [userId, lessonIds],
       ),
       this.getCurrentStreak(userId),
     ]);
@@ -98,7 +100,7 @@ export class PostgresIntelligenceRepository {
     return {
       completedLessons: numberValue(row.completed_lessons),
       startedLessons: numberValue(row.started_lessons),
-      totalLessons,
+      totalLessons: lessonIds.length,
       bookmarks: numberValue(row.bookmarks),
       notes: numberValue(row.notes),
       aiConversations: numberValue(row.ai_conversations),
@@ -111,13 +113,13 @@ export class PostgresIntelligenceRepository {
     };
   }
 
-  async getTopicMastery(userId: string, chapterTotals: Array<{ slug: string; title: string; total: number }>): Promise<TopicMastery[]> {
+  async getTopicMastery(userId: string, chapterTotals: Array<{ slug: string; title: string; total: number }>, lessonIds: string[]): Promise<TopicMastery[]> {
     const result = await pool.query(
       `SELECT chapter_slug, COUNT(*) FILTER (WHERE status = 'completed') AS completed
        FROM lesson_progress
-       WHERE user_id = $1
+       WHERE user_id = $1 AND (chapter_slug || '.' || lesson_slug) = ANY($2::text[])
        GROUP BY chapter_slug`,
-      [userId],
+      [userId, lessonIds],
     );
     const completedBySlug = new Map(result.rows.map((row) => [row.chapter_slug, numberValue(row.completed)]));
 

@@ -8,6 +8,10 @@ Think of lining students up by height. You are only allowed to compare two stude
 
 The important idea is the sorted boundary. After the first full pass, the largest value is fixed at the end. After the second pass, the two largest values are fixed at the end. The algorithm keeps shrinking the unsorted part until the whole list is sorted.
 
+## Reasoning
+
+During a pass, the larger neighbor moves toward the right. The end of that pass fixes the greatest active value, so later passes can stop one slot earlier. A pass with no exchanges certifies the remaining order.
+
 ## Worked example
 
 1. Start the first pass. Five exceeds one, so swap the neighbors. <!--3d bars *5 *1 4 2-->
@@ -17,6 +21,15 @@ The important idea is the sorted boundary. After the first full pass, the larges
 5. Four exceeds 2. Exchange them to finish the second pass. <!--3d bars 1 *4 *2 +5-->
 6. Compare 1 and 2 on the last pass. They need no swap. <!--3d bars *1 *2 +4 +5-->
 7. The pass made no swaps. Every neighboring pair is ordered. <!--3d bars +1 +2 +4 +5-->
+
+## Second example
+
+### An ordered input
+
+8. Begin with an already sorted array. Keep the first two values where they are. <!--3d bars *1 *2 3 4-->
+9. The second comparison also needs no exchange. One neighbor pair remains. <!--3d bars 1 *2 *3 4-->
+10. Only a complete pass establishes that every adjacent pair is in order. <!--3d bars 1 2 *3 *4-->
+11. The flag remains false. Skip every later pass and finish in linear time. <!--3d bars +1 +2 +3 +4-->
 
 ## Python example
 
@@ -65,3 +78,4 @@ The `swapped` flag is an optimization. If one full pass makes no swap, the list 
 - Implement Bubble Sort with the `swapped` optimization.
 - Change the condition to sort in descending order.
 - Explain why the last value is fixed after the first pass.
+- Sort [3, 2, 1, 4] with early stopping. Record the last index compared in each pass.

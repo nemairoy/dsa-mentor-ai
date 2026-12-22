@@ -1,33 +1,18 @@
 {
   "chapterId": "space-complexity",
-  "title": "Space Complexity",
-  "description": "Explore Auxiliary Space, Input Space, Recursion Stack and more through worked examples.",
+  "title": "Space complexity",
+  "description": "Track temporary memory, call frames and the cost of storing results for reuse.",
   "difficulty": "Beginner",
-  "estimatedHours": 4,
+  "estimatedHours": 0.6,
   "tags": [
     "complexity",
     "memory"
   ],
   "animationNamespace": "SpaceComplexity",
-  "aiContext": "Space Complexity chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Track temporary memory, call frames and the cost of storing results for reuse.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "space-complexity-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "auxiliary-space": {
       "animationId": "space-complexity-auxiliary-space",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "input-space": {
-      "animationId": "space-complexity-input-space",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "recursion-stack": {
-      "animationId": "space-complexity-recursion-stack",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
@@ -36,128 +21,45 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
+    "recursion-stack": {
+      "animationId": "space-complexity-recursion-stack",
+      "component": "AnimationPlayer",
+      "status": "implemented"
+    },
     "space-time-tradeoff": {
       "animationId": "space-complexity-space-time-tradeoff",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "space-complexity-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "space-complexity-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "space-complexity-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "space-complexity.introduction",
-      "chapter": "Space Complexity",
-      "title": "Introduction",
-      "summary": "Auxiliary Space — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Auxiliary Space from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Introduction — Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
-      "aiSummary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
-      "aiPromptContext": "Explain the worked example for Auxiliary Space using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "introduction",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.introduction",
-        "tags": [
-          "complexity",
-          "memory",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) auxiliary space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-introduction",
-      "futureFlashcardId": "flashcards-space-complexity-introduction",
-      "futureProjectId": "project-space-complexity-introduction",
-      "images": [
-        "content/space-complexity/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "auxiliary-space": {
       "lessonId": "space-complexity.auxiliary-space",
-      "chapter": "Space Complexity",
+      "chapter": "Space complexity",
       "title": "Auxiliary Space",
       "summary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "complexity",
         "memory",
         "auxiliary-space"
       ],
       "learningObjectives": [
-        "Trace Auxiliary Space from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
+        "Compare the working space of summing values with storing every intermediate total."
       ],
       "animationId": "space-complexity-auxiliary-space",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Auxiliary Space — Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
-      "aiSummary": "Auxiliary space counts working memory beyond the supplied input and any separately counted output.",
-      "aiPromptContext": "Explain the worked example for Auxiliary Space using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Space complexity / Auxiliary Space — Auxiliary space counts working memory beyond the supplied input and any separately counted output. List the storage that exists at the same moment. A counter reused by a loop occupies one slot across all iterations. A list of saved partial answers grows with the number of entries it keeps.",
+      "aiSummary": "List the storage that exists at the same moment. A counter reused by a loop occupies one slot across all iterations. A list of saved partial answers grows with the number of entries it keeps.",
+      "aiPromptContext": "Trace both examples for Auxiliary Space. Explain the change in the second case, output versus scratch, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "auxiliary-space",
-        "topic": "Space Complexity",
+        "topic": "Space complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -173,14 +75,12 @@
       "timeComplexity": "O(1) auxiliary space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "space-complexity/introduction"
+        "space-complexity/in-place-algorithms"
       ],
       "futureQuizId": "quiz-space-complexity-auxiliary-space",
       "futureFlashcardId": "flashcards-space-complexity-auxiliary-space",
       "futureProjectId": "project-space-complexity-auxiliary-space",
-      "images": [
-        "content/space-complexity/images/auxiliary-space.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -192,162 +92,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Auxiliary Space from scratch.",
-        "Dry-run Auxiliary Space on two edge cases.",
-        "Explain Auxiliary Space complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "input-space": {
-      "lessonId": "space-complexity.input-space",
-      "chapter": "Space Complexity",
-      "title": "Input Space",
-      "summary": "Input storage is the memory already occupied by the values the algorithm receives.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "input-space"
-      ],
-      "learningObjectives": [
-        "Trace Input Space from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-input-space",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Input Space — Input storage is the memory already occupied by the values the algorithm receives.",
-      "aiSummary": "Input storage is the memory already occupied by the values the algorithm receives.",
-      "aiPromptContext": "Explain the worked example for Input Space using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "input-space",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.input-space",
-        "tags": [
-          "complexity",
-          "memory",
-          "input-space"
-        ]
-      },
-      "timeComplexity": "Θ(n) input space and O(1) additional space for a scan",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-input-space",
-      "futureFlashcardId": "flashcards-space-complexity-input-space",
-      "futureProjectId": "project-space-complexity-input-space",
-      "images": [
-        "content/space-complexity/images/input-space.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Input Space from scratch.",
-        "Dry-run Input Space on two edge cases.",
-        "Explain Input Space complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "recursion-stack": {
-      "lessonId": "space-complexity.recursion-stack",
-      "chapter": "Space Complexity",
-      "title": "Recursion Stack",
-      "summary": "Count simultaneous unfinished calls to measure recursion memory.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "recursion-stack"
-      ],
-      "learningObjectives": [
-        "Trace Recursion Stack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-recursion-stack",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Recursion Stack — Count simultaneous unfinished calls to measure recursion memory.",
-      "aiSummary": "Count simultaneous unfinished calls to measure recursion memory.",
-      "aiPromptContext": "Explain the worked example for Recursion Stack using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "recursion-stack",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.recursion-stack",
-        "tags": [
-          "complexity",
-          "memory",
-          "recursion-stack"
-        ]
-      },
-      "timeComplexity": "O(n) stack space for linear recursion",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-recursion-stack",
-      "futureFlashcardId": "flashcards-space-complexity-recursion-stack",
-      "futureProjectId": "project-space-complexity-recursion-stack",
-      "images": [
-        "content/space-complexity/images/recursion-stack.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Recursion Stack from scratch.",
-        "Dry-run Recursion Stack on two edge cases.",
-        "Explain Recursion Stack complexity in one minute."
+        "Compare the working space of summing values with storing every intermediate total."
       ],
       "codeExamples": []
     },
     "in-place-algorithms": {
       "lessonId": "space-complexity.in-place-algorithms",
-      "chapter": "Space Complexity",
-      "title": "In Place Algorithms",
+      "chapter": "Space complexity",
+      "title": "In-place algorithms",
       "summary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Auxiliary Space"
       ],
       "tags": [
         "complexity",
@@ -355,19 +113,18 @@
         "in-place-algorithms"
       ],
       "learningObjectives": [
-        "Trace In Place Algorithms from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
+        "Trace the reversal of [2, 6, 9] and mark the positions that never move."
       ],
       "animationId": "space-complexity-in-place-algorithms",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / In Place Algorithms — An in-place reversal reuses the input buffer and a constant number of temporary variables.",
-      "aiSummary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
-      "aiPromptContext": "Explain the worked example for In Place Algorithms using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Space complexity / In-place algorithms — An in-place reversal reuses the input buffer and a constant number of temporary variables. For an in-place reversal, every position outside the moving endpoints already holds its final value. Each swap fixes two more positions. Keeping the endpoints and a temporary value avoids allocating a second sequence.",
+      "aiSummary": "For an in-place reversal, every position outside the moving endpoints already holds its final value. Each swap fixes two more positions. Keeping the endpoints and a temporary value avoids allocating a second sequence.",
+      "aiPromptContext": "Trace both examples for In-place algorithms. Explain the change in the second case, odd-length reversal, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "in-place-algorithms",
-        "topic": "Space Complexity",
+        "topic": "Space complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -383,14 +140,13 @@
       "timeComplexity": "O(n) time and O(1) auxiliary space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "space-complexity/introduction"
+        "space-complexity/auxiliary-space",
+        "space-complexity/recursion-stack"
       ],
       "futureQuizId": "quiz-space-complexity-in-place-algorithms",
       "futureFlashcardId": "flashcards-space-complexity-in-place-algorithms",
       "futureProjectId": "project-space-complexity-in-place-algorithms",
-      "images": [
-        "content/space-complexity/images/in-place-algorithms.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -402,22 +158,86 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement In Place Algorithms from scratch.",
-        "Dry-run In Place Algorithms on two edge cases.",
-        "Explain In Place Algorithms complexity in one minute."
+        "Trace the reversal of [2, 6, 9] and mark the positions that never move."
+      ],
+      "codeExamples": []
+    },
+    "recursion-stack": {
+      "lessonId": "space-complexity.recursion-stack",
+      "chapter": "Space complexity",
+      "title": "Recursion Stack",
+      "summary": "Count simultaneous unfinished calls to measure recursion memory.",
+      "difficulty": "Beginner",
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
+      "prerequisites": [
+        "In Place Algorithms"
+      ],
+      "tags": [
+        "complexity",
+        "memory",
+        "recursion-stack"
+      ],
+      "learningObjectives": [
+        "Count simultaneous unfinished calls to measure recursion memory.",
+        "Compare peak call counts for decrementing from 8 to 1 and halving from 8 to 1."
+      ],
+      "animationId": "space-complexity-recursion-stack",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Space complexity / Recursion Stack — Count simultaneous unfinished calls to measure recursion memory. Each unfinished call keeps its arguments and return point alive. Count the deepest active chain, including its base call. Separate branches can reuse space once the previous branch returns.",
+      "aiSummary": "Each unfinished call keeps its arguments and return point alive. Count the deepest active chain, including its base call. Separate branches can reuse space once the previous branch returns.",
+      "aiPromptContext": "Trace both examples for Recursion Stack. Explain the change in the second case, a halving recursion, and ask for a prediction.",
+      "ragMetadata": {
+        "chapterSlug": "space-complexity",
+        "lessonSlug": "recursion-stack",
+        "topic": "Space complexity",
+        "contentType": "lesson",
+        "phase": 4
+      },
+      "embeddingMetadata": {
+        "namespace": "dsa-knowledge-base",
+        "documentId": "space-complexity.recursion-stack",
+        "tags": [
+          "complexity",
+          "memory",
+          "recursion-stack"
+        ]
+      },
+      "timeComplexity": "O(n) stack space for linear recursion",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
+      "relatedLessons": [
+        "space-complexity/in-place-algorithms",
+        "space-complexity/space-time-tradeoff"
+      ],
+      "futureQuizId": "quiz-space-complexity-recursion-stack",
+      "futureFlashcardId": "flashcards-space-complexity-recursion-stack",
+      "futureProjectId": "project-space-complexity-recursion-stack",
+      "images": [],
+      "commonMistakes": [
+        "Skipping edge cases before coding.",
+        "Mixing up indexes, boundaries, or state updates.",
+        "Stating complexity without identifying the dominant operation."
+      ],
+      "interviewTips": [
+        "State the invariant before coding.",
+        "Dry-run on a small input.",
+        "Discuss tradeoffs and when this part should be used."
+      ],
+      "practiceProblems": [
+        "Compare peak call counts for decrementing from 8 to 1 and halving from 8 to 1."
       ],
       "codeExamples": []
     },
     "space-time-tradeoff": {
       "lessonId": "space-complexity.space-time-tradeoff",
-      "chapter": "Space Complexity",
+      "chapter": "Space complexity",
       "title": "Space Time Tradeoff",
       "summary": "A lookup table saves repeated search work by spending memory once.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Recursion Stack"
       ],
       "tags": [
         "complexity",
@@ -425,19 +245,18 @@
         "space-time-tradeoff"
       ],
       "learningObjectives": [
-        "Trace Space Time Tradeoff from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A lookup table saves repeated search work by spending memory once.",
+        "For 100 membership queries, compare repeated scans with building one set."
       ],
       "animationId": "space-complexity-space-time-tradeoff",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Space Time Tradeoff — A lookup table saves repeated search work by spending memory once.",
-      "aiSummary": "A lookup table saves repeated search work by spending memory once.",
-      "aiPromptContext": "Explain the worked example for Space Time Tradeoff using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Space complexity / Space Time Tradeoff — A lookup table saves repeated search work by spending memory once. Separate one-time setup from the price of each query. A table pays off when enough queries reuse the stored information. If input changes often, include the price of updating that information as well.",
+      "aiSummary": "Separate one-time setup from the price of each query. A table pays off when enough queries reuse the stored information. If input changes often, include the price of updating that information as well.",
+      "aiPromptContext": "Trace both examples for Space Time Tradeoff. Explain the change in the second case, repeated queries, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "space-complexity",
         "lessonSlug": "space-time-tradeoff",
-        "topic": "Space Complexity",
+        "topic": "Space complexity",
         "contentType": "lesson",
         "phase": 4
       },
@@ -453,14 +272,12 @@
       "timeComplexity": "O(n) extra space for O(1) expected membership checks",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "space-complexity/introduction"
+        "space-complexity/recursion-stack"
       ],
       "futureQuizId": "quiz-space-complexity-space-time-tradeoff",
       "futureFlashcardId": "flashcards-space-complexity-space-time-tradeoff",
       "futureProjectId": "project-space-complexity-space-time-tradeoff",
-      "images": [
-        "content/space-complexity/images/space-time-tradeoff.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -472,219 +289,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Space Time Tradeoff from scratch.",
-        "Dry-run Space Time Tradeoff on two edge cases.",
-        "Explain Space Time Tradeoff complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "space-complexity.practice",
-      "chapter": "Space Complexity",
-      "title": "Practice",
-      "summary": "Space Time Tradeoff — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Space Time Tradeoff from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Practice — A lookup table saves repeated search work by spending memory once.",
-      "aiSummary": "A lookup table saves repeated search work by spending memory once.",
-      "aiPromptContext": "Explain the worked example for Space Time Tradeoff using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "practice",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.practice",
-        "tags": [
-          "complexity",
-          "memory",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) extra space for O(1) expected membership checks",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-practice",
-      "futureFlashcardId": "flashcards-space-complexity-practice",
-      "futureProjectId": "project-space-complexity-practice",
-      "images": [
-        "content/space-complexity/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "space-complexity.interview-questions",
-      "chapter": "Space Complexity",
-      "title": "Interview Questions",
-      "summary": "In Place Algorithms — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace In Place Algorithms from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Interview Questions — An in-place reversal reuses the input buffer and a constant number of temporary variables.",
-      "aiSummary": "An in-place reversal reuses the input buffer and a constant number of temporary variables.",
-      "aiPromptContext": "Explain the worked example for In Place Algorithms using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "interview-questions",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.interview-questions",
-        "tags": [
-          "complexity",
-          "memory",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) auxiliary space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-interview-questions",
-      "futureFlashcardId": "flashcards-space-complexity-interview-questions",
-      "futureProjectId": "project-space-complexity-interview-questions",
-      "images": [
-        "content/space-complexity/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "space-complexity.revision-summary",
-      "chapter": "Space Complexity",
-      "title": "Revision Summary",
-      "summary": "Input Space — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "complexity",
-        "memory",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Input Space from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "space-complexity-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Space Complexity / Revision Summary — Input storage is the memory already occupied by the values the algorithm receives.",
-      "aiSummary": "Input storage is the memory already occupied by the values the algorithm receives.",
-      "aiPromptContext": "Explain the worked example for Input Space using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "space-complexity",
-        "lessonSlug": "revision-summary",
-        "topic": "Space Complexity",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "space-complexity.revision-summary",
-        "tags": [
-          "complexity",
-          "memory",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "Θ(n) input space and O(1) additional space for a scan",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "space-complexity/introduction"
-      ],
-      "futureQuizId": "quiz-space-complexity-revision-summary",
-      "futureFlashcardId": "flashcards-space-complexity-revision-summary",
-      "futureProjectId": "project-space-complexity-revision-summary",
-      "images": [
-        "content/space-complexity/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
+        "For 100 membership queries, compare repeated scans with building one set."
       ],
       "codeExamples": []
     }

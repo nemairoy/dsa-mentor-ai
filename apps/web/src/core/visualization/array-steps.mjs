@@ -4,7 +4,13 @@ const idle = () => "idle";
 
 export function arraySteps(id, a, target, end, record) {
   const n = a.length;
-  if (id === "arrays.traversal") {
+  if (id === "arrays.indexing") {
+    record(a, idle, "Check the index", "An index counts positions from zero. The last legal index is one less than the length.", "length = " + n);
+    record(a, (i) => i === target ? "focus" : "idle", "Locate the slot",
+      "The index is inside the valid range. Jump directly to this position without scanning earlier items.", "0 ≤ " + target + " < " + n);
+    record(a, (i) => i === target ? "done" : "muted", "Read the value",
+      "Index " + target + " holds " + a[target] + ". Reading any valid slot costs one direct access.", "return " + a[target]);
+  } else if (id === "arrays.traversal") {
     let sum = 0;
     for (const [i, v] of a.entries()) {
       record(a, (j) => j < i ? "done" : j === i ? "focus" : "idle", `Read index ${i}`,
@@ -62,7 +68,7 @@ export function arraySteps(id, a, target, end, record) {
       else r--;
     }
     record(a, () => "muted", "No pair", "Only one position remains. Using it twice would break the distinct-index rule.", "return None");
-  } else if (id === "searching.linear-search" || id === "arrays.search") {
+  } else if (id === "searching.linear-search") {
     for (const [i, v] of a.entries()) {
       record(a, (j) => j < i ? "muted" : j === i ? "focus" : "idle", `Inspect index ${i}`,
         v === target ? "This value equals the target. All earlier positions have been ruled out." :

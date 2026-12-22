@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import { ChapterOverview } from "@/components/learn/chapter-overview";
+import { notFound } from "next/navigation";
 
 import { contentService } from "@/core/content/content-container";
 
@@ -20,11 +21,5 @@ export default async function ModulePage({ params }: ModulePageProps) {
     notFound();
   }
 
-  const introduction = chapter.lessons.find((lesson) => lesson.slug === "introduction") ?? chapter.lessons[0];
-
-  if (!introduction) {
-    notFound();
-  }
-
-  redirect(introduction.href);
+  return <ChapterOverview chapter={chapter} member />;
 }

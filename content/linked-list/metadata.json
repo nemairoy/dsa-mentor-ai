@@ -1,21 +1,16 @@
 {
   "chapterId": "linked-list",
-  "title": "Linked List",
-  "description": "Explore Node Structure, Traversal, Insertion and more through worked examples.",
+  "title": "Linked lists",
+  "description": "Follow references, rewire links and find the middle or a cycle with two pointers.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 1.2,
   "tags": [
     "nodes",
     "pointers"
   ],
   "animationNamespace": "LinkedList",
-  "aiContext": "Linked List chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Follow references, rewire links and find the middle or a cycle with two pointers.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "linked-list-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "node-structure": {
       "animationId": "linked-list-node-structure",
       "component": "AnimationPlayer",
@@ -36,11 +31,6 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "search": {
-      "animationId": "linked-list-search",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "reverse-list": {
       "animationId": "linked-list-reverse-list",
       "component": "AnimationPlayer",
@@ -55,124 +45,36 @@
       "animationId": "linked-list-cycle-detection",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "linked-list-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "linked-list-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "linked-list-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "linked-list.introduction",
-      "chapter": "Linked List",
-      "title": "Introduction",
-      "summary": "Node Structure — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "nodes",
-        "pointers",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Node Structure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "linked-list-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Introduction — A singly linked node holds a value and a reference to its successor.",
-      "aiSummary": "A singly linked node holds a value and a reference to its successor.",
-      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "linked-list",
-        "lessonSlug": "introduction",
-        "topic": "Linked List",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "linked-list.introduction",
-        "tags": [
-          "nodes",
-          "pointers",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) per link access",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "linked-list/introduction"
-      ],
-      "futureQuizId": "quiz-linked-list-introduction",
-      "futureFlashcardId": "flashcards-linked-list-introduction",
-      "futureProjectId": "project-linked-list-introduction",
-      "images": [
-        "content/linked-list/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "node-structure": {
       "lessonId": "linked-list.node-structure",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Node Structure",
       "summary": "A singly linked node holds a value and a reference to its successor.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "nodes",
         "pointers",
         "node-structure"
       ],
       "learningObjectives": [
-        "Trace Node Structure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A singly linked node holds a value and a reference to its successor.",
+        "Draw two nodes that both store 4 and link them to a final node containing 9. Label the references."
       ],
       "animationId": "linked-list-node-structure",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Node Structure — A singly linked node holds a value and a reference to its successor.",
-      "aiSummary": "A singly linked node holds a value and a reference to its successor.",
-      "aiPromptContext": "Explain the worked example for Node Structure using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Node Structure — A singly linked node holds a value and a reference to its successor. Each node owns a value and a reference to its successor. Distinct nodes can store the same value. A chain ends when a link is null, so adjacent nodes can live at unrelated memory addresses.",
+      "aiSummary": "Each node owns a value and a reference to its successor. Distinct nodes can store the same value. A chain ends when a link is null, so adjacent nodes can live at unrelated memory addresses.",
+      "aiPromptContext": "Trace both examples for Node Structure. Explain the change in the second case, two equal nodes, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "node-structure",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -188,14 +90,12 @@
       "timeComplexity": "O(1) per link access",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/traversal"
       ],
       "futureQuizId": "quiz-linked-list-node-structure",
       "futureFlashcardId": "flashcards-linked-list-node-structure",
       "futureProjectId": "project-linked-list-node-structure",
-      "images": [
-        "content/linked-list/images/node-structure.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -207,22 +107,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Node Structure from scratch.",
-        "Dry-run Node Structure on two edge cases.",
-        "Explain Node Structure complexity in one minute."
+        "Draw two nodes that both store 4 and link them to a final node containing 9. Label the references."
       ],
       "codeExamples": []
     },
     "traversal": {
       "lessonId": "linked-list.traversal",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Traversal",
       "summary": "Traversal follows one next pointer at a time until it reaches null.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Node Structure"
       ],
       "tags": [
         "nodes",
@@ -230,19 +128,18 @@
         "traversal"
       ],
       "learningObjectives": [
-        "Trace Traversal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Traversal follows one next pointer at a time until it reaches null.",
+        "List the visits for an empty list, a singleton and the chain 8 → 2 → 8."
       ],
       "animationId": "linked-list-traversal",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Traversal — Traversal follows one next pointer at a time until it reaches null.",
-      "aiSummary": "Traversal follows one next pointer at a time until it reaches null.",
-      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Traversal — Traversal follows one next pointer at a time until it reaches null. Traversal starts from the head and processes the current node before following its link. Test whether the current node exists at the top of the loop. Testing the next link instead can omit the tail.",
+      "aiSummary": "Traversal starts from the head and processes the current node before following its link. Test whether the current node exists at the top of the loop. Testing the next link instead can omit the tail.",
+      "aiPromptContext": "Trace both examples for Traversal. Explain the change in the second case, a single node, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "traversal",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -258,14 +155,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/node-structure",
+        "linked-list/insertion"
       ],
       "futureQuizId": "quiz-linked-list-traversal",
       "futureFlashcardId": "flashcards-linked-list-traversal",
       "futureProjectId": "project-linked-list-traversal",
-      "images": [
-        "content/linked-list/images/traversal.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -277,9 +173,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Traversal from scratch.",
-        "Dry-run Traversal on two edge cases.",
-        "Explain Traversal complexity in one minute."
+        "List the visits for an empty list, a singleton and the chain 8 → 2 → 8."
       ],
       "codeExamples": [
         {
@@ -291,14 +185,14 @@
     },
     "insertion": {
       "lessonId": "linked-list.insertion",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Insertion",
       "summary": "Inserting a node requires preserving the old successor before changing the predecessor.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Traversal"
       ],
       "tags": [
         "nodes",
@@ -306,19 +200,18 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Trace Insertion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Inserting a node requires preserving the old successor before changing the predecessor.",
+        "Insert X after B in A → B → C. Draw the chain after each pointer assignment."
       ],
       "animationId": "linked-list-insertion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Insertion — Inserting a node requires preserving the old successor before changing the predecessor.",
-      "aiSummary": "Inserting a node requires preserving the old successor before changing the predecessor.",
-      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Insertion — Inserting a node requires preserving the old successor before changing the predecessor. Save the successor first. Point the new node to that successor, then change the predecessor to point at the new node. Once the predecessor is known, insertion changes a fixed number of links.",
+      "aiSummary": "Save the successor first. Point the new node to that successor, then change the predecessor to point at the new node. Once the predecessor is known, insertion changes a fixed number of links.",
+      "aiPromptContext": "Trace both examples for Insertion. Explain the change in the second case, insert at the head, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "insertion",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -334,14 +227,13 @@
       "timeComplexity": "O(1) time after locating the predecessor",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/traversal",
+        "linked-list/deletion"
       ],
       "futureQuizId": "quiz-linked-list-insertion",
       "futureFlashcardId": "flashcards-linked-list-insertion",
       "futureProjectId": "project-linked-list-insertion",
-      "images": [
-        "content/linked-list/images/insertion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -353,22 +245,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Insertion from scratch.",
-        "Dry-run Insertion on two edge cases.",
-        "Explain Insertion complexity in one minute."
+        "Insert X after B in A → B → C. Draw the chain after each pointer assignment."
       ],
       "codeExamples": []
     },
     "deletion": {
       "lessonId": "linked-list.deletion",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Deletion",
       "summary": "Remove a node by linking its predecessor directly to its successor.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Insertion"
       ],
       "tags": [
         "nodes",
@@ -376,19 +266,18 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Trace Deletion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Remove a node by linking its predecessor directly to its successor.",
+        "Remove the first and then the last node of A → B → C. Which references change?"
       ],
       "animationId": "linked-list-deletion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Deletion — Remove a node by linking its predecessor directly to its successor.",
-      "aiSummary": "Remove a node by linking its predecessor directly to its successor.",
-      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Deletion — Remove a node by linking its predecessor directly to its successor. A deletion preserves reachability by linking the predecessor to the removed node’s successor. Removing the head changes the external head reference instead. Removing the tail sets the previous link to null.",
+      "aiSummary": "A deletion preserves reachability by linking the predecessor to the removed node’s successor. Removing the head changes the external head reference instead. Removing the tail sets the previous link to null.",
+      "aiPromptContext": "Trace both examples for Deletion. Explain the change in the second case, remove the head, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "deletion",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -404,14 +293,13 @@
       "timeComplexity": "O(1) time given the preceding node",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/insertion",
+        "linked-list/reverse-list"
       ],
       "futureQuizId": "quiz-linked-list-deletion",
       "futureFlashcardId": "flashcards-linked-list-deletion",
       "futureProjectId": "project-linked-list-deletion",
-      "images": [
-        "content/linked-list/images/deletion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -423,92 +311,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Deletion from scratch.",
-        "Dry-run Deletion on two edge cases.",
-        "Explain Deletion complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "search": {
-      "lessonId": "linked-list.search",
-      "chapter": "Linked List",
-      "title": "Search",
-      "summary": "Linked-list search compares the current node before advancing the pointer.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "nodes",
-        "pointers",
-        "search"
-      ],
-      "learningObjectives": [
-        "Trace Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "linked-list-search",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Search — Linked-list search compares the current node before advancing the pointer.",
-      "aiSummary": "Linked-list search compares the current node before advancing the pointer.",
-      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "linked-list",
-        "lessonSlug": "search",
-        "topic": "Linked List",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "linked-list.search",
-        "tags": [
-          "nodes",
-          "pointers",
-          "search"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "linked-list/introduction"
-      ],
-      "futureQuizId": "quiz-linked-list-search",
-      "futureFlashcardId": "flashcards-linked-list-search",
-      "futureProjectId": "project-linked-list-search",
-      "images": [
-        "content/linked-list/images/search.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Search from scratch.",
-        "Dry-run Search on two edge cases.",
-        "Explain Search complexity in one minute."
+        "Remove the first and then the last node of A → B → C. Which references change?"
       ],
       "codeExamples": []
     },
     "reverse-list": {
       "lessonId": "linked-list.reverse-list",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Reverse List",
       "summary": "Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Deletion"
       ],
       "tags": [
         "nodes",
@@ -516,19 +332,18 @@
         "reverse-list"
       ],
       "learningObjectives": [
-        "Trace Reverse List from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
+        "Reverse A → B → C. Write the values of previous, current and next immediately before each link change."
       ],
       "animationId": "linked-list-reverse-list",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Reverse List — Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
-      "aiSummary": "Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head.",
-      "aiPromptContext": "Explain the worked example for Reverse List using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Reverse List — Reverse one link at a time after saving the unread suffix. The previous pointer becomes the new head. The previous pointer leads to the reversed prefix while current leads to the untouched suffix. Save the next node before reversing the current link. Moving both pointers forward grows the prefix by one without losing the remaining nodes.",
+      "aiSummary": "The previous pointer leads to the reversed prefix while current leads to the untouched suffix. Save the next node before reversing the current link. Moving both pointers forward grows the prefix by one without losing the remaining nodes.",
+      "aiPromptContext": "Trace both examples for Reverse List. Explain the change in the second case, reverse a short list, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "reverse-list",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -544,14 +359,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/deletion",
+        "linked-list/slow-fast-pointer"
       ],
       "futureQuizId": "quiz-linked-list-reverse-list",
       "futureFlashcardId": "flashcards-linked-list-reverse-list",
       "futureProjectId": "project-linked-list-reverse-list",
-      "images": [
-        "content/linked-list/images/reverse-list.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -563,9 +377,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Reverse List from scratch.",
-        "Dry-run Reverse List on two edge cases.",
-        "Explain Reverse List complexity in one minute."
+        "Reverse A → B → C. Write the values of previous, current and next immediately before each link change."
       ],
       "codeExamples": [
         {
@@ -577,14 +389,14 @@
     },
     "slow-fast-pointer": {
       "lessonId": "linked-list.slow-fast-pointer",
-      "chapter": "Linked List",
-      "title": "Slow Fast Pointer",
+      "chapter": "Linked lists",
+      "title": "Slow and fast pointers",
       "summary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Reverse List"
       ],
       "tags": [
         "nodes",
@@ -592,19 +404,18 @@
         "slow-fast-pointer"
       ],
       "learningObjectives": [
-        "Trace Slow Fast Pointer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
+        "Trace both pointers for lists of four and five nodes with both pointers starting at the head."
       ],
       "animationId": "linked-list-slow-fast-pointer",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Slow Fast Pointer — Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
-      "aiSummary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
-      "aiPromptContext": "Explain the worked example for Slow Fast Pointer using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Slow and fast pointers — Two pointers moving at different speeds reveal the midpoint without counting nodes first. When fast has advanced twice as many links as slow, reaching the end places slow near the midpoint. Decide which middle an even list should return before choosing the starting offset and loop guard.",
+      "aiSummary": "When fast has advanced twice as many links as slow, reaching the end places slow near the midpoint. Decide which middle an even list should return before choosing the starting offset and loop guard.",
+      "aiPromptContext": "Trace both examples for Slow and fast pointers. Explain the change in the second case, even length, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "slow-fast-pointer",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -620,14 +431,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/reverse-list",
+        "linked-list/cycle-detection"
       ],
       "futureQuizId": "quiz-linked-list-slow-fast-pointer",
       "futureFlashcardId": "flashcards-linked-list-slow-fast-pointer",
       "futureProjectId": "project-linked-list-slow-fast-pointer",
-      "images": [
-        "content/linked-list/images/slow-fast-pointer.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -639,22 +449,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Slow Fast Pointer from scratch.",
-        "Dry-run Slow Fast Pointer on two edge cases.",
-        "Explain Slow Fast Pointer complexity in one minute."
+        "Trace both pointers for lists of four and five nodes with both pointers starting at the head."
       ],
       "codeExamples": []
     },
     "cycle-detection": {
       "lessonId": "linked-list.cycle-detection",
-      "chapter": "Linked List",
+      "chapter": "Linked lists",
       "title": "Cycle Detection",
       "summary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Slow and fast pointers"
       ],
       "tags": [
         "nodes",
@@ -662,19 +470,18 @@
         "cycle-detection"
       ],
       "learningObjectives": [
-        "Trace Cycle Detection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
+        "Draw A → B → C → D with D pointing back to B. Trace both pointers until they meet."
       ],
       "animationId": "linked-list-cycle-detection",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Cycle Detection — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
-      "aiSummary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
-      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Linked lists / Cycle Detection — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle. Inside a cycle, the faster pointer gains one link per iteration relative to the slower one. This gap eventually wraps around the cycle and the pointers meet. Compare node identity so duplicate values cannot create a false meeting.",
+      "aiSummary": "Inside a cycle, the faster pointer gains one link per iteration relative to the slower one. This gap eventually wraps around the cycle and the pointers meet. Compare node identity so duplicate values cannot create a false meeting.",
+      "aiPromptContext": "Trace both examples for Cycle Detection. Explain the change in the second case, a chain without a loop, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "linked-list",
         "lessonSlug": "cycle-detection",
-        "topic": "Linked List",
+        "topic": "Linked lists",
         "contentType": "lesson",
         "phase": 4
       },
@@ -690,14 +497,12 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "linked-list/introduction"
+        "linked-list/slow-fast-pointer"
       ],
       "futureQuizId": "quiz-linked-list-cycle-detection",
       "futureFlashcardId": "flashcards-linked-list-cycle-detection",
       "futureProjectId": "project-linked-list-cycle-detection",
-      "images": [
-        "content/linked-list/images/cycle-detection.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -709,237 +514,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Cycle Detection from scratch.",
-        "Dry-run Cycle Detection on two edge cases.",
-        "Explain Cycle Detection complexity in one minute."
+        "Draw A → B → C → D with D pointing back to B. Trace both pointers until they meet."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "cycle-detection.py",
           "code": "links = {\"A\": \"B\", \"B\": \"C\", \"C\": \"D\", \"D\": \"B\"}\nslow = fast = \"A\"\nwhile fast is not None and links[fast] is not None:\n    slow, fast = links[slow], links[links[fast]]\n    if slow == fast:\n        break\nprint(slow)  # D"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "linked-list.practice",
-      "chapter": "Linked List",
-      "title": "Practice",
-      "summary": "Cycle Detection — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "nodes",
-        "pointers",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Cycle Detection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "linked-list-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Practice — Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
-      "aiSummary": "Floyd’s cycle test advances slow once and fast twice. A meeting after movement proves there is a cycle.",
-      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "linked-list",
-        "lessonSlug": "practice",
-        "topic": "Linked List",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "linked-list.practice",
-        "tags": [
-          "nodes",
-          "pointers",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "linked-list/introduction"
-      ],
-      "futureQuizId": "quiz-linked-list-practice",
-      "futureFlashcardId": "flashcards-linked-list-practice",
-      "futureProjectId": "project-linked-list-practice",
-      "images": [
-        "content/linked-list/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "cycle-detection.py",
-          "code": "links = {\"A\": \"B\", \"B\": \"C\", \"C\": \"D\", \"D\": \"B\"}\nslow = fast = \"A\"\nwhile fast is not None and links[fast] is not None:\n    slow, fast = links[slow], links[links[fast]]\n    if slow == fast:\n        break\nprint(slow)  # D"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "linked-list.interview-questions",
-      "chapter": "Linked List",
-      "title": "Interview Questions",
-      "summary": "Slow Fast Pointer — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "nodes",
-        "pointers",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Slow Fast Pointer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "linked-list-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Interview Questions — Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
-      "aiSummary": "Two pointers moving at different speeds reveal the midpoint without counting nodes first.",
-      "aiPromptContext": "Explain the worked example for Slow Fast Pointer using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "linked-list",
-        "lessonSlug": "interview-questions",
-        "topic": "Linked List",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "linked-list.interview-questions",
-        "tags": [
-          "nodes",
-          "pointers",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "linked-list/introduction"
-      ],
-      "futureQuizId": "quiz-linked-list-interview-questions",
-      "futureFlashcardId": "flashcards-linked-list-interview-questions",
-      "futureProjectId": "project-linked-list-interview-questions",
-      "images": [
-        "content/linked-list/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "linked-list.revision-summary",
-      "chapter": "Linked List",
-      "title": "Revision Summary",
-      "summary": "Traversal — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "nodes",
-        "pointers",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Traversal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "linked-list-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Linked List / Revision Summary — Traversal follows one next pointer at a time until it reaches null.",
-      "aiSummary": "Traversal follows one next pointer at a time until it reaches null.",
-      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "linked-list",
-        "lessonSlug": "revision-summary",
-        "topic": "Linked List",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "linked-list.revision-summary",
-        "tags": [
-          "nodes",
-          "pointers",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "linked-list/introduction"
-      ],
-      "futureQuizId": "quiz-linked-list-revision-summary",
-      "futureFlashcardId": "flashcards-linked-list-revision-summary",
-      "futureProjectId": "project-linked-list-revision-summary",
-      "images": [
-        "content/linked-list/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "traversal.py",
-          "code": "links = {3: 1, 1: 4, 4: None}\nnode, order = 3, []\nwhile node is not None:\n    order.append(node)\n    node = links[node]\nprint(order)  # [3, 1, 4]"
         }
       ]
     }

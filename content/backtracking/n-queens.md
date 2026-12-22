@@ -1,8 +1,12 @@
-# Backtracking — N Queens
+# Backtracking — N-Queens
 
 ## Key idea
 
 Place one queen per row while excluding used columns and both diagonals.
+
+## Reasoning
+
+Choosing one queen per row removes row conflicts. A proposed square must also avoid occupied columns and both diagonal identifiers, row minus column and row plus column. Undo all three marks when backing out.
 
 ## Worked example
 
@@ -10,6 +14,15 @@ Place one queen per row while excluding used columns and both diagonals.
 2. The first queen blocks columns 1, 2 and 3 in row two. Only column 4 is safe. <!--3d grid · +Q · · ~· ~· ~· *Q · · · · · · · ·-->
 3. The third queen can occupy column 1 without sharing a diagonal. <!--3d grid · +Q · · · · · +Q *Q · · · · · · ·-->
 4. Column 3 completes the last row. All four columns and both sets of diagonals are conflict-free. <!--3d grid · +Q · · · · · +Q +Q · · · · · +Q ·-->
+
+## Second example
+
+### A failed first column
+
+5. Try the top-left square. Its column and diagonal exclude two squares in the second row. <!--3d grid *Q · · · ~· ~· · · ~· · ~· · ~· · · ~·-->
+6. A second queen in column 3 blocks every position left in row 3. Undo that choice. <!--3d grid +Q · · · · · *Q · ~· ~· ~· ~· · · · ·-->
+7. The second queen moves to column 4, forcing the third into column 2. The last row is now blocked. <!--3d grid +Q · · · · · · *Q · *Q · · ~· ~· ~· ~·-->
+8. Both continuations of the corner failed. Remove the later queens and move the first queen one square right. <!--3d grid · *Q · · · · · · · · · · · · · ·-->
 
 ## Python example
 
@@ -31,5 +44,4 @@ O(n!) upper bound on full placements with column pruning and O(n) auxiliary sets
 
 ## Practice
 
-- Repeat the N Queens example with one changed input. Which step changes first?
-- Explain why the final state follows from the previous one.
+Place a queen at row 1, column 2 on a four-by-four board. List the safe columns in row 2.

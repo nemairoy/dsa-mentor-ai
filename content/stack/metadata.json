@@ -1,21 +1,16 @@
 {
   "chapterId": "stack",
-  "title": "Stack",
-  "description": "Explore Lifo Model, Push, Pop and more through worked examples.",
+  "title": "Stacks",
+  "description": "Track the most recent unfinished item and resolve pending candidates with a monotonic stack.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 1.1,
   "tags": [
     "linear-data-structure",
     "lifo"
   ],
   "animationNamespace": "Stack",
-  "aiContext": "Stack chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Track the most recent unfinished item and resolve pending candidates with a monotonic stack.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "stack-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "lifo-model": {
       "animationId": "stack-lifo-model",
       "component": "AnimationPlayer",
@@ -36,149 +31,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "is-empty": {
-      "animationId": "stack-is-empty",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "implementation-array": {
-      "animationId": "stack-implementation-array",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "implementation-linked-list": {
-      "animationId": "stack-implementation-linked-list",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "monotonic-stack": {
       "animationId": "stack-monotonic-stack",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "stack-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "stack-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "stack-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "stack.introduction",
-      "chapter": "Stack",
-      "title": "Introduction",
-      "summary": "Lifo Model — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Lifo Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Introduction — A stack removes the most recently inserted item first.",
-      "aiSummary": "A stack removes the most recently inserted item first.",
-      "aiPromptContext": "Explain the worked example for Lifo Model using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "introduction",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.introduction",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) per linked-stack operation",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-introduction",
-      "futureFlashcardId": "flashcards-stack-introduction",
-      "futureProjectId": "project-stack-introduction",
-      "images": [
-        "content/stack/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "lifo-model.py",
-          "code": "stack = [\"A\", \"B\"]\nstack.append(\"C\")\nprint(stack.pop(), stack[-1])  # C B"
-        }
-      ]
-    },
     "lifo-model": {
       "lessonId": "stack.lifo-model",
-      "chapter": "Stack",
-      "title": "Lifo Model",
+      "chapter": "Stacks",
+      "title": "Last in, first out (LIFO)",
       "summary": "A stack removes the most recently inserted item first.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
+      "prerequisites": [],
       "tags": [
         "linear-data-structure",
         "lifo",
         "lifo-model"
       ],
       "learningObjectives": [
-        "Trace Lifo Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A stack removes the most recently inserted item first.",
+        "Push A and B, pop once, then push C. Predict both remaining pops."
       ],
       "animationId": "stack-lifo-model",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Lifo Model — A stack removes the most recently inserted item first.",
-      "aiSummary": "A stack removes the most recently inserted item first.",
-      "aiPromptContext": "Explain the worked example for Lifo Model using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Stacks / Last in, first out (LIFO) — A stack removes the most recently inserted item first. A stack exposes one end. Every new item covers the previous top, so removals reverse the order of unmatched pushes. This mirrors nested work such as function calls and undo histories.",
+      "aiSummary": "A stack exposes one end. Every new item covers the previous top, so removals reverse the order of unmatched pushes. This mirrors nested work such as function calls and undo histories.",
+      "aiPromptContext": "Trace both examples for Last in, first out (LIFO). Explain the change in the second case, undo two edits, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "lifo-model",
-        "topic": "Stack",
+        "topic": "Stacks",
         "contentType": "lesson",
         "phase": 4
       },
@@ -194,14 +80,12 @@
       "timeComplexity": "O(1) per linked-stack operation",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "stack/introduction"
+        "stack/push"
       ],
       "futureQuizId": "quiz-stack-lifo-model",
       "futureFlashcardId": "flashcards-stack-lifo-model",
       "futureProjectId": "project-stack-lifo-model",
-      "images": [
-        "content/stack/images/lifo-model.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -213,9 +97,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Lifo Model from scratch.",
-        "Dry-run Lifo Model on two edge cases.",
-        "Explain Lifo Model complexity in one minute."
+        "Push A and B, pop once, then push C. Predict both remaining pops."
       ],
       "codeExamples": [
         {
@@ -227,14 +109,14 @@
     },
     "push": {
       "lessonId": "stack.push",
-      "chapter": "Stack",
+      "chapter": "Stacks",
       "title": "Push",
       "summary": "Push writes one item above the current top.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Last in, first out (LIFO)"
       ],
       "tags": [
         "linear-data-structure",
@@ -242,19 +124,18 @@
         "push"
       ],
       "learningObjectives": [
-        "Trace Push from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Push writes one item above the current top.",
+        "A capacity-three stack already holds 2 and 6. Trace two more pushes and identify the first one that cannot fit."
       ],
       "animationId": "stack-push",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Push — Push writes one item above the current top.",
-      "aiSummary": "Push writes one item above the current top.",
-      "aiPromptContext": "Explain the worked example for Push using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Stacks / Push — Push writes one item above the current top. The next free array slot is indexed by the current size. Store the incoming item there and increment the size. A fixed-capacity stack must check for room before the write.",
+      "aiSummary": "The next free array slot is indexed by the current size. Store the incoming item there and increment the size. A fixed-capacity stack must check for room before the write.",
+      "aiPromptContext": "Trace both examples for Push. Explain the change in the second case, push onto an empty stack, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "push",
-        "topic": "Stack",
+        "topic": "Stacks",
         "contentType": "lesson",
         "phase": 4
       },
@@ -270,14 +151,13 @@
       "timeComplexity": "O(1) amortized time for a dynamic array",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "stack/introduction"
+        "stack/lifo-model",
+        "stack/pop"
       ],
       "futureQuizId": "quiz-stack-push",
       "futureFlashcardId": "flashcards-stack-push",
       "futureProjectId": "project-stack-push",
-      "images": [
-        "content/stack/images/push.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -289,9 +169,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Push from scratch.",
-        "Dry-run Push on two edge cases.",
-        "Explain Push complexity in one minute."
+        "A capacity-three stack already holds 2 and 6. Trace two more pushes and identify the first one that cannot fit."
       ],
       "codeExamples": [
         {
@@ -303,14 +181,14 @@
     },
     "pop": {
       "lessonId": "stack.pop",
-      "chapter": "Stack",
+      "chapter": "Stacks",
       "title": "Pop",
       "summary": "Pop returns the current top and decreases the size. Check for an empty stack first.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Push"
       ],
       "tags": [
         "linear-data-structure",
@@ -318,19 +196,18 @@
         "pop"
       ],
       "learningObjectives": [
-        "Trace Pop from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Pop returns the current top and decreases the size. Check for an empty stack first.",
+        "Pop twice from a singleton stack containing 0. Distinguish the returned value from the empty-stack error."
       ],
       "animationId": "stack-pop",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Pop — Pop returns the current top and decreases the size. Check for an empty stack first.",
-      "aiSummary": "Pop returns the current top and decreases the size. Check for an empty stack first.",
-      "aiPromptContext": "Explain the worked example for Pop using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Stacks / Pop — Pop returns the current top and decreases the size. Check for an empty stack first. For a nonempty stack, the last active index is size minus one. Capture its value before shrinking the active range. A guarded pop keeps the size from becoming negative.",
+      "aiSummary": "For a nonempty stack, the last active index is size minus one. Capture its value before shrinking the active range. A guarded pop keeps the size from becoming negative.",
+      "aiPromptContext": "Trace both examples for Pop. Explain the change in the second case, avoid underflow, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "pop",
-        "topic": "Stack",
+        "topic": "Stacks",
         "contentType": "lesson",
         "phase": 4
       },
@@ -346,14 +223,13 @@
       "timeComplexity": "O(1) amortized time",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "stack/introduction"
+        "stack/push",
+        "stack/peek"
       ],
       "futureQuizId": "quiz-stack-pop",
       "futureFlashcardId": "flashcards-stack-pop",
       "futureProjectId": "project-stack-pop",
-      "images": [
-        "content/stack/images/pop.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -365,9 +241,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Pop from scratch.",
-        "Dry-run Pop on two edge cases.",
-        "Explain Pop complexity in one minute."
+        "Pop twice from a singleton stack containing 0. Distinguish the returned value from the empty-stack error."
       ],
       "codeExamples": [
         {
@@ -379,14 +253,14 @@
     },
     "peek": {
       "lessonId": "stack.peek",
-      "chapter": "Stack",
+      "chapter": "Stacks",
       "title": "Peek",
       "summary": "Peek reads the top without removing anything.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Pop"
       ],
       "tags": [
         "linear-data-structure",
@@ -394,19 +268,18 @@
         "peek"
       ],
       "learningObjectives": [
-        "Trace Peek from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Peek reads the top without removing anything.",
+        "Predict the results of peek, peek, pop and peek on [1, 4] with 4 on top."
       ],
       "animationId": "stack-peek",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Peek — Peek reads the top without removing anything.",
-      "aiSummary": "Peek reads the top without removing anything.",
-      "aiPromptContext": "Explain the worked example for Peek using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Stacks / Peek — Peek reads the top without removing anything. Peek and pop inspect the same position. Only pop shortens the stack. A peek still needs a nonempty check because an empty stack has no top element.",
+      "aiSummary": "Peek and pop inspect the same position. Only pop shortens the stack. A peek still needs a nonempty check because an empty stack has no top element.",
+      "aiPromptContext": "Trace both examples for Peek. Explain the change in the second case, peek twice, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "peek",
-        "topic": "Stack",
+        "topic": "Stacks",
         "contentType": "lesson",
         "phase": 4
       },
@@ -422,14 +295,13 @@
       "timeComplexity": "O(1) time and space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "stack/introduction"
+        "stack/pop",
+        "stack/monotonic-stack"
       ],
       "futureQuizId": "quiz-stack-peek",
       "futureFlashcardId": "flashcards-stack-peek",
       "futureProjectId": "project-stack-peek",
-      "images": [
-        "content/stack/images/peek.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -441,9 +313,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Peek from scratch.",
-        "Dry-run Peek on two edge cases.",
-        "Explain Peek complexity in one minute."
+        "Predict the results of peek, peek, pop and peek on [1, 4] with 4 on top."
       ],
       "codeExamples": [
         {
@@ -453,232 +323,16 @@
         }
       ]
     },
-    "is-empty": {
-      "lessonId": "stack.is-empty",
-      "chapter": "Stack",
-      "title": "Is Empty",
-      "summary": "An empty stack has size zero. The value zero itself is a valid element.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "is-empty"
-      ],
-      "learningObjectives": [
-        "Trace Is Empty from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-is-empty",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Is Empty — An empty stack has size zero. The value zero itself is a valid element.",
-      "aiSummary": "An empty stack has size zero. The value zero itself is a valid element.",
-      "aiPromptContext": "Explain the worked example for Is Empty using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "is-empty",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.is-empty",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "is-empty"
-        ]
-      },
-      "timeComplexity": "O(1) time",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-is-empty",
-      "futureFlashcardId": "flashcards-stack-is-empty",
-      "futureProjectId": "project-stack-is-empty",
-      "images": [
-        "content/stack/images/is-empty.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Is Empty from scratch.",
-        "Dry-run Is Empty on two edge cases.",
-        "Explain Is Empty complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "is-empty.py",
-          "code": "stack = [0]\nstack.pop()\nprint(not stack)  # True"
-        }
-      ]
-    },
-    "implementation-array": {
-      "lessonId": "stack.implementation-array",
-      "chapter": "Stack",
-      "title": "Implementation Array",
-      "summary": "An array-backed stack tracks a boundary between live elements and free slots.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "implementation-array"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Array from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-implementation-array",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Implementation Array — An array-backed stack tracks a boundary between live elements and free slots.",
-      "aiSummary": "An array-backed stack tracks a boundary between live elements and free slots.",
-      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "implementation-array",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.implementation-array",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "implementation-array"
-        ]
-      },
-      "timeComplexity": "O(1) push and pop with available capacity",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-implementation-array",
-      "futureFlashcardId": "flashcards-stack-implementation-array",
-      "futureProjectId": "project-stack-implementation-array",
-      "images": [
-        "content/stack/images/implementation-array.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Implementation Array from scratch.",
-        "Dry-run Implementation Array on two edge cases.",
-        "Explain Implementation Array complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "implementation-linked-list": {
-      "lessonId": "stack.implementation-linked-list",
-      "chapter": "Stack",
-      "title": "Implementation Linked List",
-      "summary": "A linked stack stores its top at the head, so no tail scan is needed.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "implementation-linked-list"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Linked List from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-implementation-linked-list",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Implementation Linked List — A linked stack stores its top at the head, so no tail scan is needed.",
-      "aiSummary": "A linked stack stores its top at the head, so no tail scan is needed.",
-      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "implementation-linked-list",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.implementation-linked-list",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "implementation-linked-list"
-        ]
-      },
-      "timeComplexity": "O(1) time per push or pop",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-implementation-linked-list",
-      "futureFlashcardId": "flashcards-stack-implementation-linked-list",
-      "futureProjectId": "project-stack-implementation-linked-list",
-      "images": [
-        "content/stack/images/implementation-linked-list.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Implementation Linked List from scratch.",
-        "Dry-run Implementation Linked List on two edge cases.",
-        "Explain Implementation Linked List complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "monotonic-stack": {
       "lessonId": "stack.monotonic-stack",
-      "chapter": "Stack",
+      "chapter": "Stacks",
       "title": "Monotonic Stack",
       "summary": "A decreasing stack keeps unresolved values until a larger value arrives.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 15,
+      "durationMinutes": 15,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Peek"
       ],
       "tags": [
         "linear-data-structure",
@@ -686,19 +340,18 @@
         "monotonic-stack"
       ],
       "learningObjectives": [
-        "Trace Monotonic Stack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A decreasing stack keeps unresolved values until a larger value arrives.",
+        "Find the next strictly greater value for every position of [2, 2, 5, 1, 3]. Mark unresolved indices."
       ],
       "animationId": "stack-monotonic-stack",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Monotonic Stack — A decreasing stack keeps unresolved values until a larger value arrives.",
-      "aiSummary": "A decreasing stack keeps unresolved values until a larger value arrives.",
-      "aiPromptContext": "Explain the worked example for Monotonic Stack using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Stacks / Monotonic Stack — A decreasing stack keeps unresolved values until a larger value arrives. Keep unresolved indices in a stack whose values decrease or stay equal from bottom to top. A strictly larger arrival resolves every smaller top it removes. Each index enters and leaves at most once, bounding total work by a linear scan.",
+      "aiSummary": "Keep unresolved indices in a stack whose values decrease or stay equal from bottom to top. A strictly larger arrival resolves every smaller top it removes. Each index enters and leaves at most once, bounding total work by a linear scan.",
+      "aiPromptContext": "Trace both examples for Monotonic Stack. Explain the change in the second case, equal heights, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "stack",
         "lessonSlug": "monotonic-stack",
-        "topic": "Stack",
+        "topic": "Stacks",
         "contentType": "lesson",
         "phase": 4
       },
@@ -714,14 +367,12 @@
       "timeComplexity": "O(n) total time and O(n) space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "stack/introduction"
+        "stack/peek"
       ],
       "futureQuizId": "quiz-stack-monotonic-stack",
       "futureFlashcardId": "flashcards-stack-monotonic-stack",
       "futureProjectId": "project-stack-monotonic-stack",
-      "images": [
-        "content/stack/images/monotonic-stack.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -733,237 +384,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Monotonic Stack from scratch.",
-        "Dry-run Monotonic Stack on two edge cases.",
-        "Explain Monotonic Stack complexity in one minute."
+        "Find the next strictly greater value for every position of [2, 2, 5, 1, 3]. Mark unresolved indices."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "monotonic-stack.py",
           "code": "pending, greater = [], {}\nfor value in [5, 2, 4, 6]:\n    while pending and pending[-1] < value:\n        greater[pending.pop()] = value\n    pending.append(value)\nprint(greater)  # {2: 4, 4: 6, 5: 6}"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "stack.practice",
-      "chapter": "Stack",
-      "title": "Practice",
-      "summary": "Monotonic Stack — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Monotonic Stack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Practice — A decreasing stack keeps unresolved values until a larger value arrives.",
-      "aiSummary": "A decreasing stack keeps unresolved values until a larger value arrives.",
-      "aiPromptContext": "Explain the worked example for Monotonic Stack using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "practice",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.practice",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) total time and O(n) space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-practice",
-      "futureFlashcardId": "flashcards-stack-practice",
-      "futureProjectId": "project-stack-practice",
-      "images": [
-        "content/stack/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "monotonic-stack.py",
-          "code": "pending, greater = [], {}\nfor value in [5, 2, 4, 6]:\n    while pending and pending[-1] < value:\n        greater[pending.pop()] = value\n    pending.append(value)\nprint(greater)  # {2: 4, 4: 6, 5: 6}"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "stack.interview-questions",
-      "chapter": "Stack",
-      "title": "Interview Questions",
-      "summary": "Implementation Linked List — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Linked List from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Interview Questions — A linked stack stores its top at the head, so no tail scan is needed.",
-      "aiSummary": "A linked stack stores its top at the head, so no tail scan is needed.",
-      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "interview-questions",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.interview-questions",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(1) time per push or pop",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-interview-questions",
-      "futureFlashcardId": "flashcards-stack-interview-questions",
-      "futureProjectId": "project-stack-interview-questions",
-      "images": [
-        "content/stack/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "stack.revision-summary",
-      "chapter": "Stack",
-      "title": "Revision Summary",
-      "summary": "Push — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "lifo",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Push from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "stack-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Stack / Revision Summary — Push writes one item above the current top.",
-      "aiSummary": "Push writes one item above the current top.",
-      "aiPromptContext": "Explain the worked example for Push using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "stack",
-        "lessonSlug": "revision-summary",
-        "topic": "Stack",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "stack.revision-summary",
-        "tags": [
-          "linear-data-structure",
-          "lifo",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) amortized time for a dynamic array",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "stack/introduction"
-      ],
-      "futureQuizId": "quiz-stack-revision-summary",
-      "futureFlashcardId": "flashcards-stack-revision-summary",
-      "futureProjectId": "project-stack-revision-summary",
-      "images": [
-        "content/stack/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "push.py",
-          "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, value):\n        self.items.append(value)\n\nstack = Stack()\nstack.push(10)\nstack.push(20)\nstack.push(30)\nprint(stack.items)  # [10, 20, 30]"
         }
       ]
     }

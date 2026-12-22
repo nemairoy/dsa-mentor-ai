@@ -44,7 +44,7 @@ Invoke-RestMethod https://dsa-mentor-ai-api-l97r.onrender.com/health
 Invoke-WebRequest https://dsamentor-ai.vercel.app
 ```
 
-Expect `status: ok` and `database: connected`. After startup, the internally authenticated RAG status should settle at 385 indexed lessons and 1,812 chunks with the default settings.
+Expect `status: ok` and `database: connected`. After startup, the internally authenticated RAG status should settle at 138 indexed lessons and 912 chunks with the default settings.
 
 Also verify:
 

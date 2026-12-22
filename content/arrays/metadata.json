@@ -1,26 +1,16 @@
 {
   "chapterId": "arrays",
   "title": "Arrays",
-  "description": "Explore Memory Layout, Indexing, Traversal and more through worked examples.",
+  "description": "Follow changes in adjacent memory, then solve range and pair problems without repeated scans.",
   "difficulty": "Beginner",
-  "estimatedHours": 6,
+  "estimatedHours": 1.5,
   "tags": [
     "linear-data-structure",
     "indexing"
   ],
   "animationNamespace": "Arrays",
-  "aiContext": "Arrays chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Follow changes in adjacent memory, then solve range and pair problems without repeated scans.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "arrays-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "memory-layout": {
-      "animationId": "arrays-memory-layout",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "indexing": {
       "animationId": "arrays-indexing",
       "component": "AnimationPlayer",
@@ -41,11 +31,6 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "search": {
-      "animationId": "arrays-search",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "two-pointer": {
       "animationId": "arrays-two-pointer",
       "component": "AnimationPlayer",
@@ -60,201 +45,31 @@
       "animationId": "arrays-sliding-window",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "arrays-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "arrays-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "arrays-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "arrays.introduction",
-      "chapter": "Arrays",
-      "title": "Introduction",
-      "summary": "Memory Layout — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Memory Layout from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Introduction — A fixed-width array stores consecutive elements at equal byte intervals.",
-      "aiSummary": "A fixed-width array stores consecutive elements at equal byte intervals.",
-      "aiPromptContext": "Explain the worked example for Memory Layout using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "introduction",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.introduction",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) address calculation",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-introduction",
-      "futureFlashcardId": "flashcards-arrays-introduction",
-      "futureProjectId": "project-arrays-introduction",
-      "images": [
-        "content/arrays/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "memory-layout.py",
-          "code": "base, width, index = 100, 4, 2\nprint(base + index * width)  # 108"
-        }
-      ]
-    },
-    "memory-layout": {
-      "lessonId": "arrays.memory-layout",
-      "chapter": "Arrays",
-      "title": "Memory Layout",
-      "summary": "A fixed-width array stores consecutive elements at equal byte intervals.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "memory-layout"
-      ],
-      "learningObjectives": [
-        "Trace Memory Layout from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-memory-layout",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Memory Layout — A fixed-width array stores consecutive elements at equal byte intervals.",
-      "aiSummary": "A fixed-width array stores consecutive elements at equal byte intervals.",
-      "aiPromptContext": "Explain the worked example for Memory Layout using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "memory-layout",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.memory-layout",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "memory-layout"
-        ]
-      },
-      "timeComplexity": "O(1) address calculation",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-memory-layout",
-      "futureFlashcardId": "flashcards-arrays-memory-layout",
-      "futureProjectId": "project-arrays-memory-layout",
-      "images": [
-        "content/arrays/images/memory-layout.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Memory Layout from scratch.",
-        "Dry-run Memory Layout on two edge cases.",
-        "Explain Memory Layout complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "memory-layout.py",
-          "code": "base, width, index = 100, 4, 2\nprint(base + index * width)  # 108"
-        }
-      ]
-    },
     "indexing": {
       "lessonId": "arrays.indexing",
       "chapter": "Arrays",
       "title": "Indexing",
       "summary": "A zero-based index counts the number of slots before a value.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "linear-data-structure",
         "indexing"
       ],
       "learningObjectives": [
-        "Trace Indexing from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A zero-based index counts the number of slots before a value.",
+        "For a one-element list, test nonnegative indices 0 and 1. Which read must the guard reject?"
       ],
       "animationId": "arrays-indexing",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Indexing — A zero-based index counts the number of slots before a value.",
-      "aiSummary": "A zero-based index counts the number of slots before a value.",
-      "aiPromptContext": "Explain the worked example for Indexing using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Indexing — A zero-based index counts the number of slots before a value. Index i counts the slots between the start of the array and the requested item. Index zero needs no offset. The length counts all slots, so it is exactly one greater than the last valid nonnegative index.",
+      "aiSummary": "Index i counts the slots between the start of the array and the requested item. Index zero needs no offset. The length counts all slots, so it is exactly one greater than the last valid nonnegative index.",
+      "aiPromptContext": "Trace both examples for Indexing. Explain the change in the second case, check the boundary, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "indexing",
@@ -273,14 +88,12 @@
       "timeComplexity": "O(1) access",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/traversal"
       ],
       "futureQuizId": "quiz-arrays-indexing",
       "futureFlashcardId": "flashcards-arrays-indexing",
       "futureProjectId": "project-arrays-indexing",
-      "images": [
-        "content/arrays/images/indexing.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -292,9 +105,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Indexing from scratch.",
-        "Dry-run Indexing on two edge cases.",
-        "Explain Indexing complexity in one minute."
+        "For a one-element list, test nonnegative indices 0 and 1. Which read must the guard reject?"
       ],
       "codeExamples": [
         {
@@ -310,10 +121,10 @@
       "title": "Traversal",
       "summary": "Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Indexing"
       ],
       "tags": [
         "linear-data-structure",
@@ -321,15 +132,14 @@
         "traversal"
       ],
       "learningObjectives": [
-        "Trace Traversal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
+        "Trace the running sum of [5, −7, 2]. Compare it with the empty sum."
       ],
       "animationId": "arrays-traversal",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Traversal — Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
-      "aiSummary": "Traversal visits every position once. Keep a running sum to avoid rereading the prefix.",
-      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Traversal — Traversal visits every position once. Keep a running sum to avoid rereading the prefix. Before iteration i, the accumulator contains the sum of the first i items. Adding the current value makes that statement true for the next iteration. Starting at zero also handles an empty sequence.",
+      "aiSummary": "Before iteration i, the accumulator contains the sum of the first i items. Adding the current value makes that statement true for the next iteration. Starting at zero also handles an empty sequence.",
+      "aiPromptContext": "Trace both examples for Traversal. Explain the change in the second case, a negative total, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "traversal",
@@ -349,14 +159,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/indexing",
+        "arrays/insertion"
       ],
       "futureQuizId": "quiz-arrays-traversal",
       "futureFlashcardId": "flashcards-arrays-traversal",
       "futureProjectId": "project-arrays-traversal",
-      "images": [
-        "content/arrays/images/traversal.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -368,9 +177,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Traversal from scratch.",
-        "Dry-run Traversal on two edge cases.",
-        "Explain Traversal complexity in one minute."
+        "Trace the running sum of [5, −7, 2]. Compare it with the empty sum."
       ],
       "codeExamples": [
         {
@@ -386,10 +193,10 @@
       "title": "Insertion",
       "summary": "Insert by moving the suffix right, starting at the far end to protect unread values.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Traversal"
       ],
       "tags": [
         "linear-data-structure",
@@ -397,15 +204,14 @@
         "insertion"
       ],
       "learningObjectives": [
-        "Trace Insertion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Insert by moving the suffix right, starting at the far end to protect unread values.",
+        "Insert 6 at index 1 in [3, 8, 9]. Write the two moves in the required order."
       ],
       "animationId": "arrays-insertion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Insertion — Insert by moving the suffix right, starting at the far end to protect unread values.",
-      "aiSummary": "Insert by moving the suffix right, starting at the far end to protect unread values.",
-      "aiPromptContext": "Explain the worked example for Insertion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Insertion — Insert by moving the suffix right, starting at the far end to protect unread values. When opening a gap, copy from the rightmost occupied slot toward the insertion point. Each destination has already been freed. Copying in the other direction can duplicate a value and lose its neighbor.",
+      "aiSummary": "When opening a gap, copy from the rightmost occupied slot toward the insertion point. Each destination has already been freed. Copying in the other direction can duplicate a value and lose its neighbor.",
+      "aiPromptContext": "Trace both examples for Insertion. Explain the change in the second case, insert at the front, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "insertion",
@@ -425,14 +231,13 @@
       "timeComplexity": "O(n) worst-case time and O(1) extra space with spare capacity",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/traversal",
+        "arrays/deletion"
       ],
       "futureQuizId": "quiz-arrays-insertion",
       "futureFlashcardId": "flashcards-arrays-insertion",
       "futureProjectId": "project-arrays-insertion",
-      "images": [
-        "content/arrays/images/insertion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -444,9 +249,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Insertion from scratch.",
-        "Dry-run Insertion on two edge cases.",
-        "Explain Insertion complexity in one minute."
+        "Insert 6 at index 1 in [3, 8, 9]. Write the two moves in the required order."
       ],
       "codeExamples": [
         {
@@ -462,10 +265,10 @@
       "title": "Deletion",
       "summary": "Deleting an array element leaves a gap that the following elements must fill.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Insertion"
       ],
       "tags": [
         "linear-data-structure",
@@ -473,15 +276,14 @@
         "deletion"
       ],
       "learningObjectives": [
-        "Trace Deletion from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Deleting an array element leaves a gap that the following elements must fill.",
+        "Delete index 0 from [8, 5, 1] and count how many existing entries move."
       ],
       "animationId": "arrays-deletion",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Deletion — Deleting an array element leaves a gap that the following elements must fill.",
-      "aiSummary": "Deleting an array element leaves a gap that the following elements must fill.",
-      "aiPromptContext": "Explain the worked example for Deletion using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Deletion — Deleting an array element leaves a gap that the following elements must fill. Closing a gap moves later items left. Start at the removed index so each copy reads a value before its position is reused. The new logical length keeps the stale tail outside the valid range.",
+      "aiSummary": "Closing a gap moves later items left. Start at the removed index so each copy reads a value before its position is reused. The new logical length keeps the stale tail outside the valid range.",
+      "aiPromptContext": "Trace both examples for Deletion. Explain the change in the second case, delete the tail, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "deletion",
@@ -501,14 +303,13 @@
       "timeComplexity": "O(n) worst-case time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/insertion",
+        "arrays/two-pointer"
       ],
       "futureQuizId": "quiz-arrays-deletion",
       "futureFlashcardId": "flashcards-arrays-deletion",
       "futureProjectId": "project-arrays-deletion",
-      "images": [
-        "content/arrays/images/deletion.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -520,9 +321,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Deletion from scratch.",
-        "Dry-run Deletion on two edge cases.",
-        "Explain Deletion complexity in one minute."
+        "Delete index 0 from [8, 5, 1] and count how many existing entries move."
       ],
       "codeExamples": [
         {
@@ -532,92 +331,16 @@
         }
       ]
     },
-    "search": {
-      "lessonId": "arrays.search",
-      "chapter": "Arrays",
-      "title": "Search",
-      "summary": "An unsorted array offers no safe way to skip an unchecked position.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "search"
-      ],
-      "learningObjectives": [
-        "Trace Search from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-search",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Search — An unsorted array offers no safe way to skip an unchecked position.",
-      "aiSummary": "An unsorted array offers no safe way to skip an unchecked position.",
-      "aiPromptContext": "Explain the worked example for Search using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "search",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.search",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "search"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-search",
-      "futureFlashcardId": "flashcards-arrays-search",
-      "futureProjectId": "project-arrays-search",
-      "images": [
-        "content/arrays/images/search.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Search from scratch.",
-        "Dry-run Search on two edge cases.",
-        "Explain Search complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "search.py",
-          "code": "def first_index(items, target):\n    for i, value in enumerate(items):\n        if value == target:\n            return i\n    return -1\nprint(first_index([6, 2, 9, 2], 9))  # 2"
-        }
-      ]
-    },
     "two-pointer": {
       "lessonId": "arrays.two-pointer",
       "chapter": "Arrays",
-      "title": "Two Pointer",
+      "title": "Two pointers",
       "summary": "In a sorted array, the two end values tell us which pointer can safely move.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Deletion"
       ],
       "tags": [
         "linear-data-structure",
@@ -625,15 +348,14 @@
         "two-pointer"
       ],
       "learningObjectives": [
-        "Trace Two Pointer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "In a sorted array, the two end values tell us which pointer can safely move.",
+        "Trace the search for a sum of 10 in [1, 3, 4, 7, 11]. Justify each discarded endpoint."
       ],
       "animationId": "arrays-two-pointer",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Two Pointer — In a sorted array, the two end values tell us which pointer can safely move.",
-      "aiSummary": "In a sorted array, the two end values tell us which pointer can safely move.",
-      "aiPromptContext": "Explain the worked example for Two Pointer using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Two pointers — In a sorted array, the two end values tell us which pointer can safely move. Sorted order gives each endpoint an extreme partner. If the sum is too small, no smaller partner can rescue the left value. If the sum is too large, even the smallest available partner fails for the right value.",
+      "aiSummary": "Sorted order gives each endpoint an extreme partner. If the sum is too small, no smaller partner can rescue the left value. If the sum is too large, even the smallest available partner fails for the right value.",
+      "aiPromptContext": "Trace both examples for Two pointers. Explain the change in the second case, pair two equal values, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "two-pointer",
@@ -653,14 +375,13 @@
       "timeComplexity": "O(n) time and O(1) extra space on sorted input",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/deletion",
+        "arrays/prefix-sum"
       ],
       "futureQuizId": "quiz-arrays-two-pointer",
       "futureFlashcardId": "flashcards-arrays-two-pointer",
       "futureProjectId": "project-arrays-two-pointer",
-      "images": [
-        "content/arrays/images/two-pointer.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -672,9 +393,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Two Pointer from scratch.",
-        "Dry-run Two Pointer on two edge cases.",
-        "Explain Two Pointer complexity in one minute."
+        "Trace the search for a sum of 10 in [1, 3, 4, 7, 11]. Justify each discarded endpoint."
       ],
       "codeExamples": [
         {
@@ -687,13 +406,13 @@
     "prefix-sum": {
       "lessonId": "arrays.prefix-sum",
       "chapter": "Arrays",
-      "title": "Prefix Sum",
+      "title": "Prefix sums",
       "summary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Two pointers"
       ],
       "tags": [
         "linear-data-structure",
@@ -701,15 +420,14 @@
         "prefix-sum"
       ],
       "learningObjectives": [
-        "Trace Prefix Sum from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Prefix sums turn a range sum into the difference between two cumulative totals.",
+        "Build the prefix table for [5, −1, 3, 2] and sum indices 1 through 3."
       ],
       "animationId": "arrays-prefix-sum",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Prefix Sum — Prefix sums turn a range sum into the difference between two cumulative totals.",
-      "aiSummary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
-      "aiPromptContext": "Explain the worked example for Prefix Sum using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Prefix sums — Prefix sums turn a range sum into the difference between two cumulative totals. Define P[i] as the sum of the first i values. P[right + 1] includes the whole requested interval and everything before it. Subtract P[left] to cancel only the extra prefix.",
+      "aiSummary": "Define P[i] as the sum of the first i values. P[right + 1] includes the whole requested interval and everything before it. Subtract P[left] to cancel only the extra prefix.",
+      "aiPromptContext": "Trace both examples for Prefix sums. Explain the change in the second case, a range starting at zero, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "prefix-sum",
@@ -729,14 +447,13 @@
       "timeComplexity": "O(n) preprocessing and space, then O(1) per query",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/two-pointer",
+        "arrays/sliding-window"
       ],
       "futureQuizId": "quiz-arrays-prefix-sum",
       "futureFlashcardId": "flashcards-arrays-prefix-sum",
       "futureProjectId": "project-arrays-prefix-sum",
-      "images": [
-        "content/arrays/images/prefix-sum.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -748,9 +465,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Prefix Sum from scratch.",
-        "Dry-run Prefix Sum on two edge cases.",
-        "Explain Prefix Sum complexity in one minute."
+        "Build the prefix table for [5, −1, 3, 2] and sum indices 1 through 3."
       ],
       "codeExamples": [
         {
@@ -766,10 +481,10 @@
       "title": "Sliding Window",
       "summary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Prefix sums"
       ],
       "tags": [
         "linear-data-structure",
@@ -777,15 +492,14 @@
         "sliding-window"
       ],
       "learningObjectives": [
-        "Trace Sliding Window from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
+        "Find the best width-two sum in [−2, 4, 3, −5]. Write each outgoing and incoming value."
       ],
       "animationId": "arrays-sliding-window",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Sliding Window — A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
-      "aiSummary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
-      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Arrays / Sliding Window — A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one. Neighboring windows of width k share k − 1 entries. Reuse that overlap by removing one value and adding one value. Track the best sum separately because a later shift can decrease the total.",
+      "aiSummary": "Neighboring windows of width k share k − 1 entries. Reuse that overlap by removing one value and adding one value. Track the best sum separately because a later shift can decrease the total.",
+      "aiPromptContext": "Trace both examples for Sliding Window. Explain the change in the second case, all negative windows, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "arrays",
         "lessonSlug": "sliding-window",
@@ -805,14 +519,12 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "arrays/introduction"
+        "arrays/prefix-sum"
       ],
       "futureQuizId": "quiz-arrays-sliding-window",
       "futureFlashcardId": "flashcards-arrays-sliding-window",
       "futureProjectId": "project-arrays-sliding-window",
-      "images": [
-        "content/arrays/images/sliding-window.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -824,243 +536,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Sliding Window from scratch.",
-        "Dry-run Sliding Window on two edge cases.",
-        "Explain Sliding Window complexity in one minute."
+        "Find the best width-two sum in [−2, 4, 3, −5]. Write each outgoing and incoming value."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "sliding-window.py",
           "code": "items, k = [2, 1, 5, 3, 4], 3\nwindow = best = sum(items[i] for i in range(k))\nfor i in range(k, len(items)):\n    window += items[i] - items[i - k]\n    best = max(best, window)\nprint(best)  # 12"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "arrays.practice",
-      "chapter": "Arrays",
-      "title": "Practice",
-      "summary": "Sliding Window — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Sliding Window from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Practice — A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
-      "aiSummary": "A fixed-size window keeps its sum by subtracting the outgoing value and adding the incoming one.",
-      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "practice",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.practice",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-practice",
-      "futureFlashcardId": "flashcards-arrays-practice",
-      "futureProjectId": "project-arrays-practice",
-      "images": [
-        "content/arrays/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "sliding-window.py",
-          "code": "items, k = [2, 1, 5, 3, 4], 3\nwindow = best = sum(items[i] for i in range(k))\nfor i in range(k, len(items)):\n    window += items[i] - items[i - k]\n    best = max(best, window)\nprint(best)  # 12"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "arrays.interview-questions",
-      "chapter": "Arrays",
-      "title": "Interview Questions",
-      "summary": "Prefix Sum — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Prefix Sum from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Interview Questions — Prefix sums turn a range sum into the difference between two cumulative totals.",
-      "aiSummary": "Prefix sums turn a range sum into the difference between two cumulative totals.",
-      "aiPromptContext": "Explain the worked example for Prefix Sum using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "interview-questions",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.interview-questions",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) preprocessing and space, then O(1) per query",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-interview-questions",
-      "futureFlashcardId": "flashcards-arrays-interview-questions",
-      "futureProjectId": "project-arrays-interview-questions",
-      "images": [
-        "content/arrays/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "prefix-sum.py",
-          "code": "prefix = [0]\nfor value in [3, 1, 4, 2]:\n    prefix.append(prefix[-1] + value)\nleft, right = 1, 2\nprint(prefix[right + 1] - prefix[left])  # 5"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "arrays.revision-summary",
-      "chapter": "Arrays",
-      "title": "Revision Summary",
-      "summary": "Indexing — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "indexing",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Indexing from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "arrays-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Arrays / Revision Summary — A zero-based index counts the number of slots before a value.",
-      "aiSummary": "A zero-based index counts the number of slots before a value.",
-      "aiPromptContext": "Explain the worked example for Indexing using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "arrays",
-        "lessonSlug": "revision-summary",
-        "topic": "Arrays",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "arrays.revision-summary",
-        "tags": [
-          "linear-data-structure",
-          "indexing",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) access",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "arrays/introduction"
-      ],
-      "futureQuizId": "quiz-arrays-revision-summary",
-      "futureFlashcardId": "flashcards-arrays-revision-summary",
-      "futureProjectId": "project-arrays-revision-summary",
-      "images": [
-        "content/arrays/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "indexing.py",
-          "code": "items = [8, 3, 6, 2]\nprint(items[2], items[-1])  # 6 2"
         }
       ]
     }

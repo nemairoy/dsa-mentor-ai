@@ -1,21 +1,16 @@
 {
   "chapterId": "advanced-dynamic-programming",
-  "title": "Advanced Dynamic Programming",
-  "description": "Explore State Design, Transition Design, Space Optimization and more through worked examples.",
+  "title": "DP patterns",
+  "description": "Specify what a state remembers, derive a transition and discard obsolete storage.",
   "difficulty": "Advanced",
-  "estimatedHours": 5,
+  "estimatedHours": 0.6,
   "tags": [
     "dp",
     "advanced-patterns"
   ],
   "animationNamespace": "AdvancedDynamicProgramming",
-  "aiContext": "Advanced Dynamic Programming chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Specify what a state remembers, derive a transition and discard obsolete storage.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "advanced-dynamic-programming-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "state-design": {
       "animationId": "advanced-dynamic-programming-state-design",
       "component": "AnimationPlayer",
@@ -30,139 +25,36 @@
       "animationId": "advanced-dynamic-programming-space-optimization",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "dp-on-trees": {
-      "animationId": "advanced-dynamic-programming-dp-on-trees",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "dp-on-bitmasks": {
-      "animationId": "advanced-dynamic-programming-dp-on-bitmasks",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "digit-dp": {
-      "animationId": "advanced-dynamic-programming-digit-dp",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "advanced-dynamic-programming-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "advanced-dynamic-programming-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "advanced-dynamic-programming-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "advanced-dynamic-programming.introduction",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "Introduction",
-      "summary": "State Design — Trace the first move and identify the rule behind it.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace State Design from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Introduction — A DP state must contain enough information to make the next choice without looking up the full history.",
-      "aiSummary": "A DP state must contain enough information to make the next choice without looking up the full history.",
-      "aiPromptContext": "Explain the worked example for State Design using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "introduction",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.introduction",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(n) space for a prefix table",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-introduction",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-introduction",
-      "futureProjectId": "project-advanced-dynamic-programming-introduction",
-      "images": [
-        "content/advanced-dynamic-programming/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "state-design": {
       "lessonId": "advanced-dynamic-programming.state-design",
-      "chapter": "Advanced Dynamic Programming",
+      "chapter": "DP patterns",
       "title": "State Design",
       "summary": "A DP state must contain enough information to make the next choice without looking up the full history.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "dp",
         "advanced-patterns",
         "state-design"
       ],
       "learningObjectives": [
-        "Trace State Design from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A DP state must contain enough information to make the next choice without looking up the full history.",
+        "Define the state for counting paths to a cell when you may remove one obstacle. Which extra fact must be remembered?"
       ],
       "animationId": "advanced-dynamic-programming-state-design",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / State Design — A DP state must contain enough information to make the next choice without looking up the full history.",
-      "aiSummary": "A DP state must contain enough information to make the next choice without looking up the full history.",
-      "aiPromptContext": "Explain the worked example for State Design using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "DP patterns / State Design — A DP state must contain enough information to make the next choice without looking up the full history. A useful state summarizes just enough past information to decide every legal next action. Define its meaning in words before choosing a table layout. If two histories with identical state need different future behavior, some information is missing.",
+      "aiSummary": "A useful state summarizes just enough past information to decide every legal next action. Define its meaning in words before choosing a table layout. If two histories with identical state need different future behavior, some information is missing.",
+      "aiPromptContext": "Trace both examples for State Design. Explain the change in the second case, allow an empty choice, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "state-design",
-        "topic": "Advanced Dynamic Programming",
+        "topic": "DP patterns",
         "contentType": "lesson",
         "phase": 4
       },
@@ -178,14 +70,12 @@
       "timeComplexity": "O(n) time and O(n) space for a prefix table",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
+        "advanced-dynamic-programming/transition-design"
       ],
       "futureQuizId": "quiz-advanced-dynamic-programming-state-design",
       "futureFlashcardId": "flashcards-advanced-dynamic-programming-state-design",
       "futureProjectId": "project-advanced-dynamic-programming-state-design",
-      "images": [
-        "content/advanced-dynamic-programming/images/state-design.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -197,22 +87,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement State Design from scratch.",
-        "Dry-run State Design on two edge cases.",
-        "Explain State Design complexity in one minute."
+        "Define the state for counting paths to a cell when you may remove one obstacle. Which extra fact must be remembered?"
       ],
       "codeExamples": []
     },
     "transition-design": {
       "lessonId": "advanced-dynamic-programming.transition-design",
-      "chapter": "Advanced Dynamic Programming",
+      "chapter": "DP patterns",
       "title": "Transition Design",
       "summary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "State Design"
       ],
       "tags": [
         "dp",
@@ -220,19 +108,18 @@
         "transition-design"
       ],
       "learningObjectives": [
-        "Trace Transition Design from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
+        "Write the two transition candidates for the final value of [4, 1, 5, 3]. Which earlier prefix does each one use?"
       ],
       "animationId": "advanced-dynamic-programming-transition-design",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Transition Design — A recurrence covers every legal final decision and combines it with a compatible earlier state.",
-      "aiSummary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
-      "aiPromptContext": "Explain the worked example for Transition Design using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "DP patterns / Transition Design — A recurrence covers every legal final decision and combines it with a compatible earlier state. Split the possible optimal solutions into cases according to their final action. For nonadjacent sums the cases are skipping the final value or taking it and excluding its neighbor. The larger valid total becomes the answer.",
+      "aiSummary": "Split the possible optimal solutions into cases according to their final action. For nonadjacent sums the cases are skipping the final value or taking it and excluding its neighbor. The larger valid total becomes the answer.",
+      "aiPromptContext": "Trace both examples for Transition Design. Explain the change in the second case, a tie between choices, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "transition-design",
-        "topic": "Advanced Dynamic Programming",
+        "topic": "DP patterns",
         "contentType": "lesson",
         "phase": 4
       },
@@ -248,14 +135,13 @@
       "timeComplexity": "O(n) time for a constant number of choices per state",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
+        "advanced-dynamic-programming/state-design",
+        "advanced-dynamic-programming/space-optimization"
       ],
       "futureQuizId": "quiz-advanced-dynamic-programming-transition-design",
       "futureFlashcardId": "flashcards-advanced-dynamic-programming-transition-design",
       "futureProjectId": "project-advanced-dynamic-programming-transition-design",
-      "images": [
-        "content/advanced-dynamic-programming/images/transition-design.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -267,9 +153,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Transition Design from scratch.",
-        "Dry-run Transition Design on two edge cases.",
-        "Explain Transition Design complexity in one minute."
+        "Write the two transition candidates for the final value of [4, 1, 5, 3]. Which earlier prefix does each one use?"
       ],
       "codeExamples": [
         {
@@ -281,14 +165,14 @@
     },
     "space-optimization": {
       "lessonId": "advanced-dynamic-programming.space-optimization",
-      "chapter": "Advanced Dynamic Programming",
+      "chapter": "DP patterns",
       "title": "Space Optimization",
       "summary": "If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Transition Design"
       ],
       "tags": [
         "dp",
@@ -296,19 +180,18 @@
         "space-optimization"
       ],
       "learningObjectives": [
-        "Trace Space Optimization from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
+        "Compute F(6) with two variables. Record the pair before every update."
       ],
       "animationId": "advanced-dynamic-programming-space-optimization",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Space Optimization — If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
-      "aiSummary": "If a recurrence uses only two preceding states, reuse two variables and discard older answers.",
-      "aiPromptContext": "Explain the worked example for Space Optimization using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "DP patterns / Space Optimization — If a recurrence uses only two preceding states, reuse two variables and discard older answers. A state can be discarded only after its last dependent calculation has read it. For Fibonacci, the next answer depends on two consecutive values, so two saved variables and an ordered update replace the entire table.",
+      "aiSummary": "A state can be discarded only after its last dependent calculation has read it. For Fibonacci, the next answer depends on two consecutive values, so two saved variables and an ordered update replace the entire table.",
+      "aiPromptContext": "Trace both examples for Space Optimization. Explain the change in the second case, avoid an overwrite, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-dynamic-programming",
         "lessonSlug": "space-optimization",
-        "topic": "Advanced Dynamic Programming",
+        "topic": "DP patterns",
         "contentType": "lesson",
         "phase": 4
       },
@@ -324,14 +207,12 @@
       "timeComplexity": "O(n) time and O(1) auxiliary space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
+        "advanced-dynamic-programming/transition-design"
       ],
       "futureQuizId": "quiz-advanced-dynamic-programming-space-optimization",
       "futureFlashcardId": "flashcards-advanced-dynamic-programming-space-optimization",
       "futureProjectId": "project-advanced-dynamic-programming-space-optimization",
-      "images": [
-        "content/advanced-dynamic-programming/images/space-optimization.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -343,441 +224,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Space Optimization from scratch.",
-        "Dry-run Space Optimization on two edge cases.",
-        "Explain Space Optimization complexity in one minute."
+        "Compute F(6) with two variables. Record the pair before every update."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "space-optimization.py",
           "code": "a, b = 0, 1\nfor _ in range(3):\n    a, b = b, a + b\nprint(b)  # 3"
-        }
-      ]
-    },
-    "dp-on-trees": {
-      "lessonId": "advanced-dynamic-programming.dp-on-trees",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "DP On Trees",
-      "summary": "Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "dp-on-trees"
-      ],
-      "learningObjectives": [
-        "Trace DP On Trees from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-dp-on-trees",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / DP On Trees — Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
-      "aiSummary": "Tree DP computes each subtree result after all children. For an independent set, store separate take and skip scores.",
-      "aiPromptContext": "Explain the worked example for DP On Trees using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "dp-on-trees",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.dp-on-trees",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "dp-on-trees"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(n) storage",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-dp-on-trees",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-dp-on-trees",
-      "futureProjectId": "project-advanced-dynamic-programming-dp-on-trees",
-      "images": [
-        "content/advanced-dynamic-programming/images/dp-on-trees.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement DP On Trees from scratch.",
-        "Dry-run DP On Trees on two edge cases.",
-        "Explain DP On Trees complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "dp-on-bitmasks": {
-      "lessonId": "advanced-dynamic-programming.dp-on-bitmasks",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "DP On Bitmasks",
-      "summary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "dp-on-bitmasks"
-      ],
-      "learningObjectives": [
-        "Trace DP On Bitmasks from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-dp-on-bitmasks",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / DP On Bitmasks — Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
-      "aiSummary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
-      "aiPromptContext": "Explain the worked example for DP On Bitmasks using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "dp-on-bitmasks",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.dp-on-bitmasks",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "dp-on-bitmasks"
-        ]
-      },
-      "timeComplexity": "O(n·2ⁿ) time and O(2ⁿ) space for subset assignment DP",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-dp-on-bitmasks",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-dp-on-bitmasks",
-      "futureProjectId": "project-advanced-dynamic-programming-dp-on-bitmasks",
-      "images": [
-        "content/advanced-dynamic-programming/images/dp-on-bitmasks.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement DP On Bitmasks from scratch.",
-        "Dry-run DP On Bitmasks on two edge cases.",
-        "Explain DP On Bitmasks complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "digit-dp": {
-      "lessonId": "advanced-dynamic-programming.digit-dp",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "Digit DP",
-      "summary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "digit-dp"
-      ],
-      "learningObjectives": [
-        "Trace Digit DP from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-digit-dp",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Digit DP — Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
-      "aiSummary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
-      "aiPromptContext": "Explain the worked example for Digit DP using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "digit-dp",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.digit-dp",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "digit-dp"
-        ]
-      },
-      "timeComplexity": "O(d·10·s) time for d digits and s reachable states per position",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-digit-dp",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-digit-dp",
-      "futureProjectId": "project-advanced-dynamic-programming-digit-dp",
-      "images": [
-        "content/advanced-dynamic-programming/images/digit-dp.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Digit DP from scratch.",
-        "Dry-run Digit DP on two edge cases.",
-        "Explain Digit DP complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "advanced-dynamic-programming.practice",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "Practice",
-      "summary": "Digit DP — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Digit DP from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Practice — Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
-      "aiSummary": "Digit DP tracks whether a prefix still equals the bound. A smaller prefix frees the next digit from that restriction.",
-      "aiPromptContext": "Explain the worked example for Digit DP using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "practice",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.practice",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(d·10·s) time for d digits and s reachable states per position",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-practice",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-practice",
-      "futureProjectId": "project-advanced-dynamic-programming-practice",
-      "images": [
-        "content/advanced-dynamic-programming/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "advanced-dynamic-programming.interview-questions",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "Interview Questions",
-      "summary": "DP On Bitmasks — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace DP On Bitmasks from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Interview Questions — Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
-      "aiSummary": "Use a bitmask to represent which jobs have been assigned. The number of set bits identifies the next worker.",
-      "aiPromptContext": "Explain the worked example for DP On Bitmasks using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "interview-questions",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.interview-questions",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n·2ⁿ) time and O(2ⁿ) space for subset assignment DP",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-interview-questions",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-interview-questions",
-      "futureProjectId": "project-advanced-dynamic-programming-interview-questions",
-      "images": [
-        "content/advanced-dynamic-programming/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "advanced-dynamic-programming.revision-summary",
-      "chapter": "Advanced Dynamic Programming",
-      "title": "Revision Summary",
-      "summary": "Transition Design — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "advanced-patterns",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Transition Design from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-dynamic-programming-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Dynamic Programming / Revision Summary — A recurrence covers every legal final decision and combines it with a compatible earlier state.",
-      "aiSummary": "A recurrence covers every legal final decision and combines it with a compatible earlier state.",
-      "aiPromptContext": "Explain the worked example for Transition Design using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-dynamic-programming",
-        "lessonSlug": "revision-summary",
-        "topic": "Advanced Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-dynamic-programming.revision-summary",
-        "tags": [
-          "dp",
-          "advanced-patterns",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time for a constant number of choices per state",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-dynamic-programming-revision-summary",
-      "futureFlashcardId": "flashcards-advanced-dynamic-programming-revision-summary",
-      "futureProjectId": "project-advanced-dynamic-programming-revision-summary",
-      "images": [
-        "content/advanced-dynamic-programming/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "transition-design.py",
-          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     }

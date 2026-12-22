@@ -1,21 +1,16 @@
 {
   "chapterId": "advanced-graph-algorithms",
-  "title": "Advanced Graph Algorithms",
-  "description": "Explore Dijkstra, Bellman Ford, Floyd Warshall and more through worked examples.",
+  "title": "Weighted graphs",
+  "description": "Choose a shortest-path algorithm from the edge weights and distinguish distance from network cost.",
   "difficulty": "Advanced",
-  "estimatedHours": 5,
+  "estimatedHours": 0.6,
   "tags": [
     "graph",
     "shortest-path"
   ],
   "animationNamespace": "AdvancedGraphAlgorithms",
-  "aiContext": "Advanced Graph Algorithms chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Choose a shortest-path algorithm from the edge weights and distinguish distance from network cost.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "advanced-graph-algorithms-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "dijkstra": {
       "animationId": "advanced-graph-algorithms-dijkstra",
       "component": "AnimationPlayer",
@@ -26,149 +21,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "floyd-warshall": {
-      "animationId": "advanced-graph-algorithms-floyd-warshall",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "minimum-spanning-tree": {
       "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "strongly-connected-components": {
-      "animationId": "advanced-graph-algorithms-strongly-connected-components",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "bridges-and-articulation-points": {
-      "animationId": "advanced-graph-algorithms-bridges-and-articulation-points",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "advanced-graph-algorithms-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "advanced-graph-algorithms-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "advanced-graph-algorithms-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "advanced-graph-algorithms.introduction",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Introduction",
-      "summary": "Dijkstra — Trace the first move and identify the rule behind it.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Dijkstra from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Introduction — Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
-      "aiSummary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
-      "aiPromptContext": "Explain the worked example for Dijkstra using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "introduction",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.introduction",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O((V + E) log V) time with a binary heap on a simple graph",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-introduction",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-introduction",
-      "futureProjectId": "project-advanced-graph-algorithms-introduction",
-      "images": [
-        "content/advanced-graph-algorithms/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "dijkstra.py",
-          "code": "from heapq import heappop, heappush\ngraph = {\"A\": {\"B\": 1, \"C\": 5}, \"B\": {\"C\": 2, \"D\": 6},\n         \"C\": {\"D\": 1}, \"D\": {}}\ndist, queue = {\"A\": 0}, [(0, \"A\")]\nwhile queue:\n    cost, u = heappop(queue)\n    if cost != dist[u]:\n        continue\n    for v, weight in graph[u].items():\n        candidate = cost + weight\n        if candidate < dist.get(v, float(\"inf\")):\n            dist[v] = candidate\n            heappush(queue, (candidate, v))\nprint(dist[\"D\"])  # 4"
-        }
-      ]
-    },
     "dijkstra": {
       "lessonId": "advanced-graph-algorithms.dijkstra",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Dijkstra",
+      "chapter": "Weighted graphs",
+      "title": "Dijkstra’s algorithm",
       "summary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 15,
+      "durationMinutes": 15,
+      "prerequisites": [],
       "tags": [
         "graph",
         "shortest-path",
         "dijkstra"
       ],
       "learningObjectives": [
-        "Trace Dijkstra from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
+        "Use A → B of weight 6, A → C of weight 2 and C → B of weight 1. Track B’s estimate after each relaxation."
       ],
       "animationId": "advanced-graph-algorithms-dijkstra",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Dijkstra — Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
-      "aiSummary": "Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance.",
-      "aiPromptContext": "Explain the worked example for Dijkstra using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Weighted graphs / Dijkstra’s algorithm — Dijkstra settles the closest unsettled vertex. Nonnegative weights ensure a later detour cannot improve a settled distance. Always settle the vertex with the smallest tentative distance. With nonnegative weights, going through any more expensive unsettled vertex cannot produce a cheaper route back. Relax outgoing edges and update the parent whenever a path improves.",
+      "aiSummary": "Always settle the vertex with the smallest tentative distance. With nonnegative weights, going through any more expensive unsettled vertex cannot produce a cheaper route back. Relax outgoing edges and update the parent whenever a path improves.",
+      "aiPromptContext": "Trace both examples for Dijkstra’s algorithm. Explain the change in the second case, a cheaper detour, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "dijkstra",
-        "topic": "Advanced Graph Algorithms",
+        "topic": "Weighted graphs",
         "contentType": "lesson",
         "phase": 4
       },
@@ -184,14 +70,12 @@
       "timeComplexity": "O((V + E) log V) time with a binary heap on a simple graph",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
+        "advanced-graph-algorithms/bellman-ford"
       ],
       "futureQuizId": "quiz-advanced-graph-algorithms-dijkstra",
       "futureFlashcardId": "flashcards-advanced-graph-algorithms-dijkstra",
       "futureProjectId": "project-advanced-graph-algorithms-dijkstra",
-      "images": [
-        "content/advanced-graph-algorithms/images/dijkstra.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -203,9 +87,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Dijkstra from scratch.",
-        "Dry-run Dijkstra on two edge cases.",
-        "Explain Dijkstra complexity in one minute."
+        "Use A → B of weight 6, A → C of weight 2 and C → B of weight 1. Track B’s estimate after each relaxation."
       ],
       "codeExamples": [
         {
@@ -217,14 +99,14 @@
     },
     "bellman-ford": {
       "lessonId": "advanced-graph-algorithms.bellman-ford",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Bellman Ford",
+      "chapter": "Weighted graphs",
+      "title": "Bellman–Ford",
       "summary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Dijkstra’s algorithm"
       ],
       "tags": [
         "graph",
@@ -232,19 +114,18 @@
         "bellman-ford"
       ],
       "learningObjectives": [
-        "Trace Bellman Ford from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
+        "Add edges A → B of weight 3 and B → C of weight −1. Compare the number of passes needed under both edge orders."
       ],
       "animationId": "advanced-graph-algorithms-bellman-ford",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Bellman Ford — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
-      "aiSummary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
-      "aiPromptContext": "Explain the worked example for Bellman Ford using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Weighted graphs / Bellman–Ford — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes. Each full pass relaxes every edge from a reachable source. Without a reachable negative cycle, a shortest simple path uses at most V − 1 edges. A further strict improvement proves that some reachable cycle lowers the cost repeatedly.",
+      "aiSummary": "Each full pass relaxes every edge from a reachable source. Without a reachable negative cycle, a shortest simple path uses at most V − 1 edges. A further strict improvement proves that some reachable cycle lowers the cost repeatedly.",
+      "aiPromptContext": "Trace both examples for Bellman–Ford. Explain the change in the second case, an improving cycle, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "bellman-ford",
-        "topic": "Advanced Graph Algorithms",
+        "topic": "Weighted graphs",
         "contentType": "lesson",
         "phase": 4
       },
@@ -260,14 +141,13 @@
       "timeComplexity": "O(VE) time and O(V) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
+        "advanced-graph-algorithms/dijkstra",
+        "advanced-graph-algorithms/minimum-spanning-tree"
       ],
       "futureQuizId": "quiz-advanced-graph-algorithms-bellman-ford",
       "futureFlashcardId": "flashcards-advanced-graph-algorithms-bellman-ford",
       "futureProjectId": "project-advanced-graph-algorithms-bellman-ford",
-      "images": [
-        "content/advanced-graph-algorithms/images/bellman-ford.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -279,9 +159,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Bellman Ford from scratch.",
-        "Dry-run Bellman Ford on two edge cases.",
-        "Explain Bellman Ford complexity in one minute."
+        "Add edges A → B of weight 3 and B → C of weight −1. Compare the number of passes needed under both edge orders."
       ],
       "codeExamples": [
         {
@@ -291,86 +169,16 @@
         }
       ]
     },
-    "floyd-warshall": {
-      "lessonId": "advanced-graph-algorithms.floyd-warshall",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Floyd Warshall",
-      "summary": "Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "floyd-warshall"
-      ],
-      "learningObjectives": [
-        "Trace Floyd Warshall from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-floyd-warshall",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Floyd Warshall — Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
-      "aiSummary": "Floyd–Warshall tries every vertex as an intermediate point between every pair of endpoints.",
-      "aiPromptContext": "Explain the worked example for Floyd Warshall using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "floyd-warshall",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.floyd-warshall",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "floyd-warshall"
-        ]
-      },
-      "timeComplexity": "O(V³) time and O(V²) space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-floyd-warshall",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-floyd-warshall",
-      "futureProjectId": "project-advanced-graph-algorithms-floyd-warshall",
-      "images": [
-        "content/advanced-graph-algorithms/images/floyd-warshall.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Floyd Warshall from scratch.",
-        "Dry-run Floyd Warshall on two edge cases.",
-        "Explain Floyd Warshall complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "minimum-spanning-tree": {
       "lessonId": "advanced-graph-algorithms.minimum-spanning-tree",
-      "chapter": "Advanced Graph Algorithms",
+      "chapter": "Weighted graphs",
       "title": "Minimum Spanning Tree",
       "summary": "A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
       "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Bellman–Ford"
       ],
       "tags": [
         "graph",
@@ -378,19 +186,18 @@
         "minimum-spanning-tree"
       ],
       "learningObjectives": [
-        "Trace Minimum Spanning Tree from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
+        "In a triangle with weights 2, 3 and 4, compare the tree’s total cost with the shortest route between the endpoints of the weight-four edge."
       ],
       "animationId": "advanced-graph-algorithms-minimum-spanning-tree",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Minimum Spanning Tree — A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
-      "aiSummary": "A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight.",
-      "aiPromptContext": "Explain the worked example for Minimum Spanning Tree using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Weighted graphs / Minimum Spanning Tree — A minimum spanning tree connects every vertex of a connected undirected graph with minimum total edge weight. A spanning tree connects every vertex without cycles while minimizing total edge cost. It can give a longer route between a particular pair than another network. To check a candidate, verify connectivity and the V − 1 edge count before comparing costs.",
+      "aiSummary": "A spanning tree connects every vertex without cycles while minimizing total edge cost. It can give a longer route between a particular pair than another network. To check a candidate, verify connectivity and the V − 1 edge count before comparing costs.",
+      "aiPromptContext": "Trace both examples for Minimum Spanning Tree. Explain the change in the second case, a tie in edge costs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "advanced-graph-algorithms",
         "lessonSlug": "minimum-spanning-tree",
-        "topic": "Advanced Graph Algorithms",
+        "topic": "Weighted graphs",
         "contentType": "lesson",
         "phase": 4
       },
@@ -406,14 +213,12 @@
       "timeComplexity": "O(E log E) time for Kruskal’s algorithm",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
+        "advanced-graph-algorithms/bellman-ford"
       ],
       "futureQuizId": "quiz-advanced-graph-algorithms-minimum-spanning-tree",
       "futureFlashcardId": "flashcards-advanced-graph-algorithms-minimum-spanning-tree",
       "futureProjectId": "project-advanced-graph-algorithms-minimum-spanning-tree",
-      "images": [
-        "content/advanced-graph-algorithms/images/minimum-spanning-tree.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -425,367 +230,9 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Minimum Spanning Tree from scratch.",
-        "Dry-run Minimum Spanning Tree on two edge cases.",
-        "Explain Minimum Spanning Tree complexity in one minute."
+        "In a triangle with weights 2, 3 and 4, compare the tree’s total cost with the shortest route between the endpoints of the weight-four edge."
       ],
       "codeExamples": []
-    },
-    "strongly-connected-components": {
-      "lessonId": "advanced-graph-algorithms.strongly-connected-components",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Strongly Connected Components",
-      "summary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "strongly-connected-components"
-      ],
-      "learningObjectives": [
-        "Trace Strongly Connected Components from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-strongly-connected-components",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Strongly Connected Components — A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
-      "aiSummary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
-      "aiPromptContext": "Explain the worked example for Strongly Connected Components using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "strongly-connected-components",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.strongly-connected-components",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "strongly-connected-components"
-        ]
-      },
-      "timeComplexity": "O(V + E) time and space with Kosaraju’s algorithm",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-strongly-connected-components",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-strongly-connected-components",
-      "futureProjectId": "project-advanced-graph-algorithms-strongly-connected-components",
-      "images": [
-        "content/advanced-graph-algorithms/images/strongly-connected-components.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Strongly Connected Components from scratch.",
-        "Dry-run Strongly Connected Components on two edge cases.",
-        "Explain Strongly Connected Components complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "bridges-and-articulation-points": {
-      "lessonId": "advanced-graph-algorithms.bridges-and-articulation-points",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Bridges And Articulation Points",
-      "summary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "bridges-and-articulation-points"
-      ],
-      "learningObjectives": [
-        "Trace Bridges And Articulation Points from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-bridges-and-articulation-points",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Bridges And Articulation Points — Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
-      "aiSummary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
-      "aiPromptContext": "Explain the worked example for Bridges And Articulation Points using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "bridges-and-articulation-points",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.bridges-and-articulation-points",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "bridges-and-articulation-points"
-        ]
-      },
-      "timeComplexity": "O(V + E) time with DFS discovery times and low links",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-bridges-and-articulation-points",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-bridges-and-articulation-points",
-      "futureProjectId": "project-advanced-graph-algorithms-bridges-and-articulation-points",
-      "images": [
-        "content/advanced-graph-algorithms/images/bridges-and-articulation-points.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Bridges And Articulation Points from scratch.",
-        "Dry-run Bridges And Articulation Points on two edge cases.",
-        "Explain Bridges And Articulation Points complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "advanced-graph-algorithms.practice",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Practice",
-      "summary": "Bridges And Articulation Points — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Bridges And Articulation Points from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Practice — Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
-      "aiSummary": "Removing a bridge increases the component count. An articulation point does the same when the vertex is removed.",
-      "aiPromptContext": "Explain the worked example for Bridges And Articulation Points using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "practice",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.practice",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(V + E) time with DFS discovery times and low links",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-practice",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-practice",
-      "futureProjectId": "project-advanced-graph-algorithms-practice",
-      "images": [
-        "content/advanced-graph-algorithms/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "advanced-graph-algorithms.interview-questions",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Interview Questions",
-      "summary": "Strongly Connected Components — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Strongly Connected Components from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Interview Questions — A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
-      "aiSummary": "A strongly connected component is a maximal group of vertices that can all reach one another in a directed graph.",
-      "aiPromptContext": "Explain the worked example for Strongly Connected Components using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "interview-questions",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.interview-questions",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(V + E) time and space with Kosaraju’s algorithm",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-interview-questions",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-interview-questions",
-      "futureProjectId": "project-advanced-graph-algorithms-interview-questions",
-      "images": [
-        "content/advanced-graph-algorithms/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "advanced-graph-algorithms.revision-summary",
-      "chapter": "Advanced Graph Algorithms",
-      "title": "Revision Summary",
-      "summary": "Bellman Ford — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Advanced",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "shortest-path",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Bellman Ford from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "advanced-graph-algorithms-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Advanced Graph Algorithms / Revision Summary — Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
-      "aiSummary": "Bellman–Ford repeatedly relaxes directed edges. A reachable negative cycle still improves a distance after V − 1 full passes.",
-      "aiPromptContext": "Explain the worked example for Bellman Ford using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "advanced-graph-algorithms",
-        "lessonSlug": "revision-summary",
-        "topic": "Advanced Graph Algorithms",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "advanced-graph-algorithms.revision-summary",
-        "tags": [
-          "graph",
-          "shortest-path",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(VE) time and O(V) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "advanced-graph-algorithms/introduction"
-      ],
-      "futureQuizId": "quiz-advanced-graph-algorithms-revision-summary",
-      "futureFlashcardId": "flashcards-advanced-graph-algorithms-revision-summary",
-      "futureProjectId": "project-advanced-graph-algorithms-revision-summary",
-      "images": [
-        "content/advanced-graph-algorithms/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bellman-ford.py",
-          "code": "edges = [(\"A\", \"B\", 4), (\"A\", \"C\", 5), (\"B\", \"C\", -2)]\ndist = {\"A\": 0, \"B\": float(\"inf\"), \"C\": float(\"inf\")}\nfor _ in range(len(dist) - 1):\n    for u, v, w in edges:\n        dist[v] = min(dist[v], dist[u] + w)\nif any(dist[u] + w < dist[v] for u, v, w in edges):\n    raise ValueError(\"Reachable negative cycle\")\nprint(dist[\"C\"])  # 2"
-        }
-      ]
     }
   }
 }

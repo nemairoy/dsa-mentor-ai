@@ -1,21 +1,16 @@
 {
   "chapterId": "queue",
-  "title": "Queue",
-  "description": "Explore Fifo Model, Enqueue, Dequeue and more through worked examples.",
+  "title": "Queues",
+  "description": "Preserve arrival order, then reuse capacity by wrapping indices in a circular buffer.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 0.8,
   "tags": [
     "linear-data-structure",
     "fifo"
   ],
   "animationNamespace": "Queue",
-  "aiContext": "Queue chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Preserve arrival order, then reuse capacity by wrapping indices in a circular buffer.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "queue-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "fifo-model": {
       "animationId": "queue-fifo-model",
       "component": "AnimationPlayer",
@@ -31,149 +26,40 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "front-rear": {
-      "animationId": "queue-front-rear",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "circular-queue": {
       "animationId": "queue-circular-queue",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "implementation-array": {
-      "animationId": "queue-implementation-array",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "implementation-linked-list": {
-      "animationId": "queue-implementation-linked-list",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "queue-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "queue-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "queue-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "queue.introduction",
-      "chapter": "Queue",
-      "title": "Introduction",
-      "summary": "Fifo Model — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Fifo Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Introduction — A queue serves arrivals in first-in, first-out order.",
-      "aiSummary": "A queue serves arrivals in first-in, first-out order.",
-      "aiPromptContext": "Explain the worked example for Fifo Model using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "introduction",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.introduction",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(1) time per operation with a deque",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-introduction",
-      "futureFlashcardId": "flashcards-queue-introduction",
-      "futureProjectId": "project-queue-introduction",
-      "images": [
-        "content/queue/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "fifo-model.py",
-          "code": "from collections import deque\nq = deque([\"A\", \"B\"])\nq.append(\"C\")\nprint(q.popleft(), list(q))  # A ['B', 'C']"
-        }
-      ]
-    },
     "fifo-model": {
       "lessonId": "queue.fifo-model",
-      "chapter": "Queue",
-      "title": "Fifo Model",
+      "chapter": "Queues",
+      "title": "First in, first out (FIFO)",
       "summary": "A queue serves arrivals in first-in, first-out order.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "linear-data-structure",
         "fifo",
         "fifo-model"
       ],
       "learningObjectives": [
-        "Trace Fifo Model from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A queue serves arrivals in first-in, first-out order.",
+        "Enqueue 1, 2 and 3, dequeue twice, then enqueue 4. Write the remaining service order."
       ],
       "animationId": "queue-fifo-model",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Fifo Model — A queue serves arrivals in first-in, first-out order.",
-      "aiSummary": "A queue serves arrivals in first-in, first-out order.",
-      "aiPromptContext": "Explain the worked example for Fifo Model using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Queues / First in, first out (FIFO) — A queue serves arrivals in first-in, first-out order. The queue serves the oldest outstanding request. Enqueuing at the rear cannot change the next departure unless the queue was empty. Dequeuing advances the front and leaves the waiting order intact.",
+      "aiSummary": "The queue serves the oldest outstanding request. Enqueuing at the rear cannot change the next departure unless the queue was empty. Dequeuing advances the front and leaves the waiting order intact.",
+      "aiPromptContext": "Trace both examples for First in, first out (FIFO). Explain the change in the second case, a waiting line, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "fifo-model",
-        "topic": "Queue",
+        "topic": "Queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -189,14 +75,12 @@
       "timeComplexity": "O(1) time per operation with a deque",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "queue/introduction"
+        "queue/enqueue"
       ],
       "futureQuizId": "quiz-queue-fifo-model",
       "futureFlashcardId": "flashcards-queue-fifo-model",
       "futureProjectId": "project-queue-fifo-model",
-      "images": [
-        "content/queue/images/fifo-model.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -208,9 +92,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Fifo Model from scratch.",
-        "Dry-run Fifo Model on two edge cases.",
-        "Explain Fifo Model complexity in one minute."
+        "Enqueue 1, 2 and 3, dequeue twice, then enqueue 4. Write the remaining service order."
       ],
       "codeExamples": [
         {
@@ -222,14 +104,14 @@
     },
     "enqueue": {
       "lessonId": "queue.enqueue",
-      "chapter": "Queue",
+      "chapter": "Queues",
       "title": "Enqueue",
       "summary": "Enqueue appends at the rear while leaving the front in place.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "First in, first out (FIFO)"
       ],
       "tags": [
         "linear-data-structure",
@@ -237,19 +119,18 @@
         "enqueue"
       ],
       "learningObjectives": [
-        "Trace Enqueue from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Enqueue appends at the rear while leaving the front in place.",
+        "Enqueue three letters into an empty queue and record both endpoint values after each insertion."
       ],
       "animationId": "queue-enqueue",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Enqueue — Enqueue appends at the rear while leaving the front in place.",
-      "aiSummary": "Enqueue appends at the rear while leaving the front in place.",
-      "aiPromptContext": "Explain the worked example for Enqueue using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Queues / Enqueue — Enqueue appends at the rear while leaving the front in place. An enqueue attaches an item at the rear. In an empty linked queue, this first arrival also establishes the front. For later arrivals the front stays fixed until a removal.",
+      "aiSummary": "An enqueue attaches an item at the rear. In an empty linked queue, this first arrival also establishes the front. For later arrivals the front stays fixed until a removal.",
+      "aiPromptContext": "Trace both examples for Enqueue. Explain the change in the second case, enqueue after removal, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "enqueue",
-        "topic": "Queue",
+        "topic": "Queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -265,14 +146,13 @@
       "timeComplexity": "O(1) amortized time with a deque",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "queue/introduction"
+        "queue/fifo-model",
+        "queue/dequeue"
       ],
       "futureQuizId": "quiz-queue-enqueue",
       "futureFlashcardId": "flashcards-queue-enqueue",
       "futureProjectId": "project-queue-enqueue",
-      "images": [
-        "content/queue/images/enqueue.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -284,9 +164,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Enqueue from scratch.",
-        "Dry-run Enqueue on two edge cases.",
-        "Explain Enqueue complexity in one minute."
+        "Enqueue three letters into an empty queue and record both endpoint values after each insertion."
       ],
       "codeExamples": [
         {
@@ -298,14 +176,14 @@
     },
     "dequeue": {
       "lessonId": "queue.dequeue",
-      "chapter": "Queue",
+      "chapter": "Queues",
       "title": "Dequeue",
       "summary": "Dequeue removes the front item. A moving head avoids shifting the rest.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Enqueue"
       ],
       "tags": [
         "linear-data-structure",
@@ -313,19 +191,18 @@
         "dequeue"
       ],
       "learningObjectives": [
-        "Trace Dequeue from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Dequeue removes the front item. A moving head avoids shifting the rest.",
+        "Remove the only job, then enqueue another. What should front and rear contain?"
       ],
       "animationId": "queue-dequeue",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Dequeue — Dequeue removes the front item. A moving head avoids shifting the rest.",
-      "aiSummary": "Dequeue removes the front item. A moving head avoids shifting the rest.",
-      "aiPromptContext": "Explain the worked example for Dequeue using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Queues / Dequeue — Dequeue removes the front item. A moving head avoids shifting the rest. Read the front item before moving the front reference. When the count falls to zero, ensure the next enqueue can initialize the empty queue correctly. Leaving a stale rear can make the next arrival unreachable.",
+      "aiSummary": "Read the front item before moving the front reference. When the count falls to zero, ensure the next enqueue can initialize the empty queue correctly. Leaving a stale rear can make the next arrival unreachable.",
+      "aiPromptContext": "Trace both examples for Dequeue. Explain the change in the second case, drain a queue, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "dequeue",
-        "topic": "Queue",
+        "topic": "Queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -341,14 +218,13 @@
       "timeComplexity": "O(1) time with a linked queue or ring buffer",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "queue/introduction"
+        "queue/enqueue",
+        "queue/circular-queue"
       ],
       "futureQuizId": "quiz-queue-dequeue",
       "futureFlashcardId": "flashcards-queue-dequeue",
       "futureProjectId": "project-queue-dequeue",
-      "images": [
-        "content/queue/images/dequeue.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -360,9 +236,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Dequeue from scratch.",
-        "Dry-run Dequeue on two edge cases.",
-        "Explain Dequeue complexity in one minute."
+        "Remove the only job, then enqueue another. What should front and rear contain?"
       ],
       "codeExamples": [
         {
@@ -372,86 +246,16 @@
         }
       ]
     },
-    "front-rear": {
-      "lessonId": "queue.front-rear",
-      "chapter": "Queue",
-      "title": "Front Rear",
-      "summary": "The front identifies the next departure and the rear identifies the latest arrival.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "front-rear"
-      ],
-      "learningObjectives": [
-        "Trace Front Rear from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-front-rear",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Front Rear — The front identifies the next departure and the rear identifies the latest arrival.",
-      "aiSummary": "The front identifies the next departure and the rear identifies the latest arrival.",
-      "aiPromptContext": "Explain the worked example for Front Rear using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "front-rear",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.front-rear",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "front-rear"
-        ]
-      },
-      "timeComplexity": "O(1) time for either end",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-front-rear",
-      "futureFlashcardId": "flashcards-queue-front-rear",
-      "futureProjectId": "project-queue-front-rear",
-      "images": [
-        "content/queue/images/front-rear.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Front Rear from scratch.",
-        "Dry-run Front Rear on two edge cases.",
-        "Explain Front Rear complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "circular-queue": {
       "lessonId": "queue.circular-queue",
-      "chapter": "Queue",
+      "chapter": "Queues",
       "title": "Circular Queue",
       "summary": "Circular queues wrap slot indices using the remainder after division by capacity.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Dequeue"
       ],
       "tags": [
         "linear-data-structure",
@@ -459,19 +263,18 @@
         "circular-queue"
       ],
       "learningObjectives": [
-        "Trace Circular Queue from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Circular queues wrap slot indices using the remainder after division by capacity.",
+        "In a four-slot buffer, start reading at slot 3. List the next three read positions with wraparound."
       ],
       "animationId": "queue-circular-queue",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Circular Queue — Circular queues wrap slot indices using the remainder after division by capacity.",
-      "aiSummary": "Circular queues wrap slot indices using the remainder after division by capacity.",
-      "aiPromptContext": "Explain the worked example for Circular Queue using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Queues / Circular Queue — Circular queues wrap slot indices using the remainder after division by capacity. Use the remainder after division by capacity to wrap the index after the final slot. Maintain a count to distinguish a full buffer from an empty one when the read and write positions coincide.",
+      "aiSummary": "Use the remainder after division by capacity to wrap the index after the final slot. Maintain a count to distinguish a full buffer from an empty one when the read and write positions coincide.",
+      "aiPromptContext": "Trace both examples for Circular Queue. Explain the change in the second case, wrap the head, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "queue",
         "lessonSlug": "circular-queue",
-        "topic": "Queue",
+        "topic": "Queues",
         "contentType": "lesson",
         "phase": 4
       },
@@ -487,14 +290,12 @@
       "timeComplexity": "O(1) time per operation and O(k) storage for capacity k",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "queue/introduction"
+        "queue/dequeue"
       ],
       "futureQuizId": "quiz-queue-circular-queue",
       "futureFlashcardId": "flashcards-queue-circular-queue",
       "futureProjectId": "project-queue-circular-queue",
-      "images": [
-        "content/queue/images/circular-queue.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -506,371 +307,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Circular Queue from scratch.",
-        "Dry-run Circular Queue on two edge cases.",
-        "Explain Circular Queue complexity in one minute."
+        "In a four-slot buffer, start reading at slot 3. List the next three read positions with wraparound."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "circular-queue.py",
           "code": "buffer = [None, None, \"A\", \"B\"]\nhead, rear = 2, 3\nfor item in (\"C\", \"D\"):\n    rear = (rear + 1) % len(buffer)\n    buffer[rear] = item\nprint([buffer[(head+i) % 4] for i in range(4)])  # ['A', 'B', 'C', 'D']"
-        }
-      ]
-    },
-    "implementation-array": {
-      "lessonId": "queue.implementation-array",
-      "chapter": "Queue",
-      "title": "Implementation Array",
-      "summary": "Two indices let an array queue advance its front and append at its next free position.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "implementation-array"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Array from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-implementation-array",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Implementation Array — Two indices let an array queue advance its front and append at its next free position.",
-      "aiSummary": "Two indices let an array queue advance its front and append at its next free position.",
-      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "implementation-array",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.implementation-array",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "implementation-array"
-        ]
-      },
-      "timeComplexity": "O(1) per operation within capacity",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-implementation-array",
-      "futureFlashcardId": "flashcards-queue-implementation-array",
-      "futureProjectId": "project-queue-implementation-array",
-      "images": [
-        "content/queue/images/implementation-array.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Implementation Array from scratch.",
-        "Dry-run Implementation Array on two edge cases.",
-        "Explain Implementation Array complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "implementation-linked-list": {
-      "lessonId": "queue.implementation-linked-list",
-      "chapter": "Queue",
-      "title": "Implementation Linked List",
-      "summary": "A linked queue removes at the head and appends through a tail pointer.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "implementation-linked-list"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Linked List from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-implementation-linked-list",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Implementation Linked List — A linked queue removes at the head and appends through a tail pointer.",
-      "aiSummary": "A linked queue removes at the head and appends through a tail pointer.",
-      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "implementation-linked-list",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.implementation-linked-list",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "implementation-linked-list"
-        ]
-      },
-      "timeComplexity": "O(1) per operation with both endpoints",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-implementation-linked-list",
-      "futureFlashcardId": "flashcards-queue-implementation-linked-list",
-      "futureProjectId": "project-queue-implementation-linked-list",
-      "images": [
-        "content/queue/images/implementation-linked-list.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Implementation Linked List from scratch.",
-        "Dry-run Implementation Linked List on two edge cases.",
-        "Explain Implementation Linked List complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "queue.practice",
-      "chapter": "Queue",
-      "title": "Practice",
-      "summary": "Implementation Linked List — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Linked List from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Practice — A linked queue removes at the head and appends through a tail pointer.",
-      "aiSummary": "A linked queue removes at the head and appends through a tail pointer.",
-      "aiPromptContext": "Explain the worked example for Implementation Linked List using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "practice",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.practice",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(1) per operation with both endpoints",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-practice",
-      "futureFlashcardId": "flashcards-queue-practice",
-      "futureProjectId": "project-queue-practice",
-      "images": [
-        "content/queue/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "queue.interview-questions",
-      "chapter": "Queue",
-      "title": "Interview Questions",
-      "summary": "Implementation Array — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Implementation Array from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Interview Questions — Two indices let an array queue advance its front and append at its next free position.",
-      "aiSummary": "Two indices let an array queue advance its front and append at its next free position.",
-      "aiPromptContext": "Explain the worked example for Implementation Array using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "interview-questions",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.interview-questions",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(1) per operation within capacity",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-interview-questions",
-      "futureFlashcardId": "flashcards-queue-interview-questions",
-      "futureProjectId": "project-queue-interview-questions",
-      "images": [
-        "content/queue/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "queue.revision-summary",
-      "chapter": "Queue",
-      "title": "Revision Summary",
-      "summary": "Enqueue — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "fifo",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Enqueue from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "queue-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Queue / Revision Summary — Enqueue appends at the rear while leaving the front in place.",
-      "aiSummary": "Enqueue appends at the rear while leaving the front in place.",
-      "aiPromptContext": "Explain the worked example for Enqueue using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "queue",
-        "lessonSlug": "revision-summary",
-        "topic": "Queue",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "queue.revision-summary",
-        "tags": [
-          "linear-data-structure",
-          "fifo",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(1) amortized time with a deque",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "queue/introduction"
-      ],
-      "futureQuizId": "quiz-queue-revision-summary",
-      "futureFlashcardId": "flashcards-queue-revision-summary",
-      "futureProjectId": "project-queue-revision-summary",
-      "images": [
-        "content/queue/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "enqueue.py",
-          "code": "from collections import deque\nq = deque([1])\nq.extend([2, 3])\nprint(list(q))  # [1, 2, 3]"
         }
       ]
     }

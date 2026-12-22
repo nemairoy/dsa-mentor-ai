@@ -1,21 +1,16 @@
 {
   "chapterId": "dynamic-programming",
-  "title": "Dynamic Programming",
-  "description": "Explore Overlapping Subproblems, Optimal Substructure, Memoization and more through worked examples.",
+  "title": "Dynamic programming",
+  "description": "Design a state, reuse smaller answers and choose between caching and filling a table.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.5,
   "tags": [
     "dp",
     "optimization"
   ],
   "animationNamespace": "DynamicProgramming",
-  "aiContext": "Dynamic Programming chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Design a state, reuse smaller answers and choose between caching and filling a table.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "dynamic-programming-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "overlapping-subproblems": {
       "animationId": "dynamic-programming-overlapping-subproblems",
       "component": "AnimationPlayer",
@@ -50,124 +45,36 @@
       "animationId": "dynamic-programming-lis",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "dynamic-programming-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "dynamic-programming-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "dynamic-programming-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "dynamic-programming.introduction",
-      "chapter": "Dynamic Programming",
-      "title": "Introduction",
-      "summary": "Overlapping Subproblems — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "dp",
-        "optimization",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Overlapping Subproblems from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "dynamic-programming-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Introduction — Overlapping subproblems occur when different branches request the same state.",
-      "aiSummary": "Overlapping subproblems occur when different branches request the same state.",
-      "aiPromptContext": "Explain the worked example for Overlapping Subproblems using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "dynamic-programming",
-        "lessonSlug": "introduction",
-        "topic": "Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "dynamic-programming.introduction",
-        "tags": [
-          "dp",
-          "optimization",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(n) space with memoization",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-dynamic-programming-introduction",
-      "futureFlashcardId": "flashcards-dynamic-programming-introduction",
-      "futureProjectId": "project-dynamic-programming-introduction",
-      "images": [
-        "content/dynamic-programming/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "overlapping-subproblems": {
       "lessonId": "dynamic-programming.overlapping-subproblems",
-      "chapter": "Dynamic Programming",
+      "chapter": "Dynamic programming",
       "title": "Overlapping Subproblems",
       "summary": "Overlapping subproblems occur when different branches request the same state.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 10,
+      "durationMinutes": 10,
+      "prerequisites": [],
       "tags": [
         "dp",
         "optimization",
         "overlapping-subproblems"
       ],
       "learningObjectives": [
-        "Trace Overlapping Subproblems from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Overlapping subproblems occur when different branches request the same state.",
+        "In the Fibonacci call tree for F(5), find every occurrence of F(2). Which work can be shared?"
       ],
       "animationId": "dynamic-programming-overlapping-subproblems",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Overlapping Subproblems — Overlapping subproblems occur when different branches request the same state.",
-      "aiSummary": "Overlapping subproblems occur when different branches request the same state.",
-      "aiPromptContext": "Explain the worked example for Overlapping Subproblems using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Overlapping Subproblems — Overlapping subproblems occur when different branches request the same state. Repeated work occurs when separate branches ask the same question with identical inputs. Draw the call tree and group matching arguments. One answer per distinct state is enough whenever the result depends only on that state.",
+      "aiSummary": "Repeated work occurs when separate branches ask the same question with identical inputs. Draw the call tree and group matching arguments. One answer per distinct state is enough whenever the result depends only on that state.",
+      "aiPromptContext": "Trace both examples for Overlapping Subproblems. Explain the change in the second case, climbing stairs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "overlapping-subproblems",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -183,14 +90,12 @@
       "timeComplexity": "O(n) time and O(n) space with memoization",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/optimal-substructure"
       ],
       "futureQuizId": "quiz-dynamic-programming-overlapping-subproblems",
       "futureFlashcardId": "flashcards-dynamic-programming-overlapping-subproblems",
       "futureProjectId": "project-dynamic-programming-overlapping-subproblems",
-      "images": [
-        "content/dynamic-programming/images/overlapping-subproblems.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -202,22 +107,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Overlapping Subproblems from scratch.",
-        "Dry-run Overlapping Subproblems on two edge cases.",
-        "Explain Overlapping Subproblems complexity in one minute."
+        "In the Fibonacci call tree for F(5), find every occurrence of F(2). Which work can be shared?"
       ],
       "codeExamples": []
     },
     "optimal-substructure": {
       "lessonId": "dynamic-programming.optimal-substructure",
-      "chapter": "Dynamic Programming",
+      "chapter": "Dynamic programming",
       "title": "Optimal Substructure",
       "summary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Overlapping Subproblems"
       ],
       "tags": [
         "dp",
@@ -225,19 +128,18 @@
         "optimal-substructure"
       ],
       "learningObjectives": [
-        "Trace Optimal Substructure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
+        "For [3, 8, 6], compare taking and skipping the final entry when adjacent entries cannot both be chosen."
       ],
       "animationId": "dynamic-programming-optimal-substructure",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Optimal Substructure — Optimal substructure lets the optimum for a prefix be built from smaller optima.",
-      "aiSummary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
-      "aiPromptContext": "Explain the worked example for Optimal Substructure using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Optimal Substructure — Optimal substructure lets the optimum for a prefix be built from smaller optima. For each allowed final decision, identify the smaller independent problem left behind. If a better solution existed for that smaller problem, replacing its part would improve the whole answer. This lets the transition use its optimum alone.",
+      "aiSummary": "For each allowed final decision, identify the smaller independent problem left behind. If a better solution existed for that smaller problem, replacing its part would improve the whole answer. This lets the transition use its optimum alone.",
+      "aiPromptContext": "Trace both examples for Optimal Substructure. Explain the change in the second case, a greedy trap, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "optimal-substructure",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -253,14 +155,13 @@
       "timeComplexity": "O(n) time and O(1) rolling space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/overlapping-subproblems",
+        "dynamic-programming/memoization"
       ],
       "futureQuizId": "quiz-dynamic-programming-optimal-substructure",
       "futureFlashcardId": "flashcards-dynamic-programming-optimal-substructure",
       "futureProjectId": "project-dynamic-programming-optimal-substructure",
-      "images": [
-        "content/dynamic-programming/images/optimal-substructure.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,9 +173,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Optimal Substructure from scratch.",
-        "Dry-run Optimal Substructure on two edge cases.",
-        "Explain Optimal Substructure complexity in one minute."
+        "For [3, 8, 6], compare taking and skipping the final entry when adjacent entries cannot both be chosen."
       ],
       "codeExamples": [
         {
@@ -286,14 +185,14 @@
     },
     "memoization": {
       "lessonId": "dynamic-programming.memoization",
-      "chapter": "Dynamic Programming",
+      "chapter": "Dynamic programming",
       "title": "Memoization",
       "summary": "Memoization stores each requested result so a later call can return it immediately.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Optimal Substructure"
       ],
       "tags": [
         "dp",
@@ -301,19 +200,18 @@
         "memoization"
       ],
       "learningObjectives": [
-        "Trace Memoization from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Memoization stores each requested result so a later call can return it immediately.",
+        "In a cache for F(0) through F(5), explain how an empty marker differs from the result stored for F(0)."
       ],
       "animationId": "dynamic-programming-memoization",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Memoization — Memoization stores each requested result so a later call can return it immediately.",
-      "aiSummary": "Memoization stores each requested result so a later call can return it immediately.",
-      "aiPromptContext": "Explain the worked example for Memoization using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Memoization — Memoization stores each requested result so a later call can return it immediately. A memoized function checks its cache before making recursive calls. The key must include every input that can change the result. Distinguish an uncomputed entry from a valid result of zero.",
+      "aiSummary": "A memoized function checks its cache before making recursive calls. The key must include every input that can change the result. Distinguish an uncomputed entry from a valid result of zero.",
+      "aiPromptContext": "Trace both examples for Memoization. Explain the change in the second case, a warm cache, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "memoization",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -329,14 +227,13 @@
       "timeComplexity": "O(n) time and O(n) space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/optimal-substructure",
+        "dynamic-programming/tabulation"
       ],
       "futureQuizId": "quiz-dynamic-programming-memoization",
       "futureFlashcardId": "flashcards-dynamic-programming-memoization",
       "futureProjectId": "project-dynamic-programming-memoization",
-      "images": [
-        "content/dynamic-programming/images/memoization.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -348,9 +245,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Memoization from scratch.",
-        "Dry-run Memoization on two edge cases.",
-        "Explain Memoization complexity in one minute."
+        "In a cache for F(0) through F(5), explain how an empty marker differs from the result stored for F(0)."
       ],
       "codeExamples": [
         {
@@ -362,14 +257,14 @@
     },
     "tabulation": {
       "lessonId": "dynamic-programming.tabulation",
-      "chapter": "Dynamic Programming",
+      "chapter": "Dynamic programming",
       "title": "Tabulation",
       "summary": "Tabulation fills states in dependency order, starting from known base values.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Memoization"
       ],
       "tags": [
         "dp",
@@ -377,19 +272,18 @@
         "tabulation"
       ],
       "learningObjectives": [
-        "Trace Tabulation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Tabulation fills states in dependency order, starting from known base values.",
+        "Write the first five entries for climbing stairs with one- or two-step jumps. Begin with one way to stay at zero."
       ],
       "animationId": "dynamic-programming-tabulation",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Tabulation — Tabulation fills states in dependency order, starting from known base values.",
-      "aiSummary": "Tabulation fills states in dependency order, starting from known base values.",
-      "aiPromptContext": "Explain the worked example for Tabulation using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Tabulation — Tabulation fills states in dependency order, starting from known base values. A table must be filled in dependency order. Seed the boundary states, then compute each later answer from entries that are already known. Drawing arrows from dependencies to results helps decide the direction of the loops.",
+      "aiSummary": "A table must be filled in dependency order. Seed the boundary states, then compute each later answer from entries that are already known. Drawing arrows from dependencies to results helps decide the direction of the loops.",
+      "aiPromptContext": "Trace both examples for Tabulation. Explain the change in the second case, blocked stairs, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "tabulation",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -405,14 +299,13 @@
       "timeComplexity": "O(n) time and O(n) table space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/memoization",
+        "dynamic-programming/knapsack"
       ],
       "futureQuizId": "quiz-dynamic-programming-tabulation",
       "futureFlashcardId": "flashcards-dynamic-programming-tabulation",
       "futureProjectId": "project-dynamic-programming-tabulation",
-      "images": [
-        "content/dynamic-programming/images/tabulation.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -424,9 +317,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Tabulation from scratch.",
-        "Dry-run Tabulation on two edge cases.",
-        "Explain Tabulation complexity in one minute."
+        "Write the first five entries for climbing stairs with one- or two-step jumps. Begin with one way to stay at zero."
       ],
       "codeExamples": [
         {
@@ -438,14 +329,14 @@
     },
     "knapsack": {
       "lessonId": "dynamic-programming.knapsack",
-      "chapter": "Dynamic Programming",
-      "title": "Knapsack",
+      "chapter": "Dynamic programming",
+      "title": "0/1 knapsack",
       "summary": "In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Tabulation"
       ],
       "tags": [
         "dp",
@@ -453,19 +344,18 @@
         "knapsack"
       ],
       "learningObjectives": [
-        "Trace Knapsack from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
+        "Items have weights [2, 3] and values [4, 5]. Compare the best values for capacities 3, 4 and 5."
       ],
       "animationId": "dynamic-programming-knapsack",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Knapsack — In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
-      "aiSummary": "In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse.",
-      "aiPromptContext": "Explain the worked example for Knapsack using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / 0/1 knapsack — In 0/1 knapsack each item may be taken once. Update capacities downward to prevent reuse. For each item, compare skipping it with taking its value plus the best result for the leftover capacity using earlier items. A one-row table must update capacities downward to prevent the current item from being counted again.",
+      "aiSummary": "For each item, compare skipping it with taking its value plus the best result for the leftover capacity using earlier items. A one-row table must update capacities downward to prevent the current item from being counted again.",
+      "aiPromptContext": "Trace both examples for 0/1 knapsack. Explain the change in the second case, one item cannot repeat, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "knapsack",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -481,14 +371,13 @@
       "timeComplexity": "O(nW) time and O(W) space for integer capacity W",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/tabulation",
+        "dynamic-programming/lcs"
       ],
       "futureQuizId": "quiz-dynamic-programming-knapsack",
       "futureFlashcardId": "flashcards-dynamic-programming-knapsack",
       "futureProjectId": "project-dynamic-programming-knapsack",
-      "images": [
-        "content/dynamic-programming/images/knapsack.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -500,9 +389,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Knapsack from scratch.",
-        "Dry-run Knapsack on two edge cases.",
-        "Explain Knapsack complexity in one minute."
+        "Items have weights [2, 3] and values [4, 5]. Compare the best values for capacities 3, 4 and 5."
       ],
       "codeExamples": [
         {
@@ -514,14 +401,14 @@
     },
     "lcs": {
       "lessonId": "dynamic-programming.lcs",
-      "chapter": "Dynamic Programming",
-      "title": "LCS",
+      "chapter": "Dynamic programming",
+      "title": "Longest common subsequence (LCS)",
       "summary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "0/1 knapsack"
       ],
       "tags": [
         "dp",
@@ -529,19 +416,18 @@
         "lcs"
       ],
       "learningObjectives": [
-        "Trace LCS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
+        "Fill the prefix table for “AB” and “CAB”. Which two diagonal moves extend the answer?"
       ],
       "animationId": "dynamic-programming-lcs",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / LCS — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
-      "aiSummary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
-      "aiPromptContext": "Explain the worked example for LCS using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Longest common subsequence (LCS) — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result. Let a cell represent the longest common subsequence of two prefixes. Equal last characters extend the diagonal answer by one. For a mismatch, take the larger answer from dropping either final character. Gaps are allowed.",
+      "aiSummary": "Let a cell represent the longest common subsequence of two prefixes. Equal last characters extend the diagonal answer by one. For a mismatch, take the larger answer from dropping either final character. Gaps are allowed.",
+      "aiPromptContext": "Trace both examples for Longest common subsequence (LCS). Explain the change in the second case, a gap is allowed, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "lcs",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -557,14 +443,13 @@
       "timeComplexity": "O(mn) time and O(n) rolling row space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/knapsack",
+        "dynamic-programming/lis"
       ],
       "futureQuizId": "quiz-dynamic-programming-lcs",
       "futureFlashcardId": "flashcards-dynamic-programming-lcs",
       "futureProjectId": "project-dynamic-programming-lcs",
-      "images": [
-        "content/dynamic-programming/images/lcs.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -576,9 +461,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement LCS from scratch.",
-        "Dry-run LCS on two edge cases.",
-        "Explain LCS complexity in one minute."
+        "Fill the prefix table for “AB” and “CAB”. Which two diagonal moves extend the answer?"
       ],
       "codeExamples": [
         {
@@ -590,14 +473,14 @@
     },
     "lis": {
       "lessonId": "dynamic-programming.lis",
-      "chapter": "Dynamic Programming",
-      "title": "LIS",
+      "chapter": "Dynamic programming",
+      "title": "Longest increasing subsequence (LIS)",
       "summary": "For each length keep the smallest possible tail of an increasing subsequence.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Longest common subsequence (LCS)"
       ],
       "tags": [
         "dp",
@@ -605,19 +488,18 @@
         "lis"
       ],
       "learningObjectives": [
-        "Trace LIS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "For each length keep the smallest possible tail of an increasing subsequence.",
+        "Process [4, 1, 3, 2, 5] and write the tails after each input. Which update preserves the length?"
       ],
       "animationId": "dynamic-programming-lis",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / LIS — For each length keep the smallest possible tail of an increasing subsequence.",
-      "aiSummary": "For each length keep the smallest possible tail of an increasing subsequence.",
-      "aiPromptContext": "Explain the worked example for LIS using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Dynamic programming / Longest increasing subsequence (LIS) — For each length keep the smallest possible tail of an increasing subsequence. Store the smallest tail found for each increasing length. Replacing a tail by a smaller value leaves more room for later growth. For a strictly increasing answer, replace the first tail greater than or equal to the new value.",
+      "aiSummary": "Store the smallest tail found for each increasing length. Replacing a tail by a smaller value leaves more room for later growth. For a strictly increasing answer, replace the first tail greater than or equal to the new value.",
+      "aiPromptContext": "Trace both examples for Longest increasing subsequence (LIS). Explain the change in the second case, a repeated value, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "dynamic-programming",
         "lessonSlug": "lis",
-        "topic": "Dynamic Programming",
+        "topic": "Dynamic programming",
         "contentType": "lesson",
         "phase": 4
       },
@@ -633,14 +515,12 @@
       "timeComplexity": "O(n log n) time and O(n) space with binary search",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "dynamic-programming/introduction"
+        "dynamic-programming/lcs"
       ],
       "futureQuizId": "quiz-dynamic-programming-lis",
       "futureFlashcardId": "flashcards-dynamic-programming-lis",
       "futureProjectId": "project-dynamic-programming-lis",
-      "images": [
-        "content/dynamic-programming/images/lis.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -652,243 +532,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement LIS from scratch.",
-        "Dry-run LIS on two edge cases.",
-        "Explain LIS complexity in one minute."
+        "Process [4, 1, 3, 2, 5] and write the tails after each input. Which update preserves the length?"
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "lis.py",
           "code": "from bisect import bisect_left\ntails = []\nfor x in [3, 1, 5, 2, 6]:\n    i = bisect_left(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))  # 3"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "dynamic-programming.practice",
-      "chapter": "Dynamic Programming",
-      "title": "Practice",
-      "summary": "LIS — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "optimization",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace LIS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "dynamic-programming-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Practice — For each length keep the smallest possible tail of an increasing subsequence.",
-      "aiSummary": "For each length keep the smallest possible tail of an increasing subsequence.",
-      "aiPromptContext": "Explain the worked example for LIS using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "dynamic-programming",
-        "lessonSlug": "practice",
-        "topic": "Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "dynamic-programming.practice",
-        "tags": [
-          "dp",
-          "optimization",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(n log n) time and O(n) space with binary search",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-dynamic-programming-practice",
-      "futureFlashcardId": "flashcards-dynamic-programming-practice",
-      "futureProjectId": "project-dynamic-programming-practice",
-      "images": [
-        "content/dynamic-programming/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "lis.py",
-          "code": "from bisect import bisect_left\ntails = []\nfor x in [3, 1, 5, 2, 6]:\n    i = bisect_left(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))  # 3"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "dynamic-programming.interview-questions",
-      "chapter": "Dynamic Programming",
-      "title": "Interview Questions",
-      "summary": "LCS — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "optimization",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace LCS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "dynamic-programming-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Interview Questions — Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
-      "aiSummary": "Longest common subsequence preserves order but permits gaps. Matching characters extend a diagonal result.",
-      "aiPromptContext": "Explain the worked example for LCS using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "dynamic-programming",
-        "lessonSlug": "interview-questions",
-        "topic": "Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "dynamic-programming.interview-questions",
-        "tags": [
-          "dp",
-          "optimization",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(mn) time and O(n) rolling row space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-dynamic-programming-interview-questions",
-      "futureFlashcardId": "flashcards-dynamic-programming-interview-questions",
-      "futureProjectId": "project-dynamic-programming-interview-questions",
-      "images": [
-        "content/dynamic-programming/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "lcs.py",
-          "code": "a, b = \"ABCD\", \"ACD\"\nprev = [0] * (len(b) + 1)\nfor x in a:\n    row = [0]\n    for j, y in enumerate(b):\n        row.append(prev[j] + 1 if x == y else max(row[-1], prev[j+1]))\n    prev = row\nprint(prev[-1])  # 3"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "dynamic-programming.revision-summary",
-      "chapter": "Dynamic Programming",
-      "title": "Revision Summary",
-      "summary": "Optimal Substructure — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "dp",
-        "optimization",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Optimal Substructure from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "dynamic-programming-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Dynamic Programming / Revision Summary — Optimal substructure lets the optimum for a prefix be built from smaller optima.",
-      "aiSummary": "Optimal substructure lets the optimum for a prefix be built from smaller optima.",
-      "aiPromptContext": "Explain the worked example for Optimal Substructure using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "dynamic-programming",
-        "lessonSlug": "revision-summary",
-        "topic": "Dynamic Programming",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "dynamic-programming.revision-summary",
-        "tags": [
-          "dp",
-          "optimization",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) rolling space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "dynamic-programming/introduction"
-      ],
-      "futureQuizId": "quiz-dynamic-programming-revision-summary",
-      "futureFlashcardId": "flashcards-dynamic-programming-revision-summary",
-      "futureProjectId": "project-dynamic-programming-revision-summary",
-      "images": [
-        "content/dynamic-programming/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "optimal-substructure.py",
-          "code": "older = previous = 0\nfor weight in [2, 7, 9, 3]:\n    older, previous = previous, max(previous, older + weight)\nprint(previous)  # 11"
         }
       ]
     }

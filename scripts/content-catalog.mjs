@@ -9,7 +9,8 @@ const contentRoot = path.join(root, "content");
 
 export async function buildCatalog() {
   const briefs = JSON.parse(await readFile(path.join(contentRoot, "lesson-briefs.json"), "utf8"));
-  const traces = new Map();
+  const active = new Set();
+  const redirects = JSON.parse(await readFile(path.join(contentRoot, "lesson-redirects.json"), "utf8"));
   const animations = {};
   const ai = {};
   const ids = new Set();
@@ -20,10 +21,23 @@ export async function buildCatalog() {
   const topics = new Map();
   const difficulties = new Map();
 
-  for (const chapterRef of roadmap.chapters) {
+  const parts = roadmap.parts.map((part) => part.slug);
+  assert.equal(new Set(parts).size, parts.length);
+  assert.deepEqual([...new Set(roadmap.chapters.map((ch) => ch.part))], parts);
+  let previousPart = 0;
+  for (const [chapterIndex, chapterRef] of roadmap.chapters.entries()) {
+    const partIndex = parts.indexOf(chapterRef.part);
+    assert.ok(partIndex >= previousPart, "Parts must be consecutive");
+    previousPart = partIndex;
+    assert.equal(chapterRef.order, chapterIndex + 1);
+    assert.ok(!active.has(chapterRef.slug));
+    active.add(chapterRef.slug);
     const metadata = JSON.parse(await readFile(path.join(contentRoot, chapterRef.slug, "metadata.json"), "utf8"));
 
-    for (const lessonRef of chapterRef.lessons) {
+    assert.deepEqual(Object.keys(metadata.lessons), chapterRef.lessons.map((l) => l.slug));
+    for (const [lessonIndex, lessonRef] of chapterRef.lessons.entries()) {
+      assert.equal(lessonRef.order, lessonIndex + 1);
+      active.add(chapterRef.slug + "/" + lessonRef.slug);
       const lesson = metadata.lessons[lessonRef.slug];
       const markdown = await readFile(path.join(contentRoot, chapterRef.slug, `${lessonRef.slug}.md`), "utf8");
       const expected = chapterRef.slug + "." + lessonRef.slug;
@@ -32,21 +46,27 @@ export async function buildCatalog() {
       assert.ok(lesson.animationId && !ids.has(lesson.animationId), "Missing or duplicate ID for " + expected);
       ids.add(lesson.animationId);
       assert.deepEqual(mapping, { animationId: lesson.animationId, component: "AnimationPlayer", status: "implemented" }, expected);
-      const example = markdown.split(/^## Worked example\s*$/m)[1]?.split(/^## /m)[0];
-      const trace = parseTrace(example ?? "");
+      const [first, second] = markdown.split(/^## Worked example\s*$/m)[1]?.split(/^## /m) ?? [];
+      assert.ok(first && /^Second example\r?\n/.test(second), expected);
+      assert.equal(markdown.split(/^## Reasoning\s*$/m)[1]?.split(/^## /m)[0].trim(), lesson.aiSummary, expected);
+      assert.ok(lesson.practiceProblems.every((task) => markdown.split("## Practice")[1].includes(task)), expected);
+      const trace = parseTrace(markdown);
       assert.ok(trace, "Missing walkthrough for " + expected);
-      assert.equal(trace.frames.length, markdown.match(/<!--3d/g)?.length, expected);
-      assert.equal(trace.frames.length, example.trim().split(/\r?\n/).filter(Boolean).length, expected);
-      const source = briefs.reuse[expected] ?? expected;
-      const brief = briefs.topics[source];
+      const brief = briefs.topics[expected];
       assert.ok(brief && lesson.summary.trim(), "Missing description for " + expected);
+      const { start, title } = brief.variation;
+      assert.ok(title.trim() && second.includes("### " + title), expected);
+      assert.equal(parseTrace(first)?.frames.length, start, expected);
+      assert.equal(start + second.split(/\r?\n/).filter((line) => line.includes("<!--3d")).length, trace.frames.length, expected);
+      assert.ok(start >= 3 && trace.frames.length - start >= 3, expected);
+      assert.equal(trace.frames.length, markdown.match(/<!--3d/g)?.length, expected);
       assert.match(brief.bn, /[\u0980-\u09ff]/u, expected);
       assert.match(brief.hi, /[\u0900-\u097f]/u, expected);
       assert.ok(brief.titles.every((title) => title.trim()), expected);
       assert.equal(brief.titles.length, trace.frames.length, "Slide count for " + expected);
       assert.equal(brief.readouts?.length, trace.frames.length, "Readout count for " + expected);
       assert.ok(brief.readouts.every((value) => value.trim()), expected);
-      traces.set(expected, trace);
+
       steps += trace.frames.length;
       const snippets = [...markdown.matchAll(/```python\r?\n([\s\S]+?)\r?\n```/g)];
       assert.deepEqual(snippets.map((m) => m[1].replaceAll("\r", "")), lesson.codeExamples.map((s) => s.code), expected);
@@ -81,9 +101,9 @@ export async function buildCatalog() {
     }
   }
 
-  for (const [id, source] of Object.entries(briefs.reuse)) {
-    assert.ok(source.split(".")[0] === id.split(".")[0] && traces.has(source), id);
-    assert.deepEqual(traces.get(id), traces.get(source), "Slide content differs for " + id);
+  assert.deepEqual(Object.keys(briefs.topics).sort(), lessons.map((l) => l.id).sort());
+  for (const [from, to] of Object.entries(redirects)) {
+    assert.ok(!active.has(from) && active.has(to), "Invalid retired path " + from);
   }
   const index = {
     totalChapters: roadmap.chapters.length,

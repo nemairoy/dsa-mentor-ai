@@ -1,26 +1,16 @@
 {
   "chapterId": "strings",
   "title": "Strings",
-  "description": "Explore Character Arrays, Traversal, Frequency Counting and more through worked examples.",
+  "description": "Use character counts and moving boundaries to compare, reverse and search text.",
   "difficulty": "Beginner",
-  "estimatedHours": 5,
+  "estimatedHours": 1.3,
   "tags": [
     "linear-data-structure",
     "text"
   ],
   "animationNamespace": "Strings",
-  "aiContext": "Strings chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Use character counts and moving boundaries to compare, reverse and search text.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "strings-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "character-arrays": {
-      "animationId": "strings-character-arrays",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "traversal": {
       "animationId": "strings-traversal",
       "component": "AnimationPlayer",
@@ -36,13 +26,13 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "sliding-window": {
-      "animationId": "strings-sliding-window",
+    "palindrome": {
+      "animationId": "strings-palindrome",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "palindrome": {
-      "animationId": "strings-palindrome",
+    "sliding-window": {
+      "animationId": "strings-sliding-window",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
@@ -50,202 +40,32 @@
       "animationId": "strings-pattern-matching",
       "component": "AnimationPlayer",
       "status": "implemented"
-    },
-    "practice": {
-      "animationId": "strings-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "strings-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "strings-revision-summary",
-      "component": "AnimationPlayer",
-      "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "strings.introduction",
-      "chapter": "Strings",
-      "title": "Introduction",
-      "summary": "Character Arrays — Trace the first move and identify the rule behind it.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Character Arrays from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Introduction — A character array gives each character its own editable position.",
-      "aiSummary": "A character array gives each character its own editable position.",
-      "aiPromptContext": "Explain the worked example for Character Arrays using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "introduction",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.introduction",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(n) time and space to copy n characters",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-introduction",
-      "futureFlashcardId": "flashcards-strings-introduction",
-      "futureProjectId": "project-strings-introduction",
-      "images": [
-        "content/strings/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "character-arrays.py",
-          "code": "chars = list(\"cat\")\nchars[0] = \"b\"\nprint(\"\".join(chars))  # bat"
-        }
-      ]
-    },
-    "character-arrays": {
-      "lessonId": "strings.character-arrays",
-      "chapter": "Strings",
-      "title": "Character Arrays",
-      "summary": "A character array gives each character its own editable position.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "character-arrays"
-      ],
-      "learningObjectives": [
-        "Trace Character Arrays from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-character-arrays",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Character Arrays — A character array gives each character its own editable position.",
-      "aiSummary": "A character array gives each character its own editable position.",
-      "aiPromptContext": "Explain the worked example for Character Arrays using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "character-arrays",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.character-arrays",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "character-arrays"
-        ]
-      },
-      "timeComplexity": "O(n) time and space to copy n characters",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-character-arrays",
-      "futureFlashcardId": "flashcards-strings-character-arrays",
-      "futureProjectId": "project-strings-character-arrays",
-      "images": [
-        "content/strings/images/character-arrays.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Character Arrays from scratch.",
-        "Dry-run Character Arrays on two edge cases.",
-        "Explain Character Arrays complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "character-arrays.py",
-          "code": "chars = list(\"cat\")\nchars[0] = \"b\"\nprint(\"\".join(chars))  # bat"
-        }
-      ]
-    },
     "traversal": {
       "lessonId": "strings.traversal",
       "chapter": "Strings",
       "title": "Traversal",
       "summary": "A traversal can count vowels without building a second string.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
+      "prerequisites": [],
       "tags": [
         "linear-data-structure",
         "text",
         "traversal"
       ],
       "learningObjectives": [
-        "Trace Traversal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A traversal can count vowels without building a second string.",
+        "Count lowercase vowels in “idea” and decide how the result changes for “IDEA”."
       ],
       "animationId": "strings-traversal",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Traversal — A traversal can count vowels without building a second string.",
-      "aiSummary": "A traversal can count vowels without building a second string.",
-      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Strings / Traversal — A traversal can count vowels without building a second string. Choose the rule for a character before the scan. Each position contributes zero or one to a vowel counter. Repeated letters count separately, and handling uppercase letters requires an explicit normalization choice.",
+      "aiSummary": "Choose the rule for a character before the scan. Each position contributes zero or one to a vowel counter. Repeated letters count separately, and handling uppercase letters requires an explicit normalization choice.",
+      "aiPromptContext": "Trace both examples for Traversal. Explain the change in the second case, consecutive vowels, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "traversal",
@@ -265,14 +85,12 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "strings/introduction"
+        "strings/frequency-counting"
       ],
       "futureQuizId": "quiz-strings-traversal",
       "futureFlashcardId": "flashcards-strings-traversal",
       "futureProjectId": "project-strings-traversal",
-      "images": [
-        "content/strings/images/traversal.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -284,9 +102,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Traversal from scratch.",
-        "Dry-run Traversal on two edge cases.",
-        "Explain Traversal complexity in one minute."
+        "Count lowercase vowels in “idea” and decide how the result changes for “IDEA”."
       ],
       "codeExamples": [
         {
@@ -302,10 +118,10 @@
       "title": "Frequency Counting",
       "summary": "Store one counter per distinct character and increment it on every occurrence.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Traversal"
       ],
       "tags": [
         "linear-data-structure",
@@ -313,15 +129,14 @@
         "frequency-counting"
       ],
       "learningObjectives": [
-        "Trace Frequency Counting from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Store one counter per distinct character and increment it on every occurrence.",
+        "Compare the character counts of “listen” and “silent”."
       ],
       "animationId": "strings-frequency-counting",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Frequency Counting — Store one counter per distinct character and increment it on every occurrence.",
-      "aiSummary": "Store one counter per distinct character and increment it on every occurrence.",
-      "aiPromptContext": "Explain the worked example for Frequency Counting using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Strings / Frequency Counting — Store one counter per distinct character and increment it on every occurrence. Each character selects its own counter, so changing the order of a word leaves its frequency map unchanged. Comparing two complete maps is enough to test whether the same letters occur equally often.",
+      "aiSummary": "Each character selects its own counter, so changing the order of a word leaves its frequency map unchanged. Comparing two complete maps is enough to test whether the same letters occur equally often.",
+      "aiPromptContext": "Trace both examples for Frequency Counting. Explain the change in the second case, check an anagram, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "frequency-counting",
@@ -341,14 +156,13 @@
       "timeComplexity": "O(n) expected time and O(k) space for k distinct characters",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "strings/introduction"
+        "strings/traversal",
+        "strings/two-pointer"
       ],
       "futureQuizId": "quiz-strings-frequency-counting",
       "futureFlashcardId": "flashcards-strings-frequency-counting",
       "futureProjectId": "project-strings-frequency-counting",
-      "images": [
-        "content/strings/images/frequency-counting.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -360,9 +174,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Frequency Counting from scratch.",
-        "Dry-run Frequency Counting on two edge cases.",
-        "Explain Frequency Counting complexity in one minute."
+        "Compare the character counts of “listen” and “silent”."
       ],
       "codeExamples": [
         {
@@ -375,13 +187,13 @@
     "two-pointer": {
       "lessonId": "strings.two-pointer",
       "chapter": "Strings",
-      "title": "Two Pointer",
+      "title": "Two pointers",
       "summary": "Reverse a character array by swapping opposite positions and moving inward.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Frequency Counting"
       ],
       "tags": [
         "linear-data-structure",
@@ -389,15 +201,14 @@
         "two-pointer"
       ],
       "learningObjectives": [
-        "Trace Two Pointer from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Reverse a character array by swapping opposite positions and moving inward.",
+        "Reverse “trace” on paper. Which character maps to itself?"
       ],
       "animationId": "strings-two-pointer",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Two Pointer — Reverse a character array by swapping opposite positions and moving inward.",
-      "aiSummary": "Reverse a character array by swapping opposite positions and moving inward.",
-      "aiPromptContext": "Explain the worked example for Two Pointer using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Strings / Two pointers — Reverse a character array by swapping opposite positions and moving inward. A character at index i belongs at index n − 1 − i after reversal. Exchanging these positions fixes both at once. Move inward to avoid touching the same pair twice.",
+      "aiSummary": "A character at index i belongs at index n − 1 − i after reversal. Exchanging these positions fixes both at once. Move inward to avoid touching the same pair twice.",
+      "aiPromptContext": "Trace both examples for Two pointers. Explain the change in the second case, reverse an odd word, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "two-pointer",
@@ -417,14 +228,13 @@
       "timeComplexity": "O(n) time and O(1) extra space for a mutable buffer",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "strings/introduction"
+        "strings/frequency-counting",
+        "strings/palindrome"
       ],
       "futureQuizId": "quiz-strings-two-pointer",
       "futureFlashcardId": "flashcards-strings-two-pointer",
       "futureProjectId": "project-strings-two-pointer",
-      "images": [
-        "content/strings/images/two-pointer.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -436,9 +246,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Two Pointer from scratch.",
-        "Dry-run Two Pointer on two edge cases.",
-        "Explain Two Pointer complexity in one minute."
+        "Reverse “trace” on paper. Which character maps to itself?"
       ],
       "codeExamples": [
         {
@@ -448,92 +256,16 @@
         }
       ]
     },
-    "sliding-window": {
-      "lessonId": "strings.sliding-window",
-      "chapter": "Strings",
-      "title": "Sliding Window",
-      "summary": "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "sliding-window"
-      ],
-      "learningObjectives": [
-        "Trace Sliding Window from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-sliding-window",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Sliding Window — For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
-      "aiSummary": "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
-      "aiPromptContext": "Explain the worked example for Sliding Window using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "sliding-window",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.sliding-window",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "sliding-window"
-        ]
-      },
-      "timeComplexity": "O(n) expected time and O(k) space for k distinct characters",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-sliding-window",
-      "futureFlashcardId": "flashcards-strings-sliding-window",
-      "futureProjectId": "project-strings-sliding-window",
-      "images": [
-        "content/strings/images/sliding-window.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Sliding Window from scratch.",
-        "Dry-run Sliding Window on two edge cases.",
-        "Explain Sliding Window complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "sliding-window.py",
-          "code": "last = {}\nleft = best = 0\nfor right, ch in enumerate(\"abbcd\"):\n    left = max(left, last.get(ch, -1) + 1)\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)  # 3"
-        }
-      ]
-    },
     "palindrome": {
       "lessonId": "strings.palindrome",
       "chapter": "Strings",
       "title": "Palindrome",
       "summary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Two pointers"
       ],
       "tags": [
         "linear-data-structure",
@@ -541,15 +273,14 @@
         "palindrome"
       ],
       "learningObjectives": [
-        "Trace Palindrome from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A palindrome reads identically from both ends. A single mismatch disproves it.",
+        "Compare “noon” with “node”. Which mirrored pair first distinguishes the results?"
       ],
       "animationId": "strings-palindrome",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Palindrome — A palindrome reads identically from both ends. A single mismatch disproves it.",
-      "aiSummary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
-      "aiPromptContext": "Explain the worked example for Palindrome using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Strings / Palindrome — A palindrome reads identically from both ends. A single mismatch disproves it. Every mirrored pair must agree. One mismatch is sufficient to stop, while a complete pass through half the word verifies all pairs. A central character always matches itself.",
+      "aiSummary": "Every mirrored pair must agree. One mismatch is sufficient to stop, while a complete pass through half the word verifies all pairs. A central character always matches itself.",
+      "aiPromptContext": "Trace both examples for Palindrome. Explain the change in the second case, a hidden mismatch, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "palindrome",
@@ -569,14 +300,13 @@
       "timeComplexity": "O(n) time and O(1) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "strings/introduction"
+        "strings/two-pointer",
+        "strings/sliding-window"
       ],
       "futureQuizId": "quiz-strings-palindrome",
       "futureFlashcardId": "flashcards-strings-palindrome",
       "futureProjectId": "project-strings-palindrome",
-      "images": [
-        "content/strings/images/palindrome.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -588,9 +318,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Palindrome from scratch.",
-        "Dry-run Palindrome on two edge cases.",
-        "Explain Palindrome complexity in one minute."
+        "Compare “noon” with “node”. Which mirrored pair first distinguishes the results?"
       ],
       "codeExamples": [
         {
@@ -600,16 +328,88 @@
         }
       ]
     },
+    "sliding-window": {
+      "lessonId": "strings.sliding-window",
+      "chapter": "Strings",
+      "title": "Sliding Window",
+      "summary": "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
+      "difficulty": "Beginner",
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
+      "prerequisites": [
+        "Palindrome"
+      ],
+      "tags": [
+        "linear-data-structure",
+        "text",
+        "sliding-window"
+      ],
+      "learningObjectives": [
+        "For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate.",
+        "Trace the longest distinct substring of “dvdf”. Record left after each character."
+      ],
+      "animationId": "strings-sliding-window",
+      "animationComponent": "AnimationPlayer",
+      "aiContext": "Strings / Sliding Window — For a substring without repetition, move the left boundary beyond the previous occurrence of a duplicate. Keep the most recent index of each character. When it repeats inside the current window, move left one past its last occurrence. Taking the maximum with the current left edge prevents an old occurrence from undoing progress.",
+      "aiSummary": "Keep the most recent index of each character. When it repeats inside the current window, move left one past its last occurrence. Taking the maximum with the current left edge prevents an old occurrence from undoing progress.",
+      "aiPromptContext": "Trace both examples for Sliding Window. Explain the change in the second case, a duplicate outside, and ask for a prediction.",
+      "ragMetadata": {
+        "chapterSlug": "strings",
+        "lessonSlug": "sliding-window",
+        "topic": "Strings",
+        "contentType": "lesson",
+        "phase": 4
+      },
+      "embeddingMetadata": {
+        "namespace": "dsa-knowledge-base",
+        "documentId": "strings.sliding-window",
+        "tags": [
+          "linear-data-structure",
+          "text",
+          "sliding-window"
+        ]
+      },
+      "timeComplexity": "O(n) expected time and O(k) space for k distinct characters",
+      "spaceComplexity": "See the worked example for the storage assumptions.",
+      "relatedLessons": [
+        "strings/palindrome",
+        "strings/pattern-matching"
+      ],
+      "futureQuizId": "quiz-strings-sliding-window",
+      "futureFlashcardId": "flashcards-strings-sliding-window",
+      "futureProjectId": "project-strings-sliding-window",
+      "images": [],
+      "commonMistakes": [
+        "Skipping edge cases before coding.",
+        "Mixing up indexes, boundaries, or state updates.",
+        "Stating complexity without identifying the dominant operation."
+      ],
+      "interviewTips": [
+        "State the invariant before coding.",
+        "Dry-run on a small input.",
+        "Discuss tradeoffs and when this part should be used."
+      ],
+      "practiceProblems": [
+        "Trace the longest distinct substring of “dvdf”. Record left after each character."
+      ],
+      "codeExamples": [
+        {
+          "language": "python",
+          "filename": "sliding-window.py",
+          "code": "last = {}\nleft = best = 0\nfor right, ch in enumerate(\"abbcd\"):\n    left = max(left, last.get(ch, -1) + 1)\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)  # 3"
+        }
+      ]
+    },
     "pattern-matching": {
       "lessonId": "strings.pattern-matching",
       "chapter": "Strings",
       "title": "Pattern Matching",
       "summary": "Direct pattern matching checks each possible alignment until every character agrees.",
       "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 13,
+      "durationMinutes": 13,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Sliding Window"
       ],
       "tags": [
         "linear-data-structure",
@@ -617,15 +417,14 @@
         "pattern-matching"
       ],
       "learningObjectives": [
-        "Trace Pattern Matching from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Direct pattern matching checks each possible alignment until every character agrees.",
+        "List every starting position of “aba” in “ababa”. Include overlapping matches."
       ],
       "animationId": "strings-pattern-matching",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Pattern Matching — Direct pattern matching checks each possible alignment until every character agrees.",
-      "aiSummary": "Direct pattern matching checks each possible alignment until every character agrees.",
-      "aiPromptContext": "Explain the worked example for Pattern Matching using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Strings / Pattern Matching — Direct pattern matching checks each possible alignment until every character agrees. A pattern of length m can begin only where m text positions remain. Try offsets from zero through n − m inclusive. Stop a comparison at the first mismatch and advance by one to preserve overlaps.",
+      "aiSummary": "A pattern of length m can begin only where m text positions remain. Try offsets from zero through n − m inclusive. Stop a comparison at the first mismatch and advance by one to preserve overlaps.",
+      "aiPromptContext": "Trace both examples for Pattern Matching. Explain the change in the second case, overlapping matches, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "strings",
         "lessonSlug": "pattern-matching",
@@ -645,14 +444,12 @@
       "timeComplexity": "O(nm) worst-case time and O(1) extra space for direct matching",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "strings/introduction"
+        "strings/sliding-window"
       ],
       "futureQuizId": "quiz-strings-pattern-matching",
       "futureFlashcardId": "flashcards-strings-pattern-matching",
       "futureProjectId": "project-strings-pattern-matching",
-      "images": [
-        "content/strings/images/pattern-matching.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -664,243 +461,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Pattern Matching from scratch.",
-        "Dry-run Pattern Matching on two edge cases.",
-        "Explain Pattern Matching complexity in one minute."
+        "List every starting position of “aba” in “ababa”. Include overlapping matches."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "pattern-matching.py",
           "code": "def locate(text, pattern):\n    for i in range(len(text) - len(pattern) + 1):\n        if all(text[i+j] == ch for j, ch in enumerate(pattern)):\n            return i\n    return -1\nprint(locate(\"ababc\", \"abc\"))  # 2"
-        }
-      ]
-    },
-    "practice": {
-      "lessonId": "strings.practice",
-      "chapter": "Strings",
-      "title": "Practice",
-      "summary": "Pattern Matching — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Pattern Matching from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Practice — Direct pattern matching checks each possible alignment until every character agrees.",
-      "aiSummary": "Direct pattern matching checks each possible alignment until every character agrees.",
-      "aiPromptContext": "Explain the worked example for Pattern Matching using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "practice",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.practice",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "practice"
-        ]
-      },
-      "timeComplexity": "O(nm) worst-case time and O(1) extra space for direct matching",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-practice",
-      "futureFlashcardId": "flashcards-strings-practice",
-      "futureProjectId": "project-strings-practice",
-      "images": [
-        "content/strings/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "pattern-matching.py",
-          "code": "def locate(text, pattern):\n    for i in range(len(text) - len(pattern) + 1):\n        if all(text[i+j] == ch for j, ch in enumerate(pattern)):\n            return i\n    return -1\nprint(locate(\"ababc\", \"abc\"))  # 2"
-        }
-      ]
-    },
-    "interview-questions": {
-      "lessonId": "strings.interview-questions",
-      "chapter": "Strings",
-      "title": "Interview Questions",
-      "summary": "Palindrome — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Palindrome from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Interview Questions — A palindrome reads identically from both ends. A single mismatch disproves it.",
-      "aiSummary": "A palindrome reads identically from both ends. A single mismatch disproves it.",
-      "aiPromptContext": "Explain the worked example for Palindrome using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "interview-questions",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.interview-questions",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-interview-questions",
-      "futureFlashcardId": "flashcards-strings-interview-questions",
-      "futureProjectId": "project-strings-interview-questions",
-      "images": [
-        "content/strings/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "palindrome.py",
-          "code": "def palindrome(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\nprint(palindrome(\"radar\"))  # True"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "strings.revision-summary",
-      "chapter": "Strings",
-      "title": "Revision Summary",
-      "summary": "Traversal — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Beginner",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "linear-data-structure",
-        "text",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Traversal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "strings-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Strings / Revision Summary — A traversal can count vowels without building a second string.",
-      "aiSummary": "A traversal can count vowels without building a second string.",
-      "aiPromptContext": "Explain the worked example for Traversal using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "strings",
-        "lessonSlug": "revision-summary",
-        "topic": "Strings",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "strings.revision-summary",
-        "tags": [
-          "linear-data-structure",
-          "text",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n) time and O(1) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "strings/introduction"
-      ],
-      "futureQuizId": "quiz-strings-revision-summary",
-      "futureFlashcardId": "flashcards-strings-revision-summary",
-      "futureProjectId": "project-strings-revision-summary",
-      "images": [
-        "content/strings/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "traversal.py",
-          "code": "print(sum(ch in \"aeiou\" for ch in \"code\"))  # 2"
         }
       ]
     }

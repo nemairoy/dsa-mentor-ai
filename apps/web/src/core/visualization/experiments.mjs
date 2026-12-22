@@ -15,7 +15,7 @@ function register(id, run, values, options = {}) {
 const target = { fields: ["Target"] };
 const ordered = { ...target, sorted: true };
 register("arrays.traversal", arraySteps, ["4, 8, -2, 5"]);
-register("arrays.search", arraySteps, ["6, 2, 9, 2", "2"], target);
+register("arrays.indexing", arraySteps, ["8, 3, 6, 2", "2"], { fields: ["Index"] });
 register("arrays.two-pointer", arraySteps, ["1, 3, 5, 8, 12", "11"], ordered);
 register("arrays.prefix-sum", arraySteps, ["3, 1, 4, 2", "1", "2"], { fields: ["Left index", "Right index"] });
 register("arrays.sliding-window", arraySteps, ["2, 1, 5, 3, 4", "3"], { fields: ["Window size"] });
@@ -83,7 +83,11 @@ export function simulate(id, inputs) {
       return { error: "This algorithm needs sorted values. Put the smallest first. Equal neighbors are fine." };
     }
     const [first, second] = params.map(Number);
-    if (id === "arrays.prefix-sum") {
+    if (id === "arrays.indexing") {
+      if (!integer(params[0]) || first < 0 || first >= values.length) {
+        return { error: "Choose an index from 0 to " + (values.length - 1) + "." };
+      }
+    } else if (id === "arrays.prefix-sum") {
       if (!params.every(integer) || first < 0 || second < first || second >= values.length) {
         return { error: `Use inclusive indices with 0 ≤ left ≤ right ≤ ${values.length - 1}.` };
       }

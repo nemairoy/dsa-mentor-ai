@@ -1,3 +1,4 @@
+import redirects from "../../../../../../content/lesson-redirects.json";
 import { contentService } from "@/core/content/content-container";
 
 export type AnimationRegistryEntry = {
@@ -38,7 +39,11 @@ export const animationRegistry = {
   async get(id: string) {
     const entries = await this.list();
     const alias = id.replace(/Animation$/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
-    const target = legacy[alias];
+    const lookup = legacy[alias] ?? id;
+    const redirect = Object.entries(redirects).find(([key]) =>
+      key.replace("/", ".") === lookup || key.replace("/", "-") === alias);
+    const target = redirect?.[1].replace("/", ".") ?? lookup;
+    if (redirect && !target.includes(".")) return entries.find((item) => item.chapterSlug === target);
     return entries.find((item) => item.id === id || item.lessonId === id || item.lessonId === target || item.id === alias);
   },
 };

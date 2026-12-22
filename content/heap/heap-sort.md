@@ -1,8 +1,12 @@
-# Heap — Heap Sort
+# Heaps & priority queues — Heap Sort
 
 ## Key idea
 
 A max-heap repeatedly transfers its largest value into a growing sorted suffix.
+
+## Reasoning
+
+A max-heap supplies the largest remaining key. Move it to the end of the active region, shorten that region and restore the heap. The sorted suffix grows from right to left and is excluded from later repairs.
 
 ## Worked example
 
@@ -10,6 +14,15 @@ A max-heap repeatedly transfers its largest value into a growing sorted suffix.
 2. Promote 6 above 1, then extract 6 to the next slot. <!--3d bars *1 4 *6 +8-->
 3. Repair the last two values into the heap [4, 1]. <!--3d bars *1 *4 +6 +8-->
 4. Move 4 to the end of the remaining heap. The output is ascending. <!--3d bars +1 +4 +6 +8-->
+
+## Second example
+
+### Equal maxima
+
+5. The root and its left child share the maximum. Either copy can occupy the last sorted position. <!--3d bars *6 6 1-->
+6. Exchange the root with 1 and shrink the active range. The fixed copy of 6 is outside the heap. <!--3d bars *1 *6 +6-->
+7. Promote the second copy of 6. It now leads the remaining heap. <!--3d bars *6 1 +6-->
+8. Exchange the last active pair. Both copies survive the sort. <!--3d bars +1 +6 +6-->
 
 ## Python example
 
@@ -38,5 +51,4 @@ O(n log n) time and O(1) iterative auxiliary space.
 
 ## Practice
 
-- Repeat the Heap Sort example with one changed input. Which step changes first?
-- Explain why the final state follows from the previous one.
+Given the max-heap [9, 6, 4, 2], record the array and active size after the first extraction and repair.

@@ -6,13 +6,23 @@
       "titles": [
         "Find the highest score",
         "Keep the larger value",
-        "Return the maximum"
+        "Return the maximum",
+        "Start with a real score",
+        "Replace the candidate",
+        "Check the last score"
       ],
       "readouts": [
         "max = 4",
         "8 > 4 → max = 8",
-        "2 < 8 → return 8"
-      ]
+        "2 < 8 → return 8",
+        "best = −6",
+        "−2 > −6",
+        "return −2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Negative scores"
+      }
     },
     "introduction.problem-solving-process": {
       "bn": "কোড লেখার আগে ইনপুট, কাঙ্ক্ষিত ফল আর শর্ত স্পষ্ট করো।",
@@ -20,27 +30,23 @@
       "titles": [
         "Define the goal",
         "Skip odd numbers",
-        "Return the index"
+        "Return the index",
+        "Define the output",
+        "Track the index",
+        "Decide equality"
       ],
       "readouts": [
         "target · first even",
         "3 % 2 = 1  ·  1 % 2 = 1",
-        "4 % 2 = 0  →  index 2"
-      ]
-    },
-    "introduction.pseudocode": {
-      "bn": "ছদ্মকোডে প্রোগ্রামিং ভাষার নিয়ম ছাড়াই সমাধানের ধাপ লেখা যায়।",
-      "hi": "छद्म कोड में किसी भाषा के नियमों के बिना हल के चरण लिख सकते हैं।",
-      "titles": [
-        "Set the starting value",
-        "Accumulate each item",
-        "Return after the loop"
+        "4 % 2 = 0  →  index 2",
+        "goal = earliest maximum",
+        "5 < 9 → keep 0",
+        "9 > 9 → false"
       ],
-      "readouts": [
-        "total ← 0",
-        "0 + 2 + 3 = 5",
-        "return 5"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "A tie for first"
+      }
     },
     "introduction.dry-run": {
       "bn": "ড্রাই রানে প্রতিটি নির্দেশের পরে চলকের নতুন মান লিখে রাখো।",
@@ -48,27 +54,23 @@
       "titles": [
         "Start at zero",
         "Add the next value",
-        "Check the total"
+        "Check the total",
+        "Choose the identity",
+        "Process the zero",
+        "Finish the trace"
       ],
       "readouts": [
         "0 + 3 = 3",
         "3 + 1 = 4",
-        "4 + 4 = 8"
-      ]
-    },
-    "introduction.complexity-preview": {
-      "bn": "ইনপুট বড় হলে কাজের পরিমাণ কীভাবে বদলায়, তা থেকেই জটিলতা বোঝা যায়।",
-      "hi": "इनपुट बढ़ने पर काम कितना बढ़ता है, इससे जटिलता समझ आती है।",
-      "titles": [
-        "Read a single slot",
-        "Scan two items",
-        "Double the input"
+        "4 + 4 = 8",
+        "product = 1 × 2 = 2",
+        "2 × 0 = 0",
+        "0 × 5 = 0"
       ],
-      "readouts": [
-        "A[i] → 1 read",
-        "n = 2  →  2 reads",
-        "n = 4  →  4 reads"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Trace a product"
+      }
     },
     "algorithm-analysis.input-size": {
       "bn": "একটি অ্যারের আকার মাপতে তার উপাদান গোনো, মানগুলোর যোগফল নয়।",
@@ -76,13 +78,23 @@
       "titles": [
         "Count the items",
         "Change a value",
-        "Add an item"
+        "Add an item",
+        "Measure the first list",
+        "Measure the second",
+        "Combine the sizes"
       ],
       "readouts": [
         "n = 3",
         "n = 3",
-        "n = 4"
-      ]
+        "n = 4",
+        "m = 2",
+        "n = 3",
+        "m + n = 5"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Count two inputs"
+      }
     },
     "algorithm-analysis.operation-counting": {
       "bn": "একটি নির্দিষ্ট কাজ কতবার হচ্ছে তা গুনে অ্যালগরিদমের খরচ মাপা যায়।",
@@ -90,13 +102,25 @@
       "titles": [
         "Count the first check",
         "Try the next slot",
-        "Count the match"
+        "Count the match",
+        "Initialize for free",
+        "Find a smaller value",
+        "Count a failed test",
+        "Account for every test"
       ],
       "readouts": [
         "4 ≠ 7",
         "2 ≠ 7",
-        "7 = 7  →  match"
-      ]
+        "7 = 7  →  match",
+        "comparisons = 0",
+        "2 < 8 → min = 2",
+        "6 < 2 → false",
+        "4 − 1 = 3 checks"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Count comparisons"
+      }
     },
     "algorithm-analysis.best-average-worst-case": {
       "bn": "একই আকারের ইনপুটেও লক্ষ্যের অবস্থান অনুযায়ী খরচ বদলায়।",
@@ -104,13 +128,23 @@
       "titles": [
         "Best case",
         "Average cost",
-        "Worst case"
+        "Worst case",
+        "Look for 4",
+        "Keep scanning",
+        "Reach the limit"
       ],
       "readouts": [
         "best = 1",
         "(1 + 2 + 3) / 3 = 2",
-        "worst = 3"
-      ]
+        "worst = 3",
+        "target = 4",
+        "checks = 2",
+        "checks = 3 = n"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A missing key"
+      }
     },
     "algorithm-analysis.asymptotic-notation": {
       "bn": "বড় ইনপুটে কাজ কত দ্রুত বাড়ে তা বোঝাতে অ্যাসিম্পটোটিক নোটেশন ব্যবহার হয়।",
@@ -118,27 +152,23 @@
       "titles": [
         "Evaluate a small input",
         "Keep overhead fixed",
-        "Bound the growth"
+        "Bound the growth",
+        "Try a quadratic cost",
+        "Bound both terms",
+        "Name the tight bound"
       ],
       "readouts": [
         "3 × 1 + 2 = 5",
         "3 × 2 + 2 = 8",
-        "3n ≤ 3n + 2 ≤ 5n"
-      ]
-    },
-    "algorithm-analysis.recurrence-basics": {
-      "bn": "ছোট সমস্যাগুলোর খরচের সঙ্গে ফল মেলানোর খরচ যোগ করো।",
-      "hi": "छोटी समस्याओं की लागत में उनके परिणाम जोड़ने की लागत मिलाओ।",
-      "titles": [
-        "Split in half",
-        "Split each half",
-        "Reach the base case"
+        "3n ≤ 3n + 2 ≤ 5n",
+        "T(2) = 2² + 2 = 6",
+        "9 ≤ 9 + 3 ≤ 18",
+        "n² ≤ T(n) ≤ 2n²"
       ],
-      "readouts": [
-        "4 → 2 + 2",
-        "2 + 2 → 1 + 1 + 1 + 1",
-        "T(n) = 2T(n/2) + n"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Compare growth rates"
+      }
     },
     "time-complexity.constant-time": {
       "bn": "নির্দিষ্ট ইনডেক্স পড়তে অ্যারের দৈর্ঘ্য বাড়লেও একই পরিমাণ কাজ লাগে।",
@@ -146,13 +176,23 @@
       "titles": [
         "Read index one",
         "Grow the array",
-        "Read the same slot"
+        "Read the same slot",
+        "Compute the address",
+        "Grow the array",
+        "Read one cell"
       ],
       "readouts": [
         "A[1] = 5",
         "A[1] = 5",
-        "1 read → O(1)"
-      ]
+        "1 read → O(1)",
+        "n = 2 → last = 1",
+        "n = 5 → last = 4",
+        "1 index + 1 read"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Look up the tail"
+      }
     },
     "time-complexity.linear-time": {
       "bn": "প্রতিটি উপাদান একবার দেখলে কাজের পরিমাণ ইনপুটের সমানুপাতে বাড়ে।",
@@ -160,13 +200,23 @@
       "titles": [
         "Count one entry",
         "Advance one position",
-        "Finish the scan"
+        "Finish the scan",
+        "Scan for the sum",
+        "Count above average",
+        "Add the work"
       ],
       "readouts": [
         "count = 1",
         "count = 2",
-        "count = 3"
-      ]
+        "count = 3",
+        "4 + 1 + 6 = 11",
+        "4, 6 > 11 / 3",
+        "3 + 3 = 6 → Θ(n)"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Two full scans"
+      }
     },
     "time-complexity.logarithmic-time": {
       "bn": "প্রতি ধাপে সম্ভাবনা অর্ধেক হলে আকার দ্বিগুণ করলেও মাত্র এক ধাপ বেশি লাগে।",
@@ -175,14 +225,24 @@
         "Eight candidates",
         "Cut to four",
         "Cut to two",
-        "One remains"
+        "One remains",
+        "Drop the midpoint",
+        "Halve again",
+        "Count the probes"
       ],
       "readouts": [
         "n = 8",
         "8 / 2 = 4",
         "4 / 2 = 2",
-        "log₂ 8 = 3"
-      ]
+        "log₂ 8 = 3",
+        "9 → 4",
+        "4 → 2",
+        "9 → 4 → 2 → 1 → 0"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "An odd size"
+      }
     },
     "time-complexity.quadratic-time": {
       "bn": "nটি সারির প্রতিটিতে nটি ঘর দেখলে মোট n² বার কাজ হয়।",
@@ -190,13 +250,23 @@
       "titles": [
         "Visit the first row",
         "Repeat across columns",
-        "Count all nine"
+        "Count all nine",
+        "Skip self-pairs",
+        "Skip reversed pairs",
+        "Count the triangle"
       ],
       "readouts": [
         "1 × 3 = 3",
         "2 × 3 = 6",
-        "3 × 3 = 9"
-      ]
+        "3 × 3 = 9",
+        "A → 2 partners",
+        "B → 1 partner",
+        "n(n − 1) / 2 = 3"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Unique pairs"
+      }
     },
     "time-complexity.n-log-n-time": {
       "bn": "লগারিদমিক সংখ্যক স্তরের প্রতিটিতে n কাজ হলে মোট খরচ Θ(n log n)।",
@@ -204,13 +274,23 @@
       "titles": [
         "Divide into singles",
         "Merge the pairs",
-        "Merge both halves"
+        "Merge both halves",
+        "Split eight items",
+        "Account per level",
+        "Include the last split"
       ],
       "readouts": [
         "log₂ 4 = 2 levels",
         "4 visits",
-        "4 × 2 = 8 visits"
-      ]
+        "4 × 2 = 8 visits",
+        "8 → 4 + 4",
+        "2 × 4 = 8",
+        "8 × log₂ 8 = 24"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Double the input"
+      }
     },
     "time-complexity.amortized-time": {
       "bn": "মাঝে মাঝে বড় কপি লাগলেও বহুবার যোগ করার মোট খরচ ভাগ করলে গড় খরচ কম থাকে।",
@@ -219,14 +299,24 @@
         "Fill the buffer",
         "Double the capacity",
         "Use a free slot",
-        "Spread the copy cost"
+        "Spread the copy cost",
+        "Fill the buffer",
+        "Double and copy",
+        "Use the spare slots"
       ],
       "readouts": [
         "size 2 / 2",
         "size 3 / 4",
         "size 4 / 4",
-        "size 5 / 8"
-      ]
+        "size 5 / 8",
+        "size = capacity = 4",
+        "4 copies + 1 write",
+        "5 + 1 + 1 + 1 = 8"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Cross a capacity limit"
+      }
     },
     "space-complexity.auxiliary-space": {
       "bn": "ইনপুটের বাইরে অ্যালগরিদম যে বাড়তি মেমরি নেয় সেটাই সহায়ক স্থান।",
@@ -234,27 +324,47 @@
       "titles": [
         "Store one maximum",
         "Reuse the variable",
-        "Replace its value"
+        "Replace its value",
+        "Keep the input",
+        "Store an answer",
+        "Separate the budgets"
       ],
       "readouts": [
         "max = 4",
         "1 < 4  →  keep 4",
-        "7 > 4  →  keep 7"
-      ]
+        "7 > 4  →  keep 7",
+        "input = 3 slots",
+        "output = [2]",
+        "output [2, 8]  ·  extra Θ(1)"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Output versus scratch"
+      }
     },
-    "space-complexity.input-space": {
-      "bn": "ইনপুট রাখার মেমরি আর গণনার জন্য বাড়তি মেমরি আলাদা করে গোনো।",
-      "hi": "इनपुट रखने की मेमोरी और गणना की अतिरिक्त मेमोरी अलग गिनो।",
+    "space-complexity.in-place-algorithms": {
+      "bn": "মূল অ্যারেতেই মানগুলো সরিয়ে অল্প বাড়তি মেমরিতে কাজ শেষ করো।",
+      "hi": "मूल ऐरे में ही मानों की जगह बदलकर कम अतिरिक्त मेमोरी में काम पूरा करो।",
       "titles": [
-        "Store two values",
-        "Double the storage",
-        "Separate working space"
+        "Swap the ends",
+        "Move inward",
+        "Swap the middle",
+        "Swap the endpoints",
+        "Reuse the same slot",
+        "Leave the center"
       ],
       "readouts": [
-        "n = 2 → 2 slots",
-        "n = 4 → 4 slots",
-        "input Θ(n)  ·  extra Θ(1)"
-      ]
+        "swap A[0], A[3]",
+        "left = 1  ·  right = 2",
+        "swap A[1], A[2]  ·  Θ(1) extra",
+        "left = 0  ·  right = 4",
+        "left = 1  ·  right = 3",
+        "left = right = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Odd-length reversal"
+      }
     },
     "space-complexity.recursion-stack": {
       "bn": "অসমাপ্ত প্রতিটি রিকার্সিভ কল স্ট্যাকে নিজের অবস্থা ধরে রাখে।",
@@ -263,28 +373,24 @@
         "Enter the first call",
         "Suspend the caller",
         "Reach peak depth",
-        "Release the frames"
+        "Release the frames",
+        "Start a smaller chain",
+        "Count waiting callers",
+        "Measure the peak"
       ],
       "readouts": [
         "depth = 1",
         "depth = 2",
         "depth = 3",
-        "peak = 3"
-      ]
-    },
-    "space-complexity.in-place-algorithms": {
-      "bn": "মূল অ্যারেতেই মানগুলো সরিয়ে অল্প বাড়তি মেমরিতে কাজ শেষ করো।",
-      "hi": "मूल ऐरे में ही मानों की जगह बदलकर कम अतिरिक्त मेमोरी में काम पूरा करो।",
-      "titles": [
-        "Swap the ends",
-        "Move inward",
-        "Swap the middle"
+        "peak = 3",
+        "f(8) calls f(4)",
+        "active = 3",
+        "depth = 1 + log₂ 8 = 4"
       ],
-      "readouts": [
-        "swap A[0], A[3]",
-        "left = 1  ·  right = 2",
-        "swap A[1], A[2]  ·  Θ(1) extra"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "A halving recursion"
+      }
     },
     "space-complexity.space-time-tradeoff": {
       "bn": "বারবার খুঁজতে হলে শুরুতে একটি সেট বানিয়ে সময় বাঁচানো যায়।",
@@ -292,237 +398,171 @@
       "titles": [
         "Measure a scan",
         "Build a set",
-        "Reuse the index"
+        "Reuse the index",
+        "Price a full scan",
+        "Store prefix totals",
+        "Subtract two entries"
       ],
       "readouts": [
         "1 query → 4 checks",
         "set size ≤ 4",
-        "build O(n)  ·  expected O(1) lookup"
-      ]
+        "build O(n)  ·  expected O(1) lookup",
+        "sum = 23",
+        "5 stored totals",
+        "14 − 2 = 12"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Repeated queries"
+      }
     },
-    "big-o.definition": {
-      "bn": "বড় ইনপুটে খরচের বৃদ্ধির ঊর্ধ্বসীমা বোঝায় Big O।",
-      "hi": "Big O बड़े इनपुट पर लागत की वृद्धि की ऊपरी सीमा बताता है।",
+    "bit-manipulation.binary-representation": {
+      "bn": "বাইনারিতে প্রতিটি ১ তার অবস্থান অনুযায়ী দুইয়ের একটি ঘাত যোগ করে।",
+      "hi": "बाइनरी में हर 1 अपनी जगह के अनुसार दो की एक घात जोड़ता है।",
       "titles": [
-        "Choose a bound",
-        "Test a larger input",
-        "Prove the inequality"
+        "Read the eights place",
+        "Add the twos place",
+        "Recover ten",
+        "Find the high bit",
+        "Skip a zero",
+        "Include the units"
       ],
       "readouts": [
-        "3 = 3",
-        "5 ≤ 6",
-        "2n + 1 ≤ 3n"
-      ]
+        "1 × 2³ = 8",
+        "1 × 2¹ = 2",
+        "1010₂ = 8 + 2 = 10",
+        "1 × 2³ = 8",
+        "8 + 0 + 2 = 10",
+        "1011₂ = 11"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Read a single bit"
+      }
     },
-    "big-o.drop-constants": {
-      "bn": "স্থির গুণক কাজের পরিমাণ বদলায়, বৃদ্ধির শ্রেণি একই থাকে।",
-      "hi": "स्थिर गुणक काम की मात्रा बदलता है, वृद्धि का वर्ग वही रहता है।",
+    "bit-manipulation.and-or-xor": {
+      "bn": "AND উভয়ের ১, OR যেকোনো ১ আর XOR শুধু ভিন্ন বিটগুলো রাখে।",
+      "hi": "AND में दोनों, OR में कोई एक और XOR में केवल एक बिट 1 होने पर परिणाम 1 है।",
       "titles": [
-        "One pass",
-        "Two passes",
-        "Three linear passes"
+        "AND keeps shared bits",
+        "OR combines bits",
+        "XOR keeps differences",
+        "Start with five",
+        "Toggle with three",
+        "Toggle with five again"
       ],
       "readouts": [
-        "1 × 2 = 2",
-        "2 × 2 = 4",
-        "3 × 2 = 6  ·  Θ(n)"
-      ]
+        "1100 AND 1010 = 1000",
+        "1100 OR 1010 = 1110",
+        "1100 XOR 1010 = 0110",
+        "acc = 101",
+        "101 XOR 011 = 110",
+        "110 XOR 101 = 011"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "XOR cancels a pair"
+      }
     },
-    "big-o.dominant-term": {
-      "bn": "ইনপুট বড় হলে সবচেয়ে দ্রুত বাড়া পদটিই মোট বৃদ্ধির হার নির্ধারণ করে।",
-      "hi": "बड़े इनपुट पर सबसे तेजी से बढ़ने वाला पद कुल वृद्धि तय करता है।",
+    "bit-manipulation.shifts": {
+      "bn": "বিট বাঁয়ে বা ডানে সরালে তার স্থানীয় মান বদলায়।",
+      "hi": "बिट को बाएँ या दाएँ खिसकाने से उसका स्थानीय मान बदलता है।",
       "titles": [
-        "Compare the terms",
-        "Watch the square grow",
-        "Bound the sum"
+        "Start with five",
+        "Shift one place left",
+        "Shift back to the right",
+        "Inspect eleven",
+        "Shift right",
+        "Shift back"
       ],
       "readouts": [
-        "1 + 2 + 4 = 7",
-        "1 + 3 + 9 = 13",
-        "1 + n + n² ≤ 3n²"
-      ]
+        "0101₂ = 5",
+        "5 << 1 = 10",
+        "10 >> 1 = 5",
+        "1011₂ = 11",
+        "11 >> 1 = 5",
+        "5 << 1 = 10"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Drop a low bit"
+      }
     },
-    "big-o.common-classes": {
-      "bn": "ইনপুট দ্বিগুণ করে ধ্রুব, লগারিদমিক, রৈখিক আর বর্গীয় বৃদ্ধি তুলনা করো।",
-      "hi": "इनपुट दोगुना करके स्थिर, लघुगणकीय, रैखिक और वर्गीय वृद्धि की तुलना करो।",
+    "bit-manipulation.set-clear-toggle-bit": {
+      "bn": "মাস্ক দিয়ে নির্দিষ্ট বিট চালু, বন্ধ বা উল্টে দাও।",
+      "hi": "मास्क से किसी खास बिट को सेट करो, हटाओ या पलटो।",
       "titles": [
-        "Start at eight",
-        "Double the input",
-        "Compare the growth"
+        "Choose a bit mask",
+        "Set with OR",
+        "Clear with AND",
+        "Toggle with XOR",
+        "Choose bit two",
+        "Set and repeat",
+        "Toggle once",
+        "Toggle again"
       ],
       "readouts": [
-        "n = 8",
-        "n = 16",
-        "16² = 256"
-      ]
+        "mask = 1 << 1 = 0010",
+        "1000 OR 0010 = 1010",
+        "1010 AND 1101 = 1000",
+        "1000 XOR 0010 = 1010",
+        "mask = 0100",
+        "0101 OR 0100 = 0101",
+        "0101 XOR 0100 = 0001",
+        "0001 XOR 0100 = 0101"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Set twice or toggle twice"
+      }
     },
-    "big-o.examples": {
-      "bn": "সাজানো নেই এমন nটি মানের তালিকায় খুঁজতে সর্বোচ্চ nটি তুলনা লাগে।",
-      "hi": "बिना क्रम वाली n मानों की सूची में खोज के लिए अधिकतम n तुलनाएँ चाहिए।",
+    "bit-manipulation.check-power-of-two": {
+      "bn": "ধনাত্মক সংখ্যায় মাত্র একটি বিট ১ হলে সেটি দুইয়ের ঘাত।",
+      "hi": "धनात्मक संख्या में सिर्फ एक बिट 1 हो तो वह दो की घात है।",
       "titles": [
-        "Look for five",
-        "Keep searching",
-        "Bound the checks"
+        "Identify a single bit",
+        "Subtract one",
+        "Test the intersection",
+        "Test twelve",
+        "Subtract one",
+        "Check the intersection"
       ],
       "readouts": [
-        "target = 5  ·  checks = 1",
-        "checks = 2  ·  left to check = 1",
-        "checks ≤ n → O(n)"
-      ]
+        "8 = 1000₂",
+        "7 = 0111₂",
+        "8 AND 7 = 0",
+        "n = 1100",
+        "n − 1 = 1011",
+        "1100 AND 1011 = 1000"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Two set bits"
+      }
     },
-    "big-omega.definition": {
-      "bn": "Big Ω জানায় বড় ইনপুটে খরচ অন্তত কত দ্রুত বাড়ে।",
-      "hi": "Big Ω बताता है कि बड़े इनपुट पर लागत कम से कम कितनी तेजी से बढ़ती है।",
+    "bit-manipulation.bitmasking": {
+      "bn": "প্রতি বিট দিয়ে একটি উপাদান বেছে নেওয়া হয়েছে কি না বোঝাও।",
+      "hi": "हर बिट से बताओ कि कोई तत्व चुना गया है या नहीं।",
       "titles": [
-        "Pick a lower bound",
-        "Check the cost",
-        "Prove the minimum"
+        "Assign one bit per item",
+        "Include item one",
+        "Include item three",
+        "Decode the subset",
+        "Prepare a clearing mask",
+        "Apply the mask"
       ],
       "readouts": [
-        "2 ≤ 3",
-        "4 ≤ 5",
-        "2n ≤ 2n + 1"
-      ]
-    },
-    "big-omega.lower-bound": {
-      "bn": "সর্বোচ্চ মান খুঁজতে বাকি n − 1টি মানকে অন্তত একবার তুলনায় হারতে হয়।",
-      "hi": "अधिकतम खोजने के लिए बाकी n − 1 मानों को कम से कम एक तुलना में हारना होगा।",
-      "titles": [
-        "Eliminate one candidate",
-        "Compare the next",
-        "Count the losers"
+        "mask = 0000 → ∅",
+        "0010 → {1}",
+        "1010 → {1, 3}",
+        "1011 → {0, 1, 3}",
+        "mask = 1101",
+        "1011 AND 1101 = 1001"
       ],
-      "readouts": [
-        "3 < 7  ·  candidates = 3",
-        "5 < 7  ·  candidates = 2",
-        "n − 1 = 3 comparisons"
-      ]
-    },
-    "big-omega.best-case-analysis": {
-      "bn": "সেরা ক্ষেত্রেও প্রথম মানটি পরীক্ষা করতে অন্তত একটি তুলনা লাগে।",
-      "hi": "सबसे अच्छे मामले में भी पहला मान जाँचने के लिए एक तुलना करनी होती है।",
-      "titles": [
-        "Place the target first",
-        "Stop on a match",
-        "Extend the suffix"
-      ],
-      "readouts": [
-        "target = A[0] = 7",
-        "checks = 1",
-        "best(n) = 1 → Ω(1)"
-      ]
-    },
-    "big-omega.examples": {
-      "bn": "একবারে একটি মান লিখলে nটি ফল দেখাতে অন্তত n বার লিখতে হয়।",
-      "hi": "एक बार में एक मान लिखने पर n परिणामों के लिए कम से कम n बार लिखना होगा।",
-      "titles": [
-        "Write A",
-        "Write B",
-        "Finish the output"
-      ],
-      "readouts": [
-        "writes = 1  ·  remaining = 2",
-        "writes = 2  ·  remaining = 1",
-        "writes ≥ n → Ω(n)"
-      ]
-    },
-    "big-omega.big-o-vs-big-omega": {
-      "bn": "একই খরচের ঊর্ধ্বসীমা দেয় O আর নিম্নসীমা দেয় Ω।",
-      "hi": "एक ही लागत की ऊपरी सीमा O और निचली सीमा Ω बताता है।",
-      "titles": [
-        "Set both bounds",
-        "Check the interval",
-        "Combine the bounds"
-      ],
-      "readouts": [
-        "2 ≤ 5 ≤ 6",
-        "3 ≤ 7 ≤ 9",
-        "n ≤ 2n + 1 ≤ 3n"
-      ]
-    },
-    "big-theta.definition": {
-      "bn": "ঊর্ধ্বসীমা আর নিম্নসীমা একই হারে বাড়লে Θ সেই হারটি বোঝায়।",
-      "hi": "ऊपरी और निचली सीमाएँ एक ही दर से बढ़ें तो Θ उस दर को बताता है।",
-      "titles": [
-        "Choose two multiples",
-        "Check the middle cost",
-        "Match the growth"
-      ],
-      "readouts": [
-        "1 ≤ 3 ≤ 3",
-        "2 ≤ 5 ≤ 6",
-        "n ≤ 2n + 1 ≤ 3n"
-      ]
-    },
-    "big-theta.tight-bound": {
-      "bn": "প্রতিটি মান ঠিক একবার যোগ করলে কাজের সঠিক বৃদ্ধির হার Θ(n)।",
-      "hi": "हर मान ठीक एक बार जोड़ने पर काम की वृद्धि Θ(n) होती है।",
-      "titles": [
-        "Read every value",
-        "Add exactly once",
-        "Match both bounds"
-      ],
-      "readouts": [
-        "unread value → unknown sum",
-        "1 addition per value",
-        "T(n) = n → Θ(n)"
-      ]
-    },
-    "big-theta.sandwich-rule": {
-      "bn": "কোন আকার থেকে দুই সীমাই সত্য, সেই শুরুর বিন্দুটি খুঁজে বের করো।",
-      "hi": "वह शुरुआती आकार खोजो जहाँ से दोनों सीमाएँ सही रहती हैं।",
-      "titles": [
-        "Spot the exception",
-        "Find the threshold",
-        "Prove both sides"
-      ],
-      "readouts": [
-        "4 > 3",
-        "2 ≤ 6 ≤ 6",
-        "n ≥ 2"
-      ]
-    },
-    "big-theta.examples": {
-      "bn": "n × n ছকের সব ঘর একবার দেখার খরচ Θ(n²)।",
-      "hi": "n × n के सभी खाने एक बार देखने की लागत Θ(n²) है।",
-      "titles": [
-        "Read the first row",
-        "Read the second row",
-        "Generalize the count"
-      ],
-      "readouts": [
-        "1 × 2 = 2 visits",
-        "2 × 2 = 4 visits",
-        "n × n → Θ(n²)"
-      ]
-    },
-    "big-theta.choosing-notation": {
-      "bn": "কোন ক্ষেত্রে খরচ মাপছ তা ঠিক করে তারপর উপযুক্ত সীমা বেছে নাও।",
-      "hi": "पहले तय करो कि किस मामले की लागत मापनी है, फिर सही सीमा चुनो।",
-      "titles": [
-        "Show the best case",
-        "Force a full scan",
-        "Identify the tight bound"
-      ],
-      "readouts": [
-        "target = 3  ·  checks = 1",
-        "target = 5  ·  checks = 3",
-        "worst(n) = n → Θ(n)"
-      ]
-    },
-    "arrays.memory-layout": {
-      "bn": "সমান আকারের উপাদান পরপর থাকে। ঠিকানা পেতে শুরুর সঙ্গে ইনডেক্স ও প্রস্থের গুণফল যোগ করো।",
-      "hi": "समान आकार के तत्व लगातार रहते हैं। पता पाने के लिए शुरुआत में इंडेक्स और चौड़ाई का गुणनफल जोड़ो।",
-      "titles": [
-        "Locate the base",
-        "Move four bytes",
-        "Compute the address"
-      ],
-      "readouts": [
-        "base = 100",
-        "100 + 4 = 104",
-        "100 + 2 × 4 = 108"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Remove one member"
+      }
     },
     "arrays.indexing": {
       "bn": "প্রথম ইনডেক্স ০। nটি উপাদানের শেষ ইনডেক্স n − 1।",
@@ -530,13 +570,23 @@
       "titles": [
         "Start at zero",
         "Jump to index two",
-        "Check the last index"
+        "Check the last index",
+        "Start at zero",
+        "Read the final slot",
+        "Guard the next read"
       ],
       "readouts": [
         "A[0] = 8",
         "A[2] = 6",
-        "A[3] = 2"
-      ]
+        "A[3] = 2",
+        "A[0] = 6",
+        "A[3 − 1] = 9",
+        "3 < 3 → false"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Check the boundary"
+      }
     },
     "arrays.traversal": {
       "bn": "প্রতিটি ঘর একবার দেখে চলতি যোগফল আপডেট করো।",
@@ -545,14 +595,24 @@
         "Start with four",
         "Add eight",
         "Include two",
-        "Finish at nineteen"
+        "Finish at nineteen",
+        "Initialize the sum",
+        "Include a positive",
+        "Use the sign"
       ],
       "readouts": [
         "0 + 4 = 4",
         "4 + 8 = 12",
         "12 + 2 = 14",
-        "14 + 5 = 19"
-      ]
+        "14 + 5 = 19",
+        "0 + (−8) = −8",
+        "−8 + 3 = −5",
+        "−5 + (−2) = −7"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A negative total"
+      }
     },
     "arrays.insertion": {
       "bn": "মাঝে মান বসাতে পেছন থেকে ডান দিকে সরিয়ে একটি ঘর খালি করো।",
@@ -561,14 +621,26 @@
         "Choose the gap",
         "Move the last value",
         "Shift six right",
-        "Insert four"
+        "Insert four",
+        "Reserve a gap",
+        "Shift from the right",
+        "Move the old head",
+        "Fill the gap"
       ],
       "readouts": [
         "insert 4 at [1]",
         "A[3] ← A[2]",
         "A[2] ← A[1]",
-        "A[1] ← 4"
-      ]
+        "A[1] ← 4",
+        "insert 2 at index 0",
+        "A[2] ← A[1]",
+        "A[1] ← A[0]",
+        "size = 3  ·  shifts = 2"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Insert at the front"
+      }
     },
     "arrays.deletion": {
       "bn": "মান সরানোর পর ডান পাশের উপাদানগুলো বাঁয়ে এনে ফাঁক ভরো।",
@@ -577,28 +649,24 @@
         "Remove four",
         "Shift six left",
         "Close the gap",
-        "Reduce the length"
+        "Reduce the length",
+        "Locate the last item",
+        "Shorten the active range",
+        "Verify the new tail"
       ],
       "readouts": [
         "remove A[1]",
         "A[1] ← A[2]",
         "A[2] ← A[3]",
-        "length = 3"
-      ]
-    },
-    "arrays.search": {
-      "bn": "অসাজানো অ্যারেতে মিল না পাওয়া পর্যন্ত একে একে ঘর দেখো।",
-      "hi": "बिना क्रम वाले ऐरे में मिलान होने तक एक-एक खाना जाँचो।",
-      "titles": [
-        "Look for nine",
-        "Skip the mismatch",
-        "Return index two"
+        "length = 3",
+        "index = size − 1 = 2",
+        "size = 3 − 1 = 2",
+        "tail = 7  ·  shifts = 0"
       ],
-      "readouts": [
-        "6 ≠ 9",
-        "2 ≠ 9",
-        "A[2] = 9"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "Delete the tail"
+      }
     },
     "arrays.two-pointer": {
       "bn": "সাজানো অ্যারেতে যোগফল বেশি হলে ডানের পয়েন্টার আর কম হলে বাঁয়েরটি সরাও।",
@@ -606,13 +674,23 @@
       "titles": [
         "Try the endpoints",
         "Reduce the sum",
-        "Find the pair"
+        "Find the pair",
+        "Seek a sum of eight",
+        "Raise the lower end",
+        "Use distinct positions"
       ],
       "readouts": [
         "1 + 12 > 11",
         "1 + 8 < 11",
-        "3 + 8 = 11"
-      ]
+        "3 + 8 = 11",
+        "2 + 9 = 11",
+        "2 + 4 = 6",
+        "A[1] + A[2] = 8"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Pair two equal values"
+      }
     },
     "arrays.prefix-sum": {
       "bn": "শুরু থেকে প্রতিটি যোগফল রেখে দাও। দুটি যোগফলের পার্থক্যেই নির্দিষ্ট অংশের যোগ মেলে।",
@@ -622,15 +700,25 @@
         "Include three",
         "Add one",
         "Reach eight",
-        "Subtract two prefixes"
+        "Subtract two prefixes",
+        "Reserve the empty sum",
+        "Include both signs",
+        "Subtract the sentinel"
       ],
       "readouts": [
         "P[0] = 0",
         "P[1] = 3",
         "P[2] = 4",
         "P[3] = 8  ·  P[4] = 10",
-        "P[3] − P[1] = 5"
-      ]
+        "P[3] − P[1] = 5",
+        "P[0] = 0",
+        "P[2] = 6 − 2 = 4",
+        "P[2] − P[0] = 4"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "A range starting at zero"
+      }
     },
     "arrays.sliding-window": {
       "bn": "উইন্ডো সরাতে পুরোনো মান বাদ দাও আর নতুনটি যোগ করো।",
@@ -638,27 +726,173 @@
       "titles": [
         "Sum the first window",
         "Slide one position",
-        "Choose the largest sum"
+        "Choose the largest sum",
+        "Initialize from data",
+        "Remove a negative",
+        "Compare the final pair",
+        "Return the winning window"
       ],
       "readouts": [
         "2 + 1 + 5 = 8",
         "8 − 2 + 3 = 9",
-        "9 − 1 + 4 = 12"
-      ]
+        "9 − 1 + 4 = 12",
+        "best = −7",
+        "−7 − (−5) − 1 = −3",
+        "−1 − 6 = −7",
+        "best = −3"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "All negative windows"
+      }
     },
-    "strings.character-arrays": {
-      "bn": "অক্ষরের ক্রম বদলালে কীভাবে নতুন স্ট্রিং তৈরি হয় দেখো।",
-      "hi": "अक्षरों में बदलाव करके देखो कि नई स्ट्रिंग कैसे बनती है।",
+    "hashing.hash-function": {
+      "bn": "হ্যাশ ফাংশন একটি কী থেকে টেবিলের সম্ভাব্য ঘর গণনা করে।",
+      "hi": "हैश फ़ंक्शन कुंजी से टेबल में संभावित खाने का पता निकालता है।",
       "titles": [
-        "Read the letters",
-        "Replace the first letter",
-        "Join the result"
+        "Choose the table size",
+        "Compute the bucket",
+        "Check the index",
+        "Start with five buckets",
+        "Recompute the address",
+        "Separate a collision"
       ],
       "readouts": [
-        "chars = [c, a, t]",
-        "chars[0] ← b",
-        "join(chars) → bat"
-      ]
+        "h(k) = k mod 5",
+        "12 mod 5 = 2",
+        "17 mod 5 = 2",
+        "17 mod 5 = 2",
+        "17 mod 6 = 5",
+        "12 mod 6 = 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Change the bucket count"
+      }
+    },
+    "hashing.hash-table": {
+      "bn": "কী থেকে ঘর হিসাব করে সেখানে মান সংরক্ষণ ও খোঁজা যায়।",
+      "hi": "कुंजी से खाने का पता निकालकर वहाँ मान रख और खोज सकते हैं।",
+      "titles": [
+        "Place the first key",
+        "Hash a second key",
+        "Look up six",
+        "Look up key 6",
+        "Confirm the key",
+        "Replace only its value"
+      ],
+      "readouts": [
+        "6 mod 5 = 1",
+        "8 mod 5 = 3",
+        "bucket[1] → key 6",
+        "6 mod 5 = 1",
+        "6 == 6 → match",
+        "table[6] = 14  ·  size = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Update an existing key"
+      }
+    },
+    "hashing.collision-handling": {
+      "bn": "দুটি কী একই ঘরে পড়লে দুটোই রাখার জন্য সংঘর্ষ সামলাতে হয়।",
+      "hi": "दो कुंजियाँ एक ही खाने पर आएँ तो दोनों को रखने के लिए टकराव सँभालना पड़ता है।",
+      "titles": [
+        "Store seven",
+        "Detect a collision",
+        "Use the next slot",
+        "Fill the last bucket",
+        "Wrap to the start",
+        "Repeat the path"
+      ],
+      "readouts": [
+        "7 mod 5 = 2",
+        "12 mod 5 = 2 → occupied",
+        "slot = (2 + 1) mod 5 = 3",
+        "9 mod 5 = 4",
+        "14 mod 5 = 4 → 0",
+        "lookup 14 → 4, 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Wrap a probe"
+      }
+    },
+    "hashing.chaining": {
+      "bn": "একই ঘরে পড়া কীগুলোকে একটি ছোট তালিকায় রাখো।",
+      "hi": "एक ही खाने में आने वाली कुंजियों को छोटी सूची में रखो।",
+      "titles": [
+        "Open a bucket",
+        "Extend the chain",
+        "Search the chain",
+        "Select a bucket",
+        "Follow the link",
+        "Reach the chain end"
+      ],
+      "readouts": [
+        "bucket[2] → 7",
+        "bucket[2] → 12 → 7",
+        "key 7  ·  checks = 2",
+        "16 mod 5 = 1",
+        "11 ≠ 16",
+        "6 ≠ 16  ·  next = null"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "An unsuccessful lookup"
+      }
+    },
+    "hashing.frequency-map": {
+      "bn": "ম্যাপে প্রতিটি মানকে কী বানিয়ে কতবার এসেছে তার হিসাব রাখো।",
+      "hi": "हर मान को मैप की कुंजी बनाकर उसके आने की गिनती रखो।",
+      "titles": [
+        "Count four",
+        "Record two",
+        "Update the repeat",
+        "Complete the counts",
+        "Count duplicates",
+        "Keep a positive count",
+        "Remove the final copy"
+      ],
+      "readouts": [
+        "count[4] = 1",
+        "count[2] = 1",
+        "count[4] = 1 + 1 = 2",
+        "4 × 2  ·  2 × 1  ·  7 × 1",
+        "5 → 2  ·  8 → 1",
+        "count[5] = 2 − 1 = 1",
+        "count[5] = 0 → erase"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Decrement a count"
+      }
+    },
+    "hashing.set-usage": {
+      "bn": "সেটে আগে দেখা মান রাখলে পুনরাবৃত্তি সহজে ধরা যায়।",
+      "hi": "पहले देखे गए मान सेट में रखने से दोहराव आसानी से मिलता है।",
+      "titles": [
+        "Remember four",
+        "Insert two",
+        "Insert seven",
+        "Spot the duplicate",
+        "Start with an empty set",
+        "Test the next key",
+        "Exhaust the scan"
+      ],
+      "readouts": [
+        "seen = {4}",
+        "seen = {4, 2}",
+        "seen = {4, 2, 7}",
+        "2 ∈ seen → return 2",
+        "seen = {3}",
+        "1 ∉ seen",
+        "size = 3  ·  no repeat"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "All values distinct"
+      }
     },
     "strings.traversal": {
       "bn": "প্রতিটি অক্ষর একবার পরীক্ষা করে স্বরবর্ণগুলো গোনো।",
@@ -667,14 +901,24 @@
         "Check the first letter",
         "Count a vowel",
         "Skip a consonant",
-        "Count the last vowel"
+        "Count the last vowel",
+        "Check a consonant",
+        "Count the first e",
+        "Count occurrences"
       ],
       "readouts": [
         "vowels = 0",
         "vowels = 1",
         "vowels = 1",
-        "vowels = 2"
-      ]
+        "vowels = 2",
+        "count = 0",
+        "count = 1",
+        "count = 2"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Consecutive vowels"
+      }
     },
     "strings.frequency-counting": {
       "bn": "একই অক্ষর আবার এলে তার পুরোনো গণনা এক বাড়াও।",
@@ -683,14 +927,24 @@
         "Start a counter",
         "Add another letter",
         "Increment the repeat",
-        "Finish the frequency map"
+        "Finish the frequency map",
+        "Build the inventory",
+        "Consume the first t",
+        "Use the remaining letters"
       ],
       "readouts": [
         "a → 1",
         "a → 1  ·  b → 1",
         "a → 2  ·  b → 1",
-        "a → 2  ·  b → 1  ·  c → 1"
-      ]
+        "a → 2  ·  b → 1  ·  c → 1",
+        "e=1  a=1  t=1",
+        "t = 1 − 1 = 0",
+        "e=0  a=0  t=0"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Check an anagram"
+      }
     },
     "strings.two-pointer": {
       "bn": "দুই প্রান্তের অক্ষর অদলবদল করে মাঝের দিকে এগোলে স্ট্রিং উল্টে যায়।",
@@ -698,13 +952,47 @@
       "titles": [
         "Select the ends",
         "Swap and move inward",
-        "Read in reverse"
+        "Read in reverse",
+        "Mark the endpoints",
+        "Meet in the middle",
+        "Read the result"
       ],
       "readouts": [
         "left = 0  ·  right = 3",
         "e o d c  ·  swap 1 and 2",
-        "left = 2 > right = 1"
-      ]
+        "left = 2 > right = 1",
+        "left = 0  ·  right = 2",
+        "left = right = 1",
+        "sun → nus"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Reverse an odd word"
+      }
+    },
+    "strings.palindrome": {
+      "bn": "প্যালিনড্রোমে দুই প্রান্ত থেকে সমান দূরত্বের অক্ষরগুলো মেলে।",
+      "hi": "पैलिंड्रोम में दोनों सिरों से बराबर दूरी के अक्षर मिलते हैं।",
+      "titles": [
+        "Match the outer pair",
+        "Compare the inner pair",
+        "Reach the center",
+        "Compare the ends",
+        "Test the inner pair",
+        "Stop at one difference"
+      ],
+      "readouts": [
+        "r = r",
+        "a = a",
+        "radar = radar",
+        "a = a",
+        "b ≠ c",
+        "return False"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A hidden mismatch"
+      }
     },
     "strings.sliding-window": {
       "bn": "একই অক্ষর দুবার এলে বাঁ দিক ছোট করে পুনরাবৃত্তি সরাও।",
@@ -713,28 +1001,24 @@
         "Start a window",
         "Extend to b",
         "Remove the repeat",
-        "Keep the longest window"
+        "Keep the longest window",
+        "Grow a distinct window",
+        "Cross the previous b",
+        "Never retreat"
       ],
       "readouts": [
         "a  ·  best = 1",
         "ab  ·  best = 2",
         "left = 1 + 1 = 2",
-        "bcd  ·  best = 3"
-      ]
-    },
-    "strings.palindrome": {
-      "bn": "প্যালিনড্রোমে দুই প্রান্ত থেকে সমান দূরত্বের অক্ষরগুলো মেলে।",
-      "hi": "पैलिंड्रोम में दोनों सिरों से बराबर दूरी के अक्षर मिलते हैं।",
-      "titles": [
-        "Match the outer pair",
-        "Compare the inner pair",
-        "Reach the center"
+        "bcd  ·  best = 3",
+        "left = 0  ·  best = 2",
+        "left = 1 + 1 = 2",
+        "max(2, 0 + 1) = 2"
       ],
-      "readouts": [
-        "r = r",
-        "a = a",
-        "radar = radar"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "A duplicate outside"
+      }
     },
     "strings.pattern-matching": {
       "bn": "প্রতিটি সম্ভাব্য শুরুতে প্যাটার্নের অক্ষরগুলো ক্রমানুসারে মিলিয়ে দেখো।",
@@ -743,14 +1027,24 @@
         "Try the first position",
         "Shift by one",
         "Align the pattern",
-        "Confirm the match"
+        "Confirm the match",
+        "Match at zero",
+        "Advance by one",
+        "Check the last start"
       ],
       "readouts": [
         "aba ≠ abc",
         "bab ≠ abc",
         "abc = abc",
-        "return 2"
-      ]
+        "return 2",
+        "aa = aa  ·  start = 0",
+        "start = 1",
+        "starts = [0, 1]"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Overlapping matches"
+      }
     },
     "searching.linear-search": {
       "bn": "প্রথম মিলের জন্য বাঁ দিক থেকে খোঁজো। কোনো মিল না থাকলে −১ ফেরাও।",
@@ -758,13 +1052,23 @@
       "titles": [
         "Find the number 9",
         "Rule out another slot",
-        "Stop at index 2"
+        "Stop at index 2",
+        "Look for two",
+        "Stop at equality",
+        "Ignore later matches"
       ],
       "readouts": [
         "7 ≠ 9",
         "3 ≠ 9",
-        "A[2] = 9"
-      ]
+        "A[2] = 9",
+        "4 ≠ 2",
+        "A[1] = 2",
+        "return 1"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A later duplicate"
+      }
     },
     "searching.binary-search": {
       "bn": "সাজানো অ্যারের মাঝের মানের সঙ্গে লক্ষ্য তুলনা করে প্রতি ধাপে অর্ধেক সম্ভাবনা বাদ দাও।",
@@ -773,14 +1077,26 @@
         "Find the number 8",
         "Check the midpoint",
         "Discard the left half",
-        "Found at index 3"
+        "Found at index 3",
+        "Search for six",
+        "Test the right half",
+        "Cross the boundaries",
+        "Report absence"
       ],
       "readouts": [
         "left = 0  ·  right = 4",
         "mid = 2  ·  A[2] = 5",
         "5 < 8  →  left = 3",
-        "mid = 3  ·  A[3] = 8"
-      ]
+        "mid = 3  ·  A[3] = 8",
+        "left = 0  ·  right = 3",
+        "mid = 2  ·  A[2] = 7",
+        "left = 2  ·  right = 1",
+        "return −1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Between two values"
+      }
     },
     "searching.lower-bound": {
       "bn": "সাজানো অ্যারেতে লক্ষ্যের সমান বা বড় প্রথম মানের অবস্থান খোঁজো।",
@@ -789,14 +1105,24 @@
         "Check the middle",
         "Keep looking left",
         "Test the smaller value",
-        "Find the first equal"
+        "Find the first equal",
+        "Find the first value ≥ 4",
+        "Rule out the first slot",
+        "Return the insertion point"
       ],
       "readouts": [
         "[0, 5)  ·  mid = 2",
         "[0, 2)  ·  mid = 1",
         "[0, 1)  ·  mid = 0",
-        "left = right = 1"
-      ]
+        "left = right = 1",
+        "[0, 3)  ·  mid = 1",
+        "2 < 4 → left = 1",
+        "return 1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Insert a missing key"
+      }
     },
     "searching.upper-bound": {
       "bn": "লক্ষ্যের চেয়ে বড় প্রথম মানটি পেতে সমান মানগুলোও পেরিয়ে যাও।",
@@ -805,14 +1131,24 @@
         "Skip equal values",
         "Test the right end",
         "Move back to five",
-        "Return the upper bound"
+        "Return the upper bound",
+        "Look for a value above 5",
+        "Skip the final equal key",
+        "Return the length"
       ],
       "readouts": [
         "3 ≤ 3  →  left = 3",
         "8 > 3  →  right = 4",
         "5 > 3  →  right = 3",
-        "A[3] = 5"
-      ]
+        "A[3] = 5",
+        "[0, 3)  ·  mid = 1",
+        "left = 2 + 1 = 3",
+        "return 3 = n"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Beyond the last key"
+      }
     },
     "searching.search-in-rotated-array": {
       "bn": "ঘোরানো সাজানো অ্যারের কোন অর্ধেক ক্রমানুসারে আছে দেখে খোঁজের দিক ঠিক করো।",
@@ -820,13 +1156,25 @@
       "titles": [
         "Inspect the middle",
         "Exclude the sorted side",
-        "Locate seven"
+        "Locate seven",
+        "Find six",
+        "Keep the sorted side",
+        "Advance once",
+        "Confirm the match"
       ],
       "readouts": [
         "mid = 3  ·  A[3] = 2",
         "left = 0  ·  right = 2",
-        "A[1] = 7"
-      ]
+        "A[1] = 7",
+        "mid = 2  ·  A[2] = 7",
+        "5 ≤ 6 < 7",
+        "5 < 6 → left = 1",
+        "A[1] = 6"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Target before the pivot"
+      }
     },
     "searching.binary-search-on-answer": {
       "bn": "কোনো সীমা পেরোলেই শর্ত সত্য থাকলে বাইনারি সার্চে প্রথম কার্যকর মান খোঁজো।",
@@ -835,14 +1183,616 @@
         "Test a candidate",
         "Try a smaller answer",
         "Check the boundary",
-        "Keep the minimum"
+        "Keep the minimum",
+        "Ship five boxes in two days",
+        "Test the lower side",
+        "Prove minimality"
       ],
       "readouts": [
         "3 × 2 = 6",
         "1 × 2 < 6",
         "2 × 2 < 6",
-        "capacity = 3"
-      ]
+        "capacity = 3",
+        "2 × 3 = 6 ≥ 5",
+        "2 × 1 = 2 < 5",
+        "2 × 2 = 4 < 5"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Round the capacity up"
+      }
+    },
+    "linked-list.node-structure": {
+      "bn": "প্রতিটি নোডে একটি মান আর পরের নোডের ঠিকানা থাকে।",
+      "hi": "हर नोड में एक मान और अगले नोड का पता होता है।",
+      "titles": [
+        "Read the head",
+        "Follow the link",
+        "Find the tail",
+        "Inspect the head",
+        "Follow the reference",
+        "Check the successor"
+      ],
+      "readouts": [
+        "head.value = 7",
+        "head.next.value = 2",
+        "node(9).next = null",
+        "first.value = 7",
+        "first.next.value = 7",
+        "second.next.value = 3"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Two equal nodes"
+      }
+    },
+    "linked-list.traversal": {
+      "bn": "মাথা থেকে পরের লিংক ধরে চলো যতক্ষণ না লিস্ট শেষ হয়।",
+      "hi": "पहले नोड से अगला लिंक पकड़कर सूची के अंत तक चलो।",
+      "titles": [
+        "Start at the head",
+        "Follow the next link",
+        "Reach the tail",
+        "Read the head",
+        "Process A once",
+        "Follow the null link"
+      ],
+      "readouts": [
+        "visited [3]",
+        "visited [3, 1]",
+        "[3, 1, 4]  ·  next = null",
+        "current = head",
+        "visited = [A]",
+        "current = null → stop"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A single node"
+      }
+    },
+    "linked-list.insertion": {
+      "bn": "নতুন নোড আগে পরেরটির সঙ্গে জুড়ে তারপর আগের লিংক বদলাও।",
+      "hi": "नए नोड को पहले अगले नोड से जोड़ो, फिर पिछला लिंक बदलो।",
+      "titles": [
+        "Find the predecessor",
+        "Connect the new node",
+        "Redirect the old link",
+        "Preserve the old head",
+        "Allocate a node",
+        "Link the suffix",
+        "Publish the new head"
+      ],
+      "readouts": [
+        "saved ← A.next = C",
+        "B.next ← C  ·  A.next ← B",
+        "A → B → C → D",
+        "head = B",
+        "A.next = null",
+        "A.next ← B",
+        "head ← A"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Insert at the head"
+      }
+    },
+    "linked-list.deletion": {
+      "bn": "বাদ দেওয়া নোড পেরিয়ে আগের নোডকে সরাসরি পরেরটির সঙ্গে জোড়ো।",
+      "hi": "हटाए जाने वाले नोड को छोड़कर पिछले नोड को सीधे अगले से जोड़ो।",
+      "titles": [
+        "Choose B",
+        "Bypass the node",
+        "Check the shorter list",
+        "Select the first node",
+        "Save the successor",
+        "Advance the head"
+      ],
+      "readouts": [
+        "prev = A  ·  current = B",
+        "next = B.next = C",
+        "A.next ← C",
+        "head = A",
+        "next = A.next = B",
+        "head ← B"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Remove the head"
+      }
+    },
+    "linked-list.reverse-list": {
+      "bn": "পরের নোডটি মনে রেখে বর্তমান লিংকের দিক পাল্টাও।",
+      "hi": "अगला नोड सहेजकर मौजूदा लिंक की दिशा पलटो।",
+      "titles": [
+        "Save the next node",
+        "Reverse the first link",
+        "Turn the next link",
+        "Make C the head",
+        "Save the next node",
+        "Cut the original link",
+        "Point back"
+      ],
+      "readouts": [
+        "prev = null  ·  curr = A",
+        "A → null",
+        "B → A",
+        "C → B → A",
+        "prev = null  ·  next = B",
+        "A.next ← null",
+        "B.next ← A"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Reverse a short list"
+      }
+    },
+    "linked-list.slow-fast-pointer": {
+      "bn": "একটি পয়েন্টার এক ধাপ আর অন্যটি দুই ধাপ চললে ধীরটি মাঝখানে পৌঁছায়।",
+      "hi": "एक पॉइंटर एक कदम और दूसरा दो कदम चले तो धीमा पॉइंटर बीच तक पहुँचता है।",
+      "titles": [
+        "Start together",
+        "Move at two speeds",
+        "Find the middle",
+        "Choose a middle rule",
+        "Advance one and two",
+        "Return the second middle"
+      ],
+      "readouts": [
+        "slow = 1  ·  fast = 1",
+        "slow = 2  ·  fast = 3",
+        "slow = 3  ·  fast = 5",
+        "slow = fast = A",
+        "slow = B  ·  fast = C",
+        "slow = C  ·  fast = null"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Even length"
+      }
+    },
+    "linked-list.cycle-detection": {
+      "bn": "চক্র থাকলে দ্রুত পয়েন্টারটি একসময় ধীর পয়েন্টারকে ধরে ফেলে।",
+      "hi": "चक्र होने पर तेज पॉइंटर अंततः धीमे पॉइंटर से मिलता है।",
+      "titles": [
+        "Start both pointers",
+        "Move apart",
+        "Loop around",
+        "Meet inside the cycle",
+        "Start both pointers",
+        "Move at different speeds",
+        "Reach the end"
+      ],
+      "readouts": [
+        "slow = A  ·  fast = A",
+        "slow = B  ·  fast = C",
+        "slow = C  ·  fast = B",
+        "slow = D  ·  fast = D",
+        "slow = fast = A",
+        "slow = B  ·  fast = C",
+        "fast = null → no cycle"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A chain without a loop"
+      }
+    },
+    "stack.lifo-model": {
+      "bn": "স্ট্যাকে সবশেষে রাখা মানটিই প্রথমে বের হয়।",
+      "hi": "स्टैक में सबसे बाद में रखा मान पहले निकलता है।",
+      "titles": [
+        "Start with A",
+        "Stack B on top",
+        "Add C last",
+        "Remove C first",
+        "Record an action",
+        "Add another edit",
+        "Undo once"
+      ],
+      "readouts": [
+        "top = A",
+        "top = B",
+        "top = C",
+        "pop C  →  top = B",
+        "history = [type]",
+        "top = paste",
+        "pop() → paste"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Undo two edits"
+      }
+    },
+    "stack.push": {
+      "bn": "পুশ করলে নতুন মানটি স্ট্যাকের শীর্ষে যায়।",
+      "hi": "पुश करने पर नया मान स्टैक के सबसे ऊपर जाता है।",
+      "titles": [
+        "Push ten",
+        "Add twenty",
+        "Make thirty the top",
+        "Check the empty state",
+        "Store a zero",
+        "Advance the top"
+      ],
+      "readouts": [
+        "top = 10",
+        "top = 20",
+        "top = 30",
+        "size = 0",
+        "stack[0] ← 0",
+        "size = 2  ·  top = 5"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Push onto an empty stack"
+      }
+    },
+    "stack.pop": {
+      "bn": "পপ করলে শীর্ষের মানটি বের হয় এবং তার নিচেরটি নতুন শীর্ষ হয়।",
+      "hi": "पॉप से सबसे ऊपर का मान निकलता है और उसके नीचे वाला नया शीर्ष बनता है।",
+      "titles": [
+        "Locate the top",
+        "Read the outgoing value",
+        "Reveal the new top",
+        "Save the final value",
+        "Make the stack empty",
+        "Guard another pop"
+      ],
+      "readouts": [
+        "top = 30",
+        "return 30",
+        "top = 20",
+        "size = 1",
+        "size = 0  ·  return 8",
+        "size == 0 → underflow"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Avoid underflow"
+      }
+    },
+    "stack.peek": {
+      "bn": "পিক করলে শীর্ষের মান দেখা যায়, স্ট্যাক বদলায় না।",
+      "hi": "पीक से सबसे ऊपर का मान पढ़ते हैं और स्टैक वैसा ही रहता है।",
+      "titles": [
+        "Inspect the stack",
+        "Read the top",
+        "Leave it in place",
+        "Read without removing",
+        "Read it again",
+        "Compare with pop"
+      ],
+      "readouts": [
+        "size = 3 > 0",
+        "top = size − 1 = 2",
+        "peek = 15  ·  size = 3",
+        "peek() → 7",
+        "peek() → 7  ·  size = 2",
+        "pop() → 7  ·  top = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Peek twice"
+      }
+    },
+    "stack.monotonic-stack": {
+      "bn": "নির্দিষ্ট ক্রম বজায় রাখতে নতুন মান আসার সময় অপ্রয়োজনীয় শীর্ষগুলো সরাও।",
+      "hi": "तय क्रम बनाए रखने के लिए नया मान आने पर ऊपर से अनुपयोगी मान निकालो।",
+      "titles": [
+        "Start with five",
+        "Push a smaller value",
+        "Pop two",
+        "Push four",
+        "Clear smaller values",
+        "Wait for a taller item",
+        "Preserve ties",
+        "Resolve the newer entry",
+        "Resolve the older entry"
+      ],
+      "readouts": [
+        "pending = [5]",
+        "pending = [5, 2]",
+        "nextGreater(2) = 4",
+        "pending = [5, 4]",
+        "4 → 6  ·  5 → 6",
+        "pending = [3a]",
+        "3 > 3 → false",
+        "next(3b) = 5",
+        "next(3a) = 5"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "Equal heights"
+      }
+    },
+    "queue.fifo-model": {
+      "bn": "কিউতে আগে আসা মানটি আগে বের হয়।",
+      "hi": "क्यू में जो पहले आता है वही पहले निकलता है।",
+      "titles": [
+        "Form the queue",
+        "Join at the rear",
+        "Serve the front",
+        "Line up requests",
+        "Accept a new request",
+        "Serve the oldest"
+      ],
+      "readouts": [
+        "front A  ·  rear B",
+        "front A  ·  rear C",
+        "front B  ·  rear C",
+        "front = A  ·  rear = B",
+        "serve A → append C",
+        "service order A, B, C"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A waiting line"
+      }
+    },
+    "queue.enqueue": {
+      "bn": "এনকিউ করলে সামনের ক্রম অক্ষুণ্ণ রেখে পেছনে নতুন মান যোগ হয়।",
+      "hi": "एनक्यू में सामने का क्रम बनाए रखते हुए पीछे नया मान जोड़ते हैं।",
+      "titles": [
+        "Start with one",
+        "Append two",
+        "Append three",
+        "Remove the first item",
+        "Locate the rear",
+        "Append C"
+      ],
+      "readouts": [
+        "front = rear = 1",
+        "queue = [1, 2]",
+        "front = 1  ·  rear = 3",
+        "dequeue() → A",
+        "front = 1  ·  next = 2",
+        "queue = [B, C]"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Enqueue after removal"
+      }
+    },
+    "queue.dequeue": {
+      "bn": "ডিকিউ করতে সামনের মানটি সরিয়ে ফ্রন্ট পয়েন্টার এগিয়ে দাও।",
+      "hi": "डीक्यू के लिए सामने का मान हटाकर फ्रंट पॉइंटर आगे बढ़ाओ।",
+      "titles": [
+        "Read the front",
+        "Remove ten",
+        "Remove twenty",
+        "Remove the front",
+        "Handle the last item",
+        "Reset the endpoints"
+      ],
+      "readouts": [
+        "front = 10",
+        "front = 20",
+        "front = 30",
+        "return A  ·  size = 1",
+        "front = rear = B",
+        "size = 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Drain a queue"
+      }
+    },
+    "queue.circular-queue": {
+      "bn": "বৃত্তাকার কিউতে শেষ ঘরের পরে প্রথম ঘরের খালি জায়গা আবার ব্যবহার করা যায়।",
+      "hi": "गोलाकार क्यू में आखिरी खाने के बाद शुरुआत की खाली जगह फिर इस्तेमाल होती है।",
+      "titles": [
+        "Reach the last slot",
+        "Wrap to zero",
+        "Fill the final gap",
+        "Advance the front",
+        "Read across the boundary",
+        "Advance modulo capacity",
+        "Reuse the buffer"
+      ],
+      "readouts": [
+        "head = 2  ·  rear = 3",
+        "rear = 4 mod 4 = 0",
+        "rear = 1  ·  size = 4",
+        "head = 3  ·  size = 3",
+        "head = 2  ·  size = 2",
+        "(2 + 1) mod 3 = 0",
+        "head = 0  ·  rear = 1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Wrap the head"
+      }
+    },
+    "deque.double-ended-model": {
+      "bn": "ডেকের দুই প্রান্তেই মান যোগ বা সরানো যায়।",
+      "hi": "डेक के दोनों सिरों पर मान जोड़ या हटा सकते हैं।",
+      "titles": [
+        "Choose either end",
+        "Prepend A",
+        "Append D",
+        "Remove both ends",
+        "Start in arrival order",
+        "Insert an urgent task",
+        "Cancel from the rear"
+      ],
+      "readouts": [
+        "[B, C]",
+        "pushFront(A) → [A, B, C]",
+        "pushBack(D) → [A, B, C, D]",
+        "pop A, D → [B, C]",
+        "front = B  ·  back = C",
+        "pushFront(A)",
+        "popBack() → C"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Schedule urgent work"
+      }
+    },
+    "deque.sliding-window-maximum": {
+      "bn": "কমতে থাকা ক্রমে প্রার্থীদের ইনডেক্স রাখলে সামনেই উইন্ডোর সর্বোচ্চ মান মেলে।",
+      "hi": "घटते मानों के क्रम में इंडेक्स रखने पर सामने विंडो का अधिकतम मिलता है।",
+      "titles": [
+        "Start the candidates",
+        "Discard a weaker value",
+        "Expire the old maximum",
+        "Promote five",
+        "Favor the later equal item",
+        "Slide past the first five",
+        "Expire the second five"
+      ],
+      "readouts": [
+        "indices [0, 1]  ·  width = 3",
+        "[0, 2]  ·  max = 4",
+        "[2, 3]  ·  max = 3",
+        "[4]  ·  max = 5",
+        "window size = 2",
+        "indices [1, 2]  ·  max = 5",
+        "indices [2, 3]  ·  max = 2"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Tied maxima"
+      }
+    },
+    "recursion.call-stack": {
+      "bn": "প্রতিটি রিকার্সিভ কলের অসমাপ্ত কাজ স্ট্যাকে থাকে। ফেরার সময় একে একে সেগুলো শেষ হয়।",
+      "hi": "हर रिकर्सिव कॉल का अधूरा काम स्टैक में रहता है। लौटते समय वह पूरा होता है।",
+      "titles": [
+        "Call factorial of three",
+        "Pause for two",
+        "Reach one",
+        "Return two",
+        "Multiply by three",
+        "Open the outer call",
+        "Suspend the next addition",
+        "Return zero",
+        "Resume the inner caller",
+        "Resume the first caller"
+      ],
+      "readouts": [
+        "3! = 3 × 2!",
+        "2! = 2 × 1!",
+        "1! = 1",
+        "2 × 1 = 2",
+        "3 × 2 = 6",
+        "S(2) = 2 + S(1)",
+        "S(1) = 1 + S(0)",
+        "S(0) = 0",
+        "S(1) = 1 + 0 = 1",
+        "S(2) = 2 + 1 = 3"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "Two suspended additions"
+      }
+    },
+    "recursion.base-case": {
+      "bn": "বেস কেসে পৌঁছালে নতুন কল না করে সরাসরি ফল ফেরাও।",
+      "hi": "बेस केस तक पहुँचते ही नई कॉल किए बिना उत्तर लौटाओ।",
+      "titles": [
+        "Start the countdown",
+        "Reduce the input",
+        "Stop at zero",
+        "Count down by two",
+        "Predict the next call",
+        "Guard the crossing"
+      ],
+      "readouts": [
+        "n = 2 → call(1)",
+        "n = 1 → call(0)",
+        "n = 0 → stop",
+        "n = 3",
+        "1 − 2 = −1",
+        "−1 ≤ 0 → stop"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A skipped zero"
+      }
+    },
+    "recursion.recursive-case": {
+      "bn": "একই সমস্যার ছোট রূপ সমাধান করে সেই ফল থেকে বড় সমস্যার উত্তর বের করো।",
+      "hi": "उसी समस्या का छोटा रूप हल करके उसके परिणाम से बड़ा उत्तर निकालो।",
+      "titles": [
+        "Split off three",
+        "Split off two",
+        "Return one",
+        "Combine to three",
+        "Finish at six",
+        "Factor the problem",
+        "Reduce once more",
+        "Supply the identity",
+        "Restore the first factor",
+        "Finish the product"
+      ],
+      "readouts": [
+        "S(3) = 3 + S(2)",
+        "S(2) = 2 + S(1)",
+        "S(1) = 1",
+        "S(2) = 2 + 1 = 3",
+        "S(3) = 3 + 3 = 6",
+        "3! = 3 × 2!",
+        "2! = 2 × 1!",
+        "1! = 1",
+        "2 × 1 = 2",
+        "3 × 2 = 6"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "Multiply on return"
+      }
+    },
+    "recursion.tree-recursion": {
+      "bn": "একটি কল একাধিক ছোট কল করলে গণনার পথ গাছের মতো ছড়ায়।",
+      "hi": "एक कॉल कई छोटी कॉल बनाए तो गणना के रास्ते पेड़ की तरह फैलते हैं।",
+      "titles": [
+        "Expand the root",
+        "Evaluate the left branch",
+        "Reuse the base value",
+        "Combine both results",
+        "Expand the root",
+        "Expand the left branch",
+        "Share the answer"
+      ],
+      "readouts": [
+        "F(3) = F(2) + F(1)",
+        "F(2) = 1 + 0 = 1",
+        "calls to F(1) = 2",
+        "F(3) = 1 + 1 = 2",
+        "F(4) = F(3) + F(2)",
+        "F(3) = F(2) + F(1)",
+        "F(2) = 1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Count repeated calls"
+      }
+    },
+    "recursion.recursion-vs-iteration": {
+      "bn": "একই গণনায় লুপ চলকের মান বদলায় আর রিকার্শন নতুন কল তৈরি করে।",
+      "hi": "एक ही गणना में लूप वेरिएबल बदलता है और रिकर्शन नई कॉल बनाता है।",
+      "titles": [
+        "Set the counter",
+        "Accumulate three",
+        "Add two",
+        "Stop at zero",
+        "Start at the boundary",
+        "Skip the update",
+        "Match the base case"
+      ],
+      "readouts": [
+        "n = 3  ·  total = 0",
+        "n = 2  ·  total = 3",
+        "n = 1  ·  total = 5",
+        "n = 0  ·  return 6",
+        "n = 0  ·  sum = 0",
+        "n > 0 → false",
+        "S(0) = 0"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A loop with no work"
+      }
     },
     "sorting.bubble-sort": {
       "bn": "পাশাপাশি দুটি মান ভুল ক্রমে থাকলে অদলবদল করো। প্রতি পাসে একটি বড় মান ডানে স্থির হয়।",
@@ -854,7 +1804,11 @@
         "Start the second pass",
         "Swap 4 and 2",
         "Check the final pair",
-        "No swaps needed"
+        "No swaps needed",
+        "Test the first pair",
+        "Preserve the flag",
+        "Finish the pass",
+        "Stop early"
       ],
       "readouts": [
         "5 > 1  →  swap",
@@ -863,8 +1817,16 @@
         "1 < 4  →  keep",
         "4 > 2  →  swap",
         "1 < 2  →  keep",
-        "1 ≤ 2 ≤ 4 ≤ 5"
-      ]
+        "1 ≤ 2 ≤ 4 ≤ 5",
+        "1 ≤ 2  ·  swaps = 0",
+        "2 ≤ 3  ·  swaps = 0",
+        "3 ≤ 4  ·  swaps = 0",
+        "3 comparisons  ·  0 swaps"
+      ],
+      "variation": {
+        "start": 7,
+        "title": "An ordered input"
+      }
     },
     "sorting.selection-sort": {
       "bn": "অসাজানো অংশের সবচেয়ে ছোট মানটি বেছে প্রথম খালি অবস্থানে রাখো।",
@@ -874,15 +1836,27 @@
         "Find the minimum",
         "Fix the first slot",
         "Order the remaining pair",
-        "Check the result"
+        "Check the result",
+        "Keep the first candidate",
+        "Confirm the minimum",
+        "Scan the shorter suffix",
+        "Count the work"
       ],
       "readouts": [
         "min = 4",
         "min = 2",
         "next min = 3",
         "next min = 4",
-        "2 ≤ 3 ≤ 4 ≤ 7"
-      ]
+        "2 ≤ 3 ≤ 4 ≤ 7",
+        "1 < 5",
+        "1 < 2  ·  minIndex = 0",
+        "2 < 5 → swap",
+        "3 checks  ·  1 swap"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "Minimum already placed"
+      }
     },
     "sorting.insertion-sort": {
       "bn": "প্রতি ধাপে পরের মানটি বাঁয়ের সাজানো অংশে সঠিক জায়গায় ঢোকাও।",
@@ -891,14 +1865,26 @@
         "Insert two",
         "Leave seven in place",
         "Make room for three",
-        "Read the sorted array"
+        "Read the sorted array",
+        "Save the smallest key",
+        "Pass the larger neighbor",
+        "Reach index zero",
+        "Place the saved key"
       ],
       "readouts": [
         "2 < 4",
         "7 > 4",
         "2 < 3 < 4",
-        "2 ≤ 3 ≤ 4 ≤ 7"
-      ]
+        "2 ≤ 3 ≤ 4 ≤ 7",
+        "key = 1",
+        "6 > 1 → shift",
+        "3 > 1 → shift",
+        "A[0] = 1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Insert at the beginning"
+      }
     },
     "sorting.merge-sort": {
       "bn": "অ্যারেকে অর্ধেক করে ভাগ করো। সাজানো দুই ভাগের সামনের ছোট মানটি নিয়ে জোড়া লাগাও।",
@@ -909,6 +1895,11 @@
         "Compare the two fronts",
         "Choose two",
         "Choose four",
+        "Append the remainder",
+        "Compare the two heads",
+        "Switch to the left",
+        "Take the next right item",
+        "Exhaust one run",
         "Append the remainder"
       ],
       "readouts": [
@@ -917,8 +1908,17 @@
         "1 < 2",
         "2 < 5",
         "4 < 5",
-        "[1, 2, 4, 5]"
-      ]
+        "[1, 2, 4, 5]",
+        "[2, 6] + [1, 3, 5]",
+        "2 < 3 → take 2",
+        "3 < 6 → take 3",
+        "5 < 6 → take 5",
+        "output [1, 2, 3, 5, 6]"
+      ],
+      "variation": {
+        "start": 6,
+        "title": "Merge unequal runs"
+      }
     },
     "sorting.quick-sort": {
       "bn": "একটি পিভট বেছে তার দুই পাশে ছোট আর বড় মান আলাদা করে অংশগুলো সাজাও।",
@@ -928,61 +1928,27 @@
         "Find a smaller value",
         "Move one left",
         "Place the pivot",
-        "Sort the remaining side"
+        "Sort the remaining side",
+        "Choose the last value",
+        "Count both sides",
+        "Repeat on the prefix",
+        "Add the comparisons"
       ],
       "readouts": [
         "pivot = 3",
         "1 < 3",
         "[1]  ·  pivot = 3",
         "[1]  3  [4, 5]",
-        "1 ≤ 3 ≤ 4 ≤ 5"
-      ]
-    },
-    "sorting.heap-sort": {
-      "bn": "ম্যাক্স হিপের সবচেয়ে বড় মান শেষে রাখো। বাকি অংশে হিপের নিয়ম ফিরিয়ে আনো।",
-      "hi": "मैक्स हीप का सबसे बड़ा मान अंत में रखो। बचे हिस्से में हीप का नियम फिर लागू करो।",
-      "titles": [
-        "Build a max heap",
-        "Extract nine",
-        "Restore the heap",
-        "Extract seven",
-        "Finish the last pair"
+        "1 ≤ 3 ≤ 4 ≤ 5",
+        "pivot = 4",
+        "left = 3  ·  right = 0",
+        "pivot = 3",
+        "3 + 2 + 1 = 6"
       ],
-      "readouts": [
-        "max = 9  ·  heap size = 4",
-        "heap size = 3  ·  7 > 5",
-        "root ← 7  ·  tail [9]",
-        "root ← 5  ·  tail [7, 9]",
-        "[2, 5, 7, 9]"
-      ]
-    },
-    "sorting.counting-sort": {
-      "bn": "প্রতিটি পূর্ণসংখ্যা কতবার আছে গুনে ছোট থেকে বড় ক্রমে লিখে দাও।",
-      "hi": "हर पूर्णांक की गिनती रखो और उसे उतनी बार छोटे से बड़े क्रम में लिखो।",
-      "titles": [
-        "Read the input",
-        "Count each key",
-        "Rebuild in order"
-      ],
-      "readouts": [
-        "keys = {0, 1, 2}",
-        "count = [1, 1, 2]",
-        "output = [0, 1, 2, 2]"
-      ]
-    },
-    "sorting.radix-sort": {
-      "bn": "সমান অঙ্কের আগের ক্রম বজায় রেখে একক থেকে বড় ঘরের অঙ্ক ধরে সাজাও।",
-      "hi": "इकाई से बड़े स्थानों की ओर अंकों को क्रम में लगाओ। समान अंकों का पुराना क्रम बचाओ।",
-      "titles": [
-        "Inspect the digits",
-        "Sort by ones",
-        "Sort by tens"
-      ],
-      "readouts": [
-        "digit = x mod 10",
-        "[21, 12, 13, 23]",
-        "[12, 13, 21, 23]"
-      ]
+      "variation": {
+        "start": 5,
+        "title": "A poor pivot"
+      }
     },
     "sorting.stability-and-in-place": {
       "bn": "স্থিতিশীলতা সমান মানের আগের ক্রম রক্ষা করে। ইন-প্লেস বোঝায় কত বাড়তি মেমরি লাগে।",
@@ -990,125 +1956,23 @@
       "titles": [
         "Identify equal keys",
         "Move the smaller key",
-        "Check relative order"
+        "Check relative order",
+        "Label equal keys",
+        "Swap a distant minimum",
+        "Inspect the equal records"
       ],
       "readouts": [
         "key(2a) = key(2b)",
         "1 < 2  ·  shift 2a",
-        "[1, 2a, 2b]  ·  O(1) extra"
-      ]
-    },
-    "recursion.call-stack": {
-      "bn": "প্রতিটি রিকার্সিভ কলের অসমাপ্ত কাজ স্ট্যাকে থাকে। ফেরার সময় একে একে সেগুলো শেষ হয়।",
-      "hi": "हर रिकर्सिव कॉल का अधूरा काम स्टैक में रहता है। लौटते समय वह पूरा होता है।",
-      "titles": [
-        "Call factorial of three",
-        "Pause for two",
-        "Reach one",
-        "Return two",
-        "Multiply by three"
+        "[1, 2a, 2b]  ·  O(1) extra",
+        "2a comes before 2b",
+        "swap 0 ↔ 2",
+        "2b now precedes 2a"
       ],
-      "readouts": [
-        "3! = 3 × 2!",
-        "2! = 2 × 1!",
-        "1! = 1",
-        "2 × 1 = 2",
-        "3 × 2 = 6"
-      ]
-    },
-    "recursion.base-case": {
-      "bn": "বেস কেসে পৌঁছালে নতুন কল না করে সরাসরি ফল ফেরাও।",
-      "hi": "बेस केस तक पहुँचते ही नई कॉल किए बिना उत्तर लौटाओ।",
-      "titles": [
-        "Start the countdown",
-        "Reduce the input",
-        "Stop at zero"
-      ],
-      "readouts": [
-        "n = 2 → call(1)",
-        "n = 1 → call(0)",
-        "n = 0 → stop"
-      ]
-    },
-    "recursion.recursive-case": {
-      "bn": "একই সমস্যার ছোট রূপ সমাধান করে সেই ফল থেকে বড় সমস্যার উত্তর বের করো।",
-      "hi": "उसी समस्या का छोटा रूप हल करके उसके परिणाम से बड़ा उत्तर निकालो।",
-      "titles": [
-        "Split off three",
-        "Split off two",
-        "Return one",
-        "Combine to three",
-        "Finish at six"
-      ],
-      "readouts": [
-        "S(3) = 3 + S(2)",
-        "S(2) = 2 + S(1)",
-        "S(1) = 1",
-        "S(2) = 2 + 1 = 3",
-        "S(3) = 3 + 3 = 6"
-      ]
-    },
-    "recursion.tree-recursion": {
-      "bn": "একটি কল একাধিক ছোট কল করলে গণনার পথ গাছের মতো ছড়ায়।",
-      "hi": "एक कॉल कई छोटी कॉल बनाए तो गणना के रास्ते पेड़ की तरह फैलते हैं।",
-      "titles": [
-        "Expand the root",
-        "Evaluate the left branch",
-        "Reuse the base value",
-        "Combine both results"
-      ],
-      "readouts": [
-        "F(3) = F(2) + F(1)",
-        "F(2) = 1 + 0 = 1",
-        "calls to F(1) = 2",
-        "F(3) = 1 + 1 = 2"
-      ]
-    },
-    "recursion.tail-recursion": {
-      "bn": "শেষ কাজটিই রিকার্সিভ কল হলে চলতি ফলটি তার আর্গুমেন্টে পাঠানো যায়।",
-      "hi": "आखिरी काम ही रिकर्सिव कॉल हो तो अब तक का परिणाम उसके आर्गुमेंट में भेज सकते हैं।",
-      "titles": [
-        "Initialize the product",
-        "Carry three forward",
-        "Accumulate six",
-        "Return the accumulator"
-      ],
-      "readouts": [
-        "n = 3  ·  acc = 1",
-        "n = 2  ·  acc = 1 × 3",
-        "n = 1  ·  acc = 3 × 2",
-        "return 6  ·  O(n) stack"
-      ]
-    },
-    "recursion.recursion-vs-iteration": {
-      "bn": "একই গণনায় লুপ চলকের মান বদলায় আর রিকার্শন নতুন কল তৈরি করে।",
-      "hi": "एक ही गणना में लूप वेरिएबल बदलता है और रिकर्शन नई कॉल बनाता है।",
-      "titles": [
-        "Set the counter",
-        "Accumulate three",
-        "Add two",
-        "Stop at zero"
-      ],
-      "readouts": [
-        "n = 3  ·  total = 0",
-        "n = 2  ·  total = 3",
-        "n = 1  ·  total = 5",
-        "n = 0  ·  return 6"
-      ]
-    },
-    "backtracking.choice-constraint-goal": {
-      "bn": "একটি বিকল্প নাও। শর্ত ভাঙলে ফিরে এসে অন্য পথ চেষ্টা করো।",
-      "hi": "एक विकल्प चुनो। शर्त टूटे तो पीछे लौटकर दूसरा रास्ता आज़माओ।",
-      "titles": [
-        "Start with no choices",
-        "Reject the repeated letter",
-        "Reach a valid goal"
-      ],
-      "readouts": [
-        "length = 2  ·  choices {A, B}",
-        "AA → reject",
-        "AB → record → undo"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Break a tie"
+      }
     },
     "backtracking.subsets": {
       "bn": "প্রতিটি উপাদান রাখা বা বাদ দেওয়ার দুই পথেই সব উপসেট মেলে।",
@@ -1116,13 +1980,23 @@
       "titles": [
         "Branch on each choice",
         "Skip A",
-        "Include A"
+        "Include A",
+        "Add a size constraint",
+        "Explore without A",
+        "Explore with A"
       ],
       "readouts": [
         "A in or out → 2 branches",
         "A out → ∅, {B}",
-        "2² = 4 subsets"
-      ]
+        "2² = 4 subsets",
+        "required size = 1",
+        "skip A → {B}",
+        "take A → {A}"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Keep exactly one item"
+      }
     },
     "backtracking.permutations": {
       "bn": "প্রতি স্থানে অব্যবহৃত অক্ষর বেছে সব সম্ভাব্য ক্রম তৈরি করো।",
@@ -1130,13 +2004,23 @@
       "titles": [
         "Choose a first letter",
         "Start with A",
-        "Start with B"
+        "Start with B",
+        "Require A first",
+        "Try B next",
+        "Try the other branch"
       ],
       "readouts": [
         "first ∈ {A, B}",
         "A → B  ·  save AB",
-        "AB, BA  ·  2! = 2"
-      ]
+        "AB, BA  ·  2! = 2",
+        "prefix = A",
+        "AB → ABC",
+        "AC → ACB"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Fix the first position"
+      }
     },
     "backtracking.combination-sum": {
       "bn": "বেছে নেওয়া মান লক্ষ্য থেকে বিয়োগ করো। বাকি শূন্য হলেই যোগফল মিলেছে।",
@@ -1145,14 +2029,26 @@
         "Set a target of seven",
         "Subtract two",
         "Use two again",
-        "Complete with three"
+        "Complete with three",
+        "Start with a new target",
+        "Choose two",
+        "Reject the dead end",
+        "Choose three instead"
       ],
       "readouts": [
         "remaining = 7",
         "7 − 2 = 5",
         "5 − 2 = 3",
+        "3 − 3 = 0",
+        "remaining = 5",
+        "5 − 2 = 3",
+        "3 − 2 = 1",
         "3 − 3 = 0"
-      ]
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Backtrack after failure"
+      }
     },
     "backtracking.n-queens": {
       "bn": "প্রতি সারিতে একটি রানি বসাও। একই কলাম বা কর্ণে দুটি রানি রাখা যাবে না।",
@@ -1161,28 +2057,26 @@
         "Place the first queen",
         "Block unsafe squares",
         "Check the diagonals",
-        "Complete the board"
+        "Complete the board",
+        "Start in the corner",
+        "Find a blocked row",
+        "Try the last column",
+        "Backtrack to the root"
       ],
       "readouts": [
         "columns [2]",
         "columns [2, 4]",
         "columns [2, 4, 1]",
-        "columns [2, 4, 1, 3]"
-      ]
-    },
-    "backtracking.sudoku-solver": {
-      "bn": "খালি ঘরে এমন সংখ্যা বসাও যা সারি, কলাম ও ছোট ছকে নেই।",
-      "hi": "खाली खाने में वह अंक रखो जो पंक्ति, कॉलम और छोटे खंड में नहीं है।",
-      "titles": [
-        "Find the missing digit",
-        "Check the last gap",
-        "Verify the grid"
+        "columns [2, 4, 1, 3]",
+        "row 1 → column 1",
+        "row 3 → 0 options",
+        "row 4 → 0 options",
+        "row 1 → column 2"
       ],
-      "readouts": [
-        "row 1 ∩ col 2 ∩ box → {2}",
-        "row 4 ∩ col 4 ∩ box → {1}",
-        "empty cells = 0"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "A failed first column"
+      }
     },
     "backtracking.pruning": {
       "bn": "যে পথে সঠিক উত্তর আর সম্ভব নয় সেখানে খোঁজা বন্ধ করো।",
@@ -1190,539 +2084,119 @@
       "titles": [
         "Set the limit",
         "Cut an invalid branch",
-        "Keep a valid path"
+        "Keep a valid path",
+        "Set a higher goal",
+        "Bound the left branch",
+        "Keep a possible branch"
       ],
       "readouts": [
         "sum = 0  ·  target = 6",
         "7 > 6 → prune",
-        "4 + 2 = 6  ·  4 + 5 > 6"
-      ]
+        "4 + 2 = 6  ·  4 + 5 > 6",
+        "target = 8",
+        "2 + 4 = 6 < 8",
+        "4 + 4 = 8"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Prune an undershoot"
+      }
     },
-    "stack.lifo-model": {
-      "bn": "স্ট্যাকে সবশেষে রাখা মানটিই প্রথমে বের হয়।",
-      "hi": "स्टैक में सबसे बाद में रखा मान पहले निकलता है।",
+    "greedy.greedy-choice-property": {
+      "bn": "সবার আগে শেষ হওয়া কাজ নিলে পরের কাজের জন্য বেশি সময় থাকে।",
+      "hi": "सबसे पहले समाप्त होने वाला काम चुनने से आगे के लिए अधिक समय बचता है।",
       "titles": [
-        "Start with A",
-        "Stack B on top",
-        "Add C last",
-        "Remove C first"
+        "Take the earliest finish",
+        "Check compatibility",
+        "Keep future choices open",
+        "Try the longest activity",
+        "Choose the earliest finish",
+        "Compare the schedules"
       ],
       "readouts": [
-        "top = A",
-        "top = B",
-        "top = C",
-        "pop C  →  top = B"
-      ]
+        "finish = 3",
+        "2 < 3 → skip  ·  3 ≥ 3 → take",
+        "[1, 3) + [3, 5) → 2",
+        "[0, 8) → 1 activity",
+        "free at 3",
+        "3 activities > 1"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Earliest start fails"
+      }
     },
-    "stack.push": {
-      "bn": "পুশ করলে নতুন মানটি স্ট্যাকের শীর্ষে যায়।",
-      "hi": "पुश करने पर नया मान स्टैक के सबसे ऊपर जाता है।",
+    "greedy.activity-selection": {
+      "bn": "শেষের সময় অনুযায়ী সাজিয়ে প্রতিবার পরবর্তী মানানসই কাজ নাও।",
+      "hi": "समाप्ति समय के क्रम में हर बार अगला संगत काम चुनो।",
       "titles": [
-        "Push ten",
-        "Add twenty",
-        "Make thirty the top"
+        "Set the free time",
+        "Skip the overlap",
+        "Use the boundary",
+        "Find the first finish",
+        "Accept a touching interval",
+        "Reject the overlap"
       ],
       "readouts": [
-        "top = 10",
-        "top = 20",
-        "top = 30"
-      ]
+        "free = 2  ·  count = 1",
+        "free = 5  ·  count = 2",
+        "5 ≥ 5 → count = 3",
+        "earliest end = 2",
+        "start 2 ≥ end 2",
+        "count = 3"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Unsorted requests"
+      }
     },
-    "stack.pop": {
-      "bn": "পপ করলে শীর্ষের মানটি বের হয় এবং তার নিচেরটি নতুন শীর্ষ হয়।",
-      "hi": "पॉप से सबसे ऊपर का मान निकलता है और उसके नीचे वाला नया शीर्ष बनता है।",
+    "greedy.fractional-knapsack": {
+      "bn": "জিনিস ভাগ করা গেলে একক ওজনে সবচেয়ে বেশি দামি অংশ আগে নাও।",
+      "hi": "वस्तु बाँट सकते हो तो प्रति इकाई वज़न सबसे अधिक मूल्य वाला हिस्सा पहले लो।",
       "titles": [
-        "Locate the top",
-        "Read the outgoing value",
-        "Reveal the new top"
+        "Rank by value per unit",
+        "Take two whole items",
+        "Fill with a fraction",
+        "Rank by density",
+        "Take all of A",
+        "Take half of B"
       ],
       "readouts": [
-        "top = 30",
-        "return 30",
-        "top = 20"
-      ]
+        "capacity = 50",
+        "60 + 100 = 160",
+        "160 + 80 = 240",
+        "A = 5 per kg  ·  B = 3 per kg",
+        "2 × 5 = 10",
+        "10 + 2 × 3 = 16"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Partial last item"
+      }
     },
-    "stack.peek": {
-      "bn": "পিক করলে শীর্ষের মান দেখা যায়, স্ট্যাক বদলায় না।",
-      "hi": "पीक से सबसे ऊपर का मान पढ़ते हैं और स्टैक वैसा ही रहता है।",
+    "greedy.proof-strategy": {
+      "bn": "সেরা সমাধানে একটি পছন্দ বদলেও ফল খারাপ না হলে সেই পছন্দ নিরাপদ।",
+      "hi": "सर्वोत्तम हल में एक चुनाव बदलने से परिणाम कमतर न हो तो वह चुनाव सुरक्षित है।",
       "titles": [
-        "Inspect the stack",
-        "Read the top",
-        "Leave it in place"
+        "Start with an optimal plan",
+        "Exchange one activity",
+        "Preserve the count",
+        "Compare two first choices",
+        "Exchange the first interval",
+        "Verify the objective"
       ],
       "readouts": [
-        "size = 3 > 0",
-        "top = size − 1 = 2",
-        "peek = 15  ·  size = 3"
-      ]
-    },
-    "stack.is-empty": {
-      "bn": "শীর্ষের মান শূন্য হলেও স্ট্যাক খালি নাও হতে পারে। আকার পরীক্ষা করো।",
-      "hi": "ऊपर का मान शून्य होने पर भी स्टैक भरा हो सकता है। आकार जाँचो।",
-      "titles": [
-        "Store a zero",
-        "Check the size",
-        "Recognize an empty stack"
+        "first finish = 4",
+        "new finish = 3 ≤ 4",
+        "count before = count after",
+        "end A = end B = 3",
+        "finish stays 3",
+        "count before = count after = 2"
       ],
-      "readouts": [
-        "stack = [0]  ·  size = 1",
-        "1 == 0 → false",
-        "0 == 0 → true"
-      ]
-    },
-    "stack.implementation-array": {
-      "bn": "অ্যারেতে শীর্ষের ইনডেক্স সরিয়ে স্ট্যাকের আকার বদলানো যায়।",
-      "hi": "ऐरे में शीर्ष का इंडेक्स खिसकाकर स्टैक का आकार बदल सकते हैं।",
-      "titles": [
-        "Track the top",
-        "Write into a free slot",
-        "Move back one position"
-      ],
-      "readouts": [
-        "size = 2  ·  next = 2",
-        "A[2] ← 9  ·  size = 3",
-        "size = 2  ·  top = 1"
-      ]
-    },
-    "stack.implementation-linked-list": {
-      "bn": "লিংকড লিস্টের মাথাকে শীর্ষ ধরলে পুশ আর পপ দুটোই দ্রুত হয়।",
-      "hi": "लिंक्ड लिस्ट के पहले नोड को शीर्ष मानने से पुश और पॉप दोनों तेज होते हैं।",
-      "titles": [
-        "Treat the head as top",
-        "Link a new head",
-        "Restore the old head"
-      ],
-      "readouts": [
-        "head → B → A",
-        "C.next ← B  ·  head ← C",
-        "head ← C.next = B"
-      ]
-    },
-    "stack.monotonic-stack": {
-      "bn": "নির্দিষ্ট ক্রম বজায় রাখতে নতুন মান আসার সময় অপ্রয়োজনীয় শীর্ষগুলো সরাও।",
-      "hi": "तय क्रम बनाए रखने के लिए नया मान आने पर ऊपर से अनुपयोगी मान निकालो।",
-      "titles": [
-        "Start with five",
-        "Push a smaller value",
-        "Pop two",
-        "Push four",
-        "Clear smaller values"
-      ],
-      "readouts": [
-        "pending = [5]",
-        "pending = [5, 2]",
-        "nextGreater(2) = 4",
-        "pending = [5, 4]",
-        "4 → 6  ·  5 → 6"
-      ]
-    },
-    "queue.fifo-model": {
-      "bn": "কিউতে আগে আসা মানটি আগে বের হয়।",
-      "hi": "क्यू में जो पहले आता है वही पहले निकलता है।",
-      "titles": [
-        "Form the queue",
-        "Join at the rear",
-        "Serve the front"
-      ],
-      "readouts": [
-        "front A  ·  rear B",
-        "front A  ·  rear C",
-        "front B  ·  rear C"
-      ]
-    },
-    "queue.enqueue": {
-      "bn": "এনকিউ করলে সামনের ক্রম অক্ষুণ্ণ রেখে পেছনে নতুন মান যোগ হয়।",
-      "hi": "एनक्यू में सामने का क्रम बनाए रखते हुए पीछे नया मान जोड़ते हैं।",
-      "titles": [
-        "Start with one",
-        "Append two",
-        "Append three"
-      ],
-      "readouts": [
-        "front = rear = 1",
-        "queue = [1, 2]",
-        "front = 1  ·  rear = 3"
-      ]
-    },
-    "queue.dequeue": {
-      "bn": "ডিকিউ করতে সামনের মানটি সরিয়ে ফ্রন্ট পয়েন্টার এগিয়ে দাও।",
-      "hi": "डीक्यू के लिए सामने का मान हटाकर फ्रंट पॉइंटर आगे बढ़ाओ।",
-      "titles": [
-        "Read the front",
-        "Remove ten",
-        "Remove twenty"
-      ],
-      "readouts": [
-        "front = 10",
-        "front = 20",
-        "front = 30"
-      ]
-    },
-    "queue.front-rear": {
-      "bn": "সামনের পয়েন্টার থেকে পড়ো আর পেছনের পয়েন্টারে নতুন মান বসাও।",
-      "hi": "सामने के पॉइंटर से पढ़ो और पीछे के पॉइंटर पर नया मान जोड़ो।",
-      "titles": [
-        "Find the front",
-        "Locate the rear",
-        "Update both ends"
-      ],
-      "readouts": [
-        "front = A",
-        "rear = C  ·  size = 3",
-        "queue = [B, C, D]"
-      ]
-    },
-    "queue.circular-queue": {
-      "bn": "বৃত্তাকার কিউতে শেষ ঘরের পরে প্রথম ঘরের খালি জায়গা আবার ব্যবহার করা যায়।",
-      "hi": "गोलाकार क्यू में आखिरी खाने के बाद शुरुआत की खाली जगह फिर इस्तेमाल होती है।",
-      "titles": [
-        "Reach the last slot",
-        "Wrap to zero",
-        "Fill the final gap",
-        "Advance the front"
-      ],
-      "readouts": [
-        "head = 2  ·  rear = 3",
-        "rear = 4 mod 4 = 0",
-        "rear = 1  ·  size = 4",
-        "head = 3  ·  size = 3"
-      ]
-    },
-    "queue.implementation-array": {
-      "bn": "অ্যারেতে কিউ রাখলে সব মান না সরিয়েই সামনের ইনডেক্স এগোনো যায়।",
-      "hi": "ऐरे में क्यू रखने पर सभी मान खिसकाए बिना अगला इंडेक्स आगे बढ़ता है।",
-      "titles": [
-        "Track the occupied slots",
-        "Append eight",
-        "Move the front"
-      ],
-      "readouts": [
-        "head = 0  ·  next = 2",
-        "A[2] ← 8  ·  next = 3",
-        "head = 1  ·  return 2"
-      ]
-    },
-    "queue.implementation-linked-list": {
-      "bn": "কিউয়ের দুই প্রান্তের নোড মনে রাখলে দ্রুত যোগ আর অপসারণ করা যায়।",
-      "hi": "क्यू के दोनों सिरों के नोड याद रखने से जोड़ना और हटाना तेज होता है।",
-      "titles": [
-        "Remember head and tail",
-        "Link the new tail",
-        "Advance the head"
-      ],
-      "readouts": [
-        "head = A  ·  tail = B",
-        "B.next ← C  ·  tail ← C",
-        "head ← B  ·  tail = C"
-      ]
-    },
-    "deque.double-ended-model": {
-      "bn": "ডেকের দুই প্রান্তেই মান যোগ বা সরানো যায়।",
-      "hi": "डेक के दोनों सिरों पर मान जोड़ या हटा सकते हैं।",
-      "titles": [
-        "Choose either end",
-        "Prepend A",
-        "Append D",
-        "Remove both ends"
-      ],
-      "readouts": [
-        "[B, C]",
-        "pushFront(A) → [A, B, C]",
-        "pushBack(D) → [A, B, C, D]",
-        "pop A, D → [B, C]"
-      ]
-    },
-    "deque.push-front": {
-      "bn": "সামনের ফাঁকা ঘরটিতে নতুন মান রেখে ডেকের শুরু বদলাও।",
-      "hi": "आगे के खाली खाने में नया मान रखकर डेक की शुरुआत बदलो।",
-      "titles": [
-        "Locate the front",
-        "Move one slot back",
-        "Write A"
-      ],
-      "readouts": [
-        "head = 1  ·  front = B",
-        "head ← 1 − 1 = 0",
-        "A at slot 0"
-      ]
-    },
-    "deque.push-back": {
-      "bn": "ডেকের শেষ মানটির পরের খালি ঘরে নতুন মান রাখো।",
-      "hi": "डेक के अंतिम मान के बाद वाले खाली खाने में नया मान रखो।",
-      "titles": [
-        "Locate the back",
-        "Reserve the next slot",
-        "Write C"
-      ],
-      "readouts": [
-        "rear = B",
-        "index ← rearIndex + 1",
-        "front = A  ·  rear = C"
-      ]
-    },
-    "deque.pop-front": {
-      "bn": "ডেকের প্রথম মান সরিয়ে পরেরটিকে নতুন শুরু করো।",
-      "hi": "डेक का पहला मान हटाकर अगले को नई शुरुआत बनाओ।",
-      "titles": [
-        "Read A",
-        "Advance the front",
-        "Confirm B is first"
-      ],
-      "readouts": [
-        "save A  ·  size = 3",
-        "head ← head + 1  ·  size = 2",
-        "return A  ·  front = B"
-      ]
-    },
-    "deque.pop-back": {
-      "bn": "ডেকের শেষ মান সরিয়ে আগেরটিকে নতুন শেষ করো।",
-      "hi": "डेक का अंतिम मान हटाकर पिछले मान को नया अंत बनाओ।",
-      "titles": [
-        "Read C",
-        "Move the back pointer",
-        "Confirm B is last"
-      ],
-      "readouts": [
-        "save C  ·  rear index = 2",
-        "rear index ← 2 − 1 = 1",
-        "return C  ·  back = B"
-      ]
-    },
-    "deque.sliding-window-maximum": {
-      "bn": "কমতে থাকা ক্রমে প্রার্থীদের ইনডেক্স রাখলে সামনেই উইন্ডোর সর্বোচ্চ মান মেলে।",
-      "hi": "घटते मानों के क्रम में इंडेक्स रखने पर सामने विंडो का अधिकतम मिलता है।",
-      "titles": [
-        "Start the candidates",
-        "Discard a weaker value",
-        "Expire the old maximum",
-        "Promote five"
-      ],
-      "readouts": [
-        "indices [0, 1]  ·  width = 3",
-        "[0, 2]  ·  max = 4",
-        "[2, 3]  ·  max = 3",
-        "[4]  ·  max = 5"
-      ]
-    },
-    "linked-list.node-structure": {
-      "bn": "প্রতিটি নোডে একটি মান আর পরের নোডের ঠিকানা থাকে।",
-      "hi": "हर नोड में एक मान और अगले नोड का पता होता है।",
-      "titles": [
-        "Read the head",
-        "Follow the link",
-        "Find the tail"
-      ],
-      "readouts": [
-        "head.value = 7",
-        "head.next.value = 2",
-        "node(9).next = null"
-      ]
-    },
-    "linked-list.traversal": {
-      "bn": "মাথা থেকে পরের লিংক ধরে চলো যতক্ষণ না লিস্ট শেষ হয়।",
-      "hi": "पहले नोड से अगला लिंक पकड़कर सूची के अंत तक चलो।",
-      "titles": [
-        "Start at the head",
-        "Follow the next link",
-        "Reach the tail"
-      ],
-      "readouts": [
-        "visited [3]",
-        "visited [3, 1]",
-        "[3, 1, 4]  ·  next = null"
-      ]
-    },
-    "linked-list.insertion": {
-      "bn": "নতুন নোড আগে পরেরটির সঙ্গে জুড়ে তারপর আগের লিংক বদলাও।",
-      "hi": "नए नोड को पहले अगले नोड से जोड़ो, फिर पिछला लिंक बदलो।",
-      "titles": [
-        "Find the predecessor",
-        "Connect the new node",
-        "Redirect the old link"
-      ],
-      "readouts": [
-        "saved ← A.next = C",
-        "B.next ← C  ·  A.next ← B",
-        "A → B → C → D"
-      ]
-    },
-    "linked-list.deletion": {
-      "bn": "বাদ দেওয়া নোড পেরিয়ে আগের নোডকে সরাসরি পরেরটির সঙ্গে জোড়ো।",
-      "hi": "हटाए जाने वाले नोड को छोड़कर पिछले नोड को सीधे अगले से जोड़ो।",
-      "titles": [
-        "Choose B",
-        "Bypass the node",
-        "Check the shorter list"
-      ],
-      "readouts": [
-        "prev = A  ·  current = B",
-        "next = B.next = C",
-        "A.next ← C"
-      ]
-    },
-    "linked-list.search": {
-      "bn": "মিল পাওয়া বা লিস্ট শেষ হওয়া পর্যন্ত লিংক ধরে মান পরীক্ষা করো।",
-      "hi": "मिलान होने या सूची खत्म होने तक लिंक के साथ मान जाँचते रहो।",
-      "titles": [
-        "Check the first node",
-        "Follow the pointer",
-        "Match eight"
-      ],
-      "readouts": [
-        "target = 8  ·  head = 6",
-        "6 ≠ 8  ·  3 ≠ 8",
-        "return node(8)"
-      ]
-    },
-    "linked-list.reverse-list": {
-      "bn": "পরের নোডটি মনে রেখে বর্তমান লিংকের দিক পাল্টাও।",
-      "hi": "अगला नोड सहेजकर मौजूदा लिंक की दिशा पलटो।",
-      "titles": [
-        "Save the next node",
-        "Reverse the first link",
-        "Turn the next link",
-        "Make C the head"
-      ],
-      "readouts": [
-        "prev = null  ·  curr = A",
-        "A → null",
-        "B → A",
-        "C → B → A"
-      ]
-    },
-    "linked-list.slow-fast-pointer": {
-      "bn": "একটি পয়েন্টার এক ধাপ আর অন্যটি দুই ধাপ চললে ধীরটি মাঝখানে পৌঁছায়।",
-      "hi": "एक पॉइंटर एक कदम और दूसरा दो कदम चले तो धीमा पॉइंटर बीच तक पहुँचता है।",
-      "titles": [
-        "Start together",
-        "Move at two speeds",
-        "Find the middle"
-      ],
-      "readouts": [
-        "slow = 1  ·  fast = 1",
-        "slow = 2  ·  fast = 3",
-        "slow = 3  ·  fast = 5"
-      ]
-    },
-    "linked-list.cycle-detection": {
-      "bn": "চক্র থাকলে দ্রুত পয়েন্টারটি একসময় ধীর পয়েন্টারকে ধরে ফেলে।",
-      "hi": "चक्र होने पर तेज पॉइंटर अंततः धीमे पॉइंटर से मिलता है।",
-      "titles": [
-        "Start both pointers",
-        "Move apart",
-        "Loop around",
-        "Meet inside the cycle"
-      ],
-      "readouts": [
-        "slow = A  ·  fast = A",
-        "slow = B  ·  fast = C",
-        "slow = C  ·  fast = B",
-        "slow = D  ·  fast = D"
-      ]
-    },
-    "hashing.hash-function": {
-      "bn": "হ্যাশ ফাংশন একটি কী থেকে টেবিলের সম্ভাব্য ঘর গণনা করে।",
-      "hi": "हैश फ़ंक्शन कुंजी से टेबल में संभावित खाने का पता निकालता है।",
-      "titles": [
-        "Choose the table size",
-        "Compute the bucket",
-        "Check the index"
-      ],
-      "readouts": [
-        "h(k) = k mod 5",
-        "12 mod 5 = 2",
-        "17 mod 5 = 2"
-      ]
-    },
-    "hashing.hash-table": {
-      "bn": "কী থেকে ঘর হিসাব করে সেখানে মান সংরক্ষণ ও খোঁজা যায়।",
-      "hi": "कुंजी से खाने का पता निकालकर वहाँ मान रख और खोज सकते हैं।",
-      "titles": [
-        "Place the first key",
-        "Hash a second key",
-        "Look up six"
-      ],
-      "readouts": [
-        "6 mod 5 = 1",
-        "8 mod 5 = 3",
-        "bucket[1] → key 6"
-      ]
-    },
-    "hashing.collision-handling": {
-      "bn": "দুটি কী একই ঘরে পড়লে দুটোই রাখার জন্য সংঘর্ষ সামলাতে হয়।",
-      "hi": "दो कुंजियाँ एक ही खाने पर आएँ तो दोनों को रखने के लिए टकराव सँभालना पड़ता है।",
-      "titles": [
-        "Store seven",
-        "Detect a collision",
-        "Use the next slot"
-      ],
-      "readouts": [
-        "7 mod 5 = 2",
-        "12 mod 5 = 2 → occupied",
-        "slot = (2 + 1) mod 5 = 3"
-      ]
-    },
-    "hashing.chaining": {
-      "bn": "একই ঘরে পড়া কীগুলোকে একটি ছোট তালিকায় রাখো।",
-      "hi": "एक ही खाने में आने वाली कुंजियों को छोटी सूची में रखो।",
-      "titles": [
-        "Open a bucket",
-        "Extend the chain",
-        "Search the chain"
-      ],
-      "readouts": [
-        "bucket[2] → 7",
-        "bucket[2] → 12 → 7",
-        "key 7  ·  checks = 2"
-      ]
-    },
-    "hashing.open-addressing": {
-      "bn": "ঘর ভর্তি থাকলে নির্দিষ্ট নিয়মে পরের ঘরগুলো খোঁজো।",
-      "hi": "खाना भरा हो तो तय नियम के अनुसार अगले खाने जाँचो।",
-      "titles": [
-        "Choose the home slot",
-        "Wrap around",
-        "Probe again",
-        "Mark a deletion"
-      ],
-      "readouts": [
-        "9 mod 5 = 4",
-        "14 → 4 → 0",
-        "19 → 4 → 0 → 1",
-        "slot 4 = deleted → continue"
-      ]
-    },
-    "hashing.frequency-map": {
-      "bn": "ম্যাপে প্রতিটি মানকে কী বানিয়ে কতবার এসেছে তার হিসাব রাখো।",
-      "hi": "हर मान को मैप की कुंजी बनाकर उसके आने की गिनती रखो।",
-      "titles": [
-        "Count four",
-        "Record two",
-        "Update the repeat",
-        "Complete the counts"
-      ],
-      "readouts": [
-        "count[4] = 1",
-        "count[2] = 1",
-        "count[4] = 1 + 1 = 2",
-        "4 × 2  ·  2 × 1  ·  7 × 1"
-      ]
-    },
-    "hashing.set-usage": {
-      "bn": "সেটে আগে দেখা মান রাখলে পুনরাবৃত্তি সহজে ধরা যায়।",
-      "hi": "पहले देखे गए मान सेट में रखने से दोहराव आसानी से मिलता है।",
-      "titles": [
-        "Remember four",
-        "Insert two",
-        "Insert seven",
-        "Spot the duplicate"
-      ],
-      "readouts": [
-        "seen = {4}",
-        "seen = {4, 2}",
-        "seen = {4, 2, 7}",
-        "2 ∈ seen → return 2"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Exchange on a tie"
+      }
     },
     "tree.terminology": {
       "bn": "গাছের শুরু রুটে। যে নোডের কোনো সন্তান নেই সেটি পাতা।",
@@ -1730,13 +2204,23 @@
       "titles": [
         "Find the root",
         "Identify a parent",
-        "Mark the leaves"
+        "Mark the leaves",
+        "Identify the root",
+        "Attach the old tree",
+        "Reclassify the nodes"
       ],
       "readouts": [
         "parent(A) = null",
         "children(B) = {D, E}",
-        "leaves = {C, D, E}"
-      ]
+        "leaves = {C, D, E}",
+        "parent(P) = null",
+        "parent(P) ← X",
+        "root X  ·  leaves Q, R"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A new root"
+      }
     },
     "tree.node-depth-height": {
       "bn": "গভীরতা মাপে রুট থেকে দূরত্ব। উচ্চতা মাপে নিচের সবচেয়ে দূরের পাতা পর্যন্ত দূরত্ব।",
@@ -1744,41 +2228,23 @@
       "titles": [
         "Measure from the root",
         "Inspect a child",
-        "Count edges to a leaf"
+        "Count edges to a leaf",
+        "Count downward",
+        "Inspect a shallow leaf",
+        "Compare the leaves"
       ],
       "readouts": [
         "depth(A) = 0",
         "depth(B) = height(B) = 1",
-        "depth(D) = 2  ·  height(D) = 0"
-      ]
-    },
-    "tree.traversals": {
-      "bn": "রুট কখন দেখছ তার ওপর নির্ভর করে ট্রি ঘোরার ক্রম বদলায়।",
-      "hi": "रूट को कब देखते हो, इससे पेड़ में घूमने का क्रम बदलता है।",
-      "titles": [
-        "Begin at the root",
-        "Explore the left side",
-        "Compare visit orders"
+        "depth(D) = 2  ·  height(D) = 0",
+        "h(A) = 2",
+        "depth(C) = 1  ·  h(C) = 0",
+        "depth(D) = 2  ·  h(D) = 0"
       ],
-      "readouts": [
-        "A → B → C",
-        "B → A → C",
-        "B → C → A"
-      ]
-    },
-    "tree.level-order": {
-      "bn": "কিউ ব্যবহার করে একটি স্তরের সব নোড দেখে তারপর পরের স্তরে যাও।",
-      "hi": "क्यू से एक स्तर के सारे नोड देखकर अगले स्तर पर जाओ।",
-      "titles": [
-        "Visit level zero",
-        "Process both children",
-        "Visit the last level"
-      ],
-      "readouts": [
-        "queue [B, C]",
-        "queue [C, D, E] → [D, E]",
-        "[A] → [B, C] → [D, E]"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Uneven branches"
+      }
     },
     "tree.binary-tree": {
       "bn": "বাইনারি ট্রিতে প্রতিটি নোডের সর্বোচ্চ দুটি সন্তান থাকে।",
@@ -1786,13 +2252,23 @@
       "titles": [
         "Read the two branches",
         "Check the empty slot",
-        "Identify the leaves"
+        "Identify the leaves",
+        "Inspect the child slots",
+        "Follow the right link",
+        "Count the nodes"
       ],
       "readouts": [
         "children(8) = 2",
         "3.left = 1  ·  3.right = null",
-        "leaves = {1, 10}"
-      ]
+        "leaves = {1, 10}",
+        "left = null  ·  right = 9",
+        "4.right = 9",
+        "1 + 0 + 1 = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A missing left child"
+      }
     },
     "tree.tree-recursion": {
       "bn": "সন্তানদের ফল আগে বের করে সেগুলো দিয়ে বর্তমান নোডের ফল বানাও।",
@@ -1800,27 +2276,23 @@
       "titles": [
         "Evaluate the leaves",
         "Combine the left subtree",
-        "Resolve the root"
+        "Resolve the root",
+        "Define the return value",
+        "Handle a missing branch",
+        "Combine both subtrees"
       ],
       "readouts": [
         "leaves → 1, 6, 10",
         "sum(3) = 3 + 1 + 6 = 10",
-        "sum(8) = 8 + 10 + 10 = 28"
-      ]
-    },
-    "binary-tree.node-structure": {
-      "bn": "একটি বাইনারি নোডে মান এবং বাম ও ডান সন্তানের আলাদা লিংক থাকে।",
-      "hi": "बाइनरी नोड में एक मान और बाएँ व दाएँ बच्चे के अलग लिंक होते हैं।",
-      "titles": [
-        "Read the root value",
-        "Follow the left link",
-        "Follow the right link"
+        "sum(8) = 8 + 10 + 10 = 28",
+        "size(C) = 1",
+        "size(B) = 1 + 1 + 0",
+        "size(A) = 1 + 2 + 1 = 4"
       ],
-      "readouts": [
-        "root.value = 8",
-        "root.left.value = 3",
-        "root.right.value = 10"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Count the nodes"
+      }
     },
     "binary-tree.preorder": {
       "bn": "প্রি-অর্ডারে আগে রুট, তারপর বাম ও ডান সাবট্রি দেখো।",
@@ -1830,15 +2302,27 @@
         "Descend left",
         "Visit one",
         "Visit six",
-        "Finish on the right"
+        "Finish on the right",
+        "Emit the root",
+        "Enter the right subtree",
+        "Visit the left child",
+        "Finish at D"
       ],
       "readouts": [
         "8",
         "8 → 3",
         "8 → 3 → 1",
         "8 → 3 → 1 → 6",
-        "8 → 3 → 1 → 6 → 10"
-      ]
+        "8 → 3 → 1 → 6 → 10",
+        "order [A]",
+        "order [A, B]",
+        "order [A, B, C]",
+        "order [A, B, C, D]"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "A right-heavy tree"
+      }
     },
     "binary-tree.inorder": {
       "bn": "ইন-অর্ডারে বাম সাবট্রি, রুট, তারপর ডান সাবট্রি দেখো।",
@@ -1848,15 +2332,25 @@
         "Return to three",
         "Visit its right child",
         "Read eight",
-        "Finish with ten"
+        "Finish with ten",
+        "Take the left branch",
+        "Return to the parent",
+        "Visit the right side"
       ],
       "readouts": [
         "1",
         "1 → 3",
         "1 → 3 → 6",
         "1 → 3 → 6 → 8",
-        "1 → 3 → 6 → 8 → 10"
-      ]
+        "1 → 3 → 6 → 8 → 10",
+        "order [9]",
+        "order [9, 7]",
+        "order [9, 7, 2]"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "An unordered tree"
+      }
     },
     "binary-tree.postorder": {
       "bn": "পোস্ট-অর্ডারে দুই সাবট্রির কাজ শেষ করে রুট দেখো।",
@@ -1866,15 +2360,27 @@
         "Visit its sibling",
         "Finish the parent",
         "Visit the right subtree",
-        "Read the root last"
+        "Read the root last",
+        "Read the operands",
+        "Resolve the addition",
+        "Get the other operand",
+        "Evaluate the root"
       ],
       "readouts": [
         "1",
         "1 → 6",
         "1 → 6 → 3",
         "1 → 6 → 3 → 10",
-        "1 → 6 → 3 → 10 → 8"
-      ]
+        "1 → 6 → 3 → 10 → 8",
+        "values = [2, 3]",
+        "2 + 3 = 5",
+        "right = 4",
+        "5 × 4 = 20"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "Evaluate an expression"
+      }
     },
     "binary-tree.level-order": {
       "bn": "সন্তানদের কিউয়ের পেছনে রাখলে কাছের স্তরগুলো আগে দেখা হয়।",
@@ -1883,14 +2389,26 @@
         "Queue the root",
         "Process three",
         "Process ten",
-        "Drain the final level"
+        "Drain the final level",
+        "Queue the root",
+        "Enqueue both children",
+        "Skip a missing child",
+        "Finish the final level"
       ],
       "readouts": [
         "queue [3, 10]",
         "queue [10, 1, 6]",
         "queue [1, 6]",
-        "8 → 3 → 10 → 1 → 6"
-      ]
+        "8 → 3 → 10 → 1 → 6",
+        "queue [A]",
+        "queue [B, C]",
+        "queue [C, D]",
+        "order [A, B, C, D, E]"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A gap on the second level"
+      }
     },
     "binary-tree.height-diameter": {
       "bn": "উচ্চতা রুট থেকে দীর্ঘতম নিম্নমুখী পথ। ব্যাস যেকোনো দুই নোডের দীর্ঘতম সরল পথ।",
@@ -1898,13 +2416,23 @@
       "titles": [
         "Start from leaves",
         "Combine child heights",
-        "Trace the longest path"
+        "Trace the longest path",
+        "Start at the leaf",
+        "Include the parent",
+        "Measure the chain"
       ],
       "readouts": [
         "leaf height = 0",
         "height(3) = 1  ·  path = 2",
-        "height = 2  ·  diameter = 3"
-      ]
+        "height = 2  ·  diameter = 3",
+        "h(C) = 0",
+        "h(B) = 1",
+        "A → B → C  ·  2 edges"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A one-sided tree"
+      }
     },
     "binary-tree.lowest-common-ancestor": {
       "bn": "দুটি নোডের পথ ওপরে উঠতে গিয়ে প্রথম যেখানে মেলে সেটিই নিকটতম সাধারণ পূর্বপুরুষ।",
@@ -1912,13 +2440,23 @@
       "titles": [
         "Locate both targets",
         "Find the meeting point",
-        "Rule out higher ancestors"
+        "Rule out higher ancestors",
+        "Search for B and E",
+        "Locate the descendant",
+        "Choose the lower node"
       ],
       "readouts": [
         "targets = {1, 6}",
         "left → 1  ·  right → 6",
-        "LCA(1, 6) = 3"
-      ]
+        "LCA(1, 6) = 3",
+        "first target = B",
+        "B.right = E",
+        "LCA(B, E) = B"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "One target is an ancestor"
+      }
     },
     "binary-search-tree.bst-property": {
       "bn": "এখানে প্রতিটি নোডের বাম সাবট্রির সব মান ছোট, ডানের সব মান বড়।",
@@ -1926,13 +2464,23 @@
       "titles": [
         "Choose the root boundary",
         "Check the left range",
-        "Verify both subtrees"
+        "Verify both subtrees",
+        "Specify a strict tree",
+        "Follow the comparison",
+        "Handle equality"
       ],
       "readouts": [
         "left < 8 < right",
         "max(left) = 6 < 8",
-        "1 < 3 < 6 < 8 < 10"
-      ]
+        "1 < 3 < 6 < 8 < 10",
+        "left < key < right",
+        "2 < 6 → left",
+        "2 = 2 → keep one node"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A duplicate key"
+      }
     },
     "binary-search-tree.search": {
       "bn": "লক্ষ্য ছোট হলে বাঁয়ে আর বড় হলে ডানে গিয়ে একটি শাখা বাদ দাও।",
@@ -1940,13 +2488,23 @@
       "titles": [
         "Compare with eight",
         "Go left to three",
-        "Turn right to six"
+        "Turn right to six",
+        "Find five",
+        "Turn right",
+        "Find an empty link"
       ],
       "readouts": [
         "6 < 8 → left",
         "6 > 3 → right",
-        "6 = 6  ·  checks = 3"
-      ]
+        "6 = 6  ·  checks = 3",
+        "5 < 6",
+        "5 > 2",
+        "5 > 4  ·  right = null"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Search misses"
+      }
     },
     "binary-search-tree.insertion": {
       "bn": "নতুন মানের সঙ্গে তুলনা করতে করতে সঠিক খালি লিংকে পৌঁছাও।",
@@ -1954,13 +2512,23 @@
       "titles": [
         "Choose the left subtree",
         "Take the right branch",
-        "Attach a new leaf"
+        "Attach a new leaf",
+        "Insert seven",
+        "Narrow the range",
+        "Attach a leaf"
       ],
       "readouts": [
         "6 < 8 → left",
         "6 > 3 → right",
-        "3 < 6 < 8"
-      ]
+        "3 < 6 < 8",
+        "7 > 5",
+        "5 < 7 < 8",
+        "8.left ← 7"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Extend the right branch"
+      }
     },
     "binary-search-tree.deletion": {
       "bn": "দুই সন্তান থাকলে ডান সাবট্রির সবচেয়ে ছোট মান দিয়ে নোডটি প্রতিস্থাপন করা যায়।",
@@ -1968,27 +2536,23 @@
       "titles": [
         "Remove a two-child node",
         "Find its successor",
-        "Replace and detach"
+        "Replace and detach",
+        "Locate four",
+        "Identify the survivor",
+        "Bypass the old node"
       ],
       "readouts": [
         "delete 8  ·  children = 2",
         "min(right) = 10",
-        "root ← 10"
-      ]
-    },
-    "binary-search-tree.inorder-sorted-order": {
-      "bn": "বাইনারি সার্চ ট্রিতে ইন-অর্ডার অনুসরণ করলে ছোট থেকে বড় ক্রমে মান পাওয়া যায়।",
-      "hi": "बाइनरी सर्च ट्री में इनऑर्डर से मान छोटे से बड़े क्रम में मिलते हैं।",
-      "titles": [
-        "Start with the minimum",
-        "Finish the left subtree",
-        "Read the sorted sequence"
+        "root ← 10",
+        "4 < 8",
+        "4.right = 6",
+        "8.left ← 6"
       ],
-      "readouts": [
-        "inorder [1]",
-        "inorder [1, 3, 6]",
-        "[1, 3, 6, 8, 10]"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Delete a one-child node"
+      }
     },
     "binary-search-tree.floor-ceil": {
       "bn": "লক্ষ্যের নিচে বা সমান সবচেয়ে বড় মান ফ্লোর। উপরে বা সমান সবচেয়ে ছোট মান সিলিং।",
@@ -1996,13 +2560,23 @@
       "titles": [
         "Record an upper candidate",
         "Refine the lower candidate",
-        "Keep the closest bounds"
+        "Keep the closest bounds",
+        "Query ten",
+        "Improve the floor",
+        "Return a partial result"
       ],
       "readouts": [
         "ceil = 8",
         "floor = 3  ·  ceil = 8",
-        "6 ≤ 7 ≤ 8"
-      ]
+        "6 ≤ 7 ≤ 8",
+        "floor = 5",
+        "5 < 8 < 10",
+        "floor = 8  ·  ceil = none"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Missing ceiling"
+      }
     },
     "binary-search-tree.validation": {
       "bn": "প্রতিটি নোডকে তার সব পূর্বপুরুষের দেওয়া সীমার মধ্যে থাকতে হয়।",
@@ -2010,97 +2584,23 @@
       "titles": [
         "Set the allowed range",
         "Narrow the upper limit",
-        "Catch the invalid nine"
+        "Catch the invalid nine",
+        "Pass down a lower bound",
+        "Add a local upper bound",
+        "Reject the descendant"
       ],
       "readouts": [
         "key < 8",
         "3 < key < 8",
-        "9 > 8 → invalid"
-      ]
-    },
-    "avl-tree.balance-factor": {
-      "bn": "বাম ও ডান সাবট্রির উচ্চতার পার্থক্য −১, ০ বা ১ হলে নোডটি ভারসাম্যে থাকে।",
-      "hi": "बाएँ और दाएँ उपवृक्ष की ऊँचाई का अंतर −1, 0 या 1 हो तो नोड संतुलित है।",
-      "titles": [
-        "Compare subtree heights",
-        "Count the extra edge",
-        "Check the balance factor"
+        "9 > 8 → invalid",
+        "right keys > 8",
+        "8 < key < 12",
+        "7 < 8 → invalid"
       ],
-      "readouts": [
-        "h(∅) = −1  ·  h(10) = 0",
-        "h(3) = 1 + max(0, −1)",
-        "BF(8) = 1 − 0 = 1"
-      ]
-    },
-    "avl-tree.rotations": {
-      "bn": "রোটেশন নোডগুলোর আপেক্ষিক ক্রম ঠিক রেখে গাছের আকৃতি বদলায়।",
-      "hi": "रोटेशन नोडों का इनऑर्डर क्रम बचाकर पेड़ का आकार बदलता है।",
-      "titles": [
-        "Spot the imbalance",
-        "Choose a pivot",
-        "Rotate to the right"
-      ],
-      "readouts": [
-        "rotateRight(8)",
-        "4 < 6 < 8",
-        "4.right ← 8  ·  8.left ← 6"
-      ]
-    },
-    "avl-tree.ll-rr-cases": {
-      "bn": "একই দিকে পরপর দুই শাখায় ভার বেড়ে গেলে বিপরীত দিকে একবার ঘোরাও।",
-      "hi": "एक ही दिशा में लगातार दो शाखाएँ भारी हों तो उलटी दिशा में एक बार घुमाओ।",
-      "titles": [
-        "Identify a straight chain",
-        "Choose the middle key",
-        "Rotate once"
-      ],
-      "readouts": [
-        "3 → 2 → 1  ·  LL",
-        "root ← 2  ·  left ← 1",
-        "inorder [1, 2, 3]"
-      ]
-    },
-    "avl-tree.lr-rl-cases": {
-      "bn": "বাঁকানো ভারী শাখা আগে সোজা করে তারপর রুট ঘোরাও।",
-      "hi": "मुड़ी हुई भारी शाखा पहले सीधी करो, फिर रूट घुमाओ।",
-      "titles": [
-        "Identify the bend",
-        "Rotate the child",
-        "Rotate the parent"
-      ],
-      "readouts": [
-        "3 → 1 → 2  ·  LR",
-        "rotateLeft(1)",
-        "rotateRight(3) → root 2"
-      ]
-    },
-    "avl-tree.insertion": {
-      "bn": "নতুন পাতা বসিয়ে ওপরে ফেরার পথে উচ্চতা ও ভারসাম্য ঠিক করো।",
-      "hi": "नई पत्ती लगाकर ऊपर लौटते समय ऊँचाई और संतुलन ठीक करो।",
-      "titles": [
-        "Follow the search path",
-        "Insert the new leaf",
-        "Repair the imbalance"
-      ],
-      "readouts": [
-        "1.right = 2",
-        "BF(1) = −1 − 1 = −2",
-        "rotateLeft(1)  ·  BF(2) = 0"
-      ]
-    },
-    "avl-tree.deletion": {
-      "bn": "নোড বাদ দিলে উচ্চতা কমতে পারে। রুট পর্যন্ত ভারসাম্য আবার পরীক্ষা করো।",
-      "hi": "नोड हटने पर ऊँचाई घट सकती है। रूट तक संतुलन फिर जाँचो।",
-      "titles": [
-        "Remove the leaf",
-        "Recompute the heights",
-        "Rebalance the root"
-      ],
-      "readouts": [
-        "3.right ← null",
-        "BF(3) = 1 − (−1) = 2",
-        "rotateRight(3)"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "The opposite violation"
+      }
     },
     "heap.heap-property": {
       "bn": "মিন হিপে প্রতিটি প্যারেন্টের মান তার সন্তানদের চেয়ে ছোট বা সমান।",
@@ -2108,13 +2608,23 @@
       "titles": [
         "Inspect the minimum",
         "Compare both children",
-        "Verify every parent"
+        "Verify every parent",
+        "Reverse the comparison",
+        "Check the next parent",
+        "Read the maximum"
       ],
       "readouts": [
         "2 ≤ 5  ·  2 ≤ 3",
         "5 ≤ 9  ·  5 ≤ 7",
-        "min = 2"
-      ]
+        "min = 2",
+        "9 ≥ 4  ·  9 ≥ 8",
+        "4 ≥ 1  ·  4 ≥ 3",
+        "max = 9"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A max-heap"
+      }
     },
     "heap.array-representation": {
       "bn": "শূন্য থেকে শুরু হলে i নম্বর নোডের সন্তানদের ইনডেক্স 2i + 1 ও 2i + 2।",
@@ -2122,13 +2632,23 @@
       "titles": [
         "Start at index zero",
         "Find the first children",
-        "Compute the next pair"
+        "Compute the next pair",
+        "Map the last index",
+        "Find the parent",
+        "Guard the right child"
       ],
       "readouts": [
         "root index = 0",
         "children(0) = [1, 2]",
-        "parent(3) = parent(4) = 1"
-      ]
+        "parent(3) = parent(4) = 1",
+        "n = 6  ·  last = 5",
+        "floor((5 − 1) / 2) = 2",
+        "2 × 2 + 2 = 6 ≥ n"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "An incomplete final level"
+      }
     },
     "heap.insert": {
       "bn": "শেষে নতুন মান বসিয়ে হিপের নিয়ম ঠিক হওয়া পর্যন্ত ওপরে তোলো।",
@@ -2136,13 +2656,23 @@
       "titles": [
         "Add the last leaf",
         "Swap with the parent",
-        "Reach the root"
+        "Reach the root",
+        "Append five",
+        "Move upward",
+        "Check the root"
       ],
       "readouts": [
         "append 1  ·  parent = 5",
         "1 < 5 → swap",
-        "1 < 3 → root = 1"
-      ]
+        "1 < 3 → root = 1",
+        "parent = 7",
+        "5 < 7 → swap",
+        "2 ≤ 5 → stop"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Stop after one swap"
+      }
     },
     "heap.extract-min-max": {
       "bn": "রুট সরিয়ে শেষ মানটি ওপরে বসাও। তার সঠিক স্থান পেতে নিচে নামাও।",
@@ -2150,13 +2680,23 @@
       "titles": [
         "Remove the root",
         "Compare the replacement",
-        "Restore the minimum"
+        "Restore the minimum",
+        "Save the minimum",
+        "Check the only child",
+        "Extract again"
       ],
       "readouts": [
         "save 2  ·  root ← 7",
         "3 < 7 → swap",
-        "return 2  ·  new min = 3"
-      ]
+        "return 2  ·  new min = 3",
+        "return value = 1",
+        "3 ≤ 4 → stop",
+        "return 3  ·  size = 1"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Extract until one remains"
+      }
     },
     "heap.heapify": {
       "bn": "শেষ প্যারেন্ট থেকে রুট পর্যন্ত নিচের হিপগুলো একে একে ঠিক করো।",
@@ -2165,14 +2705,26 @@
         "Start at the last parent",
         "Repair the root",
         "Sift down again",
-        "Verify the heap"
+        "Verify the heap",
+        "Inspect the lower parent",
+        "Promote the smaller child",
+        "Continue sifting",
+        "Verify parent order"
       ],
       "readouts": [
         "swap 7 ↔ 2",
         "swap 9 ↔ 2",
         "swap 9 ↔ 6",
-        "min-heap [2, 6, 4, 7, 9]"
-      ]
+        "min-heap [2, 6, 4, 7, 9]",
+        "3 ≤ 4 and 5",
+        "min(3, 6) = 3",
+        "min(4, 5) = 4",
+        "heap [3, 4, 6, 8, 5]"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A valid lower level"
+      }
     },
     "heap.priority-queue": {
       "bn": "প্রায়োরিটি কিউয়ে পরের মানটি বেছে নেওয়া হয় তার অগ্রাধিকার দেখে।",
@@ -2180,13 +2732,25 @@
       "titles": [
         "Check current priority",
         "Insert a higher priority",
-        "Serve the new minimum"
+        "Serve the new minimum",
+        "Inspect the next task",
+        "Enqueue priority one",
+        "Compare with the root",
+        "Update the service order"
       ],
       "readouts": [
         "min(2, 4, 5) = 2",
         "insert 1  ·  parent = 5",
-        "1 < 5  ·  1 < 2 → min = 1"
-      ]
+        "1 < 5  ·  1 < 2 → min = 1",
+        "peek = 3",
+        "1 < 8",
+        "1 < 3",
+        "peek = 1"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A late urgent task"
+      }
     },
     "heap.heap-sort": {
       "bn": "ম্যাক্স হিপ থেকে বারবার বড় মানটি নিয়ে ডান দিক থেকে সাজাও।",
@@ -2195,28 +2759,26 @@
         "Build the heap",
         "Fix eight",
         "Fix six",
-        "Finish the ordering"
+        "Finish the ordering",
+        "Begin with a tie",
+        "Freeze one copy",
+        "Repair the root",
+        "Extract the second six"
       ],
       "readouts": [
         "tail [8]",
         "tail [6, 8]",
         "heap [4, 1]",
-        "[1, 4, 6, 8]"
-      ]
-    },
-    "trie.node-structure": {
-      "bn": "ট্রাইয়ে রুট থেকে একটি পথ একটি শব্দের শুরুর অক্ষরগুলো ধরে রাখে।",
-      "hi": "ट्राइ में रूट से एक रास्ता शब्द के शुरुआती अक्षरों को दर्शाता है।",
-      "titles": [
-        "Begin at the empty root",
-        "Follow the prefix",
-        "Mark the word ending"
+        "[1, 4, 6, 8]",
+        "max = 6",
+        "active size = 2",
+        "6 > 1 → swap",
+        "output [1, 6, 6]"
       ],
-      "readouts": [
-        "prefix = ε",
-        "prefix = ca",
-        "terminal(cat) = true"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "Equal maxima"
+      }
     },
     "trie.insert": {
       "bn": "আগের অক্ষরের পথ থাকলে তা ব্যবহার করে কেবল নতুন অংশ যোগ করো।",
@@ -2224,13 +2786,23 @@
       "titles": [
         "Inspect the existing path",
         "Reuse the prefix",
-        "Add the last letter"
+        "Add the last letter",
+        "Reuse a longer path",
+        "End inside the path",
+        "Mark another ending"
       ],
       "readouts": [
         "insert(cat)  ·  existing ca",
         "reuse c → a",
-        "create t  ·  terminal = true"
-      ]
+        "create t  ·  terminal = true",
+        "stored = ant",
+        "new nodes = 0",
+        "words = {an, ant}"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Insert a shorter word"
+      }
     },
     "trie.search": {
       "bn": "পুরো শব্দ খুঁজতে পথের শেষে শব্দ শেষের চিহ্নটিও পরীক্ষা করো।",
@@ -2238,13 +2810,23 @@
       "titles": [
         "Start at the root",
         "Match the first letter",
-        "Check the end marker"
+        "Check the end marker",
+        "Look for dot",
+        "Match the prefix",
+        "Reject a missing edge"
       ],
       "readouts": [
         "search(ca)",
         "matched c  ·  remaining a",
-        "terminal(ca) = false"
-      ]
+        "terminal(ca) = false",
+        "query = dot",
+        "matched = do",
+        "child(t) = null"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Missing branch"
+      }
     },
     "trie.starts-with": {
       "bn": "প্রিফিক্স খুঁজতে শুরুর অক্ষরগুলোর পথটুকু থাকলেই চলে।",
@@ -2252,27 +2834,23 @@
       "titles": [
         "Choose a prefix",
         "Follow c",
-        "Accept the shared path"
+        "Accept the shared path",
+        "Test the prefix map",
+        "Consume the last letter",
+        "Accept the prefix"
       ],
       "readouts": [
         "startsWith(ca)",
         "root → c",
-        "c → a  ·  return true"
-      ]
-    },
-    "trie.delete-word": {
-      "bn": "একটি শব্দ মুছলেও অন্য শব্দের ব্যবহৃত শাখা রেখে দাও।",
-      "hi": "एक शब्द मिटाते समय दूसरे शब्दों की साझा शाखाएँ बचाओ।",
-      "titles": [
-        "Find the shared prefix",
-        "Remove the word ending",
-        "Preserve the other word"
+        "c → a  ·  return true",
+        "query = map",
+        "matched = map",
+        "startsWith(map) = true"
       ],
-      "readouts": [
-        "ca → {r, t}",
-        "terminal(car) ← false",
-        "delete r  ·  keep cat"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "The whole word as prefix"
+      }
     },
     "trie.autocomplete": {
       "bn": "আগে প্রিফিক্স খুঁজে তার নিচের শব্দগুলো পড়লে সম্ভাব্য পূর্ণ শব্দ মেলে।",
@@ -2280,27 +2858,23 @@
       "titles": [
         "Start matching",
         "Reach the prefix",
-        "Collect completions"
+        "Collect completions",
+        "Find the prefix",
+        "Take the first ending",
+        "Stop at the limit"
       ],
       "readouts": [
         "root → c",
         "prefix = ca",
-        "matches [car, cat]"
-      ]
-    },
-    "trie.word-break": {
-      "bn": "অভিধানের একটি শব্দ শেষ হলেই পরের অংশ ভাঙা যায় কি না পরীক্ষা করো।",
-      "hi": "शब्दकोश का एक शब्द पूरा होते ही जाँचो कि बचा हिस्सा भी बाँट सकते हो या नहीं।",
-      "titles": [
-        "Start a word",
-        "Mark the first boundary",
-        "Complete the split"
+        "matches [car, cat]",
+        "prefix = b  ·  limit = 2",
+        "results [bag]",
+        "results [bag, bat]"
       ],
-      "readouts": [
-        "reachable[0] = true",
-        "cat → reachable[3] = true",
-        "dog → reachable[6] = true"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "A suggestion limit"
+      }
     },
     "graph.representation": {
       "bn": "প্রতিটি নোডের পাশে তার প্রতিবেশীদের তালিকা রেখে গ্রাফের সংযোগ বোঝাও।",
@@ -2308,13 +2882,23 @@
       "titles": [
         "List the neighbors of A",
         "Inspect the next vertex",
-        "Verify the connections"
+        "Verify the connections",
+        "Read the first list",
+        "Store both directions",
+        "Keep an empty list"
       ],
       "readouts": [
         "adj[A] = [B, D]",
         "adj[B] = [A, C]",
-        "2 × 3 = 6 entries"
-      ]
+        "2 × 3 = 6 entries",
+        "adj[A] = [B]",
+        "adj[B] = [A, C]",
+        "adj[D] = []  ·  degree = 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "An isolated vertex"
+      }
     },
     "graph.bfs": {
       "bn": "BFS কিউ ব্যবহার করে কাছের নোডগুলো আগে দেখে। কিউতে ঢোকানোর সময়ই চিহ্ন দাও।",
@@ -2325,6 +2909,11 @@
         "Discover C through B",
         "Discover D through E",
         "Finish the C branch",
+        "Empty the queue",
+        "Start at A",
+        "Build the first layer",
+        "Discover C from B",
+        "Ignore the second route",
         "Empty the queue"
       ],
       "readouts": [
@@ -2333,8 +2922,17 @@
         "queue [E, C]",
         "queue [C, D]",
         "queue [D]",
-        "A → B → E → C → D"
-      ]
+        "A → B → E → C → D",
+        "queue [A]",
+        "queue [B, D]",
+        "queue [D, C]",
+        "C already seen",
+        "order A → B → D → C"
+      ],
+      "variation": {
+        "start": 6,
+        "title": "A shared neighbor"
+      }
     },
     "graph.dfs": {
       "bn": "DFS এক পথে যত দূর সম্ভব গিয়ে ফিরে আসে। তারপর অন্য শাখায় যায়।",
@@ -2345,7 +2943,12 @@
         "Reach a dead end",
         "Backtrack to A",
         "Explore the other branch",
-        "Unwind the stack"
+        "Unwind the stack",
+        "Enter the start vertex",
+        "Descend before siblings",
+        "Reach a dead end",
+        "Resume the root",
+        "Finish both branches"
       ],
       "readouts": [
         "stack [A]",
@@ -2353,8 +2956,17 @@
         "stack [A, B, C]",
         "stack [A]",
         "stack [A, E]",
-        "A → B → C → E → D"
-      ]
+        "A → B → C → E → D",
+        "stack [A]",
+        "stack [A, B]",
+        "stack [A, B, C]",
+        "stack [A]",
+        "order A → B → C → D"
+      ],
+      "variation": {
+        "start": 6,
+        "title": "Return to a fork"
+      }
     },
     "graph.connected-components": {
       "bn": "প্রতিবার অদেখা নোড থেকে খোঁজা শুরু করলে নতুন সংযুক্ত অংশ পাওয়া যায়।",
@@ -2362,13 +2974,23 @@
       "titles": [
         "Select an unvisited node",
         "Finish the first group",
-        "Discover a second group"
+        "Discover a second group",
+        "Start a component",
+        "Finish the chain",
+        "Include the isolated node"
       ],
       "readouts": [
         "start A  ·  components = 1",
         "seen = {A, B, C}",
-        "{A, B, C}, {D, E} → 2"
-      ]
+        "{A, B, C}, {D, E} → 2",
+        "count = 1",
+        "seen = {A, B, C}",
+        "count = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Count a singleton"
+      }
     },
     "graph.cycle-detection": {
       "bn": "অনির্দেশিত গ্রাফে প্যারেন্ট ছাড়া আগেই দেখা প্রতিবেশী পেলে চক্র ধরা পড়ে।",
@@ -2376,27 +2998,23 @@
       "titles": [
         "Start a search path",
         "Remember the parent",
-        "Detect the closing edge"
+        "Detect the closing edge",
+        "Walk an undirected path",
+        "Ignore the parent",
+        "Exhaust the path"
       ],
       "readouts": [
         "A → B  ·  parent(B) = A",
         "B → C  ·  parent(C) = B",
-        "A ≠ parent(C) → cycle"
-      ]
-    },
-    "graph.topological-sort": {
-      "bn": "আগে যেসব নোডের কোনো অসমাপ্ত পূর্বশর্ত নেই সেগুলো বেছে নাও।",
-      "hi": "पहले वे नोड चुनो जिनकी कोई अधूरी पूर्वशर्त नहीं है।",
-      "titles": [
-        "Find a ready vertex",
-        "Release the next tasks",
-        "Complete the ordering"
+        "A ≠ parent(C) → cycle",
+        "A → B",
+        "parent(B) = A",
+        "parent(C) = B → no cycle"
       ],
-      "readouts": [
-        "ready [A]",
-        "ready [B, D]",
-        "A → B → D → C"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "A parent is already seen"
+      }
     },
     "graph.shortest-path-unweighted": {
       "bn": "সমান ওজনের গ্রাফে BFS প্রথমবার যে দূরত্বে নোড পায় সেটিই সর্বনিম্ন।",
@@ -2405,482 +3023,50 @@
         "Set distance zero",
         "Visit distance one",
         "Reach distance two",
-        "Trace the shortest path"
+        "Trace the shortest path",
+        "Start a distance map",
+        "Expand layer one",
+        "Reach the target",
+        "Recover the route"
       ],
       "readouts": [
         "dist[A] = 0",
         "dist[B] = dist[E] = 1",
         "dist[C] = dist[D] = 2",
-        "A → E → D  ·  length = 2"
-      ]
+        "A → E → D  ·  length = 2",
+        "dist[A] = 0",
+        "dist[B] = dist[E] = 1",
+        "dist[D] = 1 + 1 = 2",
+        "A → E → D"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Compare two routes"
+      }
     },
-    "greedy.greedy-choice-property": {
-      "bn": "সবার আগে শেষ হওয়া কাজ নিলে পরের কাজের জন্য বেশি সময় থাকে।",
-      "hi": "सबसे पहले समाप्त होने वाला काम चुनने से आगे के लिए अधिक समय बचता है।",
+    "graph.topological-sort": {
+      "bn": "আগে যেসব নোডের কোনো অসমাপ্ত পূর্বশর্ত নেই সেগুলো বেছে নাও।",
+      "hi": "पहले वे नोड चुनो जिनकी कोई अधूरी पूर्वशर्त नहीं है।",
       "titles": [
-        "Take the earliest finish",
-        "Check compatibility",
-        "Keep future choices open"
+        "Find a ready vertex",
+        "Release the next tasks",
+        "Complete the ordering",
+        "Count incoming edges",
+        "Remove A",
+        "Detect the deadlock"
       ],
       "readouts": [
-        "finish = 3",
-        "2 < 3 → skip  ·  3 ≥ 3 → take",
-        "[1, 3) + [3, 5) → 2"
-      ]
-    },
-    "greedy.activity-selection": {
-      "bn": "শেষের সময় অনুযায়ী সাজিয়ে প্রতিবার পরবর্তী মানানসই কাজ নাও।",
-      "hi": "समाप्ति समय के क्रम में हर बार अगला संगत काम चुनो।",
-      "titles": [
-        "Set the free time",
-        "Skip the overlap",
-        "Use the boundary"
+        "ready [A]",
+        "ready [B, D]",
+        "A → B → D → C",
+        "indegree [0, 2, 1, 1]",
+        "indegree(B) = 1",
+        "processed 1 of 4"
       ],
-      "readouts": [
-        "free = 2  ·  count = 1",
-        "free = 5  ·  count = 2",
-        "5 ≥ 5 → count = 3"
-      ]
-    },
-    "greedy.fractional-knapsack": {
-      "bn": "জিনিস ভাগ করা গেলে একক ওজনে সবচেয়ে বেশি দামি অংশ আগে নাও।",
-      "hi": "वस्तु बाँट सकते हो तो प्रति इकाई वज़न सबसे अधिक मूल्य वाला हिस्सा पहले लो।",
-      "titles": [
-        "Rank by value per unit",
-        "Take two whole items",
-        "Fill with a fraction"
-      ],
-      "readouts": [
-        "capacity = 50",
-        "60 + 100 = 160",
-        "160 + 80 = 240"
-      ]
-    },
-    "greedy.interval-scheduling": {
-      "bn": "দুটি সময়সীমার শেষ ও শুরু মিলে গেলেও অর্ধখোলা ব্যবধানে সংঘর্ষ হয় না।",
-      "hi": "आधे खुले अंतराल में एक का अंत दूसरे की शुरुआत हो तो टकराव नहीं होता।",
-      "titles": [
-        "Accept the first interval",
-        "Reject an overlap",
-        "Allow touching endpoints"
-      ],
-      "readouts": [
-        "finish = 3",
-        "2 < 3 → skip",
-        "3 ≥ 3 → accept"
-      ]
-    },
-    "greedy.huffman-coding": {
-      "bn": "হাফম্যান কোড বানাতে বারবার সবচেয়ে কম ওজনের দুটি গাছ জোড়া দাও।",
-      "hi": "हफ़मैन कोड बनाने के लिए बार-बार सबसे कम भार वाले दो पेड़ जोड़ो।",
-      "titles": [
-        "Merge two and three",
-        "Combine five and seven",
-        "Build the root",
-        "Add the merge costs"
-      ],
-      "readouts": [
-        "2 + 3 = 5",
-        "5 + 7 = 12",
-        "8 + 12 = 20",
-        "5 + 12 + 20 = 37"
-      ]
-    },
-    "greedy.proof-strategy": {
-      "bn": "সেরা সমাধানে একটি পছন্দ বদলেও ফল খারাপ না হলে সেই পছন্দ নিরাপদ।",
-      "hi": "सर्वोत्तम हल में एक चुनाव बदलने से परिणाम कमतर न हो तो वह चुनाव सुरक्षित है।",
-      "titles": [
-        "Start with an optimal plan",
-        "Exchange one activity",
-        "Preserve the count"
-      ],
-      "readouts": [
-        "first finish = 4",
-        "new finish = 3 ≤ 4",
-        "count before = count after"
-      ]
-    },
-    "dynamic-programming.overlapping-subproblems": {
-      "bn": "একই ছোট সমস্যা বারবার এলে একবার হিসাব করে ফল রেখে দাও।",
-      "hi": "एक ही छोटी समस्या बार-बार आए तो उसे एक बार हल करके परिणाम सहेजो।",
-      "titles": [
-        "Expand the recurrence",
-        "Spot a repeated call",
-        "Reuse the answer"
-      ],
-      "readouts": [
-        "F(4) = F(3) + F(2)",
-        "F(3) = F(2) + F(1)",
-        "cache[2] = 1"
-      ]
-    },
-    "dynamic-programming.optimal-substructure": {
-      "bn": "ছোট অংশগুলোর সেরা ফল থেকে পুরো সমস্যার সেরা ফল বানানো যায়।",
-      "hi": "छोटे हिस्सों के सर्वोत्तम परिणामों से पूरी समस्या का सर्वोत्तम परिणाम बन सकता है।",
-      "titles": [
-        "Evaluate the first choice",
-        "Choose between neighbors",
-        "Add a nonadjacent value",
-        "Skip the last value"
-      ],
-      "readouts": [
-        "best = 2",
-        "max(2, 7) = 7",
-        "2 + 9 = 11",
-        "max(11, 7 + 3) = 11"
-      ]
-    },
-    "dynamic-programming.memoization": {
-      "bn": "প্রয়োজনে প্রথমবার ফল গণনা করো। পরের বার ক্যাশ থেকে নাও।",
-      "hi": "ज़रूरत पड़ने पर पहली बार परिणाम निकालो। अगली बार कैश से पढ़ो।",
-      "titles": [
-        "Seed the cache",
-        "Store F₂",
-        "Compute F₃",
-        "Reuse F₂"
-      ],
-      "readouts": [
-        "F₀ = 0  ·  F₁ = 1",
-        "F₂ = 1",
-        "F₃ = 2",
-        "F₄ = 3"
-      ]
-    },
-    "dynamic-programming.tabulation": {
-      "bn": "প্রথমে ছোট অবস্থাগুলোর উত্তর টেবিলে ভরো, তারপর বড়গুলো হিসাব করো।",
-      "hi": "पहले छोटी अवस्थाओं के उत्तर तालिका में भरो, फिर बड़ी अवस्थाएँ हल करो।",
-      "titles": [
-        "Initialize two base cases",
-        "Reach the second stair",
-        "Count three routes",
-        "Reach five routes"
-      ],
-      "readouts": [
-        "ways = [1, 1]",
-        "1 + 1 = 2",
-        "1 + 2 = 3",
-        "2 + 3 = 5"
-      ]
-    },
-    "dynamic-programming.knapsack": {
-      "bn": "প্রতিটি জিনিস নেওয়া বা বাদ দেওয়ার মধ্যে বেশি মূল্যের বৈধ বিকল্পটি রাখো।",
-      "hi": "हर वस्तु को लेने या छोड़ने में अधिक मूल्य वाला वैध विकल्प रखो।",
-      "titles": [
-        "Define each capacity",
-        "Process the first item",
-        "Combine both values",
-        "Finish from right to left"
-      ],
-      "readouts": [
-        "w₁ = 2  ·  v₁ = 3",
-        "w₂ = 3  ·  v₂ = 4",
-        "dp[5] = max(3, 4 + dp[2])",
-        "3 + 4 = 7  ·  weight = 5"
-      ]
-    },
-    "dynamic-programming.lcs": {
-      "bn": "দুটি স্ট্রিংয়ে একই ক্রমে থাকা দীর্ঘতম অক্ষরধারা খোঁজো। মাঝে ফাঁক থাকতে পারে।",
-      "hi": "दो स्ट्रिंग में समान क्रम वाला सबसे लंबा अक्षर क्रम खोजो। बीच में अक्षर छोड़ सकते हो।",
-      "titles": [
-        "Match A",
-        "Skip B and match C",
-        "Complete ACD"
-      ],
-      "readouts": [
-        "A  ·  length = 1",
-        "AC  ·  length = 2",
-        "ACD  ·  length = 3"
-      ]
-    },
-    "dynamic-programming.lis": {
-      "bn": "প্রতিটি দৈর্ঘ্যের জন্য ক্ষুদ্রতম শেষ মান রাখলে বাড়ার সুযোগ বেশি থাকে।",
-      "hi": "हर लंबाई के लिए सबसे छोटा अंतिम मान रखने से आगे बढ़ने की गुंजाइश रहती है।",
-      "titles": [
-        "Start a tail list",
-        "Lower the first tail",
-        "Extend to length two",
-        "Improve the second tail",
-        "Extend to length three"
-      ],
-      "readouts": [
-        "tails [3]",
-        "tails [1]",
-        "tails [1, 5]",
-        "tails [1, 2]",
-        "tails [1, 2, 6] → 3"
-      ]
-    },
-    "bit-manipulation.binary-representation": {
-      "bn": "বাইনারিতে প্রতিটি ১ তার অবস্থান অনুযায়ী দুইয়ের একটি ঘাত যোগ করে।",
-      "hi": "बाइनरी में हर 1 अपनी जगह के अनुसार दो की एक घात जोड़ता है।",
-      "titles": [
-        "Read the eights place",
-        "Add the twos place",
-        "Recover ten"
-      ],
-      "readouts": [
-        "1 × 2³ = 8",
-        "1 × 2¹ = 2",
-        "1010₂ = 8 + 2 = 10"
-      ]
-    },
-    "bit-manipulation.and-or-xor": {
-      "bn": "AND উভয়ের ১, OR যেকোনো ১ আর XOR শুধু ভিন্ন বিটগুলো রাখে।",
-      "hi": "AND में दोनों, OR में कोई एक और XOR में केवल एक बिट 1 होने पर परिणाम 1 है।",
-      "titles": [
-        "AND keeps shared bits",
-        "OR combines bits",
-        "XOR keeps differences"
-      ],
-      "readouts": [
-        "1100 AND 1010 = 1000",
-        "1100 OR 1010 = 1110",
-        "1100 XOR 1010 = 0110"
-      ]
-    },
-    "bit-manipulation.shifts": {
-      "bn": "বিট বাঁয়ে বা ডানে সরালে তার স্থানীয় মান বদলায়।",
-      "hi": "बिट को बाएँ या दाएँ खिसकाने से उसका स्थानीय मान बदलता है।",
-      "titles": [
-        "Start with five",
-        "Shift one place left",
-        "Shift back to the right"
-      ],
-      "readouts": [
-        "0101₂ = 5",
-        "5 << 1 = 10",
-        "10 >> 1 = 5"
-      ]
-    },
-    "bit-manipulation.set-clear-toggle-bit": {
-      "bn": "মাস্ক দিয়ে নির্দিষ্ট বিট চালু, বন্ধ বা উল্টে দাও।",
-      "hi": "मास्क से किसी खास बिट को सेट करो, हटाओ या पलटो।",
-      "titles": [
-        "Choose a bit mask",
-        "Set with OR",
-        "Clear with AND",
-        "Toggle with XOR"
-      ],
-      "readouts": [
-        "mask = 1 << 1 = 0010",
-        "1000 OR 0010 = 1010",
-        "1010 AND 1101 = 1000",
-        "1000 XOR 0010 = 1010"
-      ]
-    },
-    "bit-manipulation.check-power-of-two": {
-      "bn": "ধনাত্মক সংখ্যায় মাত্র একটি বিট ১ হলে সেটি দুইয়ের ঘাত।",
-      "hi": "धनात्मक संख्या में सिर्फ एक बिट 1 हो तो वह दो की घात है।",
-      "titles": [
-        "Identify a single bit",
-        "Subtract one",
-        "Test the intersection"
-      ],
-      "readouts": [
-        "8 = 1000₂",
-        "7 = 0111₂",
-        "8 AND 7 = 0"
-      ]
-    },
-    "bit-manipulation.bitmasking": {
-      "bn": "প্রতি বিট দিয়ে একটি উপাদান বেছে নেওয়া হয়েছে কি না বোঝাও।",
-      "hi": "हर बिट से बताओ कि कोई तत्व चुना गया है या नहीं।",
-      "titles": [
-        "Assign one bit per item",
-        "Include item one",
-        "Include item three"
-      ],
-      "readouts": [
-        "mask = 0000 → ∅",
-        "0010 → {1}",
-        "1010 → {1, 3}"
-      ]
-    },
-    "segment-tree.range-query-model": {
-      "bn": "নির্দিষ্ট সীমার ভেতরের মানগুলোই ফল হিসাব করতে ব্যবহার করো।",
-      "hi": "परिणाम निकालने के लिए तय सीमा के अंदर के मान ही लो।",
-      "titles": [
-        "Mark the requested range",
-        "Combine two positions",
-        "Finish the range sum"
-      ],
-      "readouts": [
-        "query [1, 3]",
-        "1 + 5 = 6",
-        "6 + 3 = 9"
-      ]
-    },
-    "segment-tree.build": {
-      "bn": "পাতায় মূল মান বসিয়ে পাশাপাশি অংশের যোগফল ওপরে তোলো।",
-      "hi": "पत्तियों पर मूल मान रखकर पास के हिस्सों का योग ऊपर पहुँचाओ।",
-      "titles": [
-        "Fill the leaves",
-        "Add adjacent pairs",
-        "Compute the root sum"
-      ],
-      "readouts": [
-        "2  ·  1  ·  5  ·  3",
-        "2 + 1 = 3  ·  5 + 3 = 8",
-        "3 + 8 = 11"
-      ]
-    },
-    "segment-tree.range-query": {
-      "bn": "পুরোপুরি মিলে যাওয়া অংশের ফল সরাসরি নাও। আংশিক মিললে ভাগ করো।",
-      "hi": "पूरी तरह शामिल हिस्से का उत्तर सीधे लो। आंशिक मिलान पर हिस्सा बाँटो।",
-      "titles": [
-        "Inspect the root range",
-        "Use a complete subtree",
-        "Add one remaining leaf"
-      ],
-      "readouts": [
-        "range [1, 3]",
-        "5 + 3 = 8",
-        "1 + 8 = 9"
-      ]
-    },
-    "segment-tree.point-update": {
-      "bn": "একটি মান বদলালে শুধু সেই পাতা থেকে রুট পর্যন্ত ফল পাল্টায়।",
-      "hi": "एक मान बदलने पर केवल उसकी पत्ती से रूट तक के परिणाम बदलते हैं।",
-      "titles": [
-        "Replace the leaf",
-        "Update the parent",
-        "Refresh the root"
-      ],
-      "readouts": [
-        "A[1] ← 4  ·  Δ = +3",
-        "left = 2 + 4 = 6",
-        "root = 6 + 8 = 14"
-      ]
-    },
-    "segment-tree.lazy-propagation": {
-      "bn": "পুরো অংশের ফল এখনই বদলাও। সন্তানদের কাজ প্রয়োজন পর্যন্ত রেখে দাও।",
-      "hi": "पूरे हिस्से का परिणाम अभी बदलो। बच्चों का बदलाव ज़रूरत पड़ने तक टालो।",
-      "titles": [
-        "Calculate the total increase",
-        "Store a pending update",
-        "Push to both children",
-        "Clear the parent tag"
-      ],
-      "readouts": [
-        "Δsum = 4 × 2 = 8",
-        "sum = 19  ·  lazy = +2",
-        "left = 7  ·  right = 12",
-        "lazy = 0  ·  return 7"
-      ]
-    },
-    "segment-tree.min-max-sum-queries": {
-      "bn": "একই সীমার মধ্যে ক্ষুদ্রতম, বৃহত্তম আর যোগফল পেতে আলাদা নিয়মে মান মেলাও।",
-      "hi": "एक सीमा में न्यूनतम, अधिकतम और योग के लिए मान अलग-अलग नियम से मिलाओ।",
-      "titles": [
-        "Select the interval",
-        "Find the minimum",
-        "Find the maximum",
-        "Sum the range"
-      ],
-      "readouts": [
-        "values [1, 5, 3]",
-        "min(1, 5, 3, +∞) = 1",
-        "max(1, 5, 3, −∞) = 5",
-        "1 + 5 + 3 + 0 = 9"
-      ]
-    },
-    "fenwick-tree.binary-indexed-tree-model": {
-      "bn": "ফেনউইক ট্রির প্রতিটি ঘরে তার অবস্থানে শেষ হওয়া একটি অংশের যোগফল থাকে।",
-      "hi": "फ़ेनविक ट्री के हर खाने में उसी स्थान पर खत्म होने वाले हिस्से का योग होता है।",
-      "titles": [
-        "Start at cell one",
-        "Combine the first pair",
-        "Cover four positions"
-      ],
-      "readouts": [
-        "BIT[1] = 2",
-        "BIT[2] = 3  ·  BIT[3] = 5",
-        "BIT[4] = 2 + 1 + 5 + 3 = 11"
-      ]
-    },
-    "fenwick-tree.lsb": {
-      "bn": "ডান দিকের প্রথম ১ বিটটি জানায় একটি ঘর কতটি অবস্থান ধরে।",
-      "hi": "दाईं ओर का पहला 1 बिट बताता है कि एक खाना कितने स्थान समेटता है।",
-      "titles": [
-        "Read twelve in binary",
-        "Locate the lowest set bit",
-        "Isolate the block size"
-      ],
-      "readouts": [
-        "12 = 1100₂",
-        "lowest set bit = 2²",
-        "lowbit(12) = 4 → [9, 12]"
-      ]
-    },
-    "fenwick-tree.prefix-sum-query": {
-      "bn": "প্রিফিক্সের যোগ পেতে বর্তমান ঘরের যোগফল নাও আর লোবিট বিয়োগ করে পিছিয়ে যাও।",
-      "hi": "प्रिफ़िक्स का योग पाने के लिए मौजूदा योग लो और लोबिट घटाकर पीछे जाओ।",
-      "titles": [
-        "Read cell six",
-        "Jump back to four",
-        "Stop at zero"
-      ],
-      "readouts": [
-        "total = BIT[6] = 6",
-        "6 − 2 = 4  ·  total = 6 + 11",
-        "4 − 4 = 0  ·  return 17"
-      ]
-    },
-    "fenwick-tree.point-update": {
-      "bn": "লোবিট যোগ করে পরবর্তী প্রভাবিত ঘরে গিয়ে পরিবর্তনটি প্রয়োগ করো।",
-      "hi": "लोबिट जोड़कर अगले प्रभावित खाने तक जाओ और बदलाव लागू करो।",
-      "titles": [
-        "Increase cell three",
-        "Jump to its parent",
-        "Update and stop"
-      ],
-      "readouts": [
-        "BIT[3] = 5 + 2 = 7",
-        "i = 3 + 1 = 4",
-        "BIT[4] = 11 + 2 = 13"
-      ]
-    },
-    "fenwick-tree.range-sum-query": {
-      "bn": "ডান প্রান্তের প্রিফিক্স থেকে বাঁ প্রান্তের আগের প্রিফিক্স বিয়োগ করো।",
-      "hi": "दाएँ सिरे के प्रिफ़िक्स से बाएँ सिरे से पहले वाला प्रिफ़िक्स घटाओ।",
-      "titles": [
-        "Read the full prefix",
-        "Find the excluded prefix",
-        "Subtract to get nine"
-      ],
-      "readouts": [
-        "prefix(4) = 11",
-        "prefix(1) = 2",
-        "11 − 2 = 9"
-      ]
-    },
-    "fenwick-tree.fenwick-vs-segment-tree": {
-      "bn": "যোগফলের জন্য ফেনউইক ট্রি সহজ। বিভিন্ন নিয়মে অংশ জুড়তে সেগমেন্ট ট্রি সুবিধাজনক।",
-      "hi": "योग के लिए फ़ेनविक ट्री सरल है। अलग-अलग नियमों से हिस्से जोड़ने में सेगमेंट ट्री उपयोगी है।",
-      "titles": [
-        "Use one input",
-        "Subtract for a sum",
-        "Merge for a minimum"
-      ],
-      "readouts": [
-        "A = [2, 1, 5, 3]",
-        "11 − 2 = 9",
-        "min(1, 5, 3) = 1"
-      ]
-    },
-    "disjoint-set-union.make-set": {
-      "bn": "শুরুতে প্রতিটি উপাদান নিজের দলের একমাত্র সদস্য ও প্রতিনিধি।",
-      "hi": "शुरुआत में हर तत्व अपने समूह का अकेला सदस्य और प्रतिनिधि है।",
-      "titles": [
-        "Create a singleton",
-        "Initialize two more",
-        "Finish the separate sets"
-      ],
-      "readouts": [
-        "parent[0] = 0",
-        "parent[1] = 1  ·  parent[2] = 2",
-        "parent = [0, 1, 2, 3]"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "A dependency cycle"
+      }
     },
     "disjoint-set-union.find": {
       "bn": "প্যারেন্ট লিংক ধরে রুটে পৌঁছালে দলের প্রতিনিধি পাওয়া যায়।",
@@ -2888,13 +3074,23 @@
       "titles": [
         "Start at node three",
         "Follow the parent",
-        "Return the root"
+        "Return the root",
+        "Walk from five",
+        "Follow another parent",
+        "Query the root directly"
       ],
       "readouts": [
         "find(3)",
         "3 → 2 → 0",
-        "parent[0] = 0 → return 0"
-      ]
+        "parent[0] = 0 → return 0",
+        "parent[5] = 2",
+        "parent[2] = 1",
+        "find(1) = find(5) = 1"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Find an existing root"
+      }
     },
     "disjoint-set-union.union": {
       "bn": "দুটি আলাদা দল জুড়তে তাদের প্রতিনিধিদের একটি অন্যটির নিচে রাখো।",
@@ -2902,13 +3098,23 @@
       "titles": [
         "Locate both roots",
         "Link the representatives",
-        "Confirm a shared root"
+        "Confirm a shared root",
+        "Inspect the parent array",
+        "Resolve both roots",
+        "Skip the merge"
       ],
       "readouts": [
         "find(1) = 0  ·  find(3) = 2",
         "parent[2] ← 0",
-        "parent = [0, 0, 0, 0]"
-      ]
+        "parent = [0, 0, 0, 0]",
+        "union(2, 3)",
+        "find(2) = find(3) = 2",
+        "components = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A redundant union"
+      }
     },
     "disjoint-set-union.path-compression": {
       "bn": "প্রতিনিধি খোঁজার পরে পথের নোডগুলোকে সরাসরি রুটে জুড়ে দাও।",
@@ -2916,13 +3122,23 @@
       "titles": [
         "Follow a long path",
         "Reach the representative",
-        "Shorten the path"
+        "Shorten the path",
+        "Follow a long path",
+        "Rewrite visited links",
+        "Benefit on a later find"
       ],
       "readouts": [
         "find(3)",
         "3 → 2 → 1 → 0",
-        "3 → 0  ·  1 hop"
-      ]
+        "3 → 0  ·  1 hop",
+        "4 → 3 → 2 → 0",
+        "parent[4, 3, 2] → 0",
+        "5 → 3 → 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Compress one branch"
+      }
     },
     "disjoint-set-union.union-by-rank": {
       "bn": "কম র‌্যাঙ্কের গাছ বেশি র‌্যাঙ্কের গাছের নিচে রাখলে গভীরতা কম থাকে।",
@@ -2930,27 +3146,23 @@
       "titles": [
         "Compare the ranks",
         "Check the third root",
-        "Keep the tree shallow"
+        "Keep the tree shallow",
+        "Start with singletons",
+        "Resolve the tie",
+        "Merge a lower rank"
       ],
       "readouts": [
         "rank(A) = 1",
         "rank(C) = 0",
-        "parent[C] ← A  ·  rank(A) = 1"
-      ]
-    },
-    "disjoint-set-union.cycle-detection": {
-      "bn": "ইতিমধ্যে একই দলে থাকা দুটি নোডের মধ্যে নতুন অনির্দেশিত এজ চক্র বানায়।",
-      "hi": "एक ही समूह के दो नोडों को नया अदिश किनारा जोड़ दे तो चक्र बनता है।",
-      "titles": [
-        "Connect A and B",
-        "Add C to the group",
-        "Detect the cycle"
+        "parent[C] ← A  ·  rank(A) = 1",
+        "rank(A) = rank(B) = 0",
+        "rank(A) ← 1",
+        "rank(A) = 1 > rank(C) = 0"
       ],
-      "readouts": [
-        "find(A) ≠ find(B)",
-        "find(A) = find(B) = find(C)",
-        "find(C) = find(A) → cycle"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "Equal ranks"
+      }
     },
     "disjoint-set-union.kruskal-algorithm": {
       "bn": "হালকা থেকে ভারী এজ পরীক্ষা করে শুধু আলাদা দলগুলোকেই জুড়ো।",
@@ -2959,356 +3171,26 @@
         "Take the lightest edge",
         "Connect C",
         "Skip a cycle",
-        "Complete the spanning tree"
+        "Complete the spanning tree",
+        "Choose the cheapest link",
+        "Grow the component",
+        "Reject a cycle",
+        "Connect the final vertex"
       ],
       "readouts": [
         "cost = 1",
         "1 + 2 = 3",
         "A and C already linked",
-        "3 + 4 = 7"
-      ]
-    },
-    "mathematics.gcd-lcm": {
-      "bn": "দুটি ধনাত্মক সংখ্যার গসাগু জানা থাকলে তাদের গুণফলকে তা দিয়ে ভাগ করে লসাগু পাওয়া যায়।",
-      "hi": "दो धनात्मक संख्याओं के गुणनफल को उनके महत्तम समापवर्तक से भाग देने पर लघुत्तम समापवर्त्य मिलता है।",
-      "titles": [
-        "Choose the pair",
-        "Find the common divisor",
-        "Compute the common multiple"
+        "3 + 4 = 7",
+        "A–B costs 1",
+        "cost = 1 + 2 = 3",
+        "find(A) = find(C)",
+        "cost = 1 + 2 + 4 = 7"
       ],
-      "readouts": [
-        "a = 12  ·  b = 18",
-        "18 mod 12 = 6  ·  12 mod 6 = 0",
-        "LCM = (12 ÷ 6) × 18 = 36"
-      ]
-    },
-    "mathematics.modular-arithmetic": {
-      "bn": "যোগের আগে দুটো সংখ্যার ভাগশেষ নিলেও চূড়ান্ত ভাগশেষ একই থাকে।",
-      "hi": "जोड़ने से पहले दोनों संख्याओं के शेष लेने पर भी अंतिम शेष वही रहता है।",
-      "titles": [
-        "Set the modulus",
-        "Reduce both numbers",
-        "Take the final remainder"
-      ],
-      "readouts": [
-        "(8 + 9) mod 5",
-        "8 mod 5 = 3  ·  9 mod 5 = 4",
-        "7 mod 5 = 17 mod 5 = 2"
-      ]
-    },
-    "mathematics.prime-checking": {
-      "bn": "একটি যৌগিক সংখ্যার অন্তত একটি গুণনীয়ক তার বর্গমূলের বেশি নয়।",
-      "hi": "संयुक्त संख्या का कम से कम एक गुणनखंड उसके वर्गमूल से बड़ा नहीं होता।",
-      "titles": [
-        "Check parity",
-        "Test small divisors",
-        "Stop at the square root"
-      ],
-      "readouts": [
-        "29 mod 2 = 1",
-        "29 mod 3 = 2  ·  29 mod 4 = 1",
-        "29 mod 5 = 4  ·  6² > 29"
-      ]
-    },
-    "mathematics.sieve-of-eratosthenes": {
-      "bn": "প্রতিটি মৌলিক সংখ্যার বর্গ থেকে তার গুণিতকগুলো বাদ দিলে মৌলিকগুলো বেঁচে থাকে।",
-      "hi": "हर अभाज्य संख्या के वर्ग से उसके गुणज हटाओ। बचे हुए अंक अभाज्य हैं।",
-      "titles": [
-        "Start at two",
-        "Strike out even multiples",
-        "Cross out nine"
-      ],
-      "readouts": [
-        "p = 2  ·  p² = 4",
-        "remove 4, 6, 8, 10",
-        "3² = 9 → primes {2, 3, 5, 7}"
-      ]
-    },
-    "mathematics.combinatorics": {
-      "bn": "নির্বাচনের ক্রম জরুরি না হলে একই দলের ভিন্ন ক্রমগুলো একবারই গোনো।",
-      "hi": "चुनने का क्रम ज़रूरी न हो तो एक समूह के अलग क्रमों को एक बार ही गिनो।",
-      "titles": [
-        "Choose two letters",
-        "Count ordered pairs",
-        "Remove duplicate orders"
-      ],
-      "readouts": [
-        "n = 4  ·  k = 2",
-        "4 × 3 = 12",
-        "12 ÷ 2! = 6"
-      ]
-    },
-    "mathematics.fast-exponentiation": {
-      "bn": "ভিত্তির বর্গ করে সূচক অর্ধেক করো। সূচক বিজোড় হলে একটি গুণ আগে সেরে নাও।",
-      "hi": "आधार का वर्ग लेकर घात आधी करो। विषम घात पर पहले एक गुणा कर लो।",
-      "titles": [
-        "Set up the power",
-        "Handle an odd exponent",
-        "Square again",
-        "Multiply the final factor"
-      ],
-      "readouts": [
-        "base 3  ·  exp 5  ·  result 1",
-        "base 9  ·  exp 2  ·  result 3",
-        "base 81  ·  exp 1  ·  result 3",
-        "3 × 81 = 243"
-      ]
-    },
-    "number-theory.divisibility": {
-      "bn": "ভাগশেষ শূন্য হলেই একটি সংখ্যা অন্যটি দিয়ে নিঃশেষে বিভাজ্য।",
-      "hi": "शेष शून्य होने पर संख्या भाजक से पूरी तरह विभाजित होती है।",
-      "titles": [
-        "Choose the divisor",
-        "Count complete groups",
-        "Check the remainder"
-      ],
-      "readouts": [
-        "24 mod 6 = ?",
-        "4 × 6 = 24",
-        "24 mod 6 = 0"
-      ]
-    },
-    "number-theory.gcd-euclid": {
-      "bn": "দুটি সংখ্যার বদলে ভাজক আর ভাগশেষ নিয়ে চললে গসাগু বদলায় না।",
-      "hi": "भाजक और शेष को नई जोड़ी बनाने पर महत्तम समापवर्तक नहीं बदलता।",
-      "titles": [
-        "Divide 48 by 18",
-        "Reuse the remainder",
-        "Divide evenly",
-        "Return six"
-      ],
-      "readouts": [
-        "48 mod 18 = 12",
-        "18 mod 12 = 6",
-        "12 mod 6 = 0",
-        "gcd(6, 0) = 6"
-      ]
-    },
-    "number-theory.sieve": {
-      "bn": "একটি সীমা পর্যন্ত মৌলিক সংখ্যার তালিকা একবার বানালে পরের পরীক্ষাগুলো দ্রুত হয়।",
-      "hi": "एक सीमा तक अभाज्य संख्याओं की तालिका पहले बना लो तो आगे की जाँच तेज होती है।",
-      "titles": [
-        "Initialize the candidates",
-        "Remove multiples of two",
-        "Save the primes"
-      ],
-      "readouts": [
-        "candidates = {2, …, 9}",
-        "remove 4, 6, 8",
-        "primes = {2, 3, 5, 7}"
-      ]
-    },
-    "number-theory.prime-factorization": {
-      "bn": "ছোট মৌলিক সংখ্যা দিয়ে বারবার ভাগ করে মৌলিক গুণনীয়কগুলো বের করো।",
-      "hi": "छोटी अभाज्य संख्याओं से बार-बार भाग देकर अभाज्य गुणनखंड निकालो।",
-      "titles": [
-        "Start with sixty",
-        "Extract both twos",
-        "Divide by three",
-        "Keep the remaining prime"
-      ],
-      "readouts": [
-        "60 ÷ 2 = 30",
-        "30 ÷ 2 = 15",
-        "15 ÷ 3 = 5",
-        "60 = 2² × 3 × 5"
-      ]
-    },
-    "number-theory.modular-inverse": {
-      "bn": "যে মান দিয়ে গুণ করলে নির্দিষ্ট মডুলাসে ভাগশেষ ১ হয় সেটিই মডুলার বিপরীত।",
-      "hi": "जिस मान से गुणा करने पर दिए गए मापांक में शेष 1 आए, वही मॉड्यूलर प्रतिलोम है।",
-      "titles": [
-        "Set the target remainder",
-        "Express one as a difference",
-        "Verify the inverse"
-      ],
-      "readouts": [
-        "3x ≡ 1 (mod 7)",
-        "1 = 7 − 2 × 3",
-        "3 × 5 mod 7 = 1"
-      ]
-    },
-    "number-theory.chinese-remainder-theorem": {
-      "bn": "পরস্পর সহমৌলিক ভাজকগুলোর সব ভাগশেষ মেলালে তাদের গুণফল অন্তর একই সমাধান ফেরে।",
-      "hi": "परस्पर सह-अभाज्य भाजकों के सभी शेष मिलाने पर उनके गुणनफल के अंतर से हल दोहरता है।",
-      "titles": [
-        "List possible values",
-        "Apply the second condition",
-        "Find the repetition period"
-      ],
-      "readouts": [
-        "{2, 5, 8, 11, 14}",
-        "8 mod 5 = 3",
-        "x = 8 + 15k  ·  k ∈ ℤ"
-      ]
-    },
-    "competitive-programming.input-output": {
-      "bn": "ইনপুটের আকার আর আসল মান আলাদা করো। বিচারক যে ফল চায় শুধু সেটাই ছাপাও।",
-      "hi": "इनपुट की लंबाई और वास्तविक मान अलग रखो। केवल माँगा गया परिणाम छापो।",
-      "titles": [
-        "Read the length",
-        "Sum the data",
-        "Print one result"
-      ],
-      "readouts": [
-        "n = 3",
-        "4 + 1 + 7 = 12",
-        "stdout → 12"
-      ]
-    },
-    "competitive-programming.constraints-analysis": {
-      "bn": "সর্বোচ্চ ইনপুটে কাজের সংখ্যা আন্দাজ করে অ্যালগরিদম বেছে নাও।",
-      "hi": "अधिकतम इनपुट पर काम का अनुमान लगाकर एल्गोरिदम चुनो।",
-      "titles": [
-        "Estimate one scan",
-        "Compare nested loops",
-        "Check the largest input"
-      ],
-      "readouts": [
-        "n → 2n  ·  work × 2",
-        "n → 2n  ·  work × 4",
-        "10⁵ vs 10¹⁰ iterations"
-      ]
-    },
-    "competitive-programming.common-patterns": {
-      "bn": "একাধিক অংশের যোগ জানতে আগে প্রিফিক্স যোগফল বানিয়ে রাখো।",
-      "hi": "कई हिस्सों का योग पूछे जाने पर पहले प्रिफ़िक्स योग बना लो।",
-      "titles": [
-        "Identify shared work",
-        "Precompute prefix sums",
-        "Answer both queries"
-      ],
-      "readouts": [
-        "[0, 1] ∩ [1, 2] = {1}",
-        "prefix = [0, 2, 7, 8]",
-        "7 − 0 = 7  ·  8 − 2 = 6"
-      ]
-    },
-    "competitive-programming.debugging-strategy": {
-      "bn": "যত ছোট ইনপুটে ভুলটি দেখা যায় তা বের করে সীমা পরীক্ষা করো।",
-      "hi": "सबसे छोटा असफल इनपुट खोजकर सीमाएँ जाँचो।",
-      "titles": [
-        "Reproduce the failure",
-        "Shrink the test",
-        "Fix the loop boundary"
-      ],
-      "readouts": [
-        "bug → i < n − 1",
-        "[9]  ·  expected 0",
-        "fix → 0 ≤ i < n"
-      ]
-    },
-    "competitive-programming.contest-template": {
-      "bn": "প্রতিটি টেস্ট কেস পড়া, সমাধান করা আর ফল ছাপানোর কাজ আলাদা রাখো।",
-      "hi": "हर टेस्ट केस पढ़ने, हल करने और परिणाम छापने का काम अलग रखो।",
-      "titles": [
-        "Read a case",
-        "Solve independently",
-        "Print clean output"
-      ],
-      "readouts": [
-        "read case 1 of T",
-        "answer ← solve(case)",
-        "T cases → T results"
-      ]
-    },
-    "competitive-programming.practice-plan": {
-      "bn": "সময় ধরে চেষ্টা করো, ভুলের কারণ লেখো, তারপর শুরু থেকে আবার সমাধান করো।",
-      "hi": "समय बाँधकर कोशिश करो, गलती का कारण लिखो और फिर शुरू से हल करो।",
-      "titles": [
-        "Make a timed attempt",
-        "Record the failure",
-        "Solve it again"
-      ],
-      "readouts": [
-        "record first blocked step",
-        "save input + expected window",
-        "retest → compare actual"
-      ]
-    },
-    "interview-preparation.problem-clarification": {
-      "bn": "একাধিক মিল বা কোনো মিল না থাকলে কী ফেরাতে হবে আগে জেনে নাও।",
-      "hi": "कई मिलान हों या कोई न हो, पहले पूछो कि क्या लौटाना है।",
-      "titles": [
-        "Notice the ambiguity",
-        "Agree on the first match",
-        "Specify the missing case"
-      ],
-      "readouts": [
-        "target = 5  ·  first or all?",
-        "first = smallest index",
-        "found → 0  ·  absent → −1"
-      ]
-    },
-    "interview-preparation.brute-force-to-optimal": {
-      "bn": "আগের মানগুলো একটি সেটে রাখলে যোগফলের সঙ্গী খুঁজতে আবার পুরো তালিকা দেখতে হয় না।",
-      "hi": "पहले देखे मान सेट में रखो ताकि योग का साथी खोजने के लिए पूरी सूची फिर न पढ़नी पड़े।",
-      "titles": [
-        "Start with all pairs",
-        "Look up the complement",
-        "Use the earlier value"
-      ],
-      "readouts": [
-        "pairs ≤ n(n − 1) / 2",
-        "9 − 7 = 2  ·  seen = {2}",
-        "2 + 7 = 9  ·  expected O(n)"
-      ]
-    },
-    "interview-preparation.communication": {
-      "bn": "কী সত্য থাকছে, কোন মান বদলাচ্ছে আর কেন ফল ঠিক তা ধাপে ধাপে বলো।",
-      "hi": "हर कदम पर बताओ कि क्या सही रहता है, क्या बदलता है और उत्तर सही क्यों है।",
-      "titles": [
-        "State the rule",
-        "Explain the update",
-        "Justify the result"
-      ],
-      "readouts": [
-        "max = 3",
-        "8 > 3 → max = 8",
-        "5 < 8 → return 8"
-      ]
-    },
-    "interview-preparation.dry-run": {
-      "bn": "ছোট উদাহরণে প্রতিটি ধাপ দেখিয়ে শেষ ফল আলাদাভাবে মিলিয়ে নাও।",
-      "hi": "छोटे उदाहरण पर हर कदम दिखाकर अंतिम परिणाम अलग से जाँचो।",
-      "titles": [
-        "Start the trace",
-        "Update the running sum",
-        "Cross-check the total"
-      ],
-      "readouts": [
-        "0 + 2 = 2",
-        "2 + 3 = 5",
-        "5 + 4 = 9"
-      ]
-    },
-    "interview-preparation.edge-cases": {
-      "bn": "খালি তালিকা, একটি মান আর একই মানের পুনরাবৃত্তি দিয়ে সমাধান পরীক্ষা করো।",
-      "hi": "खाली सूची, अकेले मान और दोहराए हुए मानों पर हल जाँचो।",
-      "titles": [
-        "Handle empty input",
-        "Test one element",
-        "Check duplicates"
-      ],
-      "readouts": [
-        "[] → −1",
-        "[4] → 0",
-        "[4, 2, 4] → 0"
-      ]
-    },
-    "interview-preparation.mock-interview-flow": {
-      "bn": "প্রশ্ন স্পষ্ট করো, পদ্ধতি বোঝাও, উদাহরণ চালাও ও খরচ আলোচনা করো।",
-      "hi": "सवाल स्पष्ट करो, तरीका समझाओ, उदाहरण चलाओ और लागत बताओ।",
-      "titles": [
-        "Clarify the task",
-        "Explain a scan",
-        "Test the result"
-      ],
-      "readouts": [
-        "target = 7  ·  first index",
-        "scan while A[i] ≠ 7",
-        "return 1  ·  worst O(n)"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "Skip a cheap cycle"
+      }
     },
     "advanced-graph-algorithms.dijkstra": {
       "bn": "ঋণাত্মক ওজন না থাকলে নিকটতম অমীমাংসিত নোডের দূরত্বটি স্থির করা নিরাপদ।",
@@ -3318,15 +3200,27 @@
         "Choose the nearest vertex",
         "Improve C through B",
         "Shorten the route to D",
-        "Read the shortest path"
+        "Read the shortest path",
+        "Relax from A",
+        "Improve through C",
+        "Replace the route to D",
+        "Trace the parents"
       ],
       "readouts": [
         "A = 0  ·  B, C, D = ∞",
         "B = 1  ·  C = 5",
         "C = 3  ·  D = 7",
         "D = min(7, 3 + 1)",
-        "A → B → C → D = 4"
-      ]
+        "A → B → C → D = 4",
+        "B = 8  ·  C = 2",
+        "B = min(8, 2 + 1) = 3",
+        "D = min(11, 3 + 2) = 5",
+        "A → C → B → D  ·  cost 5"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "A cheaper detour"
+      }
     },
     "advanced-graph-algorithms.bellman-ford": {
       "bn": "প্রতিটি এজ দিয়ে আরও ছোট পথ মেলে কি না বারবার দেখো। ঋণাত্মক ওজনও চলবে।",
@@ -3334,27 +3228,25 @@
       "titles": [
         "Read the directed weights",
         "Relax edges from A",
-        "Use the negative edge"
+        "Use the negative edge",
+        "Reach the cycle",
+        "Complete the first pass",
+        "Finish V − 1 passes",
+        "Test one more edge"
       ],
       "readouts": [
         "A = 0  ·  B, C = ∞",
         "B = 4  ·  C = 5",
-        "C = min(5, 4 − 2) = 2"
-      ]
-    },
-    "advanced-graph-algorithms.floyd-warshall": {
-      "bn": "মাঝে আরেকটি নোড দিয়ে গেলে দূরত্ব কমে কি না প্রতিটি জোড়ার জন্য দেখো।",
-      "hi": "हर जोड़ी के लिए जाँचो कि किसी बीच के नोड से जाने पर दूरी घटती है या नहीं।",
-      "titles": [
-        "Compare the direct cost",
-        "Try a route through B",
-        "Keep the cheaper path"
+        "C = min(5, 4 − 2) = 2",
+        "dist[B] = 2",
+        "C = −1  ·  B = 0",
+        "C = −3  ·  B = −2",
+        "−2 − 3 = −5 < −3"
       ],
-      "readouts": [
-        "A → C = 9",
-        "A → B → C = 5",
-        "min(9, 5) = 5"
-      ]
+      "variation": {
+        "start": 3,
+        "title": "An improving cycle"
+      }
     },
     "advanced-graph-algorithms.minimum-spanning-tree": {
       "bn": "চক্র না বানিয়ে সর্বনিম্ন মোট ওজনে সব নোড জুড়তে হয়।",
@@ -3362,41 +3254,205 @@
       "titles": [
         "Choose the cheapest edge",
         "Build a second group",
-        "Join both groups"
+        "Join both groups",
+        "Choose any cheapest edge",
+        "Complete one tree",
+        "Exchange an equal edge"
       ],
       "readouts": [
         "cost = 1",
         "1 + 2 = 3",
-        "1 + 2 + 4 = 7"
-      ]
+        "1 + 2 + 4 = 7",
+        "A–B costs 2",
+        "2 + 2 = 4",
+        "alternative cost = 4"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A tie in edge costs"
+      }
     },
-    "advanced-graph-algorithms.strongly-connected-components": {
-      "bn": "নির্দেশিত গ্রাফে একটি দলের প্রতি নোড থেকে অন্য সব নোডে যাওয়া আর ফেরা যায়।",
-      "hi": "दिशात्मक ग्राफ में ऐसे समूह के हर नोड से बाकी सभी नोड तक जाकर लौट सकते हैं।",
+    "dynamic-programming.overlapping-subproblems": {
+      "bn": "একই ছোট সমস্যা বারবার এলে একবার হিসাব করে ফল রেখে দাও।",
+      "hi": "एक ही छोटी समस्या बार-बार आए तो उसे एक बार हल करके परिणाम सहेजो।",
       "titles": [
-        "Identify two-way links",
-        "Test the return path",
-        "Collapse the components"
+        "Expand the recurrence",
+        "Spot a repeated call",
+        "Reuse the answer",
+        "Choose the final jump",
+        "Expose a repeated state",
+        "Count it once",
+        "Combine the counts"
       ],
       "readouts": [
-        "A ↔ B → C ↔ D",
-        "A → D reachable  ·  D ↛ A",
-        "{A, B} → {C, D}"
-      ]
+        "F(4) = F(3) + F(2)",
+        "F(3) = F(2) + F(1)",
+        "cache[2] = 1",
+        "S(4) = S(3) + S(2)",
+        "S(3) = S(2) + S(1)",
+        "S(2) = 2",
+        "S(4) = 3 + 2 = 5"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Climbing stairs"
+      }
     },
-    "advanced-graph-algorithms.bridges-and-articulation-points": {
-      "bn": "কোন এজ বা নোড সরালে সংযুক্ত অংশের সংখ্যা বাড়ে তা খুঁজে দেখো।",
-      "hi": "खोजो कि कौन सा किनारा या नोड हटाने पर जुड़े घटकों की संख्या बढ़ती है।",
+    "dynamic-programming.optimal-substructure": {
+      "bn": "ছোট অংশগুলোর সেরা ফল থেকে পুরো সমস্যার সেরা ফল বানানো যায়।",
+      "hi": "छोटे हिस्सों के सर्वोत्तम परिणामों से पूरी समस्या का सर्वोत्तम परिणाम बन सकता है।",
       "titles": [
-        "Inspect the only link",
-        "Remove the bridge",
-        "Test the shared vertex"
+        "Evaluate the first choice",
+        "Choose between neighbors",
+        "Add a nonadjacent value",
+        "Skip the last value",
+        "Inspect the largest value",
+        "Skip the middle",
+        "Compare valid choices"
       ],
       "readouts": [
-        "degree(D) = 1",
-        "remove C–D → {A, B, C}, {D}",
-        "remove C → {A, B}, {D}"
-      ]
+        "best = 2",
+        "max(2, 7) = 7",
+        "2 + 9 = 11",
+        "max(11, 7 + 3) = 11",
+        "take middle → 6",
+        "4 + 4 = 8",
+        "max(6, 8) = 8"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A greedy trap"
+      }
+    },
+    "dynamic-programming.memoization": {
+      "bn": "প্রয়োজনে প্রথমবার ফল গণনা করো। পরের বার ক্যাশ থেকে নাও।",
+      "hi": "ज़रूरत पड़ने पर पहली बार परिणाम निकालो। अगली बार कैश से पढ़ो।",
+      "titles": [
+        "Seed the cache",
+        "Store F₂",
+        "Compute F₃",
+        "Reuse F₂",
+        "Request a new term",
+        "Read two hits",
+        "Save the result"
+      ],
+      "readouts": [
+        "F₀ = 0  ·  F₁ = 1",
+        "F₂ = 1",
+        "F₃ = 2",
+        "F₄ = 3",
+        "F(4) missing",
+        "F(3) = 2  ·  F(2) = 1",
+        "cache[4] = 3"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A warm cache"
+      }
+    },
+    "dynamic-programming.tabulation": {
+      "bn": "প্রথমে ছোট অবস্থাগুলোর উত্তর টেবিলে ভরো, তারপর বড়গুলো হিসাব করো।",
+      "hi": "पहले छोटी अवस्थाओं के उत्तर तालिका में भरो, फिर बड़ी अवस्थाएँ हल करो।",
+      "titles": [
+        "Initialize two base cases",
+        "Reach the second stair",
+        "Count three routes",
+        "Reach five routes",
+        "Set a blocked state",
+        "Jump over the block",
+        "Finish the table"
+      ],
+      "readouts": [
+        "ways = [1, 1]",
+        "1 + 1 = 2",
+        "1 + 2 = 3",
+        "2 + 3 = 5",
+        "ways[2] = 0",
+        "ways[3] = 0 + 1 = 1",
+        "ways[4] = 1 + 0 = 1"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "Blocked stairs"
+      }
+    },
+    "dynamic-programming.knapsack": {
+      "bn": "প্রতিটি জিনিস নেওয়া বা বাদ দেওয়ার মধ্যে বেশি মূল্যের বৈধ বিকল্পটি রাখো।",
+      "hi": "हर वस्तु को लेने या छोड़ने में अधिक मूल्य वाला वैध विकल्प रखो।",
+      "titles": [
+        "Define each capacity",
+        "Process the first item",
+        "Combine both values",
+        "Finish from right to left",
+        "Use one item",
+        "Update from the right",
+        "Fill smaller capacities"
+      ],
+      "readouts": [
+        "w₁ = 2  ·  v₁ = 3",
+        "w₂ = 3  ·  v₂ = 4",
+        "dp[5] = max(3, 4 + dp[2])",
+        "3 + 4 = 7  ·  weight = 5",
+        "weight = 2  ·  value = 3",
+        "dp[4] = 0 + 3 = 3",
+        "dp = [0, 0, 3, 3, 3]"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "One item cannot repeat"
+      }
+    },
+    "dynamic-programming.lcs": {
+      "bn": "দুটি স্ট্রিংয়ে একই ক্রমে থাকা দীর্ঘতম অক্ষরধারা খোঁজো। মাঝে ফাঁক থাকতে পারে।",
+      "hi": "दो स्ट्रिंग में समान क्रम वाला सबसे लंबा अक्षर क्रम खोजो। बीच में अक्षर छोड़ सकते हो।",
+      "titles": [
+        "Match A",
+        "Skip B and match C",
+        "Complete ACD",
+        "Compare BAC with BC",
+        "Skip a gap",
+        "Prove the optimum"
+      ],
+      "readouts": [
+        "A  ·  length = 1",
+        "AC  ·  length = 2",
+        "ACD  ·  length = 3",
+        "match B  ·  length = 1",
+        "next required = C",
+        "LCS = BC  ·  length = 2"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "A gap is allowed"
+      }
+    },
+    "dynamic-programming.lis": {
+      "bn": "প্রতিটি দৈর্ঘ্যের জন্য ক্ষুদ্রতম শেষ মান রাখলে বাড়ার সুযোগ বেশি থাকে।",
+      "hi": "हर लंबाई के लिए सबसे छोटा अंतिम मान रखने से आगे बढ़ने की गुंजाइश रहती है।",
+      "titles": [
+        "Start a tail list",
+        "Lower the first tail",
+        "Extend to length two",
+        "Improve the second tail",
+        "Extend to length three",
+        "Start with two",
+        "Replace an equal tail",
+        "Extend with three"
+      ],
+      "readouts": [
+        "tails [3]",
+        "tails [1]",
+        "tails [1, 5]",
+        "tails [1, 2]",
+        "tails [1, 2, 6] → 3",
+        "tails = [2]",
+        "length stays 1",
+        "tails = [2, 3]"
+      ],
+      "variation": {
+        "start": 5,
+        "title": "A repeated value"
+      }
     },
     "advanced-dynamic-programming.state-design": {
       "bn": "প্রতিটি অবস্থার মান ছোট সমস্যার ঠিক কোন উত্তরটি ধরে তা আগে সংজ্ঞায়িত করো।",
@@ -3404,13 +3460,23 @@
       "titles": [
         "Define the prefix state",
         "Set the first answers",
-        "Combine compatible choices"
+        "Combine compatible choices",
+        "Choose the base state",
+        "Compare with skipping",
+        "Respect the definition"
       ],
       "readouts": [
         "best[0] = 0",
         "best[1] = 2  ·  best[2] = 7",
-        "best[3] = max(7, 2 + 9) = 11"
-      ]
+        "best[3] = max(7, 2 + 9) = 11",
+        "best[0] = 0",
+        "best[2] = max(0, −1)",
+        "best[3] = max(0, 0 − 3) = 0"
+      ],
+      "variation": {
+        "start": 3,
+        "title": "Allow an empty choice"
+      }
     },
     "advanced-dynamic-programming.transition-design": {
       "bn": "শেষ মানটি নেওয়া ও বাদ দেওয়া দুই অবস্থার সেরা ফল তুলনা করো।",
@@ -3419,14 +3485,26 @@
         "Consider the final value",
         "Skip three",
         "Take three",
-        "Choose the better sum"
+        "Choose the better sum",
+        "Build the first prefix",
+        "Store the skip option",
+        "Build the take option",
+        "Resolve the tie"
       ],
       "readouts": [
         "last = 3  ·  skip or take?",
         "skip = best[3] = 11",
         "take = best[2] + 3 = 10",
-        "best[4] = max(11, 10) = 11"
-      ]
+        "best[4] = max(11, 10) = 11",
+        "best[1] = 2",
+        "best[2] = 4",
+        "best[1] + 2 = 4",
+        "max(4, 4) = 4"
+      ],
+      "variation": {
+        "start": 4,
+        "title": "A tie between choices"
+      }
     },
     "advanced-dynamic-programming.space-optimization": {
       "bn": "পরের ফলের জন্য যে কটি আগের মান দরকার শুধু সেগুলো রাখো।",
@@ -3435,210 +3513,24 @@
         "Keep two values",
         "Shift the pair",
         "Reuse the same slots",
-        "Discard older history"
+        "Discard older history",
+        "Save the old pair",
+        "Calculate before shifting",
+        "Roll the window"
       ],
       "readouts": [
         "[0, 1]",
         "[1, 1]",
         "[1, 2]",
-        "[2, 3]"
-      ]
-    },
-    "advanced-dynamic-programming.dp-on-trees": {
-      "bn": "গাছে প্রতিটি নোড নেওয়া বা বাদ দেওয়ার ফল তার সন্তানদের ফল থেকে বের করো।",
-      "hi": "पेड़ में हर नोड लेने या छोड़ने का परिणाम उसके बच्चों के परिणामों से निकालो।",
-      "titles": [
-        "Define valid selections",
-        "Solve each leaf",
-        "Compare at the parent",
-        "Choose at the root"
+        "[2, 3]",
+        "a = 2  ·  b = 3",
+        "next = 2 + 3 = 5",
+        "a ← 3  ·  b ← 5"
       ],
-      "readouts": [
-        "take(parent) → skip(children)",
-        "take = weight  ·  skip = 0",
-        "take(2) = 2  ·  skip(2) = 6",
-        "max(4 + 6, 6 + 3) = 10"
-      ]
-    },
-    "advanced-dynamic-programming.dp-on-bitmasks": {
-      "bn": "বিটমাস্কে কোন কাজগুলো হয়েছে রেখে প্রতিটি অবস্থার সর্বনিম্ন খরচ বের করো।",
-      "hi": "बिटमास्क में पूरे हुए काम रखकर हर अवस्था की न्यूनतम लागत निकालो।",
-      "titles": [
-        "Start with no jobs",
-        "Try both assignments",
-        "Minimize the total cost"
-      ],
-      "readouts": [
-        "dp[00] = 0",
-        "dp[01] = 2  ·  dp[10] = 5",
-        "dp[11] = min(3, 9) = 3"
-      ]
-    },
-    "advanced-dynamic-programming.digit-dp": {
-      "bn": "বাঁ থেকে অঙ্ক বসিয়ে চলতি যোগফল আর ঊর্ধ্বসীমার সঙ্গে মিলের হিসাব রাখো।",
-      "hi": "बाएँ से अंक भरते हुए अब तक का योग और ऊपरी सीमा से मेल याद रखो।",
-      "titles": [
-        "Set the digit limit",
-        "Count 05",
-        "Count 14",
-        "Include 23"
-      ],
-      "readouts": [
-        "digit sum = 5",
-        "0 + 5 = 5",
-        "1 + 4 = 5",
-        "2 + 3 = 5"
-      ]
+      "variation": {
+        "start": 4,
+        "title": "Avoid an overwrite"
+      }
     }
-  },
-  "reuse": {
-    "introduction.introduction": "introduction.what-is-dsa",
-    "introduction.practice": "introduction.complexity-preview",
-    "introduction.interview-questions": "introduction.dry-run",
-    "introduction.revision-summary": "introduction.problem-solving-process",
-    "algorithm-analysis.introduction": "algorithm-analysis.input-size",
-    "algorithm-analysis.practice": "algorithm-analysis.recurrence-basics",
-    "algorithm-analysis.interview-questions": "algorithm-analysis.asymptotic-notation",
-    "algorithm-analysis.revision-summary": "algorithm-analysis.operation-counting",
-    "time-complexity.introduction": "time-complexity.constant-time",
-    "time-complexity.practice": "time-complexity.amortized-time",
-    "time-complexity.interview-questions": "time-complexity.n-log-n-time",
-    "time-complexity.revision-summary": "time-complexity.linear-time",
-    "space-complexity.introduction": "space-complexity.auxiliary-space",
-    "space-complexity.practice": "space-complexity.space-time-tradeoff",
-    "space-complexity.interview-questions": "space-complexity.in-place-algorithms",
-    "space-complexity.revision-summary": "space-complexity.input-space",
-    "big-o.introduction": "big-o.definition",
-    "big-o.practice": "big-o.examples",
-    "big-o.interview-questions": "big-o.common-classes",
-    "big-o.revision-summary": "big-o.drop-constants",
-    "big-omega.introduction": "big-omega.definition",
-    "big-omega.practice": "big-omega.big-o-vs-big-omega",
-    "big-omega.interview-questions": "big-omega.examples",
-    "big-omega.revision-summary": "big-omega.lower-bound",
-    "big-theta.introduction": "big-theta.definition",
-    "big-theta.practice": "big-theta.choosing-notation",
-    "big-theta.interview-questions": "big-theta.examples",
-    "big-theta.revision-summary": "big-theta.tight-bound",
-    "arrays.introduction": "arrays.memory-layout",
-    "arrays.practice": "arrays.sliding-window",
-    "arrays.interview-questions": "arrays.prefix-sum",
-    "arrays.revision-summary": "arrays.indexing",
-    "strings.introduction": "strings.character-arrays",
-    "strings.practice": "strings.pattern-matching",
-    "strings.interview-questions": "strings.palindrome",
-    "strings.revision-summary": "strings.traversal",
-    "searching.introduction": "searching.linear-search",
-    "searching.practice": "searching.binary-search-on-answer",
-    "searching.interview-questions": "searching.search-in-rotated-array",
-    "searching.revision-summary": "searching.binary-search",
-    "sorting.introduction": "sorting.bubble-sort",
-    "sorting.practice": "sorting.stability-and-in-place",
-    "sorting.interview-questions": "sorting.radix-sort",
-    "sorting.revision-summary": "sorting.selection-sort",
-    "recursion.introduction": "recursion.call-stack",
-    "recursion.practice": "recursion.recursion-vs-iteration",
-    "recursion.interview-questions": "recursion.tail-recursion",
-    "recursion.revision-summary": "recursion.base-case",
-    "backtracking.introduction": "backtracking.choice-constraint-goal",
-    "backtracking.practice": "backtracking.pruning",
-    "backtracking.interview-questions": "backtracking.sudoku-solver",
-    "backtracking.revision-summary": "backtracking.subsets",
-    "stack.introduction": "stack.lifo-model",
-    "stack.practice": "stack.monotonic-stack",
-    "stack.interview-questions": "stack.implementation-linked-list",
-    "stack.revision-summary": "stack.push",
-    "queue.introduction": "queue.fifo-model",
-    "queue.practice": "queue.implementation-linked-list",
-    "queue.interview-questions": "queue.implementation-array",
-    "queue.revision-summary": "queue.enqueue",
-    "deque.introduction": "deque.double-ended-model",
-    "deque.practice": "deque.sliding-window-maximum",
-    "deque.interview-questions": "deque.pop-back",
-    "deque.revision-summary": "deque.push-front",
-    "linked-list.introduction": "linked-list.node-structure",
-    "linked-list.practice": "linked-list.cycle-detection",
-    "linked-list.interview-questions": "linked-list.slow-fast-pointer",
-    "linked-list.revision-summary": "linked-list.traversal",
-    "hashing.introduction": "hashing.hash-function",
-    "hashing.practice": "hashing.set-usage",
-    "hashing.interview-questions": "hashing.frequency-map",
-    "hashing.revision-summary": "hashing.hash-table",
-    "tree.introduction": "tree.terminology",
-    "tree.practice": "tree.tree-recursion",
-    "tree.interview-questions": "tree.binary-tree",
-    "tree.revision-summary": "tree.node-depth-height",
-    "binary-tree.introduction": "binary-tree.node-structure",
-    "binary-tree.practice": "binary-tree.lowest-common-ancestor",
-    "binary-tree.interview-questions": "binary-tree.height-diameter",
-    "binary-tree.revision-summary": "binary-tree.preorder",
-    "binary-search-tree.introduction": "binary-search-tree.bst-property",
-    "binary-search-tree.practice": "binary-search-tree.validation",
-    "binary-search-tree.interview-questions": "binary-search-tree.floor-ceil",
-    "binary-search-tree.revision-summary": "binary-search-tree.search",
-    "avl-tree.introduction": "avl-tree.balance-factor",
-    "avl-tree.practice": "avl-tree.deletion",
-    "avl-tree.interview-questions": "avl-tree.insertion",
-    "avl-tree.revision-summary": "avl-tree.rotations",
-    "heap.introduction": "heap.heap-property",
-    "heap.practice": "heap.heap-sort",
-    "heap.interview-questions": "heap.priority-queue",
-    "heap.revision-summary": "heap.array-representation",
-    "trie.introduction": "trie.node-structure",
-    "trie.practice": "trie.word-break",
-    "trie.interview-questions": "trie.autocomplete",
-    "trie.revision-summary": "trie.insert",
-    "graph.introduction": "graph.representation",
-    "graph.practice": "graph.shortest-path-unweighted",
-    "graph.interview-questions": "graph.topological-sort",
-    "graph.revision-summary": "graph.bfs",
-    "greedy.introduction": "greedy.greedy-choice-property",
-    "greedy.practice": "greedy.proof-strategy",
-    "greedy.interview-questions": "greedy.huffman-coding",
-    "greedy.revision-summary": "greedy.activity-selection",
-    "dynamic-programming.introduction": "dynamic-programming.overlapping-subproblems",
-    "dynamic-programming.practice": "dynamic-programming.lis",
-    "dynamic-programming.interview-questions": "dynamic-programming.lcs",
-    "dynamic-programming.revision-summary": "dynamic-programming.optimal-substructure",
-    "bit-manipulation.introduction": "bit-manipulation.binary-representation",
-    "bit-manipulation.practice": "bit-manipulation.bitmasking",
-    "bit-manipulation.interview-questions": "bit-manipulation.check-power-of-two",
-    "bit-manipulation.revision-summary": "bit-manipulation.and-or-xor",
-    "segment-tree.introduction": "segment-tree.range-query-model",
-    "segment-tree.practice": "segment-tree.min-max-sum-queries",
-    "segment-tree.interview-questions": "segment-tree.lazy-propagation",
-    "segment-tree.revision-summary": "segment-tree.build",
-    "fenwick-tree.introduction": "fenwick-tree.binary-indexed-tree-model",
-    "fenwick-tree.practice": "fenwick-tree.fenwick-vs-segment-tree",
-    "fenwick-tree.interview-questions": "fenwick-tree.range-sum-query",
-    "fenwick-tree.revision-summary": "fenwick-tree.lsb",
-    "disjoint-set-union.introduction": "disjoint-set-union.make-set",
-    "disjoint-set-union.practice": "disjoint-set-union.kruskal-algorithm",
-    "disjoint-set-union.interview-questions": "disjoint-set-union.cycle-detection",
-    "disjoint-set-union.revision-summary": "disjoint-set-union.find",
-    "mathematics.introduction": "mathematics.gcd-lcm",
-    "mathematics.practice": "mathematics.fast-exponentiation",
-    "mathematics.interview-questions": "mathematics.combinatorics",
-    "mathematics.revision-summary": "mathematics.modular-arithmetic",
-    "number-theory.introduction": "number-theory.divisibility",
-    "number-theory.practice": "number-theory.chinese-remainder-theorem",
-    "number-theory.interview-questions": "number-theory.modular-inverse",
-    "number-theory.revision-summary": "number-theory.gcd-euclid",
-    "competitive-programming.introduction": "competitive-programming.input-output",
-    "competitive-programming.practice": "competitive-programming.practice-plan",
-    "competitive-programming.interview-questions": "competitive-programming.contest-template",
-    "competitive-programming.revision-summary": "competitive-programming.constraints-analysis",
-    "interview-preparation.introduction": "interview-preparation.problem-clarification",
-    "interview-preparation.practice": "interview-preparation.mock-interview-flow",
-    "interview-preparation.interview-questions": "interview-preparation.edge-cases",
-    "interview-preparation.revision-summary": "interview-preparation.brute-force-to-optimal",
-    "advanced-graph-algorithms.introduction": "advanced-graph-algorithms.dijkstra",
-    "advanced-graph-algorithms.practice": "advanced-graph-algorithms.bridges-and-articulation-points",
-    "advanced-graph-algorithms.interview-questions": "advanced-graph-algorithms.strongly-connected-components",
-    "advanced-graph-algorithms.revision-summary": "advanced-graph-algorithms.bellman-ford",
-    "advanced-dynamic-programming.introduction": "advanced-dynamic-programming.state-design",
-    "advanced-dynamic-programming.practice": "advanced-dynamic-programming.digit-dp",
-    "advanced-dynamic-programming.interview-questions": "advanced-dynamic-programming.dp-on-bitmasks",
-    "advanced-dynamic-programming.revision-summary": "advanced-dynamic-programming.transition-design"
   }
 }

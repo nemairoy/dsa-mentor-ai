@@ -1,21 +1,16 @@
 {
   "chapterId": "graph",
-  "title": "Graph",
-  "description": "Explore Representation, BFS, DFS and more through worked examples.",
+  "title": "Graph traversal",
+  "description": "Choose a representation, explore by breadth or depth and reason about reachability and dependencies.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.4,
   "tags": [
     "graph",
     "traversal"
   ],
   "animationNamespace": "Graph",
-  "aiContext": "Graph chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Choose a representation, explore by breadth or depth and reason about reachability and dependencies.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "graph-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "representation": {
       "animationId": "graph-representation",
       "component": "AnimationPlayer",
@@ -41,133 +36,45 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "topological-sort": {
-      "animationId": "graph-topological-sort",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "shortest-path-unweighted": {
       "animationId": "graph-shortest-path-unweighted",
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "practice": {
-      "animationId": "graph-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "graph-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "graph-revision-summary",
+    "topological-sort": {
+      "animationId": "graph-topological-sort",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "graph.introduction",
-      "chapter": "Graph",
-      "title": "Introduction",
-      "summary": "Representation — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "graph",
-        "traversal",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Representation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "graph-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Introduction — An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
-      "aiSummary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
-      "aiPromptContext": "Explain the worked example for Representation using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "graph",
-        "lessonSlug": "introduction",
-        "topic": "Graph",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "graph.introduction",
-        "tags": [
-          "graph",
-          "traversal",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(V + E) space for adjacency lists",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "graph/introduction"
-      ],
-      "futureQuizId": "quiz-graph-introduction",
-      "futureFlashcardId": "flashcards-graph-introduction",
-      "futureProjectId": "project-graph-introduction",
-      "images": [
-        "content/graph/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "representation": {
       "lessonId": "graph.representation",
-      "chapter": "Graph",
+      "chapter": "Graph traversal",
       "title": "Representation",
       "summary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
+      "prerequisites": [],
       "tags": [
         "graph",
         "traversal",
         "representation"
       ],
       "learningObjectives": [
-        "Trace Representation from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
+        "Write adjacency lists for A–B and B–C with isolated D. Count all neighbor entries."
       ],
       "animationId": "graph-representation",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Representation — An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
-      "aiSummary": "An adjacency list keeps only the neighbors of each vertex. These edges are undirected.",
-      "aiPromptContext": "Explain the worked example for Representation using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Representation — An adjacency list keeps only the neighbors of each vertex. These edges are undirected. An adjacency list records neighbors per vertex. A directed edge contributes one outgoing entry, while an ordinary undirected edge contributes one at each endpoint. Include vertices with empty lists so isolated nodes remain visible.",
+      "aiSummary": "An adjacency list records neighbors per vertex. A directed edge contributes one outgoing entry, while an ordinary undirected edge contributes one at each endpoint. Include vertices with empty lists so isolated nodes remain visible.",
+      "aiPromptContext": "Trace both examples for Representation. Explain the change in the second case, an isolated vertex, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "representation",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -183,14 +90,12 @@
       "timeComplexity": "O(V + E) space for adjacency lists",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/bfs"
       ],
       "futureQuizId": "quiz-graph-representation",
       "futureFlashcardId": "flashcards-graph-representation",
       "futureProjectId": "project-graph-representation",
-      "images": [
-        "content/graph/images/representation.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -202,22 +107,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Representation from scratch.",
-        "Dry-run Representation on two edge cases.",
-        "Explain Representation complexity in one minute."
+        "Write adjacency lists for A–B and B–C with isolated D. Count all neighbor entries."
       ],
       "codeExamples": []
     },
     "bfs": {
       "lessonId": "graph.bfs",
-      "chapter": "Graph",
-      "title": "BFS",
+      "chapter": "Graph traversal",
+      "title": "Breadth-first search (BFS)",
       "summary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 17,
+      "durationMinutes": 17,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Representation"
       ],
       "tags": [
         "graph",
@@ -225,19 +128,18 @@
         "bfs"
       ],
       "learningObjectives": [
-        "Trace BFS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
+        "Trace BFS on a square beginning at A. Give an alphabetical neighbor order and mark the first parent of each vertex."
       ],
       "animationId": "graph-bfs",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / BFS — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
-      "aiSummary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
-      "aiPromptContext": "Explain the worked example for BFS using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Breadth-first search (BFS) — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice. Process the queue from the front and append new neighbors to the back. Mark each vertex upon discovery so different parents cannot enqueue it twice. In an unweighted graph the first discovery also gives the shortest distance from the start.",
+      "aiSummary": "Process the queue from the front and append new neighbors to the back. Mark each vertex upon discovery so different parents cannot enqueue it twice. In an unweighted graph the first discovery also gives the shortest distance from the start.",
+      "aiPromptContext": "Trace both examples for Breadth-first search (BFS). Explain the change in the second case, a shared neighbor, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "bfs",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -253,14 +155,13 @@
       "timeComplexity": "O(V + E) time and O(V) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/representation",
+        "graph/dfs"
       ],
       "futureQuizId": "quiz-graph-bfs",
       "futureFlashcardId": "flashcards-graph-bfs",
       "futureProjectId": "project-graph-bfs",
-      "images": [
-        "content/graph/images/bfs.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,9 +173,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement BFS from scratch.",
-        "Dry-run BFS on two edge cases.",
-        "Explain BFS complexity in one minute."
+        "Trace BFS on a square beginning at A. Give an alphabetical neighbor order and mark the first parent of each vertex."
       ],
       "codeExamples": [
         {
@@ -286,14 +185,14 @@
     },
     "dfs": {
       "lessonId": "graph.dfs",
-      "chapter": "Graph",
-      "title": "DFS",
+      "chapter": "Graph traversal",
+      "title": "Depth-first search (DFS)",
       "summary": "Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 17,
+      "durationMinutes": 17,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Breadth-first search (BFS)"
       ],
       "tags": [
         "graph",
@@ -301,19 +200,18 @@
         "dfs"
       ],
       "learningObjectives": [
-        "Trace DFS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
+        "Trace the visit order and the return order for edges A–B, A–C and B–D, visiting B before C."
       ],
       "animationId": "graph-dfs",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / DFS — Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
-      "aiSummary": "Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch.",
-      "aiPromptContext": "Explain the worked example for DFS using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Depth-first search (DFS) — Depth-first search follows one branch until no unvisited neighbor remains, then returns to the nearest unfinished branch. Depth-first search commits to one unvisited neighbor and returns when that branch runs out of choices. A call stack remembers exactly where to resume. Mark a vertex before exploring its neighbors so cycles cannot recurse forever.",
+      "aiSummary": "Depth-first search commits to one unvisited neighbor and returns when that branch runs out of choices. A call stack remembers exactly where to resume. Mark a vertex before exploring its neighbors so cycles cannot recurse forever.",
+      "aiPromptContext": "Trace both examples for Depth-first search (DFS). Explain the change in the second case, return to a fork, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "dfs",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -329,14 +227,13 @@
       "timeComplexity": "O(V + E) time and O(V) space for visited vertices and calls",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/bfs",
+        "graph/connected-components"
       ],
       "futureQuizId": "quiz-graph-dfs",
       "futureFlashcardId": "flashcards-graph-dfs",
       "futureProjectId": "project-graph-dfs",
-      "images": [
-        "content/graph/images/dfs.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -348,9 +245,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement DFS from scratch.",
-        "Dry-run DFS on two edge cases.",
-        "Explain DFS complexity in one minute."
+        "Trace the visit order and the return order for edges A–B, A–C and B–D, visiting B before C."
       ],
       "codeExamples": [
         {
@@ -362,14 +257,14 @@
     },
     "connected-components": {
       "lessonId": "graph.connected-components",
-      "chapter": "Graph",
+      "chapter": "Graph traversal",
       "title": "Connected Components",
       "summary": "Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Depth-first search (DFS)"
       ],
       "tags": [
         "graph",
@@ -377,19 +272,18 @@
         "connected-components"
       ],
       "learningObjectives": [
-        "Trace Connected Components from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
+        "Begin with six isolated vertices and add edges AB, BC and DE. Count components after each addition."
       ],
       "animationId": "graph-connected-components",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Connected Components — Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
-      "aiSummary": "Each traversal from a previously unseen vertex identifies one connected component of an undirected graph.",
-      "aiPromptContext": "Explain the worked example for Connected Components using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Connected Components — Each traversal from a previously unseen vertex identifies one connected component of an undirected graph. One traversal from an unvisited vertex reaches precisely its undirected component. Repeating from each remaining unvisited vertex counts the components without double-counting their members. An isolated vertex still adds one.",
+      "aiSummary": "One traversal from an unvisited vertex reaches precisely its undirected component. Repeating from each remaining unvisited vertex counts the components without double-counting their members. An isolated vertex still adds one.",
+      "aiPromptContext": "Trace both examples for Connected Components. Explain the change in the second case, count a singleton, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "connected-components",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -405,14 +299,13 @@
       "timeComplexity": "O(V + E) time and O(V) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/dfs",
+        "graph/cycle-detection"
       ],
       "futureQuizId": "quiz-graph-connected-components",
       "futureFlashcardId": "flashcards-graph-connected-components",
       "futureProjectId": "project-graph-connected-components",
-      "images": [
-        "content/graph/images/connected-components.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -424,22 +317,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Connected Components from scratch.",
-        "Dry-run Connected Components on two edge cases.",
-        "Explain Connected Components complexity in one minute."
+        "Begin with six isolated vertices and add edges AB, BC and DE. Count components after each addition."
       ],
       "codeExamples": []
     },
     "cycle-detection": {
       "lessonId": "graph.cycle-detection",
-      "chapter": "Graph",
+      "chapter": "Graph traversal",
       "title": "Cycle Detection",
       "summary": "In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Connected Components"
       ],
       "tags": [
         "graph",
@@ -447,19 +338,18 @@
         "cycle-detection"
       ],
       "learningObjectives": [
-        "Trace Cycle Detection from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
+        "Compare a chain A–B–C with the same graph after adding C–A. Which extra edge proves the cycle?"
       ],
       "animationId": "graph-cycle-detection",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Cycle Detection — In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
-      "aiSummary": "In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle.",
-      "aiPromptContext": "Explain the worked example for Cycle Detection using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Cycle Detection — In a simple undirected graph, a DFS edge to a visited vertex other than the parent reveals a cycle. In a simple undirected graph, following the arrival edge backward just returns to the parent. Another visited neighbor can reveal a cycle. Directed graphs need a different check that distinguishes active ancestors from completed work.",
+      "aiSummary": "In a simple undirected graph, following the arrival edge backward just returns to the parent. Another visited neighbor can reveal a cycle. Directed graphs need a different check that distinguishes active ancestors from completed work.",
+      "aiPromptContext": "Trace both examples for Cycle Detection. Explain the change in the second case, a parent is already seen, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "cycle-detection",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -475,14 +365,13 @@
       "timeComplexity": "O(V + E) time and O(V) space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/connected-components",
+        "graph/shortest-path-unweighted"
       ],
       "futureQuizId": "quiz-graph-cycle-detection",
       "futureFlashcardId": "flashcards-graph-cycle-detection",
       "futureProjectId": "project-graph-cycle-detection",
-      "images": [
-        "content/graph/images/cycle-detection.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -494,98 +383,20 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Cycle Detection from scratch.",
-        "Dry-run Cycle Detection on two edge cases.",
-        "Explain Cycle Detection complexity in one minute."
+        "Compare a chain A–B–C with the same graph after adding C–A. Which extra edge proves the cycle?"
       ],
       "codeExamples": []
     },
-    "topological-sort": {
-      "lessonId": "graph.topological-sort",
-      "chapter": "Graph",
-      "title": "Topological Sort",
-      "summary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "traversal",
-        "topological-sort"
-      ],
-      "learningObjectives": [
-        "Trace Topological Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "graph-topological-sort",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Topological Sort — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
-      "aiSummary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
-      "aiPromptContext": "Explain the worked example for Topological Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "graph",
-        "lessonSlug": "topological-sort",
-        "topic": "Graph",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "graph.topological-sort",
-        "tags": [
-          "graph",
-          "traversal",
-          "topological-sort"
-        ]
-      },
-      "timeComplexity": "O(V + E) time and O(V) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "graph/introduction"
-      ],
-      "futureQuizId": "quiz-graph-topological-sort",
-      "futureFlashcardId": "flashcards-graph-topological-sort",
-      "futureProjectId": "project-graph-topological-sort",
-      "images": [
-        "content/graph/images/topological-sort.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Topological Sort from scratch.",
-        "Dry-run Topological Sort on two edge cases.",
-        "Explain Topological Sort complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "topological-sort.py",
-          "code": "from collections import deque\ngraph = {\"A\": \"BD\", \"B\": \"C\", \"C\": \"\", \"D\": \"C\"}\ndegree = {node: 0 for node in graph}\nfor edges in graph.values():\n    for v in edges:\n        degree[v] += 1\nq = deque(v for v in graph if not degree[v])\norder = []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in graph[u]:\n        degree[v] -= 1\n        if degree[v] == 0:\n            q.append(v)\nprint(\" \".join(order) if len(order) == len(graph) else \"cycle\")  # A B D C"
-        }
-      ]
-    },
     "shortest-path-unweighted": {
       "lessonId": "graph.shortest-path-unweighted",
-      "chapter": "Graph",
-      "title": "Shortest Path Unweighted",
+      "chapter": "Graph traversal",
+      "title": "Unweighted shortest paths",
       "summary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 11,
+      "durationMinutes": 11,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Cycle Detection"
       ],
       "tags": [
         "graph",
@@ -593,19 +404,18 @@
         "shortest-path-unweighted"
       ],
       "learningObjectives": [
-        "Trace Shortest Path Unweighted from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
+        "Construct two different shortest paths from A to D using four vertices. Which parent is recorded if B is visited first?"
       ],
       "animationId": "graph-shortest-path-unweighted",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Shortest Path Unweighted — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
-      "aiSummary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
-      "aiPromptContext": "Explain the worked example for Shortest Path Unweighted using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Unweighted shortest paths — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order. BFS expands distance layers in order. A newly discovered neighbor is one edge farther than the current vertex. Record that parent once to reconstruct a shortest route, even when several equal-length routes exist.",
+      "aiSummary": "BFS expands distance layers in order. A newly discovered neighbor is one edge farther than the current vertex. Record that parent once to reconstruct a shortest route, even when several equal-length routes exist.",
+      "aiPromptContext": "Trace both examples for Unweighted shortest paths. Explain the change in the second case, compare two routes, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
         "lessonSlug": "shortest-path-unweighted",
-        "topic": "Graph",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
@@ -621,14 +431,13 @@
       "timeComplexity": "O(V + E) time and O(V) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/cycle-detection",
+        "graph/topological-sort"
       ],
       "futureQuizId": "quiz-graph-shortest-path-unweighted",
       "futureFlashcardId": "flashcards-graph-shortest-path-unweighted",
       "futureProjectId": "project-graph-shortest-path-unweighted",
-      "images": [
-        "content/graph/images/shortest-path-unweighted.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -640,65 +449,60 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Shortest Path Unweighted from scratch.",
-        "Dry-run Shortest Path Unweighted on two edge cases.",
-        "Explain Shortest Path Unweighted complexity in one minute."
+        "Construct two different shortest paths from A to D using four vertices. Which parent is recorded if B is visited first?"
       ],
       "codeExamples": []
     },
-    "practice": {
-      "lessonId": "graph.practice",
-      "chapter": "Graph",
-      "title": "Practice",
-      "summary": "Shortest Path Unweighted — Pause before each step and predict the next state. Then compare it with the walkthrough.",
+    "topological-sort": {
+      "lessonId": "graph.topological-sort",
+      "chapter": "Graph traversal",
+      "title": "Topological sort",
+      "summary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Shortest Path Unweighted"
       ],
       "tags": [
         "graph",
         "traversal",
-        "practice"
+        "topological-sort"
       ],
       "learningObjectives": [
-        "Trace Shortest Path Unweighted from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
+        "For edges A → C, B → C and C → D, list two valid orders. Test what changes if D points to B."
       ],
-      "animationId": "graph-practice",
+      "animationId": "graph-topological-sort",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Practice — BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
-      "aiSummary": "BFS discovers shortest paths in an unweighted graph because its queue processes vertices in distance order.",
-      "aiPromptContext": "Explain the worked example for Shortest Path Unweighted using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Graph traversal / Topological sort — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges. Indegree counts unfinished prerequisites. Only vertices with zero indegree may enter the ready queue. Removing a vertex decreases the counts of its dependents. If work remains when the queue empties, a directed cycle blocks completion.",
+      "aiSummary": "Indegree counts unfinished prerequisites. Only vertices with zero indegree may enter the ready queue. Removing a vertex decreases the counts of its dependents. If work remains when the queue empties, a directed cycle blocks completion.",
+      "aiPromptContext": "Trace both examples for Topological sort. Explain the change in the second case, a dependency cycle, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "graph",
-        "lessonSlug": "practice",
-        "topic": "Graph",
+        "lessonSlug": "topological-sort",
+        "topic": "Graph traversal",
         "contentType": "lesson",
         "phase": 4
       },
       "embeddingMetadata": {
         "namespace": "dsa-knowledge-base",
-        "documentId": "graph.practice",
+        "documentId": "graph.topological-sort",
         "tags": [
           "graph",
           "traversal",
-          "practice"
+          "topological-sort"
         ]
       },
       "timeComplexity": "O(V + E) time and O(V) extra space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "graph/introduction"
+        "graph/shortest-path-unweighted"
       ],
-      "futureQuizId": "quiz-graph-practice",
-      "futureFlashcardId": "flashcards-graph-practice",
-      "futureProjectId": "project-graph-practice",
-      "images": [
-        "content/graph/images/practice.png"
-      ],
+      "futureQuizId": "quiz-graph-topological-sort",
+      "futureFlashcardId": "flashcards-graph-topological-sort",
+      "futureProjectId": "project-graph-topological-sort",
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -710,161 +514,13 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "graph.interview-questions",
-      "chapter": "Graph",
-      "title": "Interview Questions",
-      "summary": "Topological Sort — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "traversal",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Topological Sort from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "graph-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Interview Questions — Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
-      "aiSummary": "Topological order places each prerequisite before its dependents. Remove vertices with zero incoming edges.",
-      "aiPromptContext": "Explain the worked example for Topological Sort using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "graph",
-        "lessonSlug": "interview-questions",
-        "topic": "Graph",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "graph.interview-questions",
-        "tags": [
-          "graph",
-          "traversal",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "O(V + E) time and O(V) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "graph/introduction"
-      ],
-      "futureQuizId": "quiz-graph-interview-questions",
-      "futureFlashcardId": "flashcards-graph-interview-questions",
-      "futureProjectId": "project-graph-interview-questions",
-      "images": [
-        "content/graph/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
+        "For edges A → C, B → C and C → D, list two valid orders. Test what changes if D points to B."
       ],
       "codeExamples": [
         {
           "language": "python",
           "filename": "topological-sort.py",
           "code": "from collections import deque\ngraph = {\"A\": \"BD\", \"B\": \"C\", \"C\": \"\", \"D\": \"C\"}\ndegree = {node: 0 for node in graph}\nfor edges in graph.values():\n    for v in edges:\n        degree[v] += 1\nq = deque(v for v in graph if not degree[v])\norder = []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in graph[u]:\n        degree[v] -= 1\n        if degree[v] == 0:\n            q.append(v)\nprint(\" \".join(order) if len(order) == len(graph) else \"cycle\")  # A B D C"
-        }
-      ]
-    },
-    "revision-summary": {
-      "lessonId": "graph.revision-summary",
-      "chapter": "Graph",
-      "title": "Revision Summary",
-      "summary": "BFS — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "graph",
-        "traversal",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace BFS from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "graph-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Graph / Revision Summary — Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
-      "aiSummary": "Breadth-first search uses a FIFO queue. Mark vertices when enqueuing to avoid adding the same vertex twice.",
-      "aiPromptContext": "Explain the worked example for BFS using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "graph",
-        "lessonSlug": "revision-summary",
-        "topic": "Graph",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "graph.revision-summary",
-        "tags": [
-          "graph",
-          "traversal",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(V + E) time and O(V) extra space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "graph/introduction"
-      ],
-      "futureQuizId": "quiz-graph-revision-summary",
-      "futureFlashcardId": "flashcards-graph-revision-summary",
-      "futureProjectId": "project-graph-revision-summary",
-      "images": [
-        "content/graph/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "bfs.py",
-          "code": "from collections import deque\ngraph = {\"A\": \"BE\", \"B\": \"AC\", \"C\": \"B\", \"D\": \"E\", \"E\": \"AD\"}\nseen, order, queue = {\"A\"}, [], deque([\"A\"])\nwhile queue:\n    node = queue.popleft()\n    order.append(node)\n    for child in graph[node]:\n        if child not in seen:\n            seen.add(child)\n            queue.append(child)\nprint(\" \".join(order))  # A B E C D"
         }
       ]
     }

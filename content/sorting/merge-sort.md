@@ -4,6 +4,10 @@
 
 Merge sort splits the input into halves and merges sorted runs by choosing the smaller front element.
 
+## Reasoning
+
+Split until each run holds at most one element. During a merge, the smallest remaining element has to be at the head of one run. Taking the left item on equality preserves the order of ties.
+
 ## Worked example
 
 1. Split [5, 1, 4, 2] into two halves. Split the left pair into singletons. <!--3d bars *5 *1 4 2-->
@@ -12,6 +16,16 @@ Merge sort splits the input into halves and merges sorted runs by choosing the s
 4. Two is smaller than 5. Move 2 next. <!--3d bars +1 *5 *2 4-->
 5. Choose 4 before 5. The right run is exhausted. <!--3d bars +1 +2 *5 *4-->
 6. Append the remaining 5. Each input has been consumed exactly once. <!--3d bars +1 +2 +4 +5-->
+
+## Second example
+
+### Merge unequal runs
+
+7. Merge two sorted runs. One beats 2, so transfer it first and advance only the right cursor. <!--3d bars *2 6 *1 3 5-->
+8. The smallest unconsumed value from the left now wins. The right cursor stays at 3. <!--3d bars +1 *2 6 *3 5-->
+9. Six remains the only left item. Keep it available for another comparison. <!--3d bars +1 +2 *6 *3 5-->
+10. After moving 5, the right run is empty. No further comparison is needed. <!--3d bars +1 +2 +3 *6 *5-->
+11. Copy the remaining 6. The total number of output writes equals the lengths of both runs combined. <!--3d bars +1 +2 +3 +5 +6-->
 
 ## Python example
 
@@ -40,5 +54,4 @@ O(n log n) time and O(n) peak auxiliary space.
 
 ## Practice
 
-- Repeat the Merge Sort example with one changed input. Which step changes first?
-- Explain why the final state follows from the previous one.
+Merge [1, 4, 7] with [2, 4]. Record which run supplies each output position.

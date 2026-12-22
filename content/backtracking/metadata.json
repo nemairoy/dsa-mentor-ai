@@ -1,26 +1,16 @@
 {
   "chapterId": "backtracking",
   "title": "Backtracking",
-  "description": "Explore Choice Constraint Goal, Subsets, Permutations and more through worked examples.",
+  "description": "Choose, test and undo decisions to enumerate solutions without exploring impossible branches.",
   "difficulty": "Intermediate",
-  "estimatedHours": 5,
+  "estimatedHours": 1.0,
   "tags": [
     "recursion",
     "state-space"
   ],
   "animationNamespace": "Backtracking",
-  "aiContext": "Backtracking chapter in the DSA Mentor AI syllabus.",
+  "aiContext": "Choose, test and undo decisions to enumerate solutions without exploring impossible branches.",
   "animationMappings": {
-    "introduction": {
-      "animationId": "backtracking-introduction",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "choice-constraint-goal": {
-      "animationId": "backtracking-choice-constraint-goal",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "subsets": {
       "animationId": "backtracking-subsets",
       "component": "AnimationPlayer",
@@ -41,199 +31,36 @@
       "component": "AnimationPlayer",
       "status": "implemented"
     },
-    "sudoku-solver": {
-      "animationId": "backtracking-sudoku-solver",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
     "pruning": {
       "animationId": "backtracking-pruning",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "practice": {
-      "animationId": "backtracking-practice",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "interview-questions": {
-      "animationId": "backtracking-interview-questions",
-      "component": "AnimationPlayer",
-      "status": "implemented"
-    },
-    "revision-summary": {
-      "animationId": "backtracking-revision-summary",
       "component": "AnimationPlayer",
       "status": "implemented"
     }
   },
   "lessons": {
-    "introduction": {
-      "lessonId": "backtracking.introduction",
-      "chapter": "Backtracking",
-      "title": "Introduction",
-      "summary": "Choice Constraint Goal — Trace the first move and identify the rule behind it.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Start this topic from the beginning."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "introduction"
-      ],
-      "learningObjectives": [
-        "Trace Choice Constraint Goal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-introduction",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Introduction — Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
-      "aiSummary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
-      "aiPromptContext": "Explain the worked example for Choice Constraint Goal using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "introduction",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.introduction",
-        "tags": [
-          "recursion",
-          "state-space",
-          "introduction"
-        ]
-      },
-      "timeComplexity": "O(bᵈ) candidate visits in a full tree of branching factor b and depth d",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-introduction",
-      "futureFlashcardId": "flashcards-backtracking-introduction",
-      "futureProjectId": "project-backtracking-introduction",
-      "images": [
-        "content/backtracking/images/introduction.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Introduction from scratch.",
-        "Dry-run Introduction on two edge cases.",
-        "Explain Introduction complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "choice-constraint-goal": {
-      "lessonId": "backtracking.choice-constraint-goal",
-      "chapter": "Backtracking",
-      "title": "Choice Constraint Goal",
-      "summary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "choice-constraint-goal"
-      ],
-      "learningObjectives": [
-        "Trace Choice Constraint Goal from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-choice-constraint-goal",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Choice Constraint Goal — Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
-      "aiSummary": "Backtracking makes a choice, checks constraints and undoes it before trying the next option.",
-      "aiPromptContext": "Explain the worked example for Choice Constraint Goal using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "choice-constraint-goal",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.choice-constraint-goal",
-        "tags": [
-          "recursion",
-          "state-space",
-          "choice-constraint-goal"
-        ]
-      },
-      "timeComplexity": "O(bᵈ) candidate visits in a full tree of branching factor b and depth d",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-choice-constraint-goal",
-      "futureFlashcardId": "flashcards-backtracking-choice-constraint-goal",
-      "futureProjectId": "project-backtracking-choice-constraint-goal",
-      "images": [
-        "content/backtracking/images/choice-constraint-goal.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Choice Constraint Goal from scratch.",
-        "Dry-run Choice Constraint Goal on two edge cases.",
-        "Explain Choice Constraint Goal complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "subsets": {
       "lessonId": "backtracking.subsets",
       "chapter": "Backtracking",
       "title": "Subsets",
       "summary": "Each input element has two possible decisions, include it or leave it out.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
+      "prerequisites": [],
       "tags": [
         "recursion",
         "state-space",
         "subsets"
       ],
       "learningObjectives": [
-        "Trace Subsets from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Each input element has two possible decisions, include it or leave it out.",
+        "Enumerate all subsets of three distinct letters. Count how many contain exactly two letters."
       ],
       "animationId": "backtracking-subsets",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Subsets — Each input element has two possible decisions, include it or leave it out.",
-      "aiSummary": "Each input element has two possible decisions, include it or leave it out.",
-      "aiPromptContext": "Explain the worked example for Subsets using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Backtracking / Subsets — Each input element has two possible decisions, include it or leave it out. Each distinct input item creates a decision to include or exclude it. Every path through those decisions describes a single subset. For n items this gives 2ⁿ paths, including the one that chooses nothing.",
+      "aiSummary": "Each distinct input item creates a decision to include or exclude it. Every path through those decisions describes a single subset. For n items this gives 2ⁿ paths, including the one that chooses nothing.",
+      "aiPromptContext": "Trace both examples for Subsets. Explain the change in the second case, keep exactly one item, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "subsets",
@@ -253,14 +80,12 @@
       "timeComplexity": "O(n·2ⁿ) time to copy every subset and O(n) recursion space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "backtracking/introduction"
+        "backtracking/permutations"
       ],
       "futureQuizId": "quiz-backtracking-subsets",
       "futureFlashcardId": "flashcards-backtracking-subsets",
       "futureProjectId": "project-backtracking-subsets",
-      "images": [
-        "content/backtracking/images/subsets.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -272,9 +97,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Subsets from scratch.",
-        "Dry-run Subsets on two edge cases.",
-        "Explain Subsets complexity in one minute."
+        "Enumerate all subsets of three distinct letters. Count how many contain exactly two letters."
       ],
       "codeExamples": [
         {
@@ -290,10 +113,10 @@
       "title": "Permutations",
       "summary": "A permutation uses every element once. Each level chooses the next unused element.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 12,
+      "durationMinutes": 12,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Subsets"
       ],
       "tags": [
         "recursion",
@@ -301,15 +124,14 @@
         "permutations"
       ],
       "learningObjectives": [
-        "Trace Permutations from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "A permutation uses every element once. Each level chooses the next unused element.",
+        "Enumerate the permutations of ABC whose first letter is B."
       ],
       "animationId": "backtracking-permutations",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Permutations — A permutation uses every element once. Each level chooses the next unused element.",
-      "aiSummary": "A permutation uses every element once. Each level chooses the next unused element.",
-      "aiPromptContext": "Explain the worked example for Permutations using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Backtracking / Permutations — A permutation uses every element once. Each level chooses the next unused element. A permutation uses every item once and treats different orders as distinct. Mark each chosen item as unavailable, then release it on return so sibling branches start with the same choices.",
+      "aiSummary": "A permutation uses every item once and treats different orders as distinct. Mark each chosen item as unavailable, then release it on return so sibling branches start with the same choices.",
+      "aiPromptContext": "Trace both examples for Permutations. Explain the change in the second case, fix the first position, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "permutations",
@@ -329,14 +151,13 @@
       "timeComplexity": "O(n·n!) time to copy every permutation and O(n) working space",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "backtracking/introduction"
+        "backtracking/subsets",
+        "backtracking/combination-sum"
       ],
       "futureQuizId": "quiz-backtracking-permutations",
       "futureFlashcardId": "flashcards-backtracking-permutations",
       "futureProjectId": "project-backtracking-permutations",
-      "images": [
-        "content/backtracking/images/permutations.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -348,9 +169,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Permutations from scratch.",
-        "Dry-run Permutations on two edge cases.",
-        "Explain Permutations complexity in one minute."
+        "Enumerate the permutations of ABC whose first letter is B."
       ],
       "codeExamples": [
         {
@@ -366,10 +185,10 @@
       "title": "Combination Sum",
       "summary": "With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Permutations"
       ],
       "tags": [
         "recursion",
@@ -377,15 +196,14 @@
         "combination-sum"
       ],
       "learningObjectives": [
-        "Trace Combination Sum from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
+        "Find all unordered combinations of 2, 3 and 5 that sum to 8 when reuse is allowed."
       ],
       "animationId": "backtracking-combination-sum",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Combination Sum — With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
-      "aiSummary": "With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates.",
-      "aiPromptContext": "Explain the worked example for Combination Sum using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Backtracking / Combination Sum — With positive candidates, subtract each chosen value from the remaining sum. Reuse the same or a later candidate to avoid duplicates. Track the remaining sum and the lowest candidate index allowed in the next call. Reusing the current index permits repeated values. Restricting future indices to the same or later candidates prevents rearrangements from being counted twice.",
+      "aiSummary": "Track the remaining sum and the lowest candidate index allowed in the next call. Reusing the current index permits repeated values. Restricting future indices to the same or later candidates prevents rearrangements from being counted twice.",
+      "aiPromptContext": "Trace both examples for Combination Sum. Explain the change in the second case, backtrack after failure, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "combination-sum",
@@ -405,14 +223,13 @@
       "timeComplexity": "Exponential search in the worst case and depth at most target divided by the smallest positive choice",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "backtracking/introduction"
+        "backtracking/permutations",
+        "backtracking/n-queens"
       ],
       "futureQuizId": "quiz-backtracking-combination-sum",
       "futureFlashcardId": "flashcards-backtracking-combination-sum",
       "futureProjectId": "project-backtracking-combination-sum",
-      "images": [
-        "content/backtracking/images/combination-sum.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -424,9 +241,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Combination Sum from scratch.",
-        "Dry-run Combination Sum on two edge cases.",
-        "Explain Combination Sum complexity in one minute."
+        "Find all unordered combinations of 2, 3 and 5 that sum to 8 when reuse is allowed."
       ],
       "codeExamples": [
         {
@@ -439,13 +254,13 @@
     "n-queens": {
       "lessonId": "backtracking.n-queens",
       "chapter": "Backtracking",
-      "title": "N Queens",
+      "title": "N-Queens",
       "summary": "Place one queen per row while excluding used columns and both diagonals.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 14,
+      "durationMinutes": 14,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "Combination Sum"
       ],
       "tags": [
         "recursion",
@@ -453,15 +268,14 @@
         "n-queens"
       ],
       "learningObjectives": [
-        "Trace N Queens from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Place one queen per row while excluding used columns and both diagonals.",
+        "Place a queen at row 1, column 2 on a four-by-four board. List the safe columns in row 2."
       ],
       "animationId": "backtracking-n-queens",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / N Queens — Place one queen per row while excluding used columns and both diagonals.",
-      "aiSummary": "Place one queen per row while excluding used columns and both diagonals.",
-      "aiPromptContext": "Explain the worked example for N Queens using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Backtracking / N-Queens — Place one queen per row while excluding used columns and both diagonals. Choosing one queen per row removes row conflicts. A proposed square must also avoid occupied columns and both diagonal identifiers, row minus column and row plus column. Undo all three marks when backing out.",
+      "aiSummary": "Choosing one queen per row removes row conflicts. A proposed square must also avoid occupied columns and both diagonal identifiers, row minus column and row plus column. Undo all three marks when backing out.",
+      "aiPromptContext": "Trace both examples for N-Queens. Explain the change in the second case, a failed first column, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "n-queens",
@@ -481,14 +295,13 @@
       "timeComplexity": "O(n!) upper bound on full placements with column pruning and O(n) auxiliary sets",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "backtracking/introduction"
+        "backtracking/combination-sum",
+        "backtracking/pruning"
       ],
       "futureQuizId": "quiz-backtracking-n-queens",
       "futureFlashcardId": "flashcards-backtracking-n-queens",
       "futureProjectId": "project-backtracking-n-queens",
-      "images": [
-        "content/backtracking/images/n-queens.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -500,9 +313,7 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement N Queens from scratch.",
-        "Dry-run N Queens on two edge cases.",
-        "Explain N Queens complexity in one minute."
+        "Place a queen at row 1, column 2 on a four-by-four board. List the safe columns in row 2."
       ],
       "codeExamples": [
         {
@@ -512,86 +323,16 @@
         }
       ]
     },
-    "sudoku-solver": {
-      "lessonId": "backtracking.sudoku-solver",
-      "chapter": "Backtracking",
-      "title": "Sudoku Solver",
-      "summary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "sudoku-solver"
-      ],
-      "learningObjectives": [
-        "Trace Sudoku Solver from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-sudoku-solver",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Sudoku Solver — A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
-      "aiSummary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
-      "aiPromptContext": "Explain the worked example for Sudoku Solver using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "sudoku-solver",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.sudoku-solver",
-        "tags": [
-          "recursion",
-          "state-space",
-          "sudoku-solver"
-        ]
-      },
-      "timeComplexity": "At most O(9ᵉ) search nodes for e blanks on a standard board",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-sudoku-solver",
-      "futureFlashcardId": "flashcards-backtracking-sudoku-solver",
-      "futureProjectId": "project-backtracking-sudoku-solver",
-      "images": [
-        "content/backtracking/images/sudoku-solver.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Sudoku Solver from scratch.",
-        "Dry-run Sudoku Solver on two edge cases.",
-        "Explain Sudoku Solver complexity in one minute."
-      ],
-      "codeExamples": []
-    },
     "pruning": {
       "lessonId": "backtracking.pruning",
       "chapter": "Backtracking",
       "title": "Pruning",
       "summary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
       "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
+      "estimatedTimeMinutes": 9,
+      "durationMinutes": 9,
       "prerequisites": [
-        "Complete the previous part in this topic."
+        "N-Queens"
       ],
       "tags": [
         "recursion",
@@ -599,15 +340,14 @@
         "pruning"
       ],
       "learningObjectives": [
-        "Trace Pruning from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
+        "Pruning is safe only when no continuation of a partial choice can meet the goal.",
+        "For target 7, compare pruning a partial sum of 9 when remaining choices are [1, 2] and when they are [−2, 1]."
       ],
       "animationId": "backtracking-pruning",
       "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Pruning — Pruning is safe only when no continuation of a partial choice can meet the goal.",
-      "aiSummary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
-      "aiPromptContext": "Explain the worked example for Pruning using its actual inputs. Ask the learner to predict the next step.",
+      "aiContext": "Backtracking / Pruning — Pruning is safe only when no continuation of a partial choice can meet the goal. A branch can be discarded as soon as a bound proves that no completion can meet the goal. That proof depends on the allowed future moves. Overshooting a target is reversible if negative additions are permitted.",
+      "aiSummary": "A branch can be discarded as soon as a bound proves that no completion can meet the goal. That proof depends on the allowed future moves. Overshooting a target is reversible if negative additions are permitted.",
+      "aiPromptContext": "Trace both examples for Pruning. Explain the change in the second case, prune an undershoot, and ask for a prediction.",
       "ragMetadata": {
         "chapterSlug": "backtracking",
         "lessonSlug": "pruning",
@@ -627,14 +367,12 @@
       "timeComplexity": "Worst-case exponential time, with fewer branches explored when bounds are strong",
       "spaceComplexity": "See the worked example for the storage assumptions.",
       "relatedLessons": [
-        "backtracking/introduction"
+        "backtracking/n-queens"
       ],
       "futureQuizId": "quiz-backtracking-pruning",
       "futureFlashcardId": "flashcards-backtracking-pruning",
       "futureProjectId": "project-backtracking-pruning",
-      "images": [
-        "content/backtracking/images/pruning.png"
-      ],
+      "images": [],
       "commonMistakes": [
         "Skipping edge cases before coding.",
         "Mixing up indexes, boundaries, or state updates.",
@@ -646,227 +384,9 @@
         "Discuss tradeoffs and when this part should be used."
       ],
       "practiceProblems": [
-        "Implement Pruning from scratch.",
-        "Dry-run Pruning on two edge cases.",
-        "Explain Pruning complexity in one minute."
+        "For target 7, compare pruning a partial sum of 9 when remaining choices are [1, 2] and when they are [−2, 1]."
       ],
       "codeExamples": []
-    },
-    "practice": {
-      "lessonId": "backtracking.practice",
-      "chapter": "Backtracking",
-      "title": "Practice",
-      "summary": "Pruning — Pause before each step and predict the next state. Then compare it with the walkthrough.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "practice"
-      ],
-      "learningObjectives": [
-        "Trace Pruning from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-practice",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Practice — Pruning is safe only when no continuation of a partial choice can meet the goal.",
-      "aiSummary": "Pruning is safe only when no continuation of a partial choice can meet the goal.",
-      "aiPromptContext": "Explain the worked example for Pruning using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "practice",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.practice",
-        "tags": [
-          "recursion",
-          "state-space",
-          "practice"
-        ]
-      },
-      "timeComplexity": "Worst-case exponential time, with fewer branches explored when bounds are strong",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-practice",
-      "futureFlashcardId": "flashcards-backtracking-practice",
-      "futureProjectId": "project-backtracking-practice",
-      "images": [
-        "content/backtracking/images/practice.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Practice from scratch.",
-        "Dry-run Practice on two edge cases.",
-        "Explain Practice complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "interview-questions": {
-      "lessonId": "backtracking.interview-questions",
-      "chapter": "Backtracking",
-      "title": "Interview Questions",
-      "summary": "Sudoku Solver — Explain your choice aloud. What condition makes each move safe, and when would it fail?",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "interview-questions"
-      ],
-      "learningObjectives": [
-        "Trace Sudoku Solver from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-interview-questions",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Interview Questions — A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
-      "aiSummary": "A Sudoku candidate must be absent from its row, column and box. The same rule works on this four-by-four mini board with two-by-two boxes.",
-      "aiPromptContext": "Explain the worked example for Sudoku Solver using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "interview-questions",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.interview-questions",
-        "tags": [
-          "recursion",
-          "state-space",
-          "interview-questions"
-        ]
-      },
-      "timeComplexity": "At most O(9ᵉ) search nodes for e blanks on a standard board",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-interview-questions",
-      "futureFlashcardId": "flashcards-backtracking-interview-questions",
-      "futureProjectId": "project-backtracking-interview-questions",
-      "images": [
-        "content/backtracking/images/interview-questions.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Interview Questions from scratch.",
-        "Dry-run Interview Questions on two edge cases.",
-        "Explain Interview Questions complexity in one minute."
-      ],
-      "codeExamples": []
-    },
-    "revision-summary": {
-      "lessonId": "backtracking.revision-summary",
-      "chapter": "Backtracking",
-      "title": "Revision Summary",
-      "summary": "Subsets — Reconstruct the example from memory. Compare your final answer with the last step.",
-      "difficulty": "Intermediate",
-      "estimatedTimeMinutes": 25,
-      "durationMinutes": 25,
-      "prerequisites": [
-        "Complete the previous part in this topic."
-      ],
-      "tags": [
-        "recursion",
-        "state-space",
-        "revision-summary"
-      ],
-      "learningObjectives": [
-        "Trace Subsets from its starting state.",
-        "Justify each decision using the rule in the example.",
-        "Check the result on a different input."
-      ],
-      "animationId": "backtracking-revision-summary",
-      "animationComponent": "AnimationPlayer",
-      "aiContext": "Backtracking / Revision Summary — Each input element has two possible decisions, include it or leave it out.",
-      "aiSummary": "Each input element has two possible decisions, include it or leave it out.",
-      "aiPromptContext": "Explain the worked example for Subsets using its actual inputs. Ask the learner to predict the next step.",
-      "ragMetadata": {
-        "chapterSlug": "backtracking",
-        "lessonSlug": "revision-summary",
-        "topic": "Backtracking",
-        "contentType": "lesson",
-        "phase": 4
-      },
-      "embeddingMetadata": {
-        "namespace": "dsa-knowledge-base",
-        "documentId": "backtracking.revision-summary",
-        "tags": [
-          "recursion",
-          "state-space",
-          "revision-summary"
-        ]
-      },
-      "timeComplexity": "O(n·2ⁿ) time to copy every subset and O(n) recursion space",
-      "spaceComplexity": "See the worked example for the storage assumptions.",
-      "relatedLessons": [
-        "backtracking/introduction"
-      ],
-      "futureQuizId": "quiz-backtracking-revision-summary",
-      "futureFlashcardId": "flashcards-backtracking-revision-summary",
-      "futureProjectId": "project-backtracking-revision-summary",
-      "images": [
-        "content/backtracking/images/revision-summary.png"
-      ],
-      "commonMistakes": [
-        "Skipping edge cases before coding.",
-        "Mixing up indexes, boundaries, or state updates.",
-        "Stating complexity without identifying the dominant operation."
-      ],
-      "interviewTips": [
-        "State the invariant before coding.",
-        "Dry-run on a small input.",
-        "Discuss tradeoffs and when this part should be used."
-      ],
-      "practiceProblems": [
-        "Implement Revision Summary from scratch.",
-        "Dry-run Revision Summary on two edge cases.",
-        "Explain Revision Summary complexity in one minute."
-      ],
-      "codeExamples": [
-        {
-          "language": "python",
-          "filename": "subsets.py",
-          "code": "def subsets(text, path=\"\"):\n    if not text:\n        yield path\n        return\n    yield from subsets(text[1:], path)\n    yield from subsets(text[1:], path + text[0])\nprint(list(subsets(\"AB\")))  # ['', 'B', 'A', 'AB']"
-        }
-      ]
     }
   }
 }
